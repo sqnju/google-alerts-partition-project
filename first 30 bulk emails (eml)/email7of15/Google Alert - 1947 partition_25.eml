@@ -1,0 +1,359 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp2938663ioa;
+        Sun, 6 Jan 2019 08:08:06 -0800 (PST)
+X-Received: by 2002:a25:2803:: with SMTP id o3mr15217507ybo.67.1546790886279;
+        Sun, 06 Jan 2019 08:08:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1546790886; cv=none;
+        d=google.com; s=arc-20160816;
+        b=RIa46oKiFgGWq09nFtbC8ZfNZmtHNOH9a/hjC8T6WzZBJSluBUYRrOOI7wqLnbPid9
+         6IIbmuH93UVRNBWz+ORy65qXLPJxof6gFO3u0DWWCtHAMcX0WJBBj7UqHDj5IFqejPEX
+         Qcshg8vKsvkkgAP8rb2zSGpE+bDyF0w6le6A5Uli5SNwCdXut5HxRHOR5VyiOjm//add
+         rwjnUKFuq7aKi09Eo+vTvBY5dNBNMu2yc0sBvC7n1BqoB4YjnMN6IN3zRePENEdBKfjK
+         BklgI2M+R3dGo6Fb/Vr42c6ti+pdVcvenmB6iTg08j9NNpHmhG1zwz1hPdXS7JhEDKF2
+         vVIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=D+WZ7Zw27ghILIgdsMXS1Ay7pRVqOjrZNedzkaTasfo=;
+        b=V22iiLcioabFl/VXvrDgkS+QuQaeKC6PN2hcIhzl28qmlmLBouG2iu/wnF3Pqo2/WK
+         7yW5oaGrXQGgvsETetMDZYA3Fg30abVeiwKWIgQT7DAp5TGj60koAxLsWOy67vSdkDYr
+         rQTbT2N8YWOhUjKTE4pFLsm7SQFL6zklsx1ip/LtC5VmiCUsXX1Zqkz+6iqr4uUK7uTp
+         tBDmgfSoDj1D/CDy7n1wG/gSFmSlNdsqyRLmG5BMCF0wXb+NQP219xJS9cdyWLZoy9UF
+         aUSwIyvAygKrm/gvmyUNyNHVG/Jdg5vs8EXVs5x/ebGjgNH0LrmGv9uCmcu7i5xNGWx2
+         b1pQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="uUzsFc/j";
+       spf=pass (google.com: domain of 35scyxbqkaoqmuumrkgrkxzy-tuxkvremuumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=35ScyXBQKAOQMUUMRKGRKXZY-TUXKVReMUUMRK.IUS@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <35ScyXBQKAOQMUUMRKGRKXZY-TUXKVReMUUMRK.IUS@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id h32sor12208302ybi.131.2019.01.06.08.08.05
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 06 Jan 2019 08:08:06 -0800 (PST)
+Received-SPF: pass (google.com: domain of 35scyxbqkaoqmuumrkgrkxzy-tuxkvremuumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="uUzsFc/j";
+       spf=pass (google.com: domain of 35scyxbqkaoqmuumrkgrkxzy-tuxkvremuumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=35ScyXBQKAOQMUUMRKGRKXZY-TUXKVReMUUMRK.IUS@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=D+WZ7Zw27ghILIgdsMXS1Ay7pRVqOjrZNedzkaTasfo=;
+        b=uUzsFc/jq3n/UPgLl1Vz3dSks1ajjL04qt2UfBd1lFZsGjfleAVzIHMi2yXhS9uAea
+         t85+bhuIBT5QReeZtWHk7ZHF1a2nE7rh3wOR32m/EVeVvcxO+GamYeEzD0ihLtWIz7zV
+         9OVGsjkmEiRZ/li9Quv+zXNXoMNNRU2qn6eQaYFNcsxkMy8mGwSekqhfKkdmfpBqXmwC
+         dSZ638pL241ZyPK47+xCsQhK3+9X54HTmFXupWxgegV2fMCGiYTqjXT1u15ZwbZ6SQoL
+         Hau9krPU9FeOWBvsudpOzzCK+WnVIpVrFYZE+JiHKZJrfNOqT72TKo2WVNlbZFCKMHHj
+         hYmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=D+WZ7Zw27ghILIgdsMXS1Ay7pRVqOjrZNedzkaTasfo=;
+        b=a50w2+VuKAyY5zjQqBpC1iDRQcGKznQGw+vNT7l7dMRFDVYYD2jE6jve4bw2/Lx4mw
+         VpUPaHNV7P5C+q2esM/f/qXeLFCRNQeh3Z7n6Zp0FN0uRwxhqvEBHWbvRbR0htjz0Tug
+         aDmYwbqTRyo+TddMMUWPL+r78mUwRm265fCaS2Wztgt5qn76+TLUCUyFdhRC7+9X3fPM
+         QD0pjHg/iimTPhIr59Oh+IUObUy9OsFg4+lLiQus3pB61276z8JpCyLpKVetsk86XdjG
+         FmvaLLVde28XhGReXCPzwMyOSPcG8hckzpl0n+ty4/fDUyowYxEJEFYlUnvxGPLjUesM
+         Svfw==
+X-Gm-Message-State: AJcUukfmgXQv4K7VJ1mzgrbfdAXd/XxMLO8WWe6NDbR8DeyuB8P/6c2E
+	a1E9l3674O8=
+X-Google-Smtp-Source: ALg8bN5HaPUeg55xWSqHEj4UMozxusFb+npLdeeK/Mb7UKeN+48W+7k7gaaICOx90hFZ3XgHALA=
+MIME-Version: 1.0
+X-Received: by 2002:a25:2345:: with SMTP id j66mr27795985ybj.73.1546790885807;
+ Sun, 06 Jan 2019 08:08:05 -0800 (PST)
+Date: Sun, 06 Jan 2019 08:08:05 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000004a5821057ecc51ca@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000004a5807057ecc51c7"
+
+--0000000000004a5807057ecc51c7
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpXaHkg
+ZGlkIEJyaXRpc2ggcHJpbWUgbWluaXN0ZXIgQXR0bGVlIHRoaW5rIEJlbmdhbCB3YXMgZ29pbmcg
+dG8gYmUgYW4NCmluZGVwZW5kZW50IGNvdW50cnkgaW4gMTk0Nz8NClNjcm9sbC5pbg0KSXQgaXMg
+bGl0dGxlIGtub3duLCBidXQgaW4gMTk0NywgYWxvbmcgd2l0aCBJbmRpYSBhbmQgUGFraXN0YW4s
+IHRoZXJlDQphbG1vc3QgLi4uIGluIHRoZSBVbml0ZWQgS2luZ2RvbSBvbiBKdW5lIDIsIDE5NDcs
+IGFib3V0IHRoZSBwbGFuIHRvDQpwYXJ0aXRpb24gSW5kaWEuDQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9zY3JvbGwuaW4vYXJ0aWNsZS85MDc3NTQv
+d2h5LWRpZC1icml0aXNoLXByaW1lLW1pbmlzdGVyLWF0dGxlZS10aGluay1iZW5nYWwtd2FzLWdv
+aW5nLXRvLWJlLWFuLWluZGVwZW5kZW50LWNvdW50cnktaW4tMTk0NyZjdD1nYSZjZD1DQUVZQUNv
+U01qTTFNelV6TlRneU1UVXpPRGs1T0RZek1obzBOREk0WmpCbE9XSXdaRFUxTm1NeE9tTnZiVHBs
+YmpwVlV3JnVzZz1BRlFqQ05HVTF3UHQ0OC1VN1gyMFdwNFplV1c1RTdvU21RPg0KDQpCb3JkZXIg
+bXVzZXVtIHByb3ZpZGVzIGEgcmFyZSBpbnNpZ2h0IGludG8gcHJlLVBhcnRpdGlvbiBtZWRpYSAo
+RmVhdHVyZSkNCkJ1c2luZXNzIFN0YW5kYXJkDQoiVGhlIHJvbGUgb2YgdGhlIHZlcm5hY3VsYXIg
+cHJlc3MgaW4gcHJlLVBhcnRpdGlvbiBQdW5qYWIgYW5kIGl0cyBjcml0aWNhbA0KaW5mbHVlbmNl
+IG9uIGV2ZW50cyBsZWFkaW5nIHRvIDE5NDcgaXMgYSB2ZXJ5IG5lZ2xlY3RlZCBhcmVhIG9mIHN0
+dWR5LCINCkphc3BhbCAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10
+JnVybD1odHRwczovL3d3dy5idXNpbmVzcy1zdGFuZGFyZC5jb20vYXJ0aWNsZS9uZXdzLWlhbnMv
+Ym9yZGVyLW11c2V1bS1wcm92aWRlcy1hLXJhcmUtaW5zaWdodC1pbnRvLXByZS1wYXJ0aXRpb24t
+bWVkaWEtZmVhdHVyZS0xMTkwMTA2MDAxNTZfMS5odG1sJmN0PWdhJmNkPUNBRVlBU29TTWpNMU16
+VXpOVGd5TVRVek9EazVPRFl6TWhvME5ESTRaakJsT1dJd1pEVTFObU14T21OdmJUcGxianBWVXcm
+dXNnPUFGUWpDTkd6b2lXT3RkUUpiMFZMZnBMQWxSZ3djbURKUWc+DQoNCg0KLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0K
+VW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TWpN
+MU16VXpOVGd5TVRVek9EazVPRFl6JnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUps
+QzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29v
+Z2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TWpNMU16
+VXpOVGd5TVRVek9EazVPRFl6Pg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxo
+dHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1V
+UyZtc2dpZD1Nak0xTXpVek5UZ3lNVFV6T0RrNU9EWXo+DQo=
+--0000000000004a5807057ecc51c7
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 6, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Why did British prime minister Attlee think Bengal was go=
+ing to be an independent country in 1947?"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Border museum provides a rare insight into pre-Partition =
+media (Feature)"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1546734152\u0026end=3D1546790885\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMjM1MzUzNTgyMTUzODk5ODYz#hi=
+story"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Why did British prime minister Attlee think Bengal was goin=
+g to be an independent country in 1947?",
+      "description": "It is little known, but in 1947, along with India and=
+ Pakistan, there almost ... in the United Kingdom on June 2, 1947, about th=
+e plan to partition India.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://scroll.in/article/907754/why-did-british-prime-minister-attlee-think-b=
+engal-was-going-to-be-an-independent-country-in-1947\u0026ct=3Dga\u0026cd=
+=3DCAEYACoSMjM1MzUzNTgyMTUzODk5ODYzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw\u=
+0026usg=3DAFQjCNGU1wPt48-U7X20Wp4ZeWW5E7oSmQ"
+    }, {
+      "type": "LINK",
+      "title": "Border museum provides a rare insight into pre-Partition me=
+dia (Feature)",
+      "description": "\"The role of the vernacular press in pre-Partition P=
+unjab and its critical influence on events leading to 1947 is a very neglec=
+ted area of study,\" Jaspal ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.business-standard.com/article/news-ians/border-museum-provides-a-r=
+are-insight-into-pre-partition-media-feature-119010600156_1.html\u0026ct=3D=
+ga\u0026cd=3DCAEYASoSMjM1MzUzNTgyMTUzODk5ODYzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbT=
+plbjpVUw\u0026usg=3DAFQjCNGzoiWOtdQJb0VLfpLAlRgwcmDJQg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM1MzUzNTgyMTUzODk5ODYz" style=3D"text-decor=
+ation:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.png?=
+cd=3DKhIyMzUzNTM1ODIxNTM4OTk4NjM" alt=3D"Google" border=3D"0" height=3D"25"=
+> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;border=
+-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr> <=
+td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0px;=
+vertical-align:middle;line-height:20px;font-family:Arial"> <span style=3D"c=
+olor:#262626;font-size:22px">1947 partition</span> <div style=3D"vertical-a=
+lign:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> <span=
+>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&sdot;=
+</span> <a style=3D"color:#aaa;text-decoration:none">January 6, 2019</a> </=
+div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D"p=
+adding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-botto=
+m:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NEWS </=
+span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemscope=3D=
+"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18px">=
+</td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-family=
+:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D=
+"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://scroll.in/=
+article/907754/why-did-british-prime-minister-attlee-think-bengal-was-going=
+-to-be-an-independent-country-in-1947&amp;ct=3Dga&amp;cd=3DCAEYACoSMjM1MzUz=
+NTgyMTUzODk5ODYzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;usg=3DAFQjCNGU1w=
+Pt48-U7X20Wp4ZeWW5E7oSmQ" itemprop=3D"url" style=3D"color:#427fed;display:i=
+nline;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=
+=3D"name">Why did British prime minister Attlee think Bengal was going to b=
+e an independent country in <b>1947</b>?</span> </a> </span>  <div> <div st=
+yle=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D""=
+ itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-si=
+ze:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">Scroll.in</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+It is little known, but in <b>1947</b>, along with India and Pakistan, ther=
+e almost ... in the United Kingdom on June 2, <b>1947</b>, about the plan t=
+o <b>partition</b> India.</div> </div>   <table> <tr> <td width=3D"16" styl=
+e=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://scroll.in/article/907754/why-did-british=
+-prime-minister-attlee-think-bengal-was-going-to-be-an-independent-country-=
+in-1947&amp;ss=3Dgp&amp;rt=3DWhy+did+British+prime+minister+Attlee+think+Be=
+ngal+was+going+to+be+an+independent+country+in+1947%3F&amp;cd=3DKhIyMzUzNTM=
+1ODIxNTM4OTk4NjMyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmWAv96=
+abrKdjrfc3jWmZwOR5ozsAA" style=3D"text-decoration:none"> <img alt=3D"Google=
+ Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://scroll.in/article/907754/why-did-british-prime-minister-=
+attlee-think-bengal-was-going-to-be-an-independent-country-in-1947&amp;ss=
+=3Dfb&amp;rt=3DWhy+did+British+prime+minister+Attlee+think+Bengal+was+going=
++to+be+an+independent+country+in+1947%3F&amp;cd=3DKhIyMzUzNTM1ODIxNTM4OTk4N=
+jMyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmWAv96abrKdjrfc3jWmZ=
+wOR5ozsAA" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"htt=
+ps://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" wi=
+dth=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//scroll.in/article/907754/why-did-british-prime-minister-attlee-think-beng=
+al-was-going-to-be-an-independent-country-in-1947&amp;ss=3Dtw&amp;rt=3DWhy+=
+did+British+prime+minister+Attlee+think+Bengal+was+going+to+be+an+independe=
+nt+country+in+1947%3F&amp;cd=3DKhIyMzUzNTM1ODIxNTM4OTk4NjMyGjQ0MjhmMGU5YjBk=
+NTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmWAv96abrKdjrfc3jWmZwOR5ozsAA" style=3D=
+"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com=
+/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td=
+> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"http=
+s://www.google.com/alerts/feedback?ffu=3Dhttps://scroll.in/article/907754/w=
+hy-did-british-prime-minister-attlee-think-bengal-was-going-to-be-an-indepe=
+ndent-country-in-1947&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DMjM1MzUzNTgyMTUzODk5ODYz&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5=
+Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-s=
+ize:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td=
+> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemty=
+pe=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td=
+ style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid=
+ #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px =
+0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://www.business-standard.com/article/news-ians/border-museum-provid=
+es-a-rare-insight-into-pre-partition-media-feature-119010600156_1.html&amp;=
+ct=3Dga&amp;cd=3DCAEYASoSMjM1MzUzNTgyMTUzODk5ODYzMho0NDI4ZjBlOWIwZDU1NmMxOm=
+NvbTplbjpVUw&amp;usg=3DAFQjCNGzoiWOtdQJb0VLfpLAlRgwcmDJQg" itemprop=3D"url"=
+ style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;=
+line-height:20px"> <span itemprop=3D"name">Border museum provides a rare in=
+sight into pre-<b>Partition</b> media (Feature)</span> </a> </span>  <div> =
+<div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;=
+font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span ite=
+mprop=3D"name">Business Standard</span> </a> </div> <div itemprop=3D"descri=
+ption" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-h=
+eight:18px">&quot;The role of the vernacular press in pre-<b>Partition</b> =
+Punjab and its critical influence on events leading to <b>1947</b> is a ver=
+y neglected area of study,&quot; Jaspal&nbsp;...</div> </div>    <div style=
+=3D"font-size:12px;line-height:18px"> <a href=3D"https://www.google.com/url=
+?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.devdiscourse.com/article/agency-w=
+ire/311821-mh-e-way-project-minister&amp;ct=3Dga&amp;cd=3DCAEYASoSMjM1MzUzN=
+TgyMTUzODk5ODYzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;usg=3DAFQjCNF5sbD=
+8yXruLe4FgwkaU0XYY6oPJw" style=3D"color:#427FED;text-decoration:none">MH-E-=
+WAY PROJECT-MINISTER</a> <span style=3D"color:#737373"> - <a style=3D"text-=
+decoration:none;color:#737373">Devdiscourse</a></span> </div>   <div style=
+=3D"padding:0px 0px 8px 0px"> <a href=3D"http://news.google.com/news/story?=
+ncl=3Dhttps://www.business-standard.com/article/news-ians/border-museum-pro=
+vides-a-rare-insight-into-pre-partition-media-feature-119010600156_1.html&a=
+mp;hl=3Den&amp;geo=3DUS" target=3D"_blank" style=3D"font-size:10px;color:#4=
+27FED;text-decoration:none"> Full Coverage </a> </div>   <table> <tr> <td w=
+idth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/=
+alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.business-standard.com=
+/article/news-ians/border-museum-provides-a-rare-insight-into-pre-partition=
+-media-feature-119010600156_1.html&amp;ss=3Dgp&amp;rt=3DBorder+museum+provi=
+des+a+rare+insight+into+pre-Partition+media+(Feature)&amp;cd=3DKhIyMzUzNTM1=
+ODIxNTM4OTk4NjMyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmXeMlUK=
+LgbIECnocPaCtCd2UkPlCA" style=3D"text-decoration:none"> <img alt=3D"Google =
+Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttps://www.business-standard.com/article/news-ians/border-museum=
+-provides-a-rare-insight-into-pre-partition-media-feature-119010600156_1.ht=
+ml&amp;ss=3Dfb&amp;rt=3DBorder+museum+provides+a+rare+insight+into+pre-Part=
+ition+media+(Feature)&amp;cd=3DKhIyMzUzNTM1ODIxNTM4OTk4NjMyGjQ0MjhmMGU5YjBk=
+NTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmXeMlUKLgbIECnocPaCtCd2UkPlCA" style=3D=
+"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.co=
+m/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </t=
+d> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.business-stan=
+dard.com/article/news-ians/border-museum-provides-a-rare-insight-into-pre-p=
+artition-media-feature-119010600156_1.html&amp;ss=3Dtw&amp;rt=3DBorder+muse=
+um+provides+a+rare+insight+into+pre-Partition+media+(Feature)&amp;cd=3DKhIy=
+MzUzNTM1ODIxNTM4OTk4NjMyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJH=
+smXeMlUKLgbIECnocPaCtCd2UkPlCA" style=3D"text-decoration:none"> <img alt=3D=
+"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px =
+15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?=
+ffu=3Dhttps://www.business-standard.com/article/news-ians/border-museum-pro=
+vides-a-rare-insight-into-pre-partition-media-feature-119010600156_1.html&a=
+mp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM1MzUzNTgyMTUz=
+ODk5ODYz&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irre=
+levant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-=
+right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=
+=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-alig=
+n:center;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e=
+4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4=
+jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1546734152&amp;end=3D15467908=
+85&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM1MzUzNTgy=
+MTUzODk5ODYz#history" style=3D"text-decoration:none;vertical-align:middle;c=
+olor:#427fed">  See more results  </a> <span style=3D"font-size:12px;paddin=
+g-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.=
+google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgi=
+d=3DMjM1MzUzNTgyMTUzODk5ODYz&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aal=
+g&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:=
+none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr> =
+ </table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text=
+-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have =
+received this email because you have subscribed to <b>Google Alerts</b>. <d=
+iv> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM1MzUzNTgyMTUzODk5ODYz&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed=
+">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</=
+span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM1MzUzNTgyMTUzODk5ODYz" style=3D"text-decor=
+ation:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <=
+tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"ht=
+tps://www.google.com/alerts/feeds/11904403995941195721/13269326071362937275=
+" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gst=
+atic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"paddin=
+g:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;lin=
+e-height:16px;vertical-align:middle"> Receive this alert as RSS feed </span=
+> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Ar=
+ial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM1MzUzNTgyMTUzODk5ODYz&amp;s=3DAB2Xq4jbm6iK=
+Dxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color=
+:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:mid=
+dle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if =
+mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--0000000000004a5807057ecc51c7--

@@ -1,0 +1,533 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp3408161ioa;
+        Sun, 6 Jan 2019 20:32:35 -0800 (PST)
+X-Received: by 2002:a81:a355:: with SMTP id a82mr58434480ywh.445.1546835555629;
+        Sun, 06 Jan 2019 20:32:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1546835555; cv=none;
+        d=google.com; s=arc-20160816;
+        b=UnWvzlB7619ZBU3GwBTlEa0EJRQYB/OkcxLcj/SMZJS8DGMn2vMb1xWFU349xhypkC
+         k16VqqXJB95lL9FUJNxL9hx3uZSFvrfe+kFUhiuW9v/ziePNNoMong+qv9EBBBmLVhac
+         ph1e8TbhfdOHJTrAq/uxz/CDMJn95XgPo14dfwgoby3mW0cvSAJXOZ4Yd1mY6G4mRUD2
+         uvrTMgcOq2syH59UXMY53AFyNds2xiiUCI9a+bVi5vZ5fPVwz+eCY4oD3A+9IarUFthw
+         1Z7hgW8k8QZNHZT3aV0j/dk27WqoTi4YnR6kpfPO7xQN+C5JsE5iCsV9hkP/EgVF+Kne
+         w27w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=hS3Lfe1h7drwv3p1Rk7H0OOLawnj74vXldv2/7TFhJg=;
+        b=RY/7/pVcpPCLwJhfnebxhRCNIaAlEdlNdluRzUCzIPuWDx6Ep75fzF8QUE+K7dUm34
+         3Y0AC9kJ1m3gqcOxZbpfQ1mdGMuB4jccZ7DGDtYUO7/qJXB7arETtrj4FwtudpmW98IZ
+         nqrkmzEEnMqPmnQ5TXV7EySnEe4AM7NFEPq77tfu368o0ORDGOHYpIvh0ZT9DWdMRZ2Z
+         gQmTVGsMu0vC75TQl15/tqxEwbndVDxiMDh7gy+dKkiu9JJnJFtbV6s+dv2Lktb1bE3G
+         J4NMkcTLa+9yA2g4uhhzVqclRTZtwShh8kEcU/uyzUokW/UZVKPWV9zjTEO1Ixl9D9CK
+         uisw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=ggjpmbmp;
+       spf=pass (google.com: domain of 3y9yyxbqkamiowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3Y9YyXBQKAMIowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3Y9YyXBQKAMIowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id r16sor14020950ybd.77.2019.01.06.20.32.35
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 06 Jan 2019 20:32:35 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3y9yyxbqkamiowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=ggjpmbmp;
+       spf=pass (google.com: domain of 3y9yyxbqkamiowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3Y9YyXBQKAMIowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=hS3Lfe1h7drwv3p1Rk7H0OOLawnj74vXldv2/7TFhJg=;
+        b=ggjpmbmpjzuEXmjMmAGpmD/NC7RkEgbt6Hr2kpM8xJoYS4ROMzcxBP1b3+dTaY8xcU
+         ktQqcx498DFHR/FYEPzThZSt0jiP7P++FeMcVkUIuGyh1h5k9x/oCR7Gmpj02nB27+m/
+         FPmCUXANx42DPD+cuslBrMji6aMAf8wKZYDTl1gRActv5t6gRzBNL5SZ8dZ7Ie0/ydor
+         UsBkcvf4aq2aFsgBcUvqwtvJxyIX8O5WeQXwVLnV+tqsZ9cbh/Krw7qqyZFcu8jeZk5k
+         WSFjLsOJxNHs/Kbbg2Y9xC72rSdnoUVm3FrlIOS1pd4r/Y22dT9nxQHBEVYQ0Nc8vScP
+         GwiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=hS3Lfe1h7drwv3p1Rk7H0OOLawnj74vXldv2/7TFhJg=;
+        b=JmeaJEXqEmaq9TYLfi0NOj5kl5Me5CecchQuV9iC3hMBn6GxwIWRSCzecR5e8aGtSO
+         //5eLxVVIUAu3q90bLVIfG+4wY9Y0wp8gXs3K3gK65Bmu/RBTnRnTfE+8DlnYprEyX4g
+         d8x8CLdC6yZfuzL3zUZqr9hEKMyxqtRQan8l5alDCoF4ruGbUGGVppzvKVgbk8eEZ15s
+         jqhQcLtNVJIN9r3xTA9fu/wYjGBMXYZ0Wd9k1JHVmSw841U7P5oxXjJjDm8WmlyY9YqV
+         0rCX9JC0iI9kbz2/a0cB6b9D6Dvy+bhvZFp4ho/iQqBxQPkFsv+yXivnJnazArsjYd6F
+         t0eg==
+X-Gm-Message-State: AJcUukf/w9XkPlIKqZbhS6/ipVU0doewufQifuIt/SAfdR6NjKMF9/Ec
+	4Ge8yynbZYk=
+X-Google-Smtp-Source: ALg8bN6VTrz+Ob+iMVBJDNXpIahSb/2oPFrYIRHmHn5hdvrWHnsiJr+t0vdTCxWtUroU5V8X7S4=
+MIME-Version: 1.0
+X-Received: by 2002:a25:2ac5:: with SMTP id q188mr25574133ybq.80.1546835555325;
+ Sun, 06 Jan 2019 20:32:35 -0800 (PST)
+Date: Sun, 06 Jan 2019 20:32:35 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000cd1906057ed6b78a@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000cd18e3057ed6b787"
+
+--000000000000cd18e3057ed6b787
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDUgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClRoZSBX
+ZWlyZGJhbGwgUG9kY2FzdCA4NTogTWFraW5nIFRoZSAxOTQ3IFBhcnRpdGlvbiBGdW5ueSBXaXRo
+IFVzYW1hDQpTaWRkaXF1ZWUgV2VpcmRiYWxsIC4uLg0KTGlzdGVuIHRvIFRoZSBXZWlyZGJhbGwg
+UG9kY2FzdCA4NTogTWFraW5nIFRoZSAxOTQ3IFBhcnRpdGlvbiBGdW5ueSBXaXRoDQpVc2FtYSBT
+aWRkaXF1ZWUgYW5kIDY3IG90aGVyIGVwaXNvZGVzIGJ5IFdlaXJkYmFsbC4gTm8gc2lnbnVwIG9y
+IGluc3RhbGwgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9
+aHR0cHM6Ly9wbGF5ZXIuZm0vc2VyaWVzL3dlaXJkYmFsbC0yMDUzNjUwL3RoZS13ZWlyZGJhbGwt
+cG9kY2FzdC04NS1tYWtpbmctdGhlLTE5NDctcGFydGl0aW9uLWZ1bm55LXdpdGgtdXNhbWEtc2lk
+ZGlxdWVlJmN0PWdhJmNkPUNBRVlBQ29UTWpNM01qWTJOekUyT1RRMU56STJNVGMyTnpJYU5EUXlP
+R1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05Idkl5YmEtQXdOODNBb05U
+OC1lX2d5dUQ3c2lnPg0KDQpUaGUgV2VpcmRiYWxsIFBvZGNhc3QgODU6IE1ha2luZyBUaGUgMTk0
+NyBQYXJ0aXRpb24gRnVubnkgd2l0aCBVc2FtYQ0KU2lkZGlxdWVlIGFuZHJldyBzdGVpbmVyDQpU
+aGUgV2VpcmRiYWxsIFBvZGNhc3QgODU6IE1ha2luZyBUaGUgMTk0NyBQYXJ0aXRpb24gRnVubnkg
+d2l0aCBVc2FtYQ0KU2lkZGlxdWVlLiBKYW51YXJ5IDYsIDIwMTkgQW5kcmV3IFN0ZWluZXIuIFRo
+ZSBXZWlyZGJhbGwgUG9kY2FzdCA4NTogLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/
+cmN0PWomc2E9dCZ1cmw9aHR0cDovL3dlaXJkYmFsbC5jb20vc3BoaW54LzIwMTkvMS82L2llenNn
+OWg5ZTNiazk4NjE0d2Z4bXhhOHIzNXlhbiZjdD1nYSZjZD1DQUVZQVNvVE1qTTNNalkyTnpFMk9U
+UTFOekkyTVRjMk56SWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZR
+akNOR3ZZU3QzcVZoQ1IwX1lIbzUyZEMxdS02UkoxQT4NCg0KMTk0NyBQYXJ0aXRpb24gU3Rvcnkg
+T2YgUmFuYSBBYmR1bCBBbGVlbSBGcm9tIENoYWsgNDczZ2IgQmFtYmFuIFB1bmphYg0KUGFraXN0
+YW4NCkZyZWUgRG93bmxvYWQgTGFndSAxOTQ3IFBhcnRpdGlvbiBTdG9yeSBPZiBSYW5hIEFiZHVs
+IEFsZWVtIEZyb20gQ2hhayA0NzNnYg0KQmFtYmFuIFB1bmphYiBQYWtpc3RhbiBNUDMgc2VjYXJh
+IGdyYXRpcyBkaSBzaXR1cyBpbmkgZGFuIGplbGFqYWggLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9sYWd1NDU2LnNpdGUvMTk0Ny1wYXJ0aXRp
+b24tc3Rvcnktb2YtcmFuYS1hYmR1bC1hbGVlbS1mcm9tLWNoYWstNDczZ2ItYmFtYmFuLXB1bmph
+Yi1wYWtpc3Rhbi1tcDMmY3Q9Z2EmY2Q9Q0FFWUFpb1RNak0zTWpZMk56RTJPVFExTnpJMk1UYzJO
+eklhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkVQRlhicE9U
+SDZHLUlsM3AtQllNQ1kwMTBSU1E+DQoNClBhcnRpdGlvbiBUaGUgU3RvcnkgT2YgSW5kaWFuIElu
+ZGVwZW5kZW5jZSBBbmQgVGhlIENyZWF0aW9uIE9mIFBha2lzdGFuIEluDQoxOTQ3DQpDcmVhdGlv
+biBPZiBQYWtpc3RhbiBJbiAxOTQ3IGlzIHRoZSBiZXN0IGVib29rIHlvdSBtdXN0IHJlYWQuIC4u
+LiBQYWtpc3Rhbg0KSW4gMTk0NyBFYm9vayBEbyB5b3UgcmVhbGx5IG5lZWQgdGhpcyBib29rIG9m
+IFBhcnRpdGlvbiBUaGUgU3RvcnkgT2YgSW5kaWFuDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vdHJla3VtLmNoYW5nZWlwLmNvbS8xNDcxMTQ4
+MDMzLVBhcnRpdGlvbi1UaGUtc3Rvcnktb2YtSW5kaWFuLWluZGVwZW5kZW5jZS1hbmQtdGhlLWNy
+ZWF0aW9uLW9mLVBha2lzdGFuLWluLTE5NDcucGRmJmN0PWdhJmNkPUNBRVlBeW9UTWpNM01qWTJO
+ekUyT1RRMU56STJNVGMyTnpJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVz
+Zz1BRlFqQ05HWldkbndqY0RBUVpSdkJaSC1KVEkyeXVmRWdBPg0KDQpEQUxJUCBLQVVSIEJBQ0sg
+SU4gSEVSIFZJTExBR0UgNzAgWUVBUlMgQUZURVIgUEFSVElUSU9OIFBVTkpBQiBQQVJUSVRJT04N
+ClNUT1JZIC4uLg0KRG93bmxvYWQgTGFndSBQaW5kIE5lamFkZWxhIEtodXJkLCBTaXJzYSB8fCBQ
+dW5qYWIgUGFydGl0aW9uIDE5NDcgfHwgRGVzaQ0KSW5mb3RhaW5lciwgUGluZCBOZWphZGVsYSBL
+aHVyZCwgU2lyc2EgfHwgUHVuamFiIFBhcnRpdGlvbiAxOTQ3IHx8IERlc2kgLi4uDQo8aHR0cHM6
+Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9tdXNpY2xpYnJlLmNv
+L3NlYXJjaC9kYWxpcC1rYXVyLWJhY2staW4taGVyLXZpbGxhZ2UtNzAteWVhcnMtYWZ0ZXItcGFy
+dGl0aW9uLXB1bmphYi1wYXJ0aXRpb24tc3RvcnktZGVzaS1pbmZvdGFpbmVyJmN0PWdhJmNkPUNB
+RVlCQ29UTWpNM01qWTJOekUyT1RRMU56STJNVGMyTnpJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRw
+amIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05HcS04X2hpUEg1N3hrYjRmQkx6bl9NaFdudk53Pg0KDQoN
+Ci0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6
+Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmds
+PVVTJm1zZ2lkPU1qTTNNalkyTnpFMk9UUTFOekkyTVRjMk53JnM9QUIyWHE0amJtNmlLRHhtZzds
+dTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8
+aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9
+VVMmbXNnaWQ9TWpNM01qWTJOekUyT1RRMU56STJNVGMyTnc+DQoNClNpZ24gaW4gdG8gbWFuYWdl
+IHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVy
+dHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1qTTNNalkyTnpFMk9UUTFOekkyTVRjMk53Pg0K
+--000000000000cd18e3057ed6b787
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 7, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "The Weirdball Podcast 85: Making The 1947 Partition Funny=
+ With Usama Siddiquee Weirdball ..."
+    }, {
+      "icon": "BOOKMARK",
+      "message": "The Weirdball Podcast 85: Making The 1947 Partition Funny=
+ with Usama Siddiquee andrew steiner"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "1947 Partition Story Of Rana Abdul Aleem From Chak 473gb =
+Bamban Punjab Pakistan"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1546790886\u0026end=3D1546835555\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMjM3MjY2NzE2OTQ1NzI2MTc2Nw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "The Weirdball Podcast 85: Making The 1947 Partition Funny W=
+ith Usama Siddiquee Weirdball ...",
+      "description": "Listen to The Weirdball Podcast 85: Making The 1947 P=
+artition Funny With Usama Siddiquee and 67 other episodes by Weirdball. No =
+signup or install ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://player.fm/series/weirdball-2053650/the-weirdball-podcast-85-making-the=
+-1947-partition-funny-with-usama-siddiquee\u0026ct=3Dga\u0026cd=3DCAEYACoTM=
+jM3MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DA=
+FQjCNHvIyba-AwN83AoNT8-e_gyuD7sig"
+    }, {
+      "type": "LINK",
+      "title": "The Weirdball Podcast 85: Making The 1947 Partition Funny w=
+ith Usama Siddiquee andrew steiner",
+      "description": "The Weirdball Podcast 85: Making The 1947 Partition F=
+unny with Usama Siddiquee. January 6, 2019 Andrew Steiner. The Weirdball Po=
+dcast 85: ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://weirdball.com/sphinx/2019/1/6/iezsg9h9e3bk98614wfxmxa8r35yan\u0026ct=3D=
+ga\u0026cd=3DCAEYASoTMjM3MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb2=
+06ZW46VVM\u0026usg=3DAFQjCNGvYSt3qVhCR0_YHo52dC1u-6RJ1A"
+    }, {
+      "type": "LINK",
+      "title": "1947 Partition Story Of Rana Abdul Aleem From Chak 473gb Ba=
+mban Punjab Pakistan",
+      "description": "Free Download Lagu 1947 Partition Story Of Rana Abdul=
+ Aleem From Chak 473gb Bamban Punjab Pakistan MP3 secara gratis di situs in=
+i dan jelajah ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://lagu456.site/1947-partition-story-of-rana-abdul-aleem-from-chak-473gb-=
+bamban-punjab-pakistan-mp3\u0026ct=3Dga\u0026cd=3DCAEYAioTMjM3MjY2NzE2OTQ1N=
+zI2MTc2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEPFXbpOTH6G=
+-Il3p-BYMCY010RSQ"
+    }, {
+      "type": "LINK",
+      "title": "Partition The Story Of Indian Independence And The Creation=
+ Of Pakistan In 1947",
+      "description": "Creation Of Pakistan In 1947 is the best ebook you mu=
+st read. ... Pakistan In 1947 Ebook Do you really need this book of Partiti=
+on The Story Of Indian ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://trekum.changeip.com/1471148033-Partition-The-story-of-Indian-independen=
+ce-and-the-creation-of-Pakistan-in-1947.pdf\u0026ct=3Dga\u0026cd=3DCAEYAyoT=
+MjM3MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3D=
+AFQjCNGZWdnwjcDAQZRvBZH-JTI2yufEgA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY2NzE2OTQ1NzI2MTc2Nw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 7, 2019</=
+a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WE=
+B </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;verti=
+cal-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+https://player.fm/series/weirdball-2053650/the-weirdball-podcast-85-making-=
+the-1947-partition-funny-with-usama-siddiquee&amp;ct=3Dga&amp;cd=3DCAEYACoT=
+MjM3MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DA=
+FQjCNHvIyba-AwN83AoNT8-e_gyuD7sig" style=3D"color:#427fed;display:inline;te=
+xt-decoration:none;font-size:16px;line-height:20px"> <span>The Weirdball Po=
+dcast 85: Making The <b>1947 Partition</b> Funny With Usama Siddiquee Weird=
+ball ...</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px">=
+ <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:n=
+one;color:#737373"> <span>Player FM</span> </a> </div> <div style=3D"color:=
+#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Listen to =
+The Weirdball Podcast 85: Making The <b>1947 Partition</b> Funny With Usama=
+ Siddiquee and 67 other episodes by Weirdball. No signup or install&nbsp;..=
+.</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px">=
+ <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://player.fm/series/weirdball-2053650/the-weirdball-podcast-85-maki=
+ng-the-1947-partition-funny-with-usama-siddiquee&amp;ss=3Dgp&amp;rt=3DThe+W=
+eirdball+Podcast+85:+Making+The+1947+Partition+Funny+With+Usama+Siddiquee+W=
+eirdball+...&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxO=
+mNvbTplbjpVUw&amp;ssp=3DAMJHsmVyhcbba_Gk_Fq-ubZQQexI5U12Mw" style=3D"text-d=
+ecoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/al=
+erts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.=
+com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://player.fm/series/weir=
+dball-2053650/the-weirdball-podcast-85-making-the-1947-partition-funny-with=
+-usama-siddiquee&amp;ss=3Dfb&amp;rt=3DThe+Weirdball+Podcast+85:+Making+The+=
+1947+Partition+Funny+With+Usama+Siddiquee+Weirdball+...&amp;cd=3DKhMyMzcyNj=
+Y3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVy=
+hcbba_Gk_Fq-ubZQQexI5U12Mw" style=3D"text-decoration:none"> <img alt=3D"Fac=
+ebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://player.fm/series/weirdball-2053650/the-weirdball-podcast=
+-85-making-the-1947-partition-funny-with-usama-siddiquee&amp;ss=3Dtw&amp;rt=
+=3DThe+Weirdball+Podcast+85:+Making+The+1947+Partition+Funny+With+Usama+Sid=
+diquee+Weirdball+...&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZ=
+DU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVyhcbba_Gk_Fq-ubZQQexI5U12Mw" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttps://player.fm/series/weirdb=
+all-2053650/the-weirdball-podcast-85-making-the-1947-partition-funny-with-u=
+sama-siddiquee&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+MjM3MjY2NzE2OTQ1NzI2MTc2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg"=
+ style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:1=
+0px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td=
+ style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;bord=
+er-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttp://weirdball.com/sphinx/2019/1/6/iezsg9h9e3bk98614wfxmxa8r35=
+yan&amp;ct=3Dga&amp;cd=3DCAEYASoTMjM3MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZTliMG=
+Q1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGvYSt3qVhCR0_YHo52dC1u-6RJ1A" style=
+=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-h=
+eight:20px"> <span>The Weirdball Podcast 85: Making The <b>1947 Partition</=
+b> Funny with Usama Siddiquee andrew steiner</span> </a> </span>  <div> <di=
+v style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:=
+12px"> <a style=3D"text-decoration:none;color:#737373"> <span>Weirdball</sp=
+an> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-si=
+ze:12px;line-height:18px">The Weirdball Podcast 85: Making The <b>1947 Part=
+ition</b> Funny with Usama Siddiquee. January 6, 2019 Andrew Steiner. The W=
+eirdball Podcast 85:&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" =
+style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share=
+?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://weirdball.com/sphinx/2019/1/6/iezsg9h9=
+e3bk98614wfxmxa8r35yan&amp;ss=3Dgp&amp;rt=3DThe+Weirdball+Podcast+85:+Makin=
+g+The+1947+Partition+Funny+with+Usama+Siddiquee+andrew+steiner&amp;cd=3DKhM=
+yMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DA=
+MJHsmVwUhMtrzIjVV9H-Mc8PfNsUIJWvw" style=3D"text-decoration:none"> <img alt=
+=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttp://weirdball.com/sphinx/2019/1/6/iezsg9h9e3bk98614=
+wfxmxa8r35yan&amp;ss=3Dfb&amp;rt=3DThe+Weirdball+Podcast+85:+Making+The+194=
+7+Partition+Funny+with+Usama+Siddiquee+andrew+steiner&amp;cd=3DKhMyMzcyNjY3=
+MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVwUh=
+MtrzIjVV9H-Mc8PfNsUIJWvw" style=3D"text-decoration:none"> <img alt=3D"Faceb=
+ook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" h=
+eight=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-righ=
+t:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&=
+amp;ru=3Dhttp://weirdball.com/sphinx/2019/1/6/iezsg9h9e3bk98614wfxmxa8r35ya=
+n&amp;ss=3Dtw&amp;rt=3DThe+Weirdball+Podcast+85:+Making+The+1947+Partition+=
+Funny+with+Usama+Siddiquee+andrew+steiner&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYx=
+NzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVwUhMtrzIjVV9H-M=
+c8PfNsUIJWvw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"h=
+ttps://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" =
+width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:A=
+rial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://weird=
+ball.com/sphinx/2019/1/6/iezsg9h9e3bk98614wfxmxa8r35yan&amp;source=3Dalerts=
+mail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY2NzE2OTQ1NzI2MTc2Nw&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=3D"paddin=
+g:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-fa=
+mily:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"ht=
+tps://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://lagu456.site/=
+1947-partition-story-of-rana-abdul-aleem-from-chak-473gb-bamban-punjab-paki=
+stan-mp3&amp;ct=3Dga&amp;cd=3DCAEYAioTMjM3MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZ=
+TliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNEPFXbpOTH6G-Il3p-BYMCY010RSQ" st=
+yle=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;lin=
+e-height:20px"> <span><b>1947 Partition</b> Story Of Rana Abdul Aleem From =
+Chak 473gb Bamban Punjab Pakistan</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a s=
+tyle=3D"text-decoration:none;color:#737373"> <span>Lagu456.site</span> </a>=
+ </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;=
+line-height:18px">Free Download Lagu <b>1947 Partition</b> Story Of Rana Ab=
+dul Aleem From Chak 473gb Bamban Punjab Pakistan MP3 secara gratis di situs=
+ ini dan jelajah&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" styl=
+e=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://lagu456.site/1947-partition-story-of-ran=
+a-abdul-aleem-from-chak-473gb-bamban-punjab-pakistan-mp3&amp;ss=3Dgp&amp;rt=
+=3D1947+Partition+Story+Of+Rana+Abdul+Aleem+From+Chak+473gb+Bamban+Punjab+P=
+akistan&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbT=
+plbjpVUw&amp;ssp=3DAMJHsmVPkJloW8c7FUIuq7296Mp3Q3rqiQ" style=3D"text-decora=
+tion:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/=
+images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td wi=
+dth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/a=
+lerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://lagu456.site/1947-partitio=
+n-story-of-rana-abdul-aleem-from-chak-473gb-bamban-punjab-pakistan-mp3&amp;=
+ss=3Dfb&amp;rt=3D1947+Partition+Story+Of+Rana+Abdul+Aleem+From+Chak+473gb+B=
+amban+Punjab+Pakistan&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIw=
+ZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVPkJloW8c7FUIuq7296Mp3Q3rqiQ" style=
+=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic=
+.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> =
+</td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.=
+google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://lagu456.site/1=
+947-partition-story-of-rana-abdul-aleem-from-chak-473gb-bamban-punjab-pakis=
+tan-mp3&amp;ss=3Dtw&amp;rt=3D1947+Partition+Story+Of+Rana+Abdul+Aleem+From+=
+Chak+473gb+Bamban+Punjab+Pakistan&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0=
+NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVPkJloW8c7FUIuq7296Mp3Q3=
+rqiQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://w=
+ww.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D=
+"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <=
+a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://lagu456.site=
+/1947-partition-story-of-rana-abdul-aleem-from-chak-473gb-bamban-punjab-pak=
+istan-mp3&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3M=
+jY2NzE2OTQ1NzI2MTc2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" styl=
+e=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px">=
+ Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td styl=
+e=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padding-left:18px=
+"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-to=
+p:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D"padding:0px =
+6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;=
+url=3Dhttp://trekum.changeip.com/1471148033-Partition-The-story-of-Indian-i=
+ndependence-and-the-creation-of-Pakistan-in-1947.pdf&amp;ct=3Dga&amp;cd=3DC=
+AEYAyoTMjM3MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNGZWdnwjcDAQZRvBZH-JTI2yufEgA" style=3D"color:#427fed;display:in=
+line;text-decoration:none;font-size:16px;line-height:20px"> <span><b>Partit=
+ion</b> The Story Of Indian Independence And The Creation Of Pakistan In <b=
+>1947</b></span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"=
+> <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:=
+none;color:#737373"> <span>ChangeIP</span> </a> </div> <div style=3D"color:=
+#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Creation O=
+f Pakistan In <b>1947</b> is the best ebook you must read. ... Pakistan In =
+<b>1947</b> Ebook Do you really need this book of <b>Partition</b> The Stor=
+y Of Indian&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttp://trekum.changeip.com/1471148033-Partition-The-st=
+ory-of-Indian-independence-and-the-creation-of-Pakistan-in-1947.pdf&amp;ss=
+=3Dgp&amp;rt=3DPartition+The+Story+Of+Indian+Independence+And+The+Creation+=
+Of+Pakistan+In+1947&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZD=
+U1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUdyUd-dv5H1JR9usnNd92s3VZK5Q" style=3D=
+"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic=
+.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> =
+</td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.=
+google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://trekum.changeip=
+.com/1471148033-Partition-The-story-of-Indian-independence-and-the-creation=
+-of-Pakistan-in-1947.pdf&amp;ss=3Dfb&amp;rt=3DPartition+The+Story+Of+Indian=
++Independence+And+The+Creation+Of+Pakistan+In+1947&amp;cd=3DKhMyMzcyNjY3MTY=
+5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUdyUd-d=
+v5H1JR9usnNd92s3VZK5Q" style=3D"text-decoration:none"> <img alt=3D"Facebook=
+" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6=
+px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp=
+;ru=3Dhttp://trekum.changeip.com/1471148033-Partition-The-story-of-Indian-i=
+ndependence-and-the-creation-of-Pakistan-in-1947.pdf&amp;ss=3Dtw&amp;rt=3DP=
+artition+The+Story+Of+Indian+Independence+And+The+Creation+Of+Pakistan+In+1=
+947&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbj=
+pVUw&amp;ssp=3DAMJHsmUdyUd-dv5H1JR9usnNd92s3VZK5Q" style=3D"text-decoration=
+:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/t=
+w-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"p=
+adding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts/feedback?ffu=3Dhttp://trekum.changeip.com/1471148033-Partition-Th=
+e-story-of-Indian-independence-and-the-creation-of-Pakistan-in-1947.pdf&amp=
+;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY2NzE2OTQ1Nz=
+I2MTc2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irre=
+levant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-=
+right:18px"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td s=
+tyle=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #=
+e4e4e4;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px">=
+ <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps:/=
+/musiclibre.co/search/dalip-kaur-back-in-her-village-70-years-after-partiti=
+on-punjab-partition-story-desi-infotainer&amp;ct=3Dga&amp;cd=3DCAEYBCoTMjM3=
+MjY2NzE2OTQ1NzI2MTc2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjC=
+NGq-8_hiPH57xkb4fBLzn_MhWnvNw" style=3D"color:#427fed;display:inline;text-d=
+ecoration:none;font-size:16px;line-height:20px"> <span>DALIP KAUR BACK IN H=
+ER VILLAGE 70 YEARS AFTER <b>PARTITION</b> PUNJAB <b>PARTITION</b> STORY ..=
+.</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div s=
+tyle=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;col=
+or:#737373"> <span>musiclibre.co</span> </a> </div> <div style=3D"color:#25=
+2525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Download Lagu=
+ Pind Nejadela Khurd, Sirsa || Punjab <b>Partition 1947</b> || Desi Infotai=
+ner, Pind Nejadela Khurd, Sirsa || Punjab <b>Partition 1947</b> || Desi&nbs=
+p;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6=
+px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp=
+;ru=3Dhttps://musiclibre.co/search/dalip-kaur-back-in-her-village-70-years-=
+after-partition-punjab-partition-story-desi-infotainer&amp;ss=3Dgp&amp;rt=
+=3DDALIP+KAUR+BACK+IN+HER+VILLAGE+70+YEARS+AFTER+PARTITION+PUNJAB+PARTITION=
++STORY+...&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmN=
+vbTplbjpVUw&amp;ssp=3DAMJHsmWzhwq7Myu1u7abeFTcOaDAO5kk-Q" style=3D"text-dec=
+oration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/aler=
+ts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td=
+ width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.co=
+m/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://musiclibre.co/search/da=
+lip-kaur-back-in-her-village-70-years-after-partition-punjab-partition-stor=
+y-desi-infotainer&amp;ss=3Dfb&amp;rt=3DDALIP+KAUR+BACK+IN+HER+VILLAGE+70+YE=
+ARS+AFTER+PARTITION+PUNJAB+PARTITION+STORY+...&amp;cd=3DKhMyMzcyNjY3MTY5NDU=
+3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWzhwq7Myu1u=
+7abeFTcOaDAO5kk-Q" style=3D"text-decoration:none"> <img alt=3D"Facebook" sr=
+c=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttps://musiclibre.co/search/dalip-kaur-back-in-her-village-70-years-af=
+ter-partition-punjab-partition-story-desi-infotainer&amp;ss=3Dtw&amp;rt=3DD=
+ALIP+KAUR+BACK+IN+HER+VILLAGE+70+YEARS+AFTER+PARTITION+PUNJAB+PARTITION+STO=
+RY+...&amp;cd=3DKhMyMzcyNjY3MTY5NDU3MjYxNzY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTp=
+lbjpVUw&amp;ssp=3DAMJHsmWzhwq7Myu1u7abeFTcOaDAO5kk-Q" style=3D"text-decorat=
+ion:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/image=
+s/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=
+=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts/feedback?ffu=3Dhttps://musiclibre.co/search/dalip-kaur-back-=
+in-her-village-70-years-after-partition-punjab-partition-story-desi-infotai=
+ner&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY2NzE=
+2OTQ1NzI2MTc2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"t=
+ext-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag =
+as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"p=
+adding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" =
+style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;text=
+-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px solid=
+ #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DA=
+B2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1546790886&amp;end=3D154=
+6835555&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY=
+2NzE2OTQ1NzI2MTc2Nw#history" style=3D"text-decoration:none;vertical-align:m=
+iddle;color:#427fed">  See more results  </a> <span style=3D"font-size:12px=
+;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https=
+://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DMjM3MjY2NzE2OTQ1NzI2MTc2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-de=
+coration:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </t=
+d> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#25=
+2525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  =
+You have received this email because you have subscribed to <b>Google Alert=
+s</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY2NzE2OTQ1NzI2MTc2Nw&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;c=
+olor:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:=
+#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY2NzE2OTQ1NzI2MTc2Nw" style=
+=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> </div>=
+ </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial">=
+ <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/132693=
+26071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"h=
+ttps://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" s=
+tyle=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"disp=
+lay:inline;line-height:16px;vertical-align:middle"> Receive this alert as R=
+SS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM3MjY2NzE2OTQ1NzI2MTc2Nw&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decora=
+tion:none;color:#427fed"> <div style=3D"display:inline;line-height:16px;ver=
+tical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> =
+</div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000cd18e3057ed6b787--

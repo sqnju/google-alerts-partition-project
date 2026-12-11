@@ -1,0 +1,255 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp323120ioa;
+        Tue, 8 Jan 2019 20:39:48 -0800 (PST)
+X-Received: by 2002:a81:20d4:: with SMTP id g203mr4411984ywg.142.1547008788669;
+        Tue, 08 Jan 2019 20:39:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1547008788; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Cdo5/xQ4b+EppgJZKikAQ6jcS8rKT+0C8lBwEY873zkzzTYGnTj+lGxxjsVFD9k0iu
+         0LlKWCoqS1fY1hCc9nbrEH5dFIpTxKW7ZQOKd0RbBuoY+3UadSa/5MVV5/wpIfyDr2O1
+         06TWw6PwfKeyNTS8O8COHhKBfV8iyWc5ri+iVe/LTCysNI78tpVYZjZ5Js23x4mHnoAH
+         TEfWU80cDe0SnsAAZHlO5qEj1o6m7FiiWED+akwid4Uyl4mdpr47fQHKKnt3PmkKTTBZ
+         X7hESKP4Ud7X5hxY4RlawoRFgSkLOmpDJzV4ZjgVRL2fhOGxR+TxVRsQYwdTGi3Xlirr
+         2AKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=i1qWuY/DTFeQzt5do1/6ZTIxnLSLfQFh3w67aaapn34=;
+        b=xkiAzFgXTJRb1pR8eqAEGACVrSb1FvyNlum52iPGKNjzCM9IYpQzD4Tq1f2XriYzFy
+         eECEb7hKv2BbBfeapxDg1wlZLzzuPvkFc7zkDoAhh+wx/fChYaxlT9Vmun2/LoLz07Cl
+         yG5uaNmg7BQxNyeSZsK4PONKWvu4ySPxjkzHWFSa3kHubxHlaisIQchTUmh0nJ2vYYdE
+         1STDlyexmW4phffIt0V8WPAujgmCUQ/b5dKfewH3abCPq8ll0L5UD9D4nGtdYoprkE/p
+         m3N4qIlDDFHVd/683PPrOHWF4P7eJHTdzFopbEcesUyZNFgQP+v78VSKtb5x2LtX9pwm
+         RPNA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="U/mKsZf8";
+       spf=pass (google.com: domain of 3fhs1xbqkamct11tyrnyr465-014r2ybt11tyr.p1z@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3FHs1XBQKAMct11tyrnyr465-014r2yBt11tyr.p1z@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3FHs1XBQKAMct11tyrnyr465-014r2yBt11tyr.p1z@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id x1sor21417118ybk.146.2019.01.08.20.39.48
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 08 Jan 2019 20:39:48 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3fhs1xbqkamct11tyrnyr465-014r2ybt11tyr.p1z@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="U/mKsZf8";
+       spf=pass (google.com: domain of 3fhs1xbqkamct11tyrnyr465-014r2ybt11tyr.p1z@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3FHs1XBQKAMct11tyrnyr465-014r2yBt11tyr.p1z@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=i1qWuY/DTFeQzt5do1/6ZTIxnLSLfQFh3w67aaapn34=;
+        b=U/mKsZf86jsHJGUXQCphgXOsLhJ4wsDKo5Szv6lRD/0qo1U6iRAvX0V0b9jJJn8/RE
+         H9lpAnrHOEa5dYKQUc4rD2ytaTzgvg4XlHTqjYk+vD5CwSNgJA0zKP5fd+aNhd5KsQFK
+         9AF+bVCPkBe4hnbn0TB4IrSCmJ23ka7r9rpqipOmHacZ87RlzV06IacQNGtgcMLHGeF3
+         BgAIN0yYgT/BGYRf8ayuWCgYAXzHJKVVEvSx+6A0HeWkbyx3qQeWiQlgJUziN/TCV45W
+         BzR8LaxzeEe9gkrhbQ22t8bMBQ3zPFhWAUTzqiOegzALhvQcwSKtxec+4VoarotkIlFk
+         X2oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=i1qWuY/DTFeQzt5do1/6ZTIxnLSLfQFh3w67aaapn34=;
+        b=QS6pg8COsQYLSWxNrzdAqCaWQqxzGmJuQmNlzIZB93JsqVyCdpuV7YgIV5V+o/iumT
+         CTWyQv0qv/mLcA+qHVUNAfZb6fQ0AccsOku/ugp3w3KK6VRzU9IDS0BsNIA+i43VLtNm
+         2fOw+YA0kXP6G0IS7JyqiZUvvSw2dY4l0bssfrXA6nRBEudgtjQER6/jdRQgGolhT6z+
+         5UpxpSqKWsTTwGMsz8EntQX6onEE/yeIFjgZaUbKp3jfEHLTpy3hnFwaf876ae18Y2gh
+         y+ozNC2OBMWIjTWYiZQ6+bQJ5GPin6UxXPRdUFrU/qLavtij35QwW2LGMVaQR/WnS7Iu
+         fBRw==
+X-Gm-Message-State: AJcUukd7ZXO+n7ok6LW05Hn/px1YbINT7WQZkoIp8OBTCsxJ/0cedHkU
+	c0ccvmgfeNc=
+X-Google-Smtp-Source: ALg8bN7+EVGbfghyFnLwToHsXQkBu9RsdN4cX2Z5L/u8iLq0Z9oLM7oNrjGt8LnW8uyMILtCVUU=
+MIME-Version: 1.0
+X-Received: by 2002:a25:2f94:: with SMTP id v142mr2324490ybv.7.1547008788106;
+ Tue, 08 Jan 2019 20:39:48 -0800 (PST)
+Date: Tue, 08 Jan 2019 20:39:48 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000478d3f057eff0d23@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000478d0d057eff0d20"
+
+--000000000000478d0d057eff0d20
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 1 new result for [1947 partition] ===
+
+Citizenship Bill 2019
+The Shillong Times
+The Narendra Modi Government has pushed through the amended Citizenship
+Bill 2019 in the Lok Sabha. This Bill seeks to give Indian citizenship to
+...
+<https://www.google.com/url?rct=j&sa=t&url=http://www.theshillongtimes.com/2019/01/09/citizenship-bill-2019/&ct=ga&cd=CAEYACoTNTE4NTMwNDM2MDIxMzA0NTc3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNF7DQtl9baWeuAWUrpoq2YPt5Qk7A>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=NTE4NTMwNDM2MDIxMzA0NTc3Nw&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NTE4NTMwNDM2MDIxMzA0NTc3Nw>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NTE4NTMwNDM2MDIxMzA0NTc3Nw>
+
+--000000000000478d0d057eff0d20
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 9, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Citizenship Bill 2019"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1547006006\u0026end=3D1547008788\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNTE4NTMwNDM2MDIxMzA0NTc3Nw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Citizenship Bill 2019",
+      "description": "The Narendra Modi Government has pushed through the a=
+mended Citizenship Bill 2019 in the Lok Sabha. This Bill seeks to give Indi=
+an citizenship to ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.theshillongtimes.com/2019/01/09/citizenship-bill-2019/\u0026ct=3Dga=
+\u0026cd=3DCAEYACoTNTE4NTMwNDM2MDIxMzA0NTc3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206=
+ZW46VVM\u0026usg=3DAFQjCNF7DQtl9baWeuAWUrpoq2YPt5Qk7A"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNTE4NTMwNDM2MDIxMzA0NTc3Nw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM1MTg1MzA0MzYwMjEzMDQ1Nzc3" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 9, 2019</=
+a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.th=
+eshillongtimes.com/2019/01/09/citizenship-bill-2019/&amp;ct=3Dga&amp;cd=3DC=
+AEYACoTNTE4NTMwNDM2MDIxMzA0NTc3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNF7DQtl9baWeuAWUrpoq2YPt5Qk7A" itemprop=3D"url" style=3D"color:#=
+427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"=
+> <span itemprop=3D"name">Citizenship Bill 2019</span> </a> </span>  <div> =
+<div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;=
+font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span ite=
+mprop=3D"name">The Shillong Times</span> </a> </div> <div itemprop=3D"descr=
+iption" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-=
+height:18px">The Narendra Modi Government has pushed through the amended Ci=
+tizenship Bill 2019 in the Lok Sabha. This Bill seeks to give Indian citize=
+nship to&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"pad=
+ding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp=
+;gl=3DUS&amp;ru=3Dhttp://www.theshillongtimes.com/2019/01/09/citizenship-bi=
+ll-2019/&amp;ss=3Dgp&amp;rt=3DCitizenship+Bill+2019&amp;cd=3DKhM1MTg1MzA0Mz=
+YwMjEzMDQ1Nzc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVj4g8Q=
+tUe7PN9Miw8cgOfLSCu-8w" style=3D"text-decoration:none"> <img alt=3D"Google =
+Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttp://www.theshillongtimes.com/2019/01/09/citizenship-bill-2019/=
+&amp;ss=3Dfb&amp;rt=3DCitizenship+Bill+2019&amp;cd=3DKhM1MTg1MzA0MzYwMjEzMD=
+Q1Nzc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVj4g8QtUe7PN9M=
+iw8cgOfLSCu-8w" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=
+=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.theshillongtimes.com/2019/01/09/citizenship-bill-2019/&amp;ss=
+=3Dtw&amp;rt=3DCitizenship+Bill+2019&amp;cd=3DKhM1MTg1MzA0MzYwMjEzMDQ1Nzc3M=
+ho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVj4g8QtUe7PN9Miw8cgOf=
+LSCu-8w" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https:=
+//www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://www.theshi=
+llongtimes.com/2019/01/09/citizenship-bill-2019/&amp;source=3Dalertsmail&am=
+p;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTE4NTMwNDM2MDIxMzA0NTc3Nw&amp;s=3DAB2Xq4=
+jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-a=
+lign:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr>=
+ </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>=
+    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f=
+8f8;font-size:14px;vertical-align:middle;text-align:center;padding:10px 10p=
+x 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <=
+a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9=
+JlC5Aalg&amp;start=3D1547006006&amp;end=3D1547008788&amp;source=3Dalertsmai=
+l&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTE4NTMwNDM2MDIxMzA0NTc3Nw#history" s=
+tyle=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See mor=
+e results  </a> <span style=3D"font-size:12px;padding-left:15px;padding-rig=
+ht:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?=
+source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTE4NTMwNDM2MDIxMzA=
+0NTc3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta=
+%401947partitionarchive.org" style=3D"text-decoration:none;vertical-align:m=
+iddle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table styl=
+e=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;width:1=
+00%"> <tr> <td style=3D"font-family:Arial">  You have received this email b=
+ecause you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https:=
+//www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&=
+amp;msgid=3DNTE4NTMwNDM2MDIxMzA0NTc3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmi=
+mj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <=
+span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"ht=
+tps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DNTE4NTMwNDM2MDIxMzA0NTc3Nw" style=3D"text-decoration:none;color:#4=
+27fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"pa=
+dding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.co=
+m/alerts/feeds/11904403995941195721/13269326071362937275" style=3D"text-dec=
+oration:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/ima=
+ges/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;v=
+ertical-align:middle"> <span style=3D"display:inline;line-height:16px;verti=
+cal-align:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> =
+<tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"ht=
+tps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DNTE4NTMwNDM2MDIxMzA0NTc3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9=
+JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div sty=
+le=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedback=
+ </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000478d0d057eff0d20--

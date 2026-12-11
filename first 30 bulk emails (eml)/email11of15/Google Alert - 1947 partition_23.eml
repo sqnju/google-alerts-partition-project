@@ -1,0 +1,309 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 10.25.225.24 with SMTP id y24csp270412lfg;
+        Fri, 2 Mar 2018 16:53:04 -0800 (PST)
+X-Received: by 2002:a25:ad08:: with SMTP id y8-v6mr4860137ybi.35.1520038384309;
+        Fri, 02 Mar 2018 16:53:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1520038384; cv=none;
+        d=google.com; s=arc-20160816;
+        b=HKA5kNIvJKItTLnXhJU81L1krr/j3OqqDpVflNOi0zSOApEvNm+r7f2GgXjv55f2jc
+         cSwl+N5ls6Nbk/7MEx55/ulU+dQ7QBQiIP/cwZW6DvIv8CfcDDw5/rSgAfjP03Lb208M
+         aMKlBkgT+E3b5Pug6jfetjRKX91krxxqORz7wOUWQf2pvFtl6ED4zqlZCzwtRG2xLclv
+         dINEWi5nESY4sWNE8issSQE8RiD44a/WcbB6jkMEWxannKcCdx2aVC1Br50kbkQLmi4x
+         pKgL7Lm0W0dVhcTzvZZqu8xW2UZfYEZ+I4e6PolIxGPRKi3k2QrsLKeKGAhXWVKnX+jW
+         avvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=0kkPvCZ5HC6jdfotZaMdRZC3sJBkg6oAt7LQzAvrbWI=;
+        b=rbxFd0VRl7AtWNSyaaZKLWbjg6UWL/kj7xXSQjMsjcSBQgBeBZWIvwITnWcFf3SZkb
+         yTi0ZpmRCxNIQie8P8OzAYMChPck4GPcHVgu8LpzyEn2gV5IxCrlirWbhyjS66rOh7Ld
+         dVTLYeGQ8j4YMcKw1vqItbILEgjf9Yo6UQjUgaf1giHsYbzGOXzwW5pWnUM++22owEdV
+         Yj/skTorDm+OFYmsUYV8xpcoBgXQrrjhTIry6j/a7C/4kYWbOAaMOg8a9ioYdW/kBc+i
+         C3W08+4MQfICAdyz6EdI4d49qA7V2+HOQnokGdfJh6Sivzh3uVjdsztAhx0/GjcrGoEX
+         PzaQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=KZ+6ogff;
+       spf=pass (google.com: domain of 37_gzwhqkaby2aa270w70dfe-9ad0b7k2aa270.ya8@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=37_GZWhQKABY2AA270w70DFE-9AD0B7K2AA270.yA8@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <37_GZWhQKABY2AA270w70DFE-9AD0B7K2AA270.yA8@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id j7sor2590254ywj.68.2018.03.02.16.53.04
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 02 Mar 2018 16:53:04 -0800 (PST)
+Received-SPF: pass (google.com: domain of 37_gzwhqkaby2aa270w70dfe-9ad0b7k2aa270.ya8@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=KZ+6ogff;
+       spf=pass (google.com: domain of 37_gzwhqkaby2aa270w70dfe-9ad0b7k2aa270.ya8@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=37_GZWhQKABY2AA270w70DFE-9AD0B7K2AA270.yA8@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=0kkPvCZ5HC6jdfotZaMdRZC3sJBkg6oAt7LQzAvrbWI=;
+        b=KZ+6ogffXHx4lKA0ON0bFJxqk8R2jr7DvcRW8D/MSnqqKa8RbrNFl26aGC/GGUjnPG
+         Ew+46fkEPWFbJ7+RfMGfVsiWs67VmnUSRSdzEJAJB6f8tDW9VbDWFxtXE17MZ2xXRRMe
+         U9abiV1hoQ/olTbwoER73UB7rrRWvWR5J37x/0KmT332xmaYt60GZLLIhHfGElgSJrrA
+         YpLZsA7oGsq/YJWONL9/I60qbkV3L0s8jImtFojO+ngGBimD9o7YsXNT5tV9AYmVtOSQ
+         gW4zzXYi5EdOqYHmswqsD2EABDUro4WqwZu/Dx2gIgtkeRsKTg8pbK+x/g7dy8RyHf6A
+         TDdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=0kkPvCZ5HC6jdfotZaMdRZC3sJBkg6oAt7LQzAvrbWI=;
+        b=B7/8uKs3LpmYfifuw10gepUa7VvtyMnk3nf59BwEIHkNwj7lP/giF+BmW5C86q2C55
+         eHEn5PLB9USfGpTFqfYJzOwZgL8b9P2GAHJPakqROCSmtXOrhJG9zYcZ+JV1MtOhpELR
+         1AZ5XSy/KM0itqyZ4ERYqXvURYZSAUc9XcRrLO+YJL10dTmTEU5Ni8anlbQbkmv/9tTt
+         pxLLE1GB4/9KTQM23g+F6LkEe7huidIfzuKDO8CCHoYqvMcv4HhPHpQtP2WcW/CbDIJV
+         MvP9W3NZ+GoKEqxZlwQFSdEuvF8nfkQ4y5+wUQ8wpSefmQiJHfjrdkwrpjIlcZuo/DPP
+         8M5w==
+X-Gm-Message-State: AElRT7E63hSgQV4r3XD6FSZuxKkfyPfCHnTBGk3ShN2YP4JdoCTkhz8u
+	e+9ef/F4y9U=
+X-Google-Smtp-Source: AG47ELsncQ2fjHeIA8xxDP6Xzu1pFgqF6LuBf8pa0BrZqzL0k6g1YYbH2al658zF6J3EXepbqAo=
+MIME-Version: 1.0
+X-Received: by 10.13.195.196 with SMTP id f187mr3466048ywd.149.1520038383953;
+ Fri, 02 Mar 2018 16:53:03 -0800 (PST)
+Date: Fri, 02 Mar 2018 16:53:03 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <001a114daac2eba85005667783d1@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="001a114daac2eba80a05667783ce"
+
+--001a114daac2eba80a05667783ce
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCk5vdGVk
+IHBvZXQgR3VsemFyIHNwZWFrcyBhYm91dCBoaXMgbm92ZWwsIG5hcnJhdGVzIGhpcyBleHBlcmll
+bmNlIG9uDQpwYXJ0aXRpb24gb2YgSW5kaWENClRoZSBTaWFzYXQgRGFpbHkNCldoaWxlIGV4cGxh
+aW5pbmcgTXIuIEd1bHphciBzYWlkIHRoYXQgaGUgdXNlZCB0byBzZWUgbmlnaHRtYXJlcyBvbiB3
+aGF0IGhlDQp3aXRuZXNzZWQgZHVyaW5nIHBhcnRpdGlvbi4gSGUgYWxzbyBzYWlkIHRoYXQgdGhp
+cyBuaWdodG1hcmUgZGlkIG5vdCBsZXQgaGltDQpzbGVlcCBvbiBzZXZlcmFsIG9jY2FzaW9ucy4g
+SGUgYWxzbyBuYXJyYXRlcyBoaXMgbWVtb3JpZXMgb2YgdGhlIDE5NDcNCnBhcnRpdGlvbiBvZiBJ
+bmRpYS4gV2hlbiBhc2tlZCwg4oCcV2h5IGV2ZW4geW91bmdlciBnZW5lcmF0aW9ucyBoYXZlIGEg
+c2Vuc2UNCm9mIC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJs
+PWh0dHBzOi8vd3d3LnNpYXNhdC5jb20vbmV3cy9ub3RlZC1wb2V0LWd1bHphci1zcGVha3Mtbm92
+ZWwtbmFycmF0ZXMtZXhwZXJpZW5jZS1wYXJ0aXRpb24taW5kaWEtMTMyNDgzOC8mY3Q9Z2EmY2Q9
+Q0FFWUFDb1VNVFkwTVRZMk56ZzBNakkxTURjeE9UYzNOemt5R2pRME1qaG1NR1U1WWpCa05UVTJZ
+ekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05GY1hxLXlPb0xVVlV5cVJZTlBBYVlYSnR5OUNBPg0K
+DQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0
+cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVu
+JmdsPVVTJm1zZ2lkPU1UWTBNVFkyTnpnME1qSTFNRGN4T1RjM056ayZzPUFCMlhxNGpibTZpS0R4
+bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0
+Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVu
+JmdsPVVTJm1zZ2lkPU1UWTBNVFkyTnpnME1qSTFNRGN4T1RjM056az4NCg0KU2lnbiBpbiB0byBt
+YW5hZ2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNl
+PWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRZME1UWTJOemcwTWpJMU1EY3hPVGMzTnpr
+Pg0K
+--001a114daac2eba80a05667783ce
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 3, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Noted poet Gulzar speaks about his novel, narrates his ex=
+perience on partition of India"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1520024067\u0026end=3D1520038383\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTY0MTY2Nzg0MjI1MDcxOTc3Nzk=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Noted poet Gulzar speaks about his novel, narrates his expe=
+rience on partition of India",
+      "description": "While explaining Mr. Gulzar said that he used to see =
+nightmares on what he witnessed during partition. He also said that this ni=
+ghtmare did not let him sleep on several occasions. He also narrates his me=
+mories of the 1947 partition of India. When asked, =E2=80=9CWhy even younge=
+r generations have a sense of ...",
+      "image_url": "http://img.youtube.com/vi/jthzg0h94Z8/default.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.siasat.com/news/noted-poet-gulzar-speaks-novel-narrates-experience=
+-partition-india-1324838/\u0026ct=3Dga\u0026cd=3DCAEYACoUMTY0MTY2Nzg0MjI1MD=
+cxOTc3NzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFcXq-yOoLUV=
+UyqRYNPAaYXJty9CA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTY0MTY2Nzg0MjI1MDcxOTc3Nzk" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNjQxNjY3ODQyMjUwNzE5Nzc3OQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px =
+0px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span st=
+yle=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ve=
+rtical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px=
+"> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px=
+">&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 3, 2018<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&a=
+mp;url=3Dhttps://www.siasat.com/news/noted-poet-gulzar-speaks-novel-narrate=
+s-experience-partition-india-1324838/&amp;ct=3Dga&amp;cd=3DCAEYACoUMTY0MTY2=
+Nzg0MjI1MDcxOTc3NzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFc=
+Xq-yOoLUVUyqRYNPAaYXJty9CA" style=3D"text-decoration:none"> <table align=3D=
+"right" style=3D"display:inline;border-collapse:collapse"> <tr> <td style=
+=3D"padding-left:18px"></td> <td background=3D"https://img.youtube.com/vi/j=
+thzg0h94Z8/default.jpg" height=3D"100" width=3D"100" valign=3D"bottom" styl=
+e=3D"padding:0px 0px 0px 0px;background-repeat:no-repeat;text-align:center;=
+border:1px solid #e4e4e4"> <link href=3D"https://img.youtube.com/vi/jthzg0h=
+94Z8/default.jpg" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+img.youtube.com/vi/jthzg0h94Z8/default.jpg"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.siasat.com/news/noted-poet-gulzar-speaks-novel-narra=
+tes-experience-partition-india-1324838/&amp;ct=3Dga&amp;cd=3DCAEYACoUMTY0MT=
+Y2Nzg0MjI1MDcxOTc3NzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCN=
+FcXq-yOoLUVUyqRYNPAaYXJty9CA" itemprop=3D"url" style=3D"color:#427fed;displ=
+ay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span item=
+prop=3D"name">Noted poet Gulzar speaks about his novel, narrates his experi=
+ence on <b>partition</b> of India</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemty=
+pe=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px=
+"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name"=
+>The Siasat Daily</span> </a> </div> <div itemprop=3D"description" style=3D=
+"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Whi=
+le explaining Mr. Gulzar said that he used to see nightmares on what he wit=
+nessed during partition. He also said that this nightmare did not let him s=
+leep on several occasions. He also narrates his memories of the <b>1947 par=
+tition</b> of India. When asked, =E2=80=9CWhy even younger generations have=
+ a sense of&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttps://www.siasat.com/news/noted-poet-gulzar-speaks-n=
+ovel-narrates-experience-partition-india-1324838/&amp;ss=3Dgp&amp;rt=3DNote=
+d+poet+Gulzar+speaks+about+his+novel,+narrates+his+experience+on+partition+=
+of+India&amp;cd=3DKhQxNjQxNjY3ODQyMjUwNzE5Nzc3OTIaNDQyOGYwZTliMGQ1NTZjMTpjb=
+206ZW46VVM&amp;ssp=3DAMJHsmWkvrHBOm55yG2mrkdHTsmEf5Pv2Q" style=3D"text-deco=
+ration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alert=
+s/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td =
+width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com=
+/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.siasat.com/news/note=
+d-poet-gulzar-speaks-novel-narrates-experience-partition-india-1324838/&amp=
+;ss=3Dfb&amp;rt=3DNoted+poet+Gulzar+speaks+about+his+novel,+narrates+his+ex=
+perience+on+partition+of+India&amp;cd=3DKhQxNjQxNjY3ODQyMjUwNzE5Nzc3OTIaNDQ=
+yOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWkvrHBOm55yG2mrkdHTsmEf5Pv=
+2Q" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://ww=
+w.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"=
+16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"htt=
+ps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.s=
+iasat.com/news/noted-poet-gulzar-speaks-novel-narrates-experience-partition=
+-india-1324838/&amp;ss=3Dtw&amp;rt=3DNoted+poet+Gulzar+speaks+about+his+nov=
+el,+narrates+his+experience+on+partition+of+India&amp;cd=3DKhQxNjQxNjY3ODQy=
+MjUwNzE5Nzc3OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWkvrHBO=
+m55yG2mrkdHTsmEf5Pv2Q" style=3D"text-decoration:none"> <img alt=3D"Twitter"=
+ src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" heigh=
+t=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font=
+-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhtt=
+ps://www.siasat.com/news/noted-poet-gulzar-speaks-novel-narrates-experience=
+-partition-india-1324838/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DMTY0MTY2Nzg0MjI1MDcxOTc3Nzk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmi=
+mj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa=
+;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </di=
+v> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=
+=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;v=
+ertical-align:middle;text-align:center;padding:10px 10px 10px 10px;line-hei=
+ght:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://ww=
+w.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=
+=3D1520024067&amp;end=3D1520038383&amp;source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTY0MTY2Nzg0MjI1MDcxOTc3Nzk#history" style=3D"text-deco=
+ration:none;vertical-align:middle;color:#427fed">  See more results  </a> <=
+span style=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aa=
+a">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsma=
+il&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY0MTY2Nzg0MjI1MDcxOTc3Nzk&amp;s=3D=
+AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partition=
+archive.org" style=3D"text-decoration:none;vertical-align:middle;color:#427=
+fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding-top=
+:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td s=
+tyle=3D"font-family:Arial">  You have received this email because you have =
+subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com=
+/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY0=
+MTY2Nzg0MjI1MDcxOTc3Nzk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" st=
+yle=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"p=
+adding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.googl=
+e.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY0MT=
+Y2Nzg0MjI1MDcxOTc3Nzk" style=3D"text-decoration:none;color:#427fed">  View =
+all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px=
+ 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds=
+/11904403995941195721/13269326071362937275" style=3D"text-decoration:none;c=
+olor:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif=
+" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:=
+middle"> <span style=3D"display:inline;line-height:16px;vertical-align:midd=
+le"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=
+=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.goog=
+le.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY0M=
+TY2Nzg0MjI1MDcxOTc3Nzk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display=
+:inline;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> =
+</td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--001a114daac2eba80a05667783ce--

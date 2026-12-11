@@ -1,0 +1,530 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp2929478ioa;
+        Sun, 27 Jan 2019 15:11:21 -0800 (PST)
+X-Received: by 2002:a81:f88:: with SMTP id 130mr19272715ywp.332.1548630681154;
+        Sun, 27 Jan 2019 15:11:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1548630681; cv=none;
+        d=google.com; s=arc-20160816;
+        b=ryHff1MI7Q5E1m3dHucVt5ZtNOn9X/a7SDacUJx2GGihdmo1SmNxE9gh2XCDd6+412
+         pkhkgaZFatcSTfZVtFVVaYQnNRNlZc0GKgd3djL/TVb6/ZBG7C1uZTQPTKXNYaddiT7h
+         ic77VILBDRAiPczO8Ctr8Il3oUhcJkfz2+OAE++PZv0KXHKqsbUnHaRi2REtz70XgPqh
+         kOlg0gudIdAOp7pBRgwBQV5cuTfuD2gwHCPjiNVhdAEvqz+EvbXv1p8wAy9AiQMIrAMF
+         7RgQ8bcbLU/WQydObAXFV27Cmi3Mxup29s3+Wqiri/uA+OgSvWKi39vSvw72zRLSBO9N
+         BG3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=2cazrpALn3Ah4i40fFy1pyx7aXxoBupPCze21mG9jLk=;
+        b=FtHDskVNbrYPdPaYmlhcuJm+CLr5T9XDdLMvjXH4wVWnYpvxnSu3YKhGx2d8b0w8ny
+         MeRaVwXzoS9XL/I/qBUQPPD1QraGSv1WkSlZE2R8ucQnDbpbnlI4+xFL5mRZaVlYdP9y
+         wA4cJW5kvtVcRAnCuy4MvTxCKo/oixXdoFiLE8vGhlJl8Osx2ANt9YG78yLJVCoYP552
+         9PWGkXHWe98YxYRastEz0iWeOvAdT65jUtA9InLLEx7W97YYHkZ3TySR3kBXJSYQEpB+
+         k7BzIM9WYyaDSA1Yzrvyaf4CUhQc1RNHv+faexXy4zUvH2H3AkoLCeUI+LTfT4tmNSXS
+         NMEQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=ayG6cUrA;
+       spf=pass (google.com: domain of 3mdpoxbqkac8rzzrwplwpced-yzcpawjrzzrwp.nzx@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3mDpOXBQKAC8RZZRWPLWPced-YZcPaWjRZZRWP.NZX@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3mDpOXBQKAC8RZZRWPLWPced-YZcPaWjRZZRWP.NZX@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id n4sor4355067ybh.205.2019.01.27.15.11.20
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 27 Jan 2019 15:11:21 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3mdpoxbqkac8rzzrwplwpced-yzcpawjrzzrwp.nzx@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=ayG6cUrA;
+       spf=pass (google.com: domain of 3mdpoxbqkac8rzzrwplwpced-yzcpawjrzzrwp.nzx@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3mDpOXBQKAC8RZZRWPLWPced-YZcPaWjRZZRWP.NZX@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=2cazrpALn3Ah4i40fFy1pyx7aXxoBupPCze21mG9jLk=;
+        b=ayG6cUrAORIf7YiU5rKdUvFPgMPa5nKDujxUN7YYkLBA+uNejpY5tqV1OplPnM2OXN
+         gK/eBcxz5CMn+wc+cNwtinn+zYCSxqusF1iotv+V9UTUqrgvEYH+wuns6CXr+blLMSw6
+         aHsyvpM5t2mzEVHOwPXxW1P0Vk5ZRf4ycVmVHQwMzyMEhcFioMeJDRMBqXqHBtwlnzkt
+         56Uac+o1DBtgKX5NkY0fW8LE1oXaYXDVIfwIJfBuuAonuSGkIeG92Gp7TfGy5mZ8I/wU
+         Q/6qzPDnU41aG4lQSyyzTs47OkSJ5OfPkLO920DjW7KCB8jWeh5gKO2pDZm66iZEf1Wd
+         thdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=2cazrpALn3Ah4i40fFy1pyx7aXxoBupPCze21mG9jLk=;
+        b=Ss1pu+HFQ+InMJHcUuZS/2obxdy2wR+UPBvBjUpRajqMYyyH4VgRU9Mn14WQuH2uWm
+         /YKiawD2x6U52BDXoeIxhbSpUPOObv7d6DoxTNAVn8vvVclmsyyL/9EC42I5MLjrnHzI
+         0vuIW9qrTSeETDbpE0B9aAACCtTrlvjMp8NOwHVmxz4JkElvx/KuDBFW6dtrsiu/F9Xg
+         rE98ryjtkxGXZf9uYgXjmD78JU/KlpGhszPyqJXveDEC2BfqtnsnCp/JHNtXPdLZE57/
+         7axVK3Vfc6nnc+h2UPrrPY1vmefRr+3YBsYlHnY3f1J8qPbfZ932qaWDoEDnVd6oCphz
+         D97g==
+X-Gm-Message-State: AJcUukemtzH55eiiS+fTxUmk37wfRkMZ1l28kPbBJMtxk4TQ2t+iRzkn
+	1C82G+j6MsE=
+X-Google-Smtp-Source: ALg8bN6Kded3+js8LHDqLonXQoyEP5xIR6Y/AtOChZ9qT+JkJpoRwBLbRmSXLis/R82Fq8k1Rgw=
+MIME-Version: 1.0
+X-Received: by 2002:a25:3d05:: with SMTP id k5mr10301904yba.7.1548630680303;
+ Sun, 27 Jan 2019 15:11:20 -0800 (PST)
+Date: Sun, 27 Jan 2019 15:11:20 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000967868058078ad05@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000967843058078ad02"
+
+--000000000000967843058078ad02
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDUgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClBhcnRp
+dGlvbiBTdG9yeSAxOTQ3ICMgNzMgQmFiYSBHIElzbWFpbCBHdWpqYXIgUGluZCBOYXVsYXJpIFNh
+bXJhbGENCkx1ZGhpYW5hIFRvIEFuYW5kIFB1ciAuLi4NClBhcnRpdGlvbiBTdG9yeSAxOTQ3ICMg
+NzMgQmFiYSBHIElzbWFpbCBHdWpqYXIgUGluZCBOYXVsYXJpIFNhbXJhbGEgLi4uDQpQYXJ0aXRp
+b24gMTk0NyAjIEJhYmEgRyBLaGFuIE11aG1tYWQgQmVnb3dhbCBLYXB1cnRoYWxhIFRvIDk5IFIu
+YiAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczov
+L20ueW91dHViZS5jb20vd2F0Y2glM0Z2JTNEdG9KYlpGYTN5VEkmY3Q9Z2EmY2Q9Q0FFWUFDb1VN
+VGMxT0RjM01ERTROVE14TkRFMk5qQTFOVGd5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9t
+VnVPbFZUJnVzZz1BRlFqQ05GOFhUYkRjbGo3Mzd4b1lVOElDZlFtdmF0VENBPg0KDQpBZnRlciAx
+OTQ4LCB3aHkgZGlkIEpvcmRhbiB0YWtlIHRoZSBXZXN0IGJhbmssIGFuZCBFZ3lwdCB0YWtlIEdh
+emE/DQpXaHkgZGlkbid0IHRoZXkgbGVhdmUgaXQgdXAgdG8gUGFsZXN0aW5pYW5zIHRvIGNyZWF0
+ZSB0aGUgQXJhYiBzdGF0ZQ0Kc3VnZ2VzdGVkIGluIHRoZSAxOTQ3IFBhcnRpdGlvbiBQbGFuPyAo
+c2VsZi5Jc3JhZWxfUGFsZXN0aW5lKS4gc3VibWl0dGVkIDINCmhvdXJzIGFnbyAuLi4NCjxodHRw
+czovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5yZWRkaXQu
+Y29tL3IvSXNyYWVsX1BhbGVzdGluZS9jb21tZW50cy9hazlhZG0vYWZ0ZXJfMTk0OF93aHlfZGlk
+X2pvcmRhbl90YWtlX3RoZV93ZXN0X2JhbmtfYW5kLyZjdD1nYSZjZD1DQUVZQVNvVU1UYzFPRGMz
+TURFNE5UTXhOREUyTmpBMU5UZ3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQm
+dXNnPUFGUWpDTkVIY29NdDRPSmxSSWptbjNBTXB5WG1BQTI2aFE+DQoNCkphbmRpIENob250YSBH
+dXJkYXNwdXIgVE8gR2FuZyBTaGVpa2h1cHVyYSBQYWtpc3RhbiAhISBQdW5qYWIgUGFydGl0aW9u
+DQpTdG9yeSAxOTQ3DQpBY2NvcmRpbmcgdG8gQ2Vuc3VzIDIwMTEgaW5mb3JtYXRpb24gdGhlIGxv
+Y2F0aW9uIGNvZGUgb3IgdmlsbGFnZSBjb2RlIG9mDQpKYW5kaSB2aWxsYWdlIGlzIDAyNzg3Ni4g
+SmFuZGkgdmlsbGFnZSBpcyBsb2NhdGVkIGluIEd1cmRhc3B1ciBUZWhzaWwgb2YgLi4uDQo8aHR0
+cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cDovL3d3dy5wdW5qYWJp
+bGVoYXIuY29tL2phbmRpLWNob250YS1ndXJkYXNwdXItdG8tZ2FuZy1zaGVpa2h1cHVyYS1wYWtp
+c3Rhbi1wdW5qYWItcGFydGl0aW9uLXN0b3J5LTE5NDcvJmN0PWdhJmNkPUNBRVlBaW9VTVRjMU9E
+YzNNREU0TlRNeE5ERTJOakExTlRneUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xW
+VCZ1c2c9QUZRakNORS1JT3ZyOUcwWUwxeEV6VmpYQl9xa3ZieVdPQT4NCg0KRnJlZSBQYXJ0aXRp
+b24gQW5kIEdlbm9jaWRlIE1hbmlmZXN0YXRpb24gT2YgVmlvbGVuY2UgSW4gUHVuamFiIDE5Mzcg
+MTk0Nw0KUGRmIEVwdWINCltSZWFkIE9ubGluZV0gUGFydGl0aW9uIEFuZCBHZW5vY2lkZSBNYW5p
+ZmVzdGF0aW9uIE9mIFZpb2xlbmNlIEluIFB1bmphYi4NCjE5MzcgMTk0NyBGcmVlIEVib29rcyB0
+aGUgY3Vyc2Ugb2YgdGhlIGdvbGRlbiBpbmNhIHRoZSBkZWZpbml0aXZlIGd1aWRlIHRvDQouLi4N
+CjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vd2FjLm1p
+bGxjcmVla3NvZnR3YXJlLm5ldC9wYXJ0aXRpb24tYW5kLWdlbm9jaWRlLW1hbmlmZXN0YXRpb24t
+b2YtdmlvbGVuY2UtaW4tcHVuamFiLTE5MzctMTk0Ny5wZGYmY3Q9Z2EmY2Q9Q0FFWUF5b1VNVGMx
+T0RjM01ERTROVE14TkRFMk5qQTFOVGd5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVP
+bFZUJnVzZz1BRlFqQ05GZWNaa3F2RUhFSVJUSGtySTl3Z0FTeUdCY2JnPg0KDQpQdW5qYWJpIEZp
+bG0gT24gJzE5NDcgUGFydGl0aW9uJyBZQUFSQSBWRSBUbyBSZWxlYXNlIE9uIEFwcmlsIDUgTm93
+DQpZZXN0ZXJkYXkgd2UgYnJva2UgdGhlIG5ld3MgdGhhdCBSb3NoYW4gUHJpbmNlIHN0YXJyZXIg
+Y3Jvc3MtYm9yZGVyIHJvbWNvbQ0KLSAnTXVuZGEgRmFyaWRrb3RpYScgc2hhbGwgbm93IHJlbGVh
+c2Ugb24gSnVuZSAxNCBpbnN0ZWFkIG9mIEFwcmlsIDUgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cDovL3d3dy5pYW1wdW5qYWFiaS5jb20vYmFsbGV3
+b29kL21vdmllcy9uZXdzLzE0MzUtcHVuamFiaS1maWxtLW9uLTE5NDctcGFydGl0aW9uLXlhYXJh
+LXZlLXMtdG8tcmVsZWFzZS1vbi1hcHJpbC01LW5vdyZjdD1nYSZjZD1DQUVZQkNvVU1UYzFPRGMz
+TURFNE5UTXhOREUyTmpBMU5UZ3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQm
+dXNnPUFGUWpDTkVMVk1Sd0lkenUzcEtpbW9DTWFHVHBfUVFQRXc+DQoNCg0KLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0K
+VW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRj
+MU9EYzNNREU0TlRNeE5ERTJOakExTlRnJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1q
+OUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cu
+Z29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRj
+MU9EYzNNREU0TlRNeE5ERTJOakExTlRnPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0
+czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1l
+biZnbD1VUyZtc2dpZD1NVGMxT0RjM01ERTROVE14TkRFMk5qQTFOVGc+DQo=
+--000000000000967843058078ad02
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 27, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Partition Story 1947 # 73 Baba G Ismail Gujjar Pind Naula=
+ri Samrala Ludhiana To Anand Pur ..."
+    }, {
+      "icon": "BOOKMARK",
+      "message": "After 1948, why did Jordan take the West bank, and Egypt =
+take Gaza?"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Jandi Chonta Gurdaspur TO Gang Sheikhupura Pakistan !! Pu=
+njab Partition Story 1947"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1548512929\u0026end=3D1548630680\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTc1ODc3MDE4NTMxNDE2NjA1NTg=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Partition Story 1947 # 73 Baba G Ismail Gujjar Pind Naulari=
+ Samrala Ludhiana To Anand Pur ...",
+      "description": "Partition Story 1947 # 73 Baba G Ismail Gujjar Pind N=
+aulari Samrala ... Partition 1947 # Baba G Khan Muhmmad Begowal Kapurthala =
+To 99 R.b ...",
+      "image_url": "http://img.youtube.com/vi/toJbZFa3yTI/default.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://m.youtube.com/watch%3Fv%3DtoJbZFa3yTI\u0026ct=3Dga\u0026cd=3DCAEYACoUM=
+Tc1ODc3MDE4NTMxNDE2NjA1NTgyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3D=
+AFQjCNF8XTbDclj737xoYU8ICfQmvatTCA"
+    }, {
+      "type": "LINK",
+      "title": "After 1948, why did Jordan take the West bank, and Egypt ta=
+ke Gaza?",
+      "description": "Why didn't they leave it up to Palestinians to create=
+ the Arab state suggested in the 1947 Partition Plan? (self.Israel_Palestin=
+e). submitted 2 hours ago ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.reddit.com/r/Israel_Palestine/comments/ak9adm/after_1948_why_did_j=
+ordan_take_the_west_bank_and/\u0026ct=3Dga\u0026cd=3DCAEYASoUMTc1ODc3MDE4NT=
+MxNDE2NjA1NTgyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEHcoMt4=
+OJlRIjmn3AMpyXmAA26hQ"
+    }, {
+      "type": "LINK",
+      "title": "Jandi Chonta Gurdaspur TO Gang Sheikhupura Pakistan !! Punj=
+ab Partition Story 1947",
+      "description": "According to Census 2011 information the location cod=
+e or village code of Jandi village is 027876. Jandi village is located in G=
+urdaspur Tehsil of ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.punjabilehar.com/jandi-chonta-gurdaspur-to-gang-sheikhupura-pakista=
+n-punjab-partition-story-1947/\u0026ct=3Dga\u0026cd=3DCAEYAioUMTc1ODc3MDE4N=
+TMxNDE2NjA1NTgyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNE-IOvr=
+9G0YL1xEzVjXB_qkvbyWOA"
+    }, {
+      "type": "LINK",
+      "title": "Free Partition And Genocide Manifestation Of Violence In Pu=
+njab 1937 1947 Pdf Epub",
+      "description": "[Read Online] Partition And Genocide Manifestation Of=
+ Violence In Punjab. 1937 1947 Free Ebooks the curse of the golden inca the=
+ definitive guide to ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://wac.millcreeksoftware.net/partition-and-genocide-manifestation-of-viole=
+nce-in-punjab-1937-1947.pdf\u0026ct=3Dga\u0026cd=3DCAEYAyoUMTc1ODc3MDE4NTMx=
+NDE2NjA1NTgyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFecZkqvEH=
+EIRTHkrI9wgASyGBcbg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2NjA1NTg" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1OA" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 27, 201=
+9</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ WEB </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td =
+style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;ve=
+rtical-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px=
+ 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://m.youtube.com/watch%3Fv%3DtoJbZFa3yTI&amp;ct=3Dga&amp;cd=3DCAEYA=
+CoUMTc1ODc3MDE4NTMxNDE2NjA1NTgyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=
+=3DAFQjCNF8XTbDclj737xoYU8ICfQmvatTCA" style=3D"color:#427fed;display:inlin=
+e;text-decoration:none;font-size:16px;line-height:20px"> <span><b>Partition=
+</b> Story <b>1947</b> # 73 Baba G Ismail Gujjar Pind Naulari Samrala Ludhi=
+ana To Anand Pur ...</span> </a> </span>  <div> <div style=3D"padding:2px 0=
+px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-=
+decoration:none;color:#737373"> <span>YouTube</span> </a> </div> <div style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+<b>Partition</b> Story <b>1947</b> # 73 Baba G Ismail Gujjar Pind Naulari S=
+amrala ... <b>Partition</b> <b>1947</b> # Baba G Khan Muhmmad Begowal Kapur=
+thala To 99 R.b&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://m.youtube.com/watch%3Fv%3DtoJbZFa3yTI&am=
+p;ss=3Dgp&amp;rt=3DPartition+Story+1947+%23+73+Baba+G+Ismail+Gujjar+Pind+Na=
+ulari+Samrala+Ludhiana+To+Anand+Pur+...&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MD=
+U1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmX1DreBepNJkSoCjS_=
+MskPCNcIWIw" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=
+=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://m.youtube.com/watch%3Fv%3DtoJbZFa3yTI&amp;ss=3Dfb&amp;rt=3DParti=
+tion+Story+1947+%23+73+Baba+G+Ismail+Gujjar+Pind+Naulari+Samrala+Ludhiana+T=
+o+Anand+Pur+...&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmX1DreBepNJkSoCjS_MskPCNcIWIw" style=3D"te=
+xt-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/a=
+lerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google=
+.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://m.youtube.com/watch%=
+3Fv%3DtoJbZFa3yTI&amp;ss=3Dtw&amp;rt=3DPartition+Story+1947+%23+73+Baba+G+I=
+smail+Gujjar+Pind+Naulari+Samrala+Ludhiana+To+Anand+Pur+...&amp;cd=3DKhQxNz=
+U4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJ=
+HsmX1DreBepNJkSoCjS_MskPCNcIWIw" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttps://m.youtube.com/watch%3Fv%3DtoJbZFa3yTI&amp;source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2NjA1NTg&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=3D"paddin=
+g:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-fa=
+mily:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"ht=
+tps://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.reddit.co=
+m/r/Israel_Palestine/comments/ak9adm/after_1948_why_did_jordan_take_the_wes=
+t_bank_and/&amp;ct=3Dga&amp;cd=3DCAEYASoUMTc1ODc3MDE4NTMxNDE2NjA1NTgyGjQ0Mj=
+hmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEHcoMt4OJlRIjmn3AMpyXmAA26hQ=
+" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px=
+;line-height:20px"> <span>After 1948, why did Jordan take the West bank, an=
+d Egypt take Gaza?</span> </a> </span>  <div> <div style=3D"padding:2px 0px=
+ 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-de=
+coration:none;color:#737373"> <span>Reddit</span> </a> </div> <div style=3D=
+"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Why=
+ didn&#39;t they leave it up to Palestinians to create the Arab state sugge=
+sted in the <b>1947 Partition</b> Plan? (self.Israel_Palestine). submitted =
+2 hours ago&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttps://www.reddit.com/r/Israel_Palestine/comments/ak9=
+adm/after_1948_why_did_jordan_take_the_west_bank_and/&amp;ss=3Dgp&amp;rt=3D=
+After+1948,+why+did+Jordan+take+the+West+bank,+and+Egypt+take+Gaza%3F&amp;c=
+d=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp=
+;ssp=3DAMJHsmUBGXaQtJgCY_9YHwc65sXq9P6D0A" style=3D"text-decoration:none"> =
+<img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24=
+.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" s=
+tyle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?=
+hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.reddit.com/r/Israel_Palestine/comm=
+ents/ak9adm/after_1948_why_did_jordan_take_the_west_bank_and/&amp;ss=3Dfb&a=
+mp;rt=3DAfter+1948,+why+did+Jordan+take+the+West+bank,+and+Egypt+take+Gaza%=
+3F&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW4=
+6VVM&amp;ssp=3DAMJHsmUBGXaQtJgCY_9YHwc65sXq9P6D0A" style=3D"text-decoration=
+:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/=
+fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.reddit.com/r/Israel_Palestine=
+/comments/ak9adm/after_1948_why_did_jordan_take_the_west_bank_and/&amp;ss=
+=3Dtw&amp;rt=3DAfter+1948,+why+did+Jordan+take+the+West+bank,+and+Egypt+tak=
+e+Gaza%3F&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpj=
+b206ZW46VVM&amp;ssp=3DAMJHsmUBGXaQtJgCY_9YHwc65sXq9P6D0A" style=3D"text-dec=
+oration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/i=
+mages/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td sty=
+le=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.g=
+oogle.com/alerts/feedback?ffu=3Dhttps://www.reddit.com/r/Israel_Palestine/c=
+omments/ak9adm/after_1948_why_did_jordan_take_the_west_bank_and/&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2NjA1N=
+Tg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoratio=
+n:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant=
+ </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:=
+18px"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=
+=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4=
+e4;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.=
+punjabilehar.com/jandi-chonta-gurdaspur-to-gang-sheikhupura-pakistan-punjab=
+-partition-story-1947/&amp;ct=3Dga&amp;cd=3DCAEYAioUMTc1ODc3MDE4NTMxNDE2NjA=
+1NTgyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNE-IOvr9G0YL1xEzVj=
+XB_qkvbyWOA" style=3D"color:#427fed;display:inline;text-decoration:none;fon=
+t-size:16px;line-height:20px"> <span>Jandi Chonta Gurdaspur TO Gang Sheikhu=
+pura Pakistan !! Punjab <b>Partition</b> Story <b>1947</b></span> </a> </sp=
+an>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737=
+373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span=
+ dir=3D"rtl">Punjabi Lehar =D9=BE=D9=86=D8=AC=D8=A7=D8=A8=DB=8C =D9=84=DB=
+=81=D8=B1</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0p=
+x 0px;font-size:12px;line-height:18px">According to Census 2011 information=
+ the location code or village code of Jandi village is 027876. Jandi villag=
+e is located in Gurdaspur Tehsil of&nbsp;...</div> </div>   <table> <tr> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.punjabilehar.com/ja=
+ndi-chonta-gurdaspur-to-gang-sheikhupura-pakistan-punjab-partition-story-19=
+47/&amp;ss=3Dgp&amp;rt=3DJandi+Chonta+Gurdaspur+TO+Gang+Sheikhupura+Pakista=
+n+!!+Punjab+Partition+Story+1947&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaN=
+DQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWc-zZdJPmNWoiB3FH0QSU6qL=
+QehQ" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https=
+://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" widt=
+h=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp:/=
+/www.punjabilehar.com/jandi-chonta-gurdaspur-to-gang-sheikhupura-pakistan-p=
+unjab-partition-story-1947/&amp;ss=3Dfb&amp;rt=3DJandi+Chonta+Gurdaspur+TO+=
+Gang+Sheikhupura+Pakistan+!!+Punjab+Partition+Story+1947&amp;cd=3DKhQxNzU4N=
+zcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsm=
+Wc-zZdJPmNWoiB3FH0QSU6qLQehQ" style=3D"text-decoration:none"> <img alt=3D"F=
+acebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"=
+0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-=
+right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=
+=3DUS&amp;ru=3Dhttp://www.punjabilehar.com/jandi-chonta-gurdaspur-to-gang-s=
+heikhupura-pakistan-punjab-partition-story-1947/&amp;ss=3Dtw&amp;rt=3DJandi=
++Chonta+Gurdaspur+TO+Gang+Sheikhupura+Pakistan+!!+Punjab+Partition+Story+19=
+47&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW4=
+6VVM&amp;ssp=3DAMJHsmWc-zZdJPmNWoiB3FH0QSU6qLQehQ" style=3D"text-decoration=
+:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/t=
+w-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"p=
+adding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts/feedback?ffu=3Dhttp://www.punjabilehar.com/jandi-chonta-gurdaspur=
+-to-gang-sheikhupura-pakistan-punjab-partition-story-1947/&amp;source=3Dale=
+rtsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2NjA1NTg&amp=
+;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none=
+;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> =
+</td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px">=
+</td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=3D"padd=
+ing:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-=
+family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"=
+https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://wac.millcree=
+ksoftware.net/partition-and-genocide-manifestation-of-violence-in-punjab-19=
+37-1947.pdf&amp;ct=3Dga&amp;cd=3DCAEYAyoUMTc1ODc3MDE4NTMxNDE2NjA1NTgyGjQ0Mj=
+hmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFecZkqvEHEIRTHkrI9wgASyGBcbg=
+" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px=
+;line-height:20px"> <span>Free <b>Partition</b> And Genocide Manifestation =
+Of Violence In Punjab 1937 <b>1947</b> Pdf Epub</span> </a> </span>  <div> =
+<div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-si=
+ze:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>millcreeks=
+oftware.net</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px =
+0px 0px;font-size:12px;line-height:18px">[Read Online] <b>Partition</b> And=
+ Genocide Manifestation Of Violence In Punjab. 1937 <b>1947</b> Free Ebooks=
+ the curse of the golden inca the definitive guide to&nbsp;...</div> </div>=
+   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"ht=
+tps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://wac.m=
+illcreeksoftware.net/partition-and-genocide-manifestation-of-violence-in-pu=
+njab-1937-1947.pdf&amp;ss=3Dgp&amp;rt=3DFree+Partition+And+Genocide+Manifes=
+tation+Of+Violence+In+Punjab+1937+1947+Pdf+Epub&amp;cd=3DKhQxNzU4NzcwMTg1Mz=
+E0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUcUXaU-nI=
+tddLfP_qEccaJO4YHug" style=3D"text-decoration:none"> <img alt=3D"Google Plu=
+s" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" hei=
+ght=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:=
+6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&am=
+p;ru=3Dhttp://wac.millcreeksoftware.net/partition-and-genocide-manifestatio=
+n-of-violence-in-punjab-1937-1947.pdf&amp;ss=3Dfb&amp;rt=3DFree+Partition+A=
+nd+Genocide+Manifestation+Of+Violence+In+Punjab+1937+1947+Pdf+Epub&amp;cd=
+=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+ssp=3DAMJHsmUcUXaU-nItddLfP_qEccaJO4YHug" style=3D"text-decoration:none"> <=
+img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://wac.millcreeksoftware.net/partition-and-g=
+enocide-manifestation-of-violence-in-punjab-1937-1947.pdf&amp;ss=3Dtw&amp;r=
+t=3DFree+Partition+And+Genocide+Manifestation+Of+Violence+In+Punjab+1937+19=
+47+Pdf+Epub&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM&amp;ssp=3DAMJHsmUcUXaU-nItddLfP_qEccaJO4YHug" style=3D"text-d=
+ecoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts=
+/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td s=
+tyle=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www=
+.google.com/alerts/feedback?ffu=3Dhttp://wac.millcreeksoftware.net/partitio=
+n-and-genocide-manifestation-of-violence-in-punjab-1937-1947.pdf&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2NjA1N=
+Tg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoratio=
+n:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant=
+ </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:=
+18px"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=
+=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4=
+e4;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.=
+iampunjaabi.com/ballewood/movies/news/1435-punjabi-film-on-1947-partition-y=
+aara-ve-s-to-release-on-april-5-now&amp;ct=3Dga&amp;cd=3DCAEYBCoUMTc1ODc3MD=
+E4NTMxNDE2NjA1NTgyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNELVM=
+RwIdzu3pKimoCMaGTp_QQPEw" style=3D"color:#427fed;display:inline;text-decora=
+tion:none;font-size:16px;line-height:20px"> <span>Punjabi Film On &#39;<b>1=
+947 Partition</b>&#39; YAARA VE To Release On April 5 Now</span> </a> </spa=
+n>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#7373=
+73;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>=
+IamPunjaabi</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px =
+0px 0px;font-size:12px;line-height:18px">Yesterday we broke the news that R=
+oshan Prince starrer cross-border romcom - &#39;Munda Faridkotia&#39; shall=
+ now release on June 14 instead of April 5&nbsp;...</div> </div>   <table> =
+<tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.g=
+oogle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.iampunjaabi.=
+com/ballewood/movies/news/1435-punjabi-film-on-1947-partition-yaara-ve-s-to=
+-release-on-april-5-now&amp;ss=3Dgp&amp;rt=3DPunjabi+Film+On+%271947+Partit=
+ion%27+YAARA+VE+To+Release+On+April+5+Now&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2=
+MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWSqCbv2Ggla4aLC=
+P1n-cg1zk8m9Q" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=
+=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.iampunjaabi.com/ballewood/movies/news/1435-punjabi-film-on-19=
+47-partition-yaara-ve-s-to-release-on-april-5-now&amp;ss=3Dfb&amp;rt=3DPunj=
+abi+Film+On+%271947+Partition%27+YAARA+VE+To+Release+On+April+5+Now&amp;cd=
+=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+ssp=3DAMJHsmWSqCbv2Ggla4aLCP1n-cg1zk8m9Q" style=3D"text-decoration:none"> <=
+img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.iampunjaabi.com/ballewood/movies/news=
+/1435-punjabi-film-on-1947-partition-yaara-ve-s-to-release-on-april-5-now&a=
+mp;ss=3Dtw&amp;rt=3DPunjabi+Film+On+%271947+Partition%27+YAARA+VE+To+Releas=
+e+On+April+5+Now&amp;cd=3DKhQxNzU4NzcwMTg1MzE0MTY2MDU1ODIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWSqCbv2Ggla4aLCP1n-cg1zk8m9Q" style=3D"t=
+ext-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/a=
+lerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:=
+//www.google.com/alerts/feedback?ffu=3Dhttp://www.iampunjaabi.com/ballewood=
+/movies/news/1435-punjabi-film-on-1947-partition-yaara-ve-s-to-release-on-a=
+pril-5-now&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1=
+ODc3MDE4NTMxNDE2NjA1NTg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" st=
+yle=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px=
+"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td st=
+yle=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"=
+middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:mid=
+dle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1=
+px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/aler=
+ts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1548512929&amp;e=
+nd=3D1548630680&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTc1ODc3MDE4NTMxNDE2NjA1NTg#history" style=3D"text-decoration:none;verti=
+cal-align:middle;color:#427fed">  See more results  </a> <span style=3D"fon=
+t-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a hr=
+ef=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&am=
+p;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2NjA1NTg&amp;s=3DAB2Xq4jbm6iKDxmg7=
+lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" styl=
+e=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this al=
+ert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12=
+px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fami=
+ly:Arial">  You have received this email because you have subscribed to <b>=
+Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2N=
+jA1NTg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decor=
+ation:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0p=
+x 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2NjA=
+1NTg" style=3D"text-decoration:none;color:#427fed">  View all your alerts  =
+</a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1190440399594119=
+5721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <i=
+mg src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bor=
+der=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span st=
+yle=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this=
+ alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0=
+px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTc1ODc3MDE4NTMxNDE2Nj=
+A1NTg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"=
+text-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heig=
+ht:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tab=
+le> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000967843058078ad02--

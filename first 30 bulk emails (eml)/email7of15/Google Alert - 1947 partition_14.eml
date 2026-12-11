@@ -1,0 +1,386 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp2954024ioa;
+        Fri, 18 Jan 2019 01:04:49 -0800 (PST)
+X-Received: by 2002:a25:bc06:: with SMTP id i6mr5336644ybh.340.1547802289762;
+        Fri, 18 Jan 2019 01:04:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1547802289; cv=none;
+        d=google.com; s=arc-20160816;
+        b=QlT/On4cz0b48OGWYYzYHF6GGPGQvVWUiPQIJ23T3zoEZXbqH6jZl74A/KhTpDF4yA
+         mbSQu5US2OkvS5kqk1G7gxbeV3GcFRadfPzUAmFRJcyChsjKAiC0IqNOqFqo5PUOPCp9
+         PEuveQQNclooX8YWjC4LBBxnIODFiSBEo3lnHiKwxePaBCcqVvN94MUPnYOQL1OZzZHP
+         E/OHMmsgexzUaJXBQdp4wACbGrGKOvLpRxckG2XU0gk0f+4foJ8Lh8wWZAKuxbIs4I1H
+         6+sIKLyb6NF4VqFo/9vTU5mNFhwemF/Vm7TmF+MIvfs5FdhBJOP4iNraa3f4NnuWR8/4
+         9kWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=/KHWxpCc6iz0ejvW3hllp48q6QXMXk1nwJZpy9k9zGQ=;
+        b=hoZgUyTReYpH5ssIZEAEZmoTa6svyYlt79p1X6doe8HgL6ZxyTZd4Kn4fP4bjj89vf
+         G7jePwbgG4/eu/Uq61PzQuPSRdJs3WgZypdDF2X4Sq2ZS6gbcHIS2Jt2gSixX13Przfb
+         HB+wxtlw7WeCSRNrij0GRSr+1q+VkBZTXy67wyfNO1yxekFZtMGGxZMKzCdM2/0JyWsd
+         abdVcuJIQWGityssvBSAC10SEcFzxkbhsbD9L+lzKSaUHeOwVN7eybipnFp4s5aygExd
+         hpiU0qAjbtJ5g+CbniOF/k7g2orsUffQC4AClijs0241XXG4wqCXA31ssPkdc0nQeX8Z
+         VjGg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=CstxGlUi;
+       spf=pass (google.com: domain of 3sjzbxbqkamsx55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3sJZBXBQKAMsx55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3sJZBXBQKAMsx55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id t13sor1639061ybq.190.2019.01.18.01.04.49
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 18 Jan 2019 01:04:49 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3sjzbxbqkamsx55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=CstxGlUi;
+       spf=pass (google.com: domain of 3sjzbxbqkamsx55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3sJZBXBQKAMsx55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=/KHWxpCc6iz0ejvW3hllp48q6QXMXk1nwJZpy9k9zGQ=;
+        b=CstxGlUiUip0fKqmU7FmjzKzXodCb7fDcK37Q5IzuQ3eRUOU9Q2qCAnx1jkwva93Hk
+         TyE3OnfKug6TeoWIrxG4P7MJJADtLgXSZIGT2QaxOinvb0r0GjHelcA3vJbP/IjWp0CX
+         nGIHTZsPMYJYpcVMFHg7V2AmoygfQSne2IJInoFqgmnYXfvWofUmhHt+NfraVpTA5yI/
+         UQov0BxqgyHtR96s2JDoaBl0n3iqe7SAR55l2jjJL4WLJSgyZxkaqtYDVUprdUm6n+yh
+         6dUZJoF8gcSkwVuUagKzgt8jdTmdyP3gYO50R7EtH3n2hAHEpEt7vOctWfpGsTTJsz/M
+         sY6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=/KHWxpCc6iz0ejvW3hllp48q6QXMXk1nwJZpy9k9zGQ=;
+        b=p4d+6cZVrVFKGWu4BPnrULWrDDAoh0Ryl5uOv4K6oi3NAddPTVJRGstrJpX515crKL
+         bifzfky9Fy+BZeTw4Scp0pKeYda6pQLiV/8QOYCbIC82bXZoQZ/0sR5bkenFegqY00Dc
+         QioX66QyBu4ses9Z6qNYUdWZkt0PfGnqmhL3DGTImL0k/rFj1bBoV/yrNZ5vjzpiNR6x
+         z1OkctvcIlVi+KpdpcQ+Jy/RIUs8dFSqPR/WCKWCh73p8bCjyWgHlmXTZWGz/czbfq79
+         CQMW+HHqE/tx+UkP0UXYigYxaRlEz4XgGuOWzCR2n2m051c7fFNR8FEYQxzEcvhBcZ/S
+         YT8w==
+X-Gm-Message-State: AJcUukfAd2le3pIE+eLaMH2K4JvhmpesPxeI9fhHaJnLCgIufRhrClfR
+	6XECy34XNd4=
+X-Google-Smtp-Source: ALg8bN7djToDjYTidhGkwp51GWQeO/6FUWrHyoKQL7KrmbmpxbLoiTynP7rQpQmeBjTa46LjWfk=
+MIME-Version: 1.0
+X-Received: by 2002:a25:804e:: with SMTP id a14mr636380ybn.78.1547802288952;
+ Fri, 18 Jan 2019 01:04:48 -0800 (PST)
+Date: Fri, 18 Jan 2019 01:04:48 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000009d9733057fb7cdf6@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000009d970f057fb7cdf3"
+
+--0000000000009d970f057fb7cdf3
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 3 new results for [1947 partition] ===
+
+The ghosts of 1947
+Daily Times
+In the streets of old Rawalpindi, traces of the city's cosmopolitan,
+pre-Partition past can still be found. Crumbling mandirs, cavernous havelis,
+and ...
+<https://www.google.com/url?rct=j&sa=t&url=https://dailytimes.com.pk/345335/the-ghosts-of-1947/&ct=ga&cd=CAEYACoTNzE5MTUyMDY1ODUzMzIyODQyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNH7UdkmiLJlUqf7ydxl4sTJXlqtLg>
+
+The Malign Incompetence of the British Ruling Class
+New York Times
+Describing Britain's calamitous exit from its Indian empire in 1947, the
+... Moreover, Britain itself faces the prospect of partition if Brexit, a
+primarily ...
+<https://www.google.com/url?rct=j&sa=t&url=https://www.nytimes.com/2019/01/17/opinion/sunday/brexit-ireland-empire.html&ct=ga&cd=CAEYASoTNzE5MTUyMDY1ODUzMzIyODQyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNHJms7bG-OEDlRo0b-kIXb5lU1SQw>
+
+Google pays tribute to father of Pakistani cricket
+DAWN.com
+Following partition in 1947, Mr Kardar joined the Pakistani team and
+campaigned for the country to earn full Test status, which was finally
+granted in ...
+<https://www.google.com/url?rct=j&sa=t&url=https://www.dawn.com/news/1458247&ct=ga&cd=CAEYAioTNzE5MTUyMDY1ODUzMzIyODQyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNFxa-0wIXxnz24KK51T4CPkMzM-NA>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=NzE5MTUyMDY1ODUzMzIyODQyNw&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NzE5MTUyMDY1ODUzMzIyODQyNw>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NzE5MTUyMDY1ODUzMzIyODQyNw>
+
+--0000000000009d970f057fb7cdf3
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 18, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "The ghosts of 1947"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "The Malign Incompetence of the British Ruling Class"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Google pays tribute to father of Pakistani cricket"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1547708856\u0026end=3D1547802288\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzE5MTUyMDY1ODUzMzIyODQyNw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "The ghosts of 1947",
+      "description": "In the streets of old Rawalpindi, traces of the city'=
+s cosmopolitan, pre-Partition past can still be found. Crumbling mandirs, c=
+avernous havelis, and ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://dailytimes.com.pk/345335/the-ghosts-of-1947/\u0026ct=3Dga\u0026cd=3DCA=
+EYACoTNzE5MTUyMDY1ODUzMzIyODQyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026=
+usg=3DAFQjCNH7UdkmiLJlUqf7ydxl4sTJXlqtLg"
+    }, {
+      "type": "LINK",
+      "title": "The Malign Incompetence of the British Ruling Class",
+      "description": "Describing Britain's calamitous exit from its Indian =
+empire in 1947, the ... Moreover, Britain itself faces the prospect of part=
+ition if Brexit, a primarily ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.nytimes.com/2019/01/17/opinion/sunday/brexit-ireland-empire.html\u=
+0026ct=3Dga\u0026cd=3DCAEYASoTNzE5MTUyMDY1ODUzMzIyODQyNzIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHJms7bG-OEDlRo0b-kIXb5lU1SQw"
+    }, {
+      "type": "LINK",
+      "title": "Google pays tribute to father of Pakistani cricket",
+      "description": "Following partition in 1947, Mr Kardar joined the Pak=
+istani team and campaigned for the country to earn full Test status, which =
+was finally granted in ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.dawn.com/news/1458247\u0026ct=3Dga\u0026cd=3DCAEYAioTNzE5MTUyMDY1O=
+DUzMzIyODQyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNFxa-0wI=
+Xxnz24KK51T4CPkMzM-NA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzE5MTUyMDY1ODUzMzIyODQyNw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3MTkxNTIwNjU4NTMzMjI4NDI3" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 18, 2019<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://dail=
+ytimes.com.pk/345335/the-ghosts-of-1947/&amp;ct=3Dga&amp;cd=3DCAEYACoTNzE5M=
+TUyMDY1ODUzMzIyODQyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCN=
+H7UdkmiLJlUqf7ydxl4sTJXlqtLg" itemprop=3D"url" style=3D"color:#427fed;displ=
+ay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span item=
+prop=3D"name">The ghosts of <b>1947</b></span> </a> </span>  <div> <div sty=
+le=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" =
+itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-siz=
+e:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D=
+"name">Daily Times</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+In the streets of old Rawalpindi, traces of the city&#39;s cosmopolitan, pr=
+e-<b>Partition</b> past can still be found. Crumbling mandirs, cavernous ha=
+velis, and&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"p=
+adding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&a=
+mp;gl=3DUS&amp;ru=3Dhttps://dailytimes.com.pk/345335/the-ghosts-of-1947/&am=
+p;ss=3Dgp&amp;rt=3DThe+ghosts+of+1947&amp;cd=3DKhM3MTkxNTIwNjU4NTMzMjI4NDI3=
+Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXbVgy8070o3y__qxaZrd=
+hARiPfrg" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"h=
+ttps://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" =
+width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a hr=
+ef=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp=
+s://dailytimes.com.pk/345335/the-ghosts-of-1947/&amp;ss=3Dfb&amp;rt=3DThe+g=
+hosts+of+1947&amp;cd=3DKhM3MTkxNTIwNjU4NTMzMjI4NDI3Mho0NDI4ZjBlOWIwZDU1NmMx=
+OmNvbTplbjpVUw&amp;ssp=3DAMJHsmXbVgy8070o3y__qxaZrdhARiPfrg" style=3D"text-=
+decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/aler=
+ts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td=
+ width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.co=
+m/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://dailytimes.com.pk/34533=
+5/the-ghosts-of-1947/&amp;ss=3Dtw&amp;rt=3DThe+ghosts+of+1947&amp;cd=3DKhM3=
+MTkxNTIwNjU4NTMzMjI4NDI3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAM=
+JHsmXbVgy8070o3y__qxaZrdhARiPfrg" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttps://dailytimes.com.pk/345335/the-ghosts-of-1947/&amp;source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzE5MTUyMDY1ODUzMzIyODQyNw&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:no=
+ne;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a=
+> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px=
+"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article">=
+ <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0=
+px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a><=
+/a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.=
+google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.nytimes.com/2019/01=
+/17/opinion/sunday/brexit-ireland-empire.html&amp;ct=3Dga&amp;cd=3DCAEYASoT=
+NzE5MTUyMDY1ODUzMzIyODQyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DA=
+FQjCNHJms7bG-OEDlRo0b-kIXb5lU1SQw" itemprop=3D"url" style=3D"color:#427fed;=
+display:inline;text-decoration:none;font-size:16px;line-height:20px"> <span=
+ itemprop=3D"name">The Malign Incompetence of the British Ruling Class</spa=
+n> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itempro=
+p=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" =
+style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;co=
+lor:#737373"> <span itemprop=3D"name">New York Times</span> </a> </div> <di=
+v itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;f=
+ont-size:12px;line-height:18px">Describing Britain&#39;s calamitous exit fr=
+om its Indian empire in <b>1947</b>, the ... Moreover, Britain itself faces=
+ the prospect of <b>partition</b> if Brexit, a primarily&nbsp;...</div> </d=
+iv>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://w=
+ww.nytimes.com/2019/01/17/opinion/sunday/brexit-ireland-empire.html&amp;ss=
+=3Dgp&amp;rt=3DThe+Malign+Incompetence+of+the+British+Ruling+Class&amp;cd=
+=3DKhM3MTkxNTIwNjU4NTMzMjI4NDI3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmUP56Tkdac30Q6l3VU8lDjQWWnyeA" style=3D"text-decoration:none"> <i=
+mg alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.p=
+ng" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" sty=
+le=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.nytimes.com/2019/01/17/opinion/sunda=
+y/brexit-ireland-empire.html&amp;ss=3Dfb&amp;rt=3DThe+Malign+Incompetence+o=
+f+the+British+Ruling+Class&amp;cd=3DKhM3MTkxNTIwNjU4NTMzMjI4NDI3Mho0NDI4ZjB=
+lOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUP56Tkdac30Q6l3VU8lDjQWWnyeA" s=
+tyle=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gst=
+atic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"><=
+/a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.nytime=
+s.com/2019/01/17/opinion/sunday/brexit-ireland-empire.html&amp;ss=3Dtw&amp;=
+rt=3DThe+Malign+Incompetence+of+the+British+Ruling+Class&amp;cd=3DKhM3MTkxN=
+TIwNjU4NTMzMjI4NDI3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU=
+P56Tkdac30Q6l3VU8lDjQWWnyeA" style=3D"text-decoration:none"> <img alt=3D"Tw=
+itter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15p=
+x;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=
+=3Dhttps://www.nytimes.com/2019/01/17/opinion/sunday/brexit-ireland-empire.=
+html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzE5MTUyMD=
+Y1ODUzMzIyODQyNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"=
+text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag=
+ as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"=
+padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://sc=
+hema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"paddi=
+ng:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.d=
+awn.com/news/1458247&amp;ct=3Dga&amp;cd=3DCAEYAioTNzE5MTUyMDY1ODUzMzIyODQyN=
+zIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNFxa-0wIXxnz24KK51T4C=
+PkMzM-NA" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decor=
+ation:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Google=
+ pays tribute to father of Pakistani cricket</span> </a> </span>  <div> <di=
+v style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=
+=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;fo=
+nt-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemp=
+rop=3D"name">DAWN.com</span> </a> </div> <div itemprop=3D"description" styl=
+e=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px"=
+>Following <b>partition</b> in <b>1947</b>, Mr Kardar joined the Pakistani =
+team and campaigned for the country to earn full Test status, which was fin=
+ally granted in&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dawn.com/news/1458247&amp;ss=3Dgp&am=
+p;rt=3DGoogle+pays+tribute+to+father+of+Pakistani+cricket&amp;cd=3DKhM3MTkx=
+NTIwNjU4NTMzMjI4NDI3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsm=
+UXUODruMt_vss-yGS7oE27H-4h_Q" style=3D"text-decoration:none"> <img alt=3D"G=
+oogle Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://www.dawn.com/news/1458247&amp;ss=3Dfb&amp;rt=3DGoo=
+gle+pays+tribute+to+father+of+Pakistani+cricket&amp;cd=3DKhM3MTkxNTIwNjU4NT=
+MzMjI4NDI3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUXUODruMt_=
+vss-yGS7oE27H-4h_Q" style=3D"text-decoration:none"> <img alt=3D"Facebook" s=
+rc=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttps://www.dawn.com/news/1458247&amp;ss=3Dtw&amp;rt=3DGoogle+pays+trib=
+ute+to+father+of+Pakistani+cricket&amp;cd=3DKhM3MTkxNTIwNjU4NTMzMjI4NDI3Mho=
+0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUXUODruMt_vss-yGS7oE27H=
+-4h_Q" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://=
+www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.dawn.=
+com/news/1458247&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DNzE5MTUyMDY1ODUzMzIyODQyNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-siz=
+e:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> =
+<td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" vali=
+gn=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-ali=
+gn:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bo=
+rder:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.co=
+m/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1547708856=
+&amp;end=3D1547802288&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DNzE5MTUyMDY1ODUzMzIyODQyNw#history" style=3D"text-decoration:none;ve=
+rtical-align:middle;color:#427fed">  See more results  </a> <span style=3D"=
+font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a=
+ href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den=
+&amp;gl=3DUS&amp;msgid=3DNzE5MTUyMDY1ODUzMzIyODQyNw&amp;s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" st=
+yle=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this =
+alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:=
+12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fa=
+mily:Arial">  You have received this email because you have subscribed to <=
+b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?=
+source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzE5MTUyMDY1ODUzMzI=
+yODQyNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-deco=
+ration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0=
+px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzE5MTUyMDY1ODUzMzIyOD=
+QyNw" style=3D"text-decoration:none;color:#427fed">  View all your alerts  =
+</a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1190440399594119=
+5721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <i=
+mg src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bor=
+der=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span st=
+yle=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this=
+ alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0=
+px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzE5MTUyMDY1ODUzMzIyOD=
+QyNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--0000000000009d970f057fb7cdf3--

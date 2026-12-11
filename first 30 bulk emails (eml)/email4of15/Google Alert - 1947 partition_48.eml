@@ -1,0 +1,248 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:400a:0:0:0:0:0 with SMTP id k10csp1453136ioa;
+        Sat, 9 May 2020 19:26:32 -0700 (PDT)
+X-Received: by 2002:a25:2e0b:: with SMTP id u11mr16038501ybu.451.1589077592401;
+        Sat, 09 May 2020 19:26:32 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1589077592; cv=none;
+        d=google.com; s=arc-20160816;
+        b=BjZ5uQa8TF6O5aaphfti7HHpuuwhL0vktjjxNteJ0mnQEMk1DHnQec/FXDry8eccMc
+         fNaqXQyo5lJYDq4PDCA/WGoZebrZ01SHv8RPVhCrngBg1LS3dAUau9KFbABxoP4L8Ad3
+         FN1r7oYEMtzc3QF+5wrCdJrwO49vEb2DuVGpAAtZ3U9M1n4sDSUYQvY/V5dDdhphjZra
+         3aJgQPVkiq/6eohAAjb8B2ZV1ysAnpGidibFikSXQQR9FnJnw8HBLpVh8ToOf5x/spsW
+         7qJX3eA5uastRwKvcHQ5xcKC0+m/UQz0G73eYyhtvOtqrkJnyvZRPoDaLvdSWAu8EpOx
+         rG9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=Vs5DOC5uEd7kwm5zBBWxCcQA4IaMa0S7b3uyfMQvLoQ=;
+        b=p5Vh1VG0cGW8IRugqd1oiC5vMvM3X0oOGxeH7ESMrbP3lKvRRA2zuBHskS9J3iikA4
+         YTC0rjndsdOLORwQYc1AzhsSP68QzVxe40LbYRXMSVm01vBDOCXHLNN18LXArXcSLgg3
+         TkdynVD9tOWswpgs2BW4HYf4hmBKvXlA5lUFzBq0Y+FZiXyuM2TIwuFh1fhqRo7M73gG
+         txC4ex+jh3nMojZKJ1QLmzVJfKAA4PVf3rgHxtbjede4eBq5eZEsu0kjARjftVjmo/yv
+         JWJYt331yoaZcc8LrKI6iYHLuMn0dFrk2eU72ve5ESTYNSI4j+8sFuAcHECHPoMM5e0G
+         O5/g==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=VS8EHxdw;
+       spf=pass (google.com: domain of 3v2a3xhqkapwksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3V2a3XhQKAPwksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3V2a3XhQKAPwksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id c187sor5031279ybb.111.2020.05.09.19.26.32
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 09 May 2020 19:26:32 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3v2a3xhqkapwksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=VS8EHxdw;
+       spf=pass (google.com: domain of 3v2a3xhqkapwksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3V2a3XhQKAPwksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=Vs5DOC5uEd7kwm5zBBWxCcQA4IaMa0S7b3uyfMQvLoQ=;
+        b=VS8EHxdw4BycmlLj/yeou5/MIZWzSVd5VRPHx7yLv4Rz/l8fbDZQeZe8t08s/GyyrG
+         J06JQ+H/IVkjTh6OWD4hCAhZeLnrk+LZJyvmc5IKRcNMOceG9cWrUZEuLdh8K6m7UrV8
+         xezd6NTkCFavhsVXJ/r4Vsv/d2ly/vceGjqror2iN4VwniIzQAvaZYvJxdmSDNLdE1Hk
+         uSDCbYN2TMOMLsogObs6CgIppFzPNJKoX2wA9KVxWdHLiCcMeLygPWB+8vQPyIrHxtsK
+         lO0QesiMmLUD42SZxDfNMW7fW8Z8eWzawTbrCvwOgUYvflzKqOff8MHkilZbr1QV3ea9
+         eGWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=Vs5DOC5uEd7kwm5zBBWxCcQA4IaMa0S7b3uyfMQvLoQ=;
+        b=f/b1BwACgVKAej8M2EsZuMuWP5jgQ3T211rVBbjUxeGjCtjsr4k+SAs3FjsSezO9MJ
+         Nsuf9wnHAn1ePWk3uhWEoXaD8yadBHvIl6N2XZldrZaSfjMe7ow3WcLi0PxU7YezcgFs
+         Ml+tTO3j6tRCoTaF2rLqCENGsOHTQ9T74ak3XLgI5iJvleH2fO5s9e9sPvZNzU+rdpty
+         0uoxJvWuFgFaA/0PiqaGQda5Y//rmpWRmKhQp56w5OZnuFQotb3x52Rcsk2n6EZX7blw
+         gqHA2gpBFssntWtcHv3EXikS0kerInWRzuz2qYWAMrtUSLgJN6ig2nNivM5QYQoSBtC1
+         06Ag==
+X-Gm-Message-State: AGi0PuZWHSei9SxKbuSwxgastgY0bOrsRc2deUzoQ3fLG5LkaAQnhyBe
+	PHZkiz3IckU=
+X-Google-Smtp-Source: APiQypJivPt/St/D1imm6YH5ZpgjX8yMxDxjiKqPNAqVYss/yRwxJjr8RMnopj0CsFb5oyjKv8w=
+MIME-Version: 1.0
+X-Received: by 2002:a25:d24d:: with SMTP id j74mr8208166ybg.93.1589077591998;
+ Sat, 09 May 2020 19:26:31 -0700 (PDT)
+Date: Sat, 09 May 2020 19:26:31 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000006442b905a541f56b@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000064426e05a541f568"
+
+--00000000000064426e05a541f568
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 1 new result for [1947 partition] ===
+
+PPP Achievements's tweet - "Public Universities in Sindh: Before 1947
+Partition : 7 From 1947 to ...
+Before 1947 Partition : 7. From 1947 to 2009 : 13 #SindhGovt has
+established 11 new Universities during last 11 years after 18th Amendment.
+<https://www.google.com/url?rct=j&sa=t&url=https://www.trendsmap.com/twitter/tweet/1259046093477818369&ct=ga&cd=CAEYACoTMzgzMjEzNDA2MDM2NDA5NTIwODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNGHZnjyRvnJUB38gCFIRASEDG38fA>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MzgzMjEzNDA2MDM2NDA5NTIwOA&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MzgzMjEzNDA2MDM2NDA5NTIwOA>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MzgzMjEzNDA2MDM2NDA5NTIwOA>
+
+--00000000000064426e05a541f568
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: May 10, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "PPP Achievements's tweet - \"Public Universities in Sindh=
+: Before 1947 Partition : 7 From 1947 to ..."
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1589074973\u0026end=3D1589077591\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMzgzMjEzNDA2MDM2NDA5NTIwOA#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "PPP Achievements's tweet - \"Public Universities in Sindh: =
+Before 1947 Partition : 7 From 1947 to ...",
+      "description": "Before 1947 Partition : 7. From 1947 to 2009 : 13 #Si=
+ndhGovt has established 11 new Universities during last 11 years after 18th=
+ Amendment.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.trendsmap.com/twitter/tweet/1259046093477818369\u0026ct=3Dga\u0026=
+cd=3DCAEYACoTMzgzMjEzNDA2MDM2NDA5NTIwODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VV=
+M\u0026usg=3DAFQjCNGHZnjyRvnJUB38gCFIRASEDG38fA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMzgzMjEzNDA2MDM2NDA5NTIwOA" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMzODMyMTM0MDYwMzY0MDk1MjA4" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">May 10, 2020</a> =
+</div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D=
+"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bot=
+tom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WEB <=
+/span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertica=
+l-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px =
+0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dht=
+tps://www.trendsmap.com/twitter/tweet/1259046093477818369&amp;ct=3Dga&amp;c=
+d=3DCAEYACoTMzgzMjEzNDA2MDM2NDA5NTIwODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM=
+&amp;usg=3DAFQjCNGHZnjyRvnJUB38gCFIRASEDG38fA" style=3D"color:#427fed;displ=
+ay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span>PPP =
+Achievements&#39;s tweet - &quot;Public Universities in Sindh: Before <b>19=
+47 Partition</b> : 7 From 1947 to ...</span> </a> </span>  <div> <div style=
+=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> =
+<a style=3D"text-decoration:none;color:#737373"> <span>Trendsmap</span> </a=
+> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px=
+;line-height:18px">Before <b>1947 Partition</b> : 7. From 1947 to 2009 : 13=
+ #SindhGovt has established 11 new Universities during last 11 years after =
+18th Amendment.</div> </div>   <table> <tr> <td width=3D"16" style=3D"paddi=
+ng-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;g=
+l=3DUS&amp;ru=3Dhttps://www.trendsmap.com/twitter/tweet/1259046093477818369=
+&amp;ss=3Dfb&amp;rt=3DPPP+Achievements%27s+tweet+-+%22Public+Universities+i=
+n+Sindh:+Before+1947+Partition+:+7+From+1947+to+...&amp;cd=3DKhMzODMyMTM0MD=
+YwMzY0MDk1MjA4Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWqMsRH=
+Zurj_oGmBmqajCvwFApleA" style=3D"text-decoration:none"> <img alt=3D"Faceboo=
+k" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" hei=
+ght=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:=
+6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&am=
+p;ru=3Dhttps://www.trendsmap.com/twitter/tweet/1259046093477818369&amp;ss=
+=3Dtw&amp;rt=3DPPP+Achievements%27s+tweet+-+%22Public+Universities+in+Sindh=
+:+Before+1947+Partition+:+7+From+1947+to+...&amp;cd=3DKhMzODMyMTM0MDYwMzY0M=
+Dk1MjA4Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWqMsRHZurj_oG=
+mBmqajCvwFApleA" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/www.trendsmap.com/twitter/tweet/1259046093477818369&amp;source=3Dalertsmai=
+l&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzgzMjEzNDA2MDM2NDA5NTIwOA&amp;s=3DAB=
+2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertic=
+al-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> <=
+/tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> <=
+/tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:=
+#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;padding:10px=
+ 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial=
+"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg&amp;start=3D1589074973&amp;end=3D1589077591&amp;source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzgzMjEzNDA2MDM2NDA5NTIwOA#histor=
+y" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See=
+ more results  </a> <span style=3D"font-size:12px;padding-left:15px;padding=
+-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/e=
+dit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzgzMjEzNDA2MDM=
+2NDA5NTIwOA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dgun=
+eeta%401947partitionarchive.org" style=3D"text-decoration:none;vertical-ali=
+gn:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table =
+style=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;wid=
+th:100%"> <tr> <td style=3D"font-family:Arial">  You have received this ema=
+il because you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"ht=
+tps://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DMzgzMjEzNDA2MDM2NDA5NTIwOA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe=
+</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=
+=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3D=
+US&amp;msgid=3DMzgzMjEzNDA2MDM2NDA5NTIwOA" style=3D"text-decoration:none;co=
+lor:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=
+=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts/feeds/11904403995941195721/13269326071362937275" style=3D"te=
+xt-decoration:none;color:#427fed"> <img src=3D"https://www.gstatic.com/aler=
+ts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px=
+ 0px;vertical-align:middle"> <span style=3D"display:inline;line-height:16px=
+;vertical-align:middle"> Receive this alert as RSS feed </span> </a> </td> =
+</tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3D=
+US&amp;msgid=3DMzgzMjEzNDA2MDM2NDA5NTIwOA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahnts=
+Lmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <d=
+iv style=3D"display:inline;line-height:16px;vertical-align:middle"> Send Fe=
+edback </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000064426e05a541f568--

@@ -1,0 +1,258 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6602:1244:0:0:0:0 with SMTP id o4csp4340498iou;
+        Tue, 16 Mar 2021 00:40:29 -0700 (PDT)
+X-Received: by 2002:a25:105:: with SMTP id 5mr4929169ybb.133.1615880429242;
+        Tue, 16 Mar 2021 00:40:29 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1615880429; cv=none;
+        d=google.com; s=arc-20160816;
+        b=re9b/uuPNGM3C4EXNtrklZWpjMDsrdKFD/zaPu6H7c0imql3C3Mm0vlLC+ecZFl4u9
+         zbmqCEhTzS781Y6nKginWfNkJERf1qGPMR0zSlUBFs6YBEaEq+2jtAsxodpJMDozoB52
+         W8YEA5MKbqWYmvXQ7nTYrOj7ozi36bPFQgnYCOmMZkNyoUP1pzqoWW1EykoihIplEofE
+         rK2Br+BOLHwl/EARMHMYTu3KPuNrOrILzs9hIahPCNZ835zlUM97LCRN9oqRbNhly+kA
+         F3wRCHs0oi9eN9XgDv17hMoJj0qACIbzIBB1cwhyF3GoVnTWVUlZznKOr55necWE3Oi5
+         AOyg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=pIZX7083YhTVB5NRW7RQcEmYa33GxEw0bmsdmjF8hrI=;
+        b=HjLA9L/PewSLfk4W2dMRkeu9B/qLV8efJB3pUCYpSk3Ik98nw8uNYgg5sGNsGQAmCS
+         Rz/J4mae3N+oh/IZsH6jqTPmD2Z/2ihiYnb2EIaVSdRGcEqacvbYvCrAaBEx3jwRMsX9
+         KdsIkbws4HuKW5EduC9kQAxXQBis7TlHPouejGIYAvyPoJwRjB0/qUJvUkk2vApom61u
+         ABVphvWNroVKpo3VaqRCQ2CQRGgsQ4BMMdSecJf09m0oEMUwXxQMzZWTU/m6T7cKIic7
+         DJ+GRvC8k+DXpxHfsBtjFaDsFuHwvV0AXLGeQYzxxCQYG6o/8WLU5H+D90FjiNMMNNIY
+         Sq0g==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=Az4o60d2;
+       spf=pass (google.com: domain of 37gbqybqkapcfnnfkdzkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=37GBQYBQKAPcfnnfkdZkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <37GBQYBQKAPcfnnfkdZkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id l4sor5246967ybo.96.2021.03.16.00.40.29
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 16 Mar 2021 00:40:29 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 37gbqybqkapcfnnfkdzkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=Az4o60d2;
+       spf=pass (google.com: domain of 37gbqybqkapcfnnfkdzkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=37GBQYBQKAPcfnnfkdZkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=pIZX7083YhTVB5NRW7RQcEmYa33GxEw0bmsdmjF8hrI=;
+        b=Az4o60d2kamNNpkNqXahUsxKsu9MTFM1Ke64zfKkRvBE5bWWqOLU9BXowm71wtZhoX
+         UCSdIx5w45TBM5J8T0MlMD5zhjTaSs34ZCeF3H3n+MJjwSQcrZu4tYSRxEMm3diPnN3d
+         w6E418jMtaT4pmPiVEZ4IKcSc2oVZlQIqP2nJ2WlilLfOeCghZiORunEYibuRAiiVK4e
+         BLyeH0y7foTZw8PSpBF7AEZczcrYtlmiR076Ixd3J++iQclm8XDRqDNbmC0iU9g7gZvB
+         q82U4G8BfaadIv8sJ6ig3f6h67tP73mgZk1ThCffAbBYQJxjXx9Sk4biImfZwsyUQIvo
+         caRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=pIZX7083YhTVB5NRW7RQcEmYa33GxEw0bmsdmjF8hrI=;
+        b=EC0WN5iWvvW69U48Ai4JOqGPz5L7MCa4Vc3a9ymveNWLClUP2tTMgekVIxXIVQI0gH
+         kcm3BgLsYfiiIyeiuQlRseXV3BfLJ0ZVBEBhtoTltStzjVfO6+/kt4ci3E+neOckzT4s
+         wL0njfQZQfh2HQs4J8Mp8FHjXKyPHMZJ98/FID2umVIzdf57glQ5MxnMrtUhuloREMdx
+         BWHyjUQtaV1hKBY+zq3w/0UOuG0EZq28+IN1bUDDgg8AZVYIbQ89DIPSGh1MufrDLpzF
+         DREIlCCsjl8Optr8ydXHi3LWBVS61uHdNVO6BY7RQkMdJwDCLRfgajhKOm+BxzGhCOCc
+         OlgA==
+X-Gm-Message-State: AOAM531xDSz8XBHqVspUl59BpasHteH9sDmYUnIImaDvnCy+Bj/VOjQO
+	KI387ktBIdc=
+X-Google-Smtp-Source: ABdhPJxyZ0ZOHqvTI/s3TS5vh2YTuB9h0yN/BSWRq94G+eK2+SNw9o8MFvd5PNNc5Ojl7Fxd9DQ=
+MIME-Version: 1.0
+X-Received: by 2002:a25:670b:: with SMTP id b11mr5419857ybc.274.1615880428911;
+ Tue, 16 Mar 2021 00:40:28 -0700 (PDT)
+Date: Tue, 16 Mar 2021 00:40:28 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000f6fcc805bda27a25@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000f6fcb105bda27a22"
+
+--000000000000f6fcb105bda27a22
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkdhZGFy
+OiBFayBQcmVtIEthdGhhIERpcmVjdG9yIEFuaWwgU2hhcm1hIFRvIFJlY3JlYXRlIEdhZGFyIE1h
+Z2ljIFdpdGgNClNlcXVlbA0KUmVwdWJsaWMgV29ybGQNClRoZSBwbG90IG9mIHRoZSBtb3ZpZSB3
+YXMgc2V0IGluIDE5NDcgZHVyaW5nIHRoZSBQYXJ0aXRpb24gb2YgSW5kaWEgYW5kDQpTdW5ueSBE
+ZW9sJ3MgY2hhcmFjdGVyLCBUYXJhLCB3YXMgbG9vc2VseSBpbnNwaXJlZCBieSBvbmUgb2YgdGhl
+IGV4LXNvbGRpZXJzDQpvZiAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZz
+YT10JnVybD1odHRwczovL3d3dy5yZXB1YmxpY3dvcmxkLmNvbS9lbnRlcnRhaW5tZW50LW5ld3Mv
+Ym9sbHl3b29kLW5ld3MvZ2FkYXItZWstcHJlbS1rYXRoYS1kaXJlY3Rvci1hbmlsLXNoYXJtYS10
+by1yZWNyZWF0ZS1nYWRhci1tYWdpYy13aXRoLXNlcXVlbC5odG1sJmN0PWdhJmNkPUNBRVlBQ29U
+TnpRM05qSXhNalkzTkRBM05qTXpNakE1TmpJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZa
+VzQ2VlZNJnVzZz1BRlFqQ05IbGZtN29uUGZDTER1dldlWUxsR1NXbHhRZmpRPg0KDQoNCi0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cu
+Z29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1z
+Z2lkPU56UTNOakl4TWpZM05EQTNOak16TWpBNU5nJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50
+c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6
+Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNn
+aWQ9TnpRM05qSXhNalkzTkRBM05qTXpNakE1Tmc+DQoNClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIg
+YWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWls
+JmhsPWVuJmdsPVVTJm1zZ2lkPU56UTNOakl4TWpZM05EQTNOak16TWpBNU5nPg0K
+--000000000000f6fcb105bda27a22
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 16, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Gadar: Ek Prem Katha Director Anil Sharma To Recreate Gad=
+ar Magic With Sequel"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1615849601\u0026end=3D1615880428\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzQ3NjIxMjY3NDA3NjMzMjA5Ng#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Gadar: Ek Prem Katha Director Anil Sharma To Recreate Gadar=
+ Magic With Sequel",
+      "description": "The plot of the movie was set in 1947 during the Part=
+ition of India and Sunny Deol's character, Tara, was loosely inspired by on=
+e of the ex-soldiers of ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.republicworld.com/entertainment-news/bollywood-news/gadar-ek-prem-=
+katha-director-anil-sharma-to-recreate-gadar-magic-with-sequel.html\u0026ct=
+=3Dga\u0026cd=3DCAEYACoTNzQ3NjIxMjY3NDA3NjMzMjA5NjIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM\u0026usg=3DAFQjCNHlfm7onPfCLDuvWeYLlGSWlxQfjQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzQ3NjIxMjY3NDA3NjMzMjA5Ng" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3NDc2MjEyNjc0MDc2MzMyMDk2" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 16, 2021</a=
+> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.r=
+epublicworld.com/entertainment-news/bollywood-news/gadar-ek-prem-katha-dire=
+ctor-anil-sharma-to-recreate-gadar-magic-with-sequel.html&amp;ct=3Dga&amp;c=
+d=3DCAEYACoTNzQ3NjIxMjY3NDA3NjMzMjA5NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM=
+&amp;usg=3DAFQjCNHlfm7onPfCLDuvWeYLlGSWlxQfjQ" itemprop=3D"url" style=3D"co=
+lor:#427fed;display:inline;text-decoration:none;font-size:16px;line-height:=
+20px"> <span itemprop=3D"name">Gadar: Ek Prem Katha Director Anil Sharma To=
+ Recreate Gadar Magic With Sequel</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemty=
+pe=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px=
+"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name"=
+>Republic World</span> </a> </div> <div itemprop=3D"description" style=3D"c=
+olor:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">The p=
+lot of the movie was set in <b>1947</b> during the <b>Partition</b> of <b>I=
+ndia</b> and Sunny Deol&#39;s character, Tara, was loosely inspired by one =
+of the ex-soldiers of&nbsp;...</div> </div>   <table> <tr> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.republicworld.com/entertainment-=
+news/bollywood-news/gadar-ek-prem-katha-director-anil-sharma-to-recreate-ga=
+dar-magic-with-sequel.html&amp;ss=3Dfb&amp;rt=3DGadar:+Ek+Prem+Katha+Direct=
+or+Anil+Sharma+To+Recreate+Gadar+Magic+With+Sequel&amp;cd=3DKhM3NDc2MjEyNjc=
+0MDc2MzMyMDk2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVsnQook=
+XJx8RbSPXmzE4wDBQaTyg" style=3D"text-decoration:none"> <img alt=3D"Facebook=
+" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6=
+px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp=
+;ru=3Dhttps://www.republicworld.com/entertainment-news/bollywood-news/gadar=
+-ek-prem-katha-director-anil-sharma-to-recreate-gadar-magic-with-sequel.htm=
+l&amp;ss=3Dtw&amp;rt=3DGadar:+Ek+Prem+Katha+Director+Anil+Sharma+To+Recreat=
+e+Gadar+Magic+With+Sequel&amp;cd=3DKhM3NDc2MjEyNjc0MDc2MzMyMDk2Mho0NDI4ZjBl=
+OWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVsnQookXJx8RbSPXmzE4wDBQaTyg" st=
+yle=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstat=
+ic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a=
+> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.republicworld.=
+com/entertainment-news/bollywood-news/gadar-ek-prem-katha-director-anil-sha=
+rma-to-recreate-gadar-magic-with-sequel.html&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzQ3NjIxMjY3NDA3NjMzMjA5Ng&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align=
+:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </t=
+able>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    =
+<tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;=
+font-size:14px;vertical-align:middle;text-align:center;padding:10px 10px 10=
+px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a hr=
+ef=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5=
+Aalg&amp;start=3D1615849601&amp;end=3D1615880428&amp;source=3Dalertsmail&am=
+p;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzQ3NjIxMjY3NDA3NjMzMjA5Ng#history" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See more re=
+sults  </a> <span style=3D"font-size:12px;padding-left:15px;padding-right:1=
+5px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzQ3NjIxMjY3NDA3NjMzMjA=
+5Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401=
+947partitionarchive.org" style=3D"text-decoration:none;vertical-align:middl=
+e;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D=
+"padding-top:6px;font-size:12px;color:#252525;text-align:center;width:100%"=
+> <tr> <td style=3D"font-family:Arial">  You have received this email becau=
+se you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://ww=
+w.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DNzQ3NjIxMjY3NDA3NjMzMjA5Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9J=
+lC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span=
+ style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https:=
+//www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DNzQ3NjIxMjY3NDA3NjMzMjA5Ng" style=3D"text-decoration:none;color:#427fe=
+d">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"paddin=
+g:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/al=
+erts/feeds/11904403995941195721/13269326071362937275" style=3D"text-decorat=
+ion:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/=
+rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;verti=
+cal-align:middle"> <span style=3D"display:inline;line-height:16px;vertical-=
+align:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr>=
+ <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https:=
+//www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DNzQ3NjIxMjY3NDA3NjMzMjA5Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5=
+Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=
+=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedback <=
+/div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000f6fcb105bda27a22--

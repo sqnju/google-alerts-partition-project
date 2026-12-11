@@ -1,0 +1,319 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:c582:0:0:0:0:0 with SMTP id v124csp10239iof;
+        Tue, 17 Nov 2020 01:49:45 -0800 (PST)
+X-Received: by 2002:a25:61c5:: with SMTP id v188mr31052453ybb.422.1605606585274;
+        Tue, 17 Nov 2020 01:49:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1605606585; cv=none;
+        d=google.com; s=arc-20160816;
+        b=l0/CaB8Gsg1cQCu2RATYp7D/WWTKJmuZxSim+Zjng95q3JxXbWi+Uiaw6rOWxUm8ey
+         IINuLeZCrKV9pQqtLmrtf8U+44rzoikgXX/5Aoy44to7WN8UqphS5JVL9PlQxRNLhKQo
+         mnzDl7XCCRlBcXE2VFA2mmisb7c+zOf4POKUtc8jhZxP3VBMfVayloovfYY3RlbzhSIl
+         GfNRpoA8YUDgiGB2GXKW6dss33w9kyDqFP73Ab6bUa6UPV2ovzftgaeGKpEpXAxrNVnY
+         fmRmiYFadVXLaVqoGgV4nHAS3r0SJFwURtQIoIHiXKro3B/QM1kYyqwOeGh5yEg/7QOV
+         zGwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=QNUaHD23DxTTn42eqao7x/IrDtsrIToYU0Ojk69o+ic=;
+        b=mGmN6aDmBjLztCudSxsOq63S45NSKDYHLYzRgHaiFdUjOpTTwtq53wPyXAMCVqGuNs
+         PFP1mVnZ/Nvs5S5B2jSN2tbUHTi6soiWeX3VR5IwvWMWryh192NqJc4PFGL5o/JKJhFU
+         M4fcidp4M47e64RTGPdmO3Y8OPTxuxdN7yHNQpbrfOAIbhahNNbF2MylpNkE9O1X1Z0y
+         priqGloo/xqnShBHgUPb0PeVRZig+EQB7SdMR1SS3QYC3nrfotIW+z9IhsLXVFQCNCx+
+         iYvu69PO90FYdoN93nan2ljjE+oMJlLxLU7fl9zbeA8Yx5DmebzxuXSj6SfG09hFgOiX
+         hdFQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=PEXkWhlI;
+       spf=pass (google.com: domain of 3uzyzxxqkamqqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3uZyzXxQKAMQqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3uZyzXxQKAMQqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id s71sor3520581ybc.128.2020.11.17.01.49.45
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 17 Nov 2020 01:49:45 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3uzyzxxqkamqqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=PEXkWhlI;
+       spf=pass (google.com: domain of 3uzyzxxqkamqqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3uZyzXxQKAMQqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=QNUaHD23DxTTn42eqao7x/IrDtsrIToYU0Ojk69o+ic=;
+        b=PEXkWhlIR1nDY3i5kVpkKWTayr7iZXB/2nIL9VrTQF5Jp1sY+QaxY92CNhFPcFxtGM
+         hdJOCWq8ltdl8wbxSDb+cljRp0c9alrqGWrSxXbvbHKpQuBcteM6gx1P5lXTXfYSKDcp
+         wqF5ERYRtrnwX47Qd6STkCyePeAP0WGSpnM8XoCXwiL0EE9ONDvR7q8r7BSYbBKZpoWn
+         6qh8H734Zjs+XubUgvA8p10ScNWwyI2ac+VtNGvo0AYNO/NQ3aX7obGaNK8gufloeeUV
+         BgEBv3q8LYqJgZjXAyMlcnO2OMHIzXDI7PtCmB4u7D6CujOHRRlxcLuXb1tmtB7VhHmS
+         bgCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=QNUaHD23DxTTn42eqao7x/IrDtsrIToYU0Ojk69o+ic=;
+        b=QPXt8Jjf0MRZEbStvjN7upYpHc2YAepBlHKDy5MyMMiMBmq0aCvGkXzffIACeRWBSq
+         i2rX1pMnHMeYY7Hltm8Bf6qWhgBN2FvH3VZi8+WwlSUeAVrUiNjDsem3wKfJKc0NPpcC
+         Ux/3ZUvwgqvGqbBdI7zpCtaRcR5jhE3pO4p9NLiuV31hUkl+OGZjFfjkgCM7Y9ZfD0P8
+         vHiVmtUDGlM+ijH1+KwgqTHjn7niQwtuO9LzpY8LzNAz5b//FuvJS0fCmqbvrl8L5v1t
+         2E47Kk1Dt31KICQkinN765kcdV25ee5X0U/GLeBOXVATKfHONi/DwZ2afCeerT/UtO5j
+         pIQw==
+X-Gm-Message-State: AOAM532yRO/WWtpkGCUKqMOgzbvxqDeGy4dMVcFILWrHN3+44d/cC67K
+	026PFpHtiYI=
+X-Google-Smtp-Source: ABdhPJzt4UcY/lMLjIFMS7+lqMydywIA4G61Bk15qa5zzNoOwrdXDDJFiwNGQXdat0wEbr/90us=
+MIME-Version: 1.0
+X-Received: by 2002:a25:4946:: with SMTP id w67mr35994991yba.143.1605606585045;
+ Tue, 17 Nov 2020 01:49:45 -0800 (PST)
+Date: Tue, 17 Nov 2020 01:49:45 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000026931a05b44a6a0b@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000026930005b44a6a08"
+
+--00000000000026930005b44a6a08
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpUaGUg
+UGFyYWxsZWwgTGl2ZXMgb2YgRGF2aWQgQmVuLUd1cmlvbiBhbmQgQWJkdWxsYWggYmluIEh1c3Nl
+aW4NCk1vc2FpYw0KSW4gTm92ZW1iZXIgMTk0NywgYWZ0ZXIgdGhlIFVuaXRlZCBOYXRpb25zIHBh
+c3NlZCBpdHMgb3duIHBhcnRpdGlvbiBwbGFuDQpmb3IgUGFsZXN0aW5lLCBoZSBzYWlkIHRoaXMg
+dG8gYSBaaW9uaXN0IGVtaXNzYXJ5OiBGb3IgdGhlIHBhc3QgMzAgeWVhcnMsDQp5b3UgLi4uDQo8
+aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9tb3NhaWNt
+YWdhemluZS5jb20vb2JzZXJ2YXRpb24vaXNyYWVsLXppb25pc20vMjAyMC8xMS90aGUtcGFyYWxs
+ZWwtbGl2ZXMtb2YtZGF2aWQtYmVuLWd1cmlvbi1hbmQtYWJkdWxsYWgtYmluLWh1c3NlaW4vJmN0
+PWdhJmNkPUNBRVlBQ29UTmpnd05UYzNOalEwTVRnek5EYzROREExTXpJYU5EUXlPR1l3WlRsaU1H
+UTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05IclkybHNFM1N1MzB0VVJJTmFaTl9Ca2Ry
+VEpnPg0KDQpOaXphbSdzIGtpbiBzZWVrIEZJUiBhZ2FpbnN0IGdyYW5kc29uLCBoaXMgZXgtd2lm
+ZQ0KU29jaWFsTmV3cy5YWVoNCkxhc3QgeWVhciwgdGhlIFVLIGNvdXJ0IGhhZCBydWxlZCBpbiBm
+YXZvdXIgb2YgSW5kaWEsIHRoZSB0aXR1bGFyIGVpZ2h0aA0KTml6YW0gb2YgLi4uIG92ZXIgZnVu
+ZHMgYmVsb25naW5nIHRvIHRoZSBWSUkgTml6YW0gYXQgdGhlIHRpbWUgb2YgUGFydGl0aW9uDQpp
+biAxOTQ3Lg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBz
+Oi8vd3d3LnNvY2lhbG5ld3MueHl6LzIwMjAvMTEvMTcvbml6YW1zLWtpbi1zZWVrLWZpci1hZ2Fp
+bnN0LWdyYW5kc29uLWhpcy1leC13aWZlLyZjdD1nYSZjZD1DQUVZQVNvVE5qZ3dOVGMzTmpRME1U
+Z3pORGM0TkRBMU16SWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZR
+akNORlJFbG1ZRHBEOWlvbGhsQVYtcUtObzJaTUZpUT4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNj
+cmliZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxl
+cnRzL3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1Oamd3TlRjM05q
+UTBNVGd6TkRjNE5EQTFNdyZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFs
+Zz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5j
+b20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU5qZ3dOVGMzTmpR
+ME1UZ3pORGM0TkRBMU13Pg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRw
+czovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZt
+c2dpZD1Oamd3TlRjM05qUTBNVGd6TkRjNE5EQTFNdz4NCg==
+--00000000000026930005b44a6a08
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: November 17, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "The Parallel Lives of David Ben-Gurion and Abdullah bin H=
+ussein"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Nizam's kin seek FIR against grandson, his ex-wife"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1605597360\u0026end=3D1605606585\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNjgwNTc3NjQ0MTgzNDc4NDA1Mw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "The Parallel Lives of David Ben-Gurion and Abdullah bin Hus=
+sein",
+      "description": "In November 1947, after the United Nations passed its=
+ own partition plan for Palestine, he said this to a Zionist emissary: For =
+the past 30 years, you ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://mosaicmagazine.com/observation/israel-zionism/2020/11/the-parallel-liv=
+es-of-david-ben-gurion-and-abdullah-bin-hussein/\u0026ct=3Dga\u0026cd=3DCAE=
+YACoTNjgwNTc3NjQ0MTgzNDc4NDA1MzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026u=
+sg=3DAFQjCNHrY2lsE3Su30tURINaZN_BkdrTJg"
+    }, {
+      "type": "LINK",
+      "title": "Nizam's kin seek FIR against grandson, his ex-wife",
+      "description": "Last year, the UK court had ruled in favour of India,=
+ the titular eighth Nizam of ... over funds belonging to the VII Nizam at t=
+he time of Partition in 1947.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.socialnews.xyz/2020/11/17/nizams-kin-seek-fir-against-grandson-his=
+-ex-wife/\u0026ct=3Dga\u0026cd=3DCAEYASoTNjgwNTc3NjQ0MTgzNDc4NDA1MzIaNDQyOG=
+YwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNFRElmYDpD9iolhlAV-qKNo2ZMFiQ=
+"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNjgwNTc3NjQ0MTgzNDc4NDA1Mw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM2ODA1Nzc2NDQxODM0Nzg0MDUz" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">November 17, 2020=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://mos=
+aicmagazine.com/observation/israel-zionism/2020/11/the-parallel-lives-of-da=
+vid-ben-gurion-and-abdullah-bin-hussein/&amp;ct=3Dga&amp;cd=3DCAEYACoTNjgwN=
+Tc3NjQ0MTgzNDc4NDA1MzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCN=
+HrY2lsE3Su30tURINaZN_BkdrTJg" itemprop=3D"url" style=3D"color:#427fed;displ=
+ay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span item=
+prop=3D"name">The Parallel Lives of David Ben-Gurion and Abdullah bin Husse=
+in</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div =
+itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organiz=
+ation" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:=
+none;color:#737373"> <span itemprop=3D"name">Mosaic</span> </a> </div> <div=
+ itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;fo=
+nt-size:12px;line-height:18px">In November <b>1947</b>, after the United Na=
+tions passed its own <b>partition</b> plan for Palestine, he said this to a=
+ Zionist emissary: For the past 30 years, you&nbsp;...</div> </div>   <tabl=
+e> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://ww=
+w.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://mosaicmagazi=
+ne.com/observation/israel-zionism/2020/11/the-parallel-lives-of-david-ben-g=
+urion-and-abdullah-bin-hussein/&amp;ss=3Dfb&amp;rt=3DThe+Parallel+Lives+of+=
+David+Ben-Gurion+and+Abdullah+bin+Hussein&amp;cd=3DKhM2ODA1Nzc2NDQxODM0Nzg0=
+MDUzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUBDWcUdLwHQKm31p=
+MmqNOogQMdFQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"=
+https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16"=
+ width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a h=
+ref=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhtt=
+ps://mosaicmagazine.com/observation/israel-zionism/2020/11/the-parallel-liv=
+es-of-david-ben-gurion-and-abdullah-bin-hussein/&amp;ss=3Dtw&amp;rt=3DThe+P=
+arallel+Lives+of+David+Ben-Gurion+and+Abdullah+bin+Hussein&amp;cd=3DKhM2ODA=
+1Nzc2NDQxODM0Nzg0MDUzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHs=
+mUBDWcUdLwHQKm31pMmqNOogQMdFQ" style=3D"text-decoration:none"> <img alt=3D"=
+Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"=
+0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 1=
+5px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?f=
+fu=3Dhttps://mosaicmagazine.com/observation/israel-zionism/2020/11/the-para=
+llel-lives-of-david-ben-gurion-and-abdullah-bin-hussein/&amp;source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjgwNTc3NjQ0MTgzNDc4NDA1Mw&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td=
+ style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;v=
+ertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> =
+<div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.goog=
+le.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.socialnews.xyz/2020/11/=
+17/nizams-kin-seek-fir-against-grandson-his-ex-wife/&amp;ct=3Dga&amp;cd=3DC=
+AEYASoTNjgwNTc3NjQ0MTgzNDc4NDA1MzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNFRElmYDpD9iolhlAV-qKNo2ZMFiQ" itemprop=3D"url" style=3D"color:#=
+427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"=
+> <span itemprop=3D"name">Nizam&#39;s kin seek FIR against grandson, his ex=
+-wife</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <d=
+iv itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Orga=
+nization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decorati=
+on:none;color:#737373"> <span itemprop=3D"name">SocialNews.XYZ</span> </a> =
+</div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px=
+ 0px 0px;font-size:12px;line-height:18px">Last year, the UK court had ruled=
+ in favour of <b>India</b>, the titular eighth Nizam of ... over funds belo=
+nging to the VII Nizam at the time of <b>Partition</b> in <b>1947</b>.</div=
+> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a hr=
+ef=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp=
+s://www.socialnews.xyz/2020/11/17/nizams-kin-seek-fir-against-grandson-his-=
+ex-wife/&amp;ss=3Dfb&amp;rt=3DNizam%27s+kin+seek+FIR+against+grandson,+his+=
+ex-wife&amp;cd=3DKhM2ODA1Nzc2NDQxODM0Nzg0MDUzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbT=
+plbjpVUw&amp;ssp=3DAMJHsmU9ZG0ZLbx9nQoa5rpODozqRAGDUQ" style=3D"text-decora=
+tion:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/ima=
+ges/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.socialnews.xyz/2020/11/17=
+/nizams-kin-seek-fir-against-grandson-his-ex-wife/&amp;ss=3Dtw&amp;rt=3DNiz=
+am%27s+kin+seek+FIR+against+grandson,+his+ex-wife&amp;cd=3DKhM2ODA1Nzc2NDQx=
+ODM0Nzg0MDUzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU9ZG0ZLb=
+x9nQoa5rpODozqRAGDUQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" =
+src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-=
+family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp=
+s://www.socialnews.xyz/2020/11/17/nizams-kin-seek-fir-against-grandson-his-=
+ex-wife/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjgwNT=
+c3NjQ0MTgzNDc4NDA1Mw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mid=
+dle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle=
+;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px =
+solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1605597360&amp;end=
+=3D1605606585&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DN=
+jgwNTc3NjQ0MTgzNDc4NDA1Mw#history" style=3D"text-decoration:none;vertical-a=
+lign:middle;color:#427fed">  See more results  </a> <span style=3D"font-siz=
+e:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D=
+"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DNjgwNTc3NjQ0MTgzNDc4NDA1Mw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"=
+text-decoration:none;vertical-align:middle;color:#427fed">Edit this alert</=
+a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;co=
+lor:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Ar=
+ial">  You have received this email because you have subscribed to <b>Googl=
+e Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjgwNTc3NjQ0MTgzNDc4NDA1M=
+w&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration=
+:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px=
+;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjgwNTc3NjQ0MTgzNDc4NDA1Mw" =
+style=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> <=
+/div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Ar=
+ial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/1=
+3269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=
+=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D=
+"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D=
+"display:inline;line-height:16px;vertical-align:middle"> Receive this alert=
+ as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px=
+ 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjgwNTc3NjQ0MTgzNDc4NDA1Mw&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-de=
+coration:none;color:#427fed"> <div style=3D"display:inline;line-height:16px=
+;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </d=
+iv> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000026930005b44a6a08--

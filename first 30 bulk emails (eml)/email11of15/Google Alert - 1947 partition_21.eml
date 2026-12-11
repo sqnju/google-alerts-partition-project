@@ -1,0 +1,592 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 10.25.225.24 with SMTP id y24csp575617lfg;
+        Fri, 9 Mar 2018 00:39:10 -0800 (PST)
+X-Received: by 2002:a25:68d4:: with SMTP id d203-v6mr14877381ybc.488.1520584750838;
+        Fri, 09 Mar 2018 00:39:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1520584750; cv=none;
+        d=google.com; s=arc-20160816;
+        b=fIEczRMW8glgWWZEGqX1M7e86UKhgxf8nhcHCqIfDIrGC2qOZ35PWMXUCOb6sh5t9g
+         q3CV4aHFW0MryhvbklphQxlbM0O4PV1T929a96EguMRbCvSlrQNuaR3V2U8U3q85kmjJ
+         uR1tHTCnaOlS3pcLdpzZPSCny2DF9y/Y9IN99gUliGLGlHJc69enDb9oQyugOXichKs6
+         pbaQpnbntMA5kezC2Rvqzp1LwOreISJKRFZ8603wLnLVqZxSnWsLC1xUSkWNguWG+V+2
+         DL/9NHpWB967htcNLERfo+xma1eYpk2UcXM0+ZkwSX6+PLincEUxK/5M20uSEHD0Q3k/
+         Nbbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=krPKHYf/avDDOqclZCcJMpRNUr6bd9BC1o3EKT00rAk=;
+        b=E//QkjxVvLw+cMMr+jwoEHvDbiVdMGDKRBq0kI3fHhAH/dMz1zUclayB+8UYHeZ9pT
+         5gtLyZELb1AeSWBtCArMedQPcY350h8wYTQgcaTzhetkkGLD1pm+VDnI16E9UuM+J0hs
+         mP22LO+uxPmWmEMgBWiF5ADKAyAOPzqm+qRIgaq8HUy/WbH3Zfr4SH3UdHAZ0K/NKT3n
+         /6L5zQknnO82XZLW3QR3LSUzcQEtXZBzSVcgTmof1C2O77O5zYMaUoP8mqynxir8/mqC
+         U2C97obBksu8P2Wzsc5txSCMNetUsfByOonTuKJZTlLhkOo/XHaQSQFWuibglgZ8LxD5
+         P3nw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=db0YWd23;
+       spf=pass (google.com: domain of 3luiiwhqkaciemmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3LUiiWhQKACIEMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3LUiiWhQKACIEMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id y198sor165713ywd.188.2018.03.09.00.39.09
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 09 Mar 2018 00:39:10 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3luiiwhqkaciemmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=db0YWd23;
+       spf=pass (google.com: domain of 3luiiwhqkaciemmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3LUiiWhQKACIEMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=krPKHYf/avDDOqclZCcJMpRNUr6bd9BC1o3EKT00rAk=;
+        b=db0YWd23NJUg7aUBKHq9MziWEkhfVHIZj+8dr1uEL0l/rLED9DVy3ZVOK/appVOI7+
+         HOJavgBo058JT256jDrAh+XBcOE9sjOETErtBoIO37BCnRREk7w39xHuCSBSG6keTw5U
+         uT3uRYqH8wkdKrlWFOWGHU0l5RDlsKejw0ilJBEx/DGEs2DyEbbfzgKg8lSMTePFk6rf
+         M7n9OZpEmTL+YzFA8F70J2q5UzQFIC23S/wBNKWBHJYgqUWDNAXm6z8o1+sBcyCbcMr7
+         elWQtirLYTt7TvF01On4pHyERtNqX9jK2YHf4hX5lxwq0ikmq4PLakx6FBFDg0Zoqx8W
+         pZRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=krPKHYf/avDDOqclZCcJMpRNUr6bd9BC1o3EKT00rAk=;
+        b=l42RfdrSymtTB4ExeQDlS7ui0etQDc8CHJo23omQqPmWoAGZ637Xu6fehi5rjMoWHw
+         2JmYohKHV1EDqhSxbxG6QSe2bBmbeihKl06eEotcnCApfpJ7r8I3Hsi5n5FAkWuvH6p4
+         UqDJCsZQ8a6UB9yGVFdzptdBUE/5IXl5SJAHw5GBshW6LQSvrbBWInjMUfdegKh5NbnE
+         FvFN9874oZ1SEFdBglzdETPR8cKdhjBM+isWsOZ3O2VkczFqbMbvreAhul4wTmjlvAh2
+         VhvGpcD9e0wWeY1ocxR/nPSXmE7605XEgkbPxkhlzLbMTQ/IPX/hx4FCBSmFgUMNJl4L
+         8FVA==
+X-Gm-Message-State: APf1xPD9DAPjbaPUmENZAQjN9DiriaLUYc97RdkhgrFCHJjdjxpeToC9
+	EYYNU3tFiI4=
+X-Google-Smtp-Source: AG47ELu8zlzcORELALegvY1Zeane+/H5NBcLrkGqN+PPfMAHzA0xvrXRhuiONTgPZpQDPo8XB6w=
+MIME-Version: 1.0
+X-Received: by 10.129.69.19 with SMTP id s19mr13625351ywa.101.1520584749717;
+ Fri, 09 Mar 2018 00:39:09 -0800 (PST)
+Date: Fri, 09 Mar 2018 00:39:09 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <f403045f2ce4db9d090566f6b9db@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="f403045f2ce4db9ccf0566f6b9d8"
+
+--f403045f2ce4db9ccf0566f6b9d8
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAzIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpCaW9z
+Y29wZTogQSBGcml2b2xvdXMgSGlzdG9yeSBvZiBCb2xseXdvb2QgdGFrZXMgYSBub3N0YWxnaWMg
+bG9vayBhdCBIaW5kaQ0KY2luZW1hJ3MgbXVzaWMsIGljb25pYyAuLi4NCkZpcnN0cG9zdA0KVGhl
+IFBhcnRpdGlvbiBvZiAxOTQ3LCB0aGUgU2luby1JbmRpYW4gV2FyIG9mIDE5NjIsIHRoZSBFbWVy
+Z2VuY3kgb2YgMTk3NSwNCnRlcnJvcmlzbSBpbiBLYXNobWlyLCB0aGUgZGVtb2xpdGlvbiBvZiB0
+aGUgQmFicmkgTWFzamlkIGluIDE5OTIgYW5kIGl0cw0KYWZ0ZXJtYXRoLCBhbmQgdGhlIDIwMTEg
+Y3JpY2tldCBXb3JsZCBDdXAgdmljdG9yeSDigJMgYWxsIGZpbmQgYSBwbGFjZSBpbiB0aGlzDQpi
+ZWF1dGlmdWxseSB3cml0dGVuIGNoYXB0ZXIsIGFzIENoYXVkaHVyaSBkZXNjcmliZXMgaG93IHRo
+ZSBtYW55IHNoYWRlcyBvZg0KdGhlc2UgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/
+cmN0PWomc2E9dCZ1cmw9aHR0cDovL3d3dy5maXJzdHBvc3QuY29tL2xpdmluZy9iaW9zY29wZS1h
+LWZyaXZvbG91cy1oaXN0b3J5LW9mLWJvbGx5d29vZC10YWtlcy1hLW5vc3RhbGdpYy1sb29rLWF0
+LWhpbmRpLWNpbmVtYXMtbXVzaWMtaWNvbmljLXBhaXJzLTQzODAwMzUuaHRtbCZjdD1nYSZjZD1D
+QUVZQUNvVE16QTNOalUyTVRNNU1EVTROVFk1T1RnMU5ESWFORFF5T0dZd1pUbGlNR1ExTlRaak1U
+cGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNORnhwZlAwYlFQUHNUNnVGdnpaQlVTMWw0N0JNUT4NCg0K
+V29tZW4gb24gTG9DOiBTdG9yaWVzIG9mIFBhaW4NCkdyZWF0ZXIgS2FzaG1pcg0KVGhlIGxhc3Qg
+dHdvIG1vbnRocyBzYXcgYSBzcGlrZSBpbiBjZWFzZWZpcmUgdmlvbGF0aW9ucywgZXhjaGFuZ2Ug
+b2YgZmlyZQ0KZnJvbSBsaWdodCB0byBoZWF2eSBtb3J0YXIgc2hlbGxpbmcgYmV0d2VlbiBJbmRp
+YW4gYW5kIFBha2lzdGFuaSBzb2xkaWVycyBvbg0KdGhlIGludGVybmF0aW9uYWwgYm9yZGVyIGFu
+ZCBsaW5lIG9mIGNvbnRyb2wuIEFjY29yZGluZyB0byB0aGUgUHJlc3MNCkluZm9ybWF0aW9uIEJ1
+cmVhdSwgTWluaXN0cnkgb2YgRGVmZW5jZSwgR292dCBvZiBJbmRpYSwgMTkyIHZpb2xhdGlvbnMg
+dG9vaw0KcGxhY2UgdGhpcyAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZz
+YT10JnVybD1odHRwOi8vd3d3LmdyZWF0ZXJrYXNobWlyLmNvbS9uZXdzL29wLWVkL3dvbWVuLW9u
+LWxvYy1zdG9yaWVzLW9mLXBhaW4vMjc4MDkxLmh0bWwmY3Q9Z2EmY2Q9Q0FFWUFTb1RNekEzTmpV
+Mk1UTTVNRFU0TlRZNU9UZzFORElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0m
+dXNnPUFGUWpDTkdmNTZuN1hSU2Z2YkpUOGk4R2hRZFBxWGNKeXc+DQoNClRoZSBMaW5nZXJpbmcg
+Q29uc2VxdWVuY2VzIE9mIFBhcnRpdGlvbg0KVGhlIE5hdmhpbmQgVGltZXMNClRIRVJFIGlzIGEg
+Z3JhaW4gb2YgdHJ1dGggaW4gS2FzaG1pciBsZWFkZXIgRmFyb29xIEFiZHVsbGFoJ3Mgc3RhdGVt
+ZW50DQp0aGF0IE1vaGFtbWFkIEFsaSBKaW5uYWggd2FzIG5vdCByZXNwb25zaWJsZSBmb3IgdGhl
+IFBhcnRpdGlvbi4gQnV0IEZhcm9vcQ0KaXMgd3JvbmcgdG8gYmxhbWUgSmF3YWhhcmxhbCBOZWhy
+dSBhbmQgU2FyZGFyIFBhdGVsIGZvciBpdC4gSSBhbSB3aXRuZXNzIHRvDQp0aGF0IGVyYSBhbmQg
+dGhpcyBpcyBob3cgSSB1bmRlcnN0b29kIHRoZSBldmVudHMuIEppbm5haCB3YXMgYW4gJ2FtYmFz
+c2Fkb3InDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1o
+dHRwOi8vd3d3Lm5hdmhpbmR0aW1lcy5pbi90aGUtbGluZ2VyaW5nLWNvbnNlcXVlbmNlcy1vZi1w
+YXJ0aXRpb24vJmN0PWdhJmNkPUNBRVlBaW9UTXpBM05qVTJNVE01TURVNE5UWTVPVGcxTkRJYU5E
+UXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05HeUtNaGlvNlFBblQz
+c2xLdkJ6X2dwZmJ1cnRRPg0KDQoNCj09PSBXZWIgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBw
+YXJ0aXRpb25dID09PQ0KDQpJbmRpYVNwZWFrcw0KQWJvdXQuIC9yL0luZGlhU3BlYWtzIGlzIGEg
+c3VicmVkZGl0IGRlZGljYXRlZCB0byBkaXNjdXNzaW9uIGFib3V0IEluZGlhIGluDQphbiBvcGVu
+IGFuZCBmcmllbmRseSBtYW5uZXIuIFJ1bGVzIEZBUS4gQWJyaWRnZWQgUnVsZXMuIFJlc3BlY3Qg
+UmVkZGl0IHNpdGUNCndpZGUgcnVsZXM7IE5vIGVkaXRvcmlhbGl6ZWQgbGluayB0aXRsZXM7IE1h
+cmsgeW91ciBwb3N0cyBhcyBOU0ZXIHdoZW5ldmVyDQpyZXF1aXJlZC4gUmFuZG9tIFdlZWtseSBE
+aXNjdXNzaW9uIHRocmVhZHMgYW5kIHBvc3RzIHdpdGggW05QXSAuLi4NCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5yZWRkaXQuY29tL3IvSW5k
+aWFTcGVha3MvY29tbWVudHMvODJ1d3ZqLzE5NDdfcmVmdWdlZV9taWdyYXRpbmdfZHVyaW5nX3Bh
+cnRpdGlvbl9vZl9pbmRpYS8mY3Q9Z2EmY2Q9Q0FFWUFDb1RNekEzTmpVMk1UTTVNRFU0TlRZNU9U
+ZzFORElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkhUay1y
+QkszNXUyNmEzODVRYlNjR25lakVrVlE+DQoNCm9sZGluZGlhDQpPbGQgSW5kaWEgLSBBIGNvbGxl
+Y3Rpb24gb2YgUmFyZSBJbmRpYW4gcGhvdG9zLiAiT2xkIEluZGlhIiBpcyBhIHN1Yi1yZWRkaXQN
+CndoZXJlIHlvdSBjYW4gZmluZCB0aGUgb2xkIHBob3RvcyAoYW55dGhpbmcgdGhhdCdzIG9sZCwg
+ZXZlbiAxMCB5ZWFycyBiYWNrDQppbnRlcmVzdGluZyBwaG90b3MpIG9mIEluZGlhLiByL09sZElu
+ZGlhIGEgcGxhY2Ugd2hlcmUgeW91IGNhbiBzaGFyZSB0aGUNCnBob3RvcyBvZiBzb21lIHJhcmUg
+Ym9sbHl3b29kIHBob3RvcywgaGlzdG9yaWNhbCBldmVudHMsIGVhcmx5IGxlYWRlcnMsDQptb251
+bWVudHMsIC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0
+dHBzOi8vd3d3LnJlZGRpdC5jb20vci9vbGRpbmRpYS9jb21tZW50cy84MnY0NDYvMTk0N19yZWZ1
+Z2VlX21pZ3JhdGluZ19kdXJpbmdfcGFydGl0aW9uX29mX2luZGlhLyZjdD1nYSZjZD1DQUVZQVNv
+VE16QTNOalUyTVRNNU1EVTROVFk1T1RnMU5ESWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2
+Wlc0NlZWTSZ1c2c9QUZRakNOR0wzVjlqUGcwc3ZONUpkX2xJU3EtdU5sQnJ3dz4NCg0KDQotIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3
+Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZt
+c2dpZD1NekEzTmpVMk1UTTVNRFU0TlRZNU9UZzFOQSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhu
+dHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBz
+Oi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1z
+Z2lkPU16QTNOalUyTVRNNU1EVTROVFk1T1RnMU5BPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3Vy
+IGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFp
+bCZobD1lbiZnbD1VUyZtc2dpZD1NekEzTmpVMk1UTTVNRFU0TlRZNU9UZzFOQT4NCg==
+--f403045f2ce4db9ccf0566f6b9d8
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 9, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Bioscope: A Frivolous History of Bollywood takes a nostal=
+gic look at Hindi cinema's music, iconic ..."
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Women on LoC: Stories of Pain"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "The Lingering Consequences Of Partition"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1520563151\u0026end=3D1520584749\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMzA3NjU2MTM5MDU4NTY5OTg1NA#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Bioscope: A Frivolous History of Bollywood takes a nostalgi=
+c look at Hindi cinema's music, iconic ...",
+      "description": "The Partition of 1947, the Sino-Indian War of 1962, t=
+he Emergency of 1975, terrorism in Kashmir, the demolition of the Babri Mas=
+jid in 1992 and its aftermath, and the 2011 cricket World Cup victory =E2=
+=80=93 all find a place in this beautifully written chapter, as Chaudhuri d=
+escribes how the many shades of these ...",
+      "image_url": "http://images.firstpost.com/wp-content/uploads/placehol=
+der-thumb.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.firstpost.com/living/bioscope-a-frivolous-history-of-bollywood-take=
+s-a-nostalgic-look-at-hindi-cinemas-music-iconic-pairs-4380035.html\u0026ct=
+=3Dga\u0026cd=3DCAEYACoTMzA3NjU2MTM5MDU4NTY5OTg1NDIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM\u0026usg=3DAFQjCNFxpfP0bQPPsT6uFvzZBUS1l47BMQ"
+    }, {
+      "type": "LINK",
+      "title": "Women on LoC: Stories of Pain",
+      "description": "The last two months saw a spike in ceasefire violatio=
+ns, exchange of fire from light to heavy mortar shelling between Indian and=
+ Pakistani soldiers on the international border and line of control. Accord=
+ing to the Press Information Bureau, Ministry of Defence, Govt of India, 19=
+2 violations took place this ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.greaterkashmir.com/news/op-ed/women-on-loc-stories-of-pain/278091.h=
+tml\u0026ct=3Dga\u0026cd=3DCAEYASoTMzA3NjU2MTM5MDU4NTY5OTg1NDIaNDQyOGYwZTli=
+MGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNGf56n7XRSfvbJT8i8GhQdPqXcJyw"
+    }, {
+      "type": "LINK",
+      "title": "The Lingering Consequences Of Partition",
+      "description": "THERE is a grain of truth in Kashmir leader Farooq Ab=
+dullah's statement that Mohammad Ali Jinnah was not responsible for the Par=
+tition. But Farooq is wrong to blame Jawaharlal Nehru and Sardar Patel for =
+it. I am witness to that era and this is how I understood the events. Jinna=
+h was an 'ambassador' ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.navhindtimes.in/the-lingering-consequences-of-partition/\u0026ct=3D=
+ga\u0026cd=3DCAEYAioTMzA3NjU2MTM5MDU4NTY5OTg1NDIaNDQyOGYwZTliMGQ1NTZjMTpjb2=
+06ZW46VVM\u0026usg=3DAFQjCNGyKMhio6QAnT3slKvBz_gpfburtQ"
+    }, {
+      "type": "LINK",
+      "title": "IndiaSpeaks",
+      "description": "About. /r/IndiaSpeaks is a subreddit dedicated to dis=
+cussion about India in an open and friendly manner. Rules FAQ. Abridged Rul=
+es. Respect Reddit site wide rules; No editorialized link titles; Mark your=
+ posts as NSFW whenever required. Random Weekly Discussion threads and post=
+s with [NP] ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.reddit.com/r/IndiaSpeaks/comments/82uwvj/1947_refugee_migrating_du=
+ring_partition_of_india/\u0026ct=3Dga\u0026cd=3DCAEYAyoTMzA3NjU2MTM5MDU4NTY=
+5OTg1NDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHTk-rBK35u26a=
+385QbScGnejEkVQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMzA3NjU2MTM5MDU4NTY5OTg1NA" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMzMDc2NTYxMzkwNTg1Njk5ODU0" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px =
+0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 9, 2018</a>=
+ </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;=
+url=3Dhttp://www.firstpost.com/living/bioscope-a-frivolous-history-of-bolly=
+wood-takes-a-nostalgic-look-at-hindi-cinemas-music-iconic-pairs-4380035.htm=
+l&amp;ct=3Dga&amp;cd=3DCAEYACoTMzA3NjU2MTM5MDU4NTY5OTg1NDIaNDQyOGYwZTliMGQ1=
+NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNFxpfP0bQPPsT6uFvzZBUS1l47BMQ" style=3D"=
+text-decoration:none"> <table align=3D"right" style=3D"display:inline;borde=
+r-collapse:collapse"> <tr> <td style=3D"padding-left:18px"></td> <td backgr=
+ound=3D"https://encrypted-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcQ8TOF-rn5kv=
+VoDSw79LJ0oWT4ZeYWcMBOpQs3dba2Kso3fEUfPkIQOq4g" height=3D"100" width=3D"100=
+" valign=3D"bottom" style=3D"padding:0px 0px 0px 0px;background-repeat:no-r=
+epeat;text-align:center;border:1px solid #e4e4e4"> <link href=3D"https://en=
+crypted-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcQMjGcheSGsjkohHslRSSIylGzCU4t=
+eLoYeKY2cg76eA4FHN72ihB5yZwPjHA" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcQ8TOF-rn5kvVoDSw79LJ0oWT4=
+ZeYWcMBOpQs3dba2Kso3fEUfPkIQOq4g"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttp://www.firstpost.com/living/bioscope-a-frivolous-history-of-=
+bollywood-takes-a-nostalgic-look-at-hindi-cinemas-music-iconic-pairs-438003=
+5.html&amp;ct=3Dga&amp;cd=3DCAEYACoTMzA3NjU2MTM5MDU4NTY5OTg1NDIaNDQyOGYwZTl=
+iMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNFxpfP0bQPPsT6uFvzZBUS1l47BMQ" item=
+prop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;fon=
+t-size:16px;line-height:20px"> <span itemprop=3D"name">Bioscope: A Frivolou=
+s History of Bollywood takes a nostalgic look at Hindi cinema&#39;s music, =
+iconic ...</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px=
+"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org=
+/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-dec=
+oration:none;color:#737373"> <span itemprop=3D"name">Firstpost</span> </a> =
+</div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px=
+ 0px 0px;font-size:12px;line-height:18px">The <b>Partition</b> of <b>1947</=
+b>, the Sino-Indian War of 1962, the Emergency of 1975, terrorism in Kashmi=
+r, the demolition of the Babri Masjid in 1992 and its aftermath, and the 20=
+11 cricket World Cup victory =E2=80=93 all find a place in this beautifully=
+ written chapter, as Chaudhuri describes how the many shades of these&nbsp;=
+...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttp://www.firstpost.com/living/bioscope-a-frivolous-history-of-bollywo=
+od-takes-a-nostalgic-look-at-hindi-cinemas-music-iconic-pairs-4380035.html&=
+amp;ss=3Dgp&amp;rt=3DBioscope:+A+Frivolous+History+of+Bollywood+takes+a+nos=
+talgic+look+at+Hindi+cinema%27s+music,+iconic+...&amp;cd=3DKhMzMDc2NTYxMzkw=
+NTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUXMwWOPZ=
+dy2fWmduqmPziYpvBADA" style=3D"text-decoration:none"> <img alt=3D"Google Pl=
+us" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" he=
+ight=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right=
+:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&a=
+mp;ru=3Dhttp://www.firstpost.com/living/bioscope-a-frivolous-history-of-bol=
+lywood-takes-a-nostalgic-look-at-hindi-cinemas-music-iconic-pairs-4380035.h=
+tml&amp;ss=3Dfb&amp;rt=3DBioscope:+A+Frivolous+History+of+Bollywood+takes+a=
++nostalgic+look+at+Hindi+cinema%27s+music,+iconic+...&amp;cd=3DKhMzMDc2NTYx=
+MzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUXMw=
+WOPZdy2fWmduqmPziYpvBADA" style=3D"text-decoration:none"> <img alt=3D"Faceb=
+ook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" h=
+eight=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-righ=
+t:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&=
+amp;ru=3Dhttp://www.firstpost.com/living/bioscope-a-frivolous-history-of-bo=
+llywood-takes-a-nostalgic-look-at-hindi-cinemas-music-iconic-pairs-4380035.=
+html&amp;ss=3Dtw&amp;rt=3DBioscope:+A+Frivolous+History+of+Bollywood+takes+=
+a+nostalgic+look+at+Hindi+cinema%27s+music,+iconic+...&amp;cd=3DKhMzMDc2NTY=
+xMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUXM=
+wWOPZdy2fWmduqmPziYpvBADA" style=3D"text-decoration:none"> <img alt=3D"Twit=
+ter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" h=
+eight=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=
+=3Dhttp://www.firstpost.com/living/bioscope-a-frivolous-history-of-bollywoo=
+d-takes-a-nostalgic-look-at-hindi-cinemas-music-iconic-pairs-4380035.html&a=
+mp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzA3NjU2MTM5MDU4=
+NTY5OTg1NA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-d=
+ecoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as ir=
+relevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"paddin=
+g-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.o=
+rg/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18p=
+x 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:=
+Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"=
+https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.greaterk=
+ashmir.com/news/op-ed/women-on-loc-stories-of-pain/278091.html&amp;ct=3Dga&=
+amp;cd=3DCAEYASoTMzA3NjU2MTM5MDU4NTY5OTg1NDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;usg=3DAFQjCNGf56n7XRSfvbJT8i8GhQdPqXcJyw" itemprop=3D"url" style=
+=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-h=
+eight:20px"> <span itemprop=3D"name">Women on LoC: Stories of Pain</span> <=
+/a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D=
+"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" styl=
+e=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:=
+#737373"> <span itemprop=3D"name">Greater Kashmir</span> </a> </div> <div i=
+temprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font=
+-size:12px;line-height:18px">The last two months saw a spike in ceasefire v=
+iolations, exchange of fire from light to heavy mortar shelling between Ind=
+ian and Pakistani soldiers on the international border and line of control.=
+ According to the Press Information Bureau, Ministry of Defence, Govt of In=
+dia, 192 violations took place this&nbsp;...</div> </div>   <table> <tr> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.greaterkashmir.com/=
+news/op-ed/women-on-loc-stories-of-pain/278091.html&amp;ss=3Dgp&amp;rt=3DWo=
+men+on+LoC:+Stories+of+Pain&amp;cd=3DKhMzMDc2NTYxMzkwNTg1Njk5ODU0Mho0NDI4Zj=
+BlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVOMWxD8DyHWDjB4waVlnknCrKJMw" =
+style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www=
+.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"1=
+6"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"http=
+s://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.gre=
+aterkashmir.com/news/op-ed/women-on-loc-stories-of-pain/278091.html&amp;ss=
+=3Dfb&amp;rt=3DWomen+on+LoC:+Stories+of+Pain&amp;cd=3DKhMzMDc2NTYxMzkwNTg1N=
+jk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVOMWxD8DyHWDj=
+B4waVlnknCrKJMw" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=
+=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.greaterkashmir.com/news/op-ed/women-on-loc-stories-of-pain/27=
+8091.html&amp;ss=3Dtw&amp;rt=3DWomen+on+LoC:+Stories+of+Pain&amp;cd=3DKhMzM=
+Dc2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJ=
+HsmVOMWxD8DyHWDjB4waVlnknCrKJMw" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttp://www.greaterkashmir.com/news/op-ed/women-on-loc-stories-of-p=
+ain/278091.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMzA3NjU2MTM5MDU4NTY5OTg1NA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-siz=
+e:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> =
+<td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=
+=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td s=
+tyle=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #=
+e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+http://www.navhindtimes.in/the-lingering-consequences-of-partition/&amp;ct=
+=3Dga&amp;cd=3DCAEYAioTMzA3NjU2MTM5MDU4NTY5OTg1NDIaNDQyOGYwZTliMGQ1NTZjMTpj=
+b206ZW46VVM&amp;usg=3DAFQjCNGyKMhio6QAnT3slKvBz_gpfburtQ" itemprop=3D"url" =
+style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;l=
+ine-height:20px"> <span itemprop=3D"name">The Lingering Consequences Of <b>=
+Partition</b></span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px =
+0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.=
+org/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-=
+decoration:none;color:#737373"> <span itemprop=3D"name">The Navhind Times</=
+span> </a> </div> <div itemprop=3D"description" style=3D"color:#252525;padd=
+ing:2px 0px 0px 0px;font-size:12px;line-height:18px">THERE is a grain of tr=
+uth in Kashmir leader Farooq Abdullah&#39;s statement that Mohammad Ali Jin=
+nah was not responsible for the <b>Partition</b>. But Farooq is wrong to bl=
+ame Jawaharlal Nehru and Sardar Patel for it. I am witness to that era and =
+this is how I understood the events. Jinnah was an &#39;ambassador&#39;&nbs=
+p;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6=
+px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp=
+;ru=3Dhttp://www.navhindtimes.in/the-lingering-consequences-of-partition/&a=
+mp;ss=3Dgp&amp;rt=3DThe+Lingering+Consequences+Of+Partition&amp;cd=3DKhMzMD=
+c2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJH=
+smVGB20aXY_qzBm2UjTiTrTdRnh7MA" style=3D"text-decoration:none"> <img alt=3D=
+"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" borde=
+r=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"pad=
+ding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp=
+;gl=3DUS&amp;ru=3Dhttp://www.navhindtimes.in/the-lingering-consequences-of-=
+partition/&amp;ss=3Dfb&amp;rt=3DThe+Lingering+Consequences+Of+Partition&amp=
+;cd=3DKhMzMDc2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&am=
+p;ssp=3DAMJHsmVGB20aXY_qzBm2UjTiTrTdRnh7MA" style=3D"text-decoration:none">=
+ <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.p=
+ng" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" sty=
+le=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.navhindtimes.in/the-lingering-consequ=
+ences-of-partition/&amp;ss=3Dtw&amp;rt=3DThe+Lingering+Consequences+Of+Part=
+ition&amp;cd=3DKhMzMDc2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTpl=
+bjpVUw&amp;ssp=3DAMJHsmVGB20aXY_qzBm2UjTiTrTdRnh7MA" style=3D"text-decorati=
+on:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images=
+/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D=
+"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google=
+.com/alerts/feedback?ffu=3Dhttp://www.navhindtimes.in/the-lingering-consequ=
+ences-of-partition/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DMzA3NjU2MTM5MDU4NTY5OTg1NA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5=
+Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-s=
+ize:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td=
+> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padding=
+-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bottom:1px =
+solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WEB </span> <=
+/td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td style=3D"paddi=
+ng-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:t=
+op;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www=
+.reddit.com/r/IndiaSpeaks/comments/82uwvj/1947_refugee_migrating_during_par=
+tition_of_india/&amp;ct=3Dga&amp;cd=3DCAEYAyoTMzA3NjU2MTM5MDU4NTY5OTg1NDIaN=
+DQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHTk-rBK35u26a385QbScGnej=
+EkVQ" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:=
+16px;line-height:20px"> <span>IndiaSpeaks</span> </a> </span>  <div> <div s=
+tyle=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12p=
+x"> <a style=3D"text-decoration:none;color:#737373"> <span>Reddit</span> </=
+a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12p=
+x;line-height:18px">About. /r/IndiaSpeaks is a subreddit dedicated to discu=
+ssion about India in an open and friendly manner. Rules FAQ. Abridged Rules=
+. Respect Reddit site wide rules; No editorialized link titles; Mark your p=
+osts as NSFW whenever required. Random Weekly Discussion threads and posts =
+with [NP]&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"pa=
+dding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&am=
+p;gl=3DUS&amp;ru=3Dhttps://www.reddit.com/r/IndiaSpeaks/comments/82uwvj/194=
+7_refugee_migrating_during_partition_of_india/&amp;ss=3Dgp&amp;rt=3DIndiaSp=
+eaks&amp;cd=3DKhMzMDc2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplb=
+jpVUw&amp;ssp=3DAMJHsmXtqvI6k_Hz8OMOzwh9wjlTIj4jrg" style=3D"text-decoratio=
+n:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/ima=
+ges/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.reddit.com/r/IndiaSpeaks/=
+comments/82uwvj/1947_refugee_migrating_during_partition_of_india/&amp;ss=3D=
+fb&amp;rt=3DIndiaSpeaks&amp;cd=3DKhMzMDc2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOW=
+IwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXtqvI6k_Hz8OMOzwh9wjlTIj4jrg" styl=
+e=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstati=
+c.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www=
+.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.reddit.co=
+m/r/IndiaSpeaks/comments/82uwvj/1947_refugee_migrating_during_partition_of_=
+india/&amp;ss=3Dtw&amp;rt=3DIndiaSpeaks&amp;cd=3DKhMzMDc2NTYxMzkwNTg1Njk5OD=
+U0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXtqvI6k_Hz8OMOzwh9=
+wjlTIj4jrg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"htt=
+ps://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" wi=
+dth=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Ari=
+al"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.re=
+ddit.com/r/IndiaSpeaks/comments/82uwvj/1947_refugee_migrating_during_partit=
+ion_of_india/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+zA3NjU2MTM5MDU4NTY5OTg1NA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" =
+style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10=
+px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td =
+style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;borde=
+r-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D"padding:=
+0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&=
+amp;url=3Dhttps://www.reddit.com/r/oldindia/comments/82v446/1947_refugee_mi=
+grating_during_partition_of_india/&amp;ct=3Dga&amp;cd=3DCAEYBCoTMzA3NjU2MTM=
+5MDU4NTY5OTg1NDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGL3V9j=
+Pg0svN5Jd_lISq-uNlBrww" style=3D"color:#427fed;display:inline;text-decorati=
+on:none;font-size:16px;line-height:20px"> <span>oldindia</span> </a> </span=
+>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#73737=
+3;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>R=
+eddit</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0p=
+x;font-size:12px;line-height:18px">Old India - A collection of Rare Indian =
+photos. &quot;Old India&quot; is a sub-reddit where you can find the old ph=
+otos (anything that&#39;s old, even 10 years back interesting photos) of In=
+dia. r/OldIndia a place where you can share the photos of some rare bollywo=
+od photos, historical events, early leaders, monuments,&nbsp;...</div> </di=
+v>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"=
+https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://ww=
+w.reddit.com/r/oldindia/comments/82v446/1947_refugee_migrating_during_parti=
+tion_of_india/&amp;ss=3Dgp&amp;rt=3Doldindia&amp;cd=3DKhMzMDc2NTYxMzkwNTg1N=
+jk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmW0t2RYQ-3l3te=
+PzNPD1rMduQPm7w" style=3D"text-decoration:none"> <img alt=3D"Google Plus" s=
+rc=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttps://www.reddit.com/r/oldindia/comments/82v446/1947_refugee_migratin=
+g_during_partition_of_india/&amp;ss=3Dfb&amp;rt=3Doldindia&amp;cd=3DKhMzMDc=
+2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHs=
+mW0t2RYQ-3l3tePzNPD1rMduQPm7w" style=3D"text-decoration:none"> <img alt=3D"=
+Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding=
+-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=
+=3DUS&amp;ru=3Dhttps://www.reddit.com/r/oldindia/comments/82v446/1947_refug=
+ee_migrating_during_partition_of_india/&amp;ss=3Dtw&amp;rt=3Doldindia&amp;c=
+d=3DKhMzMDc2NTYxMzkwNTg1Njk5ODU0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;=
+ssp=3DAMJHsmW0t2RYQ-3l3tePzNPD1rMduQPm7w" style=3D"text-decoration:none"> <=
+img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0p=
+x 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts=
+/feedback?ffu=3Dhttps://www.reddit.com/r/oldindia/comments/82v446/1947_refu=
+gee_migrating_during_partition_of_india/&amp;source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DMzA3NjU2MTM5MDU4NTY5OTg1NA&amp;s=3DAB2Xq4jbm6iKDx=
+mg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:mid=
+dle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table=
+>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr>=
+ <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font=
+-size:14px;vertical-align:middle;text-align:center;padding:10px 10px 10px 1=
+0px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg&amp;start=3D1520563151&amp;end=3D1520584749&amp;source=3Dalertsmail&amp;=
+hl=3Den&amp;gl=3DUS&amp;msgid=3DMzA3NjU2MTM5MDU4NTY5OTg1NA#history" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See more re=
+sults  </a> <span style=3D"font-size:12px;padding-left:15px;padding-right:1=
+5px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzA3NjU2MTM5MDU4NTY5OTg=
+1NA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401=
+947partitionarchive.org" style=3D"text-decoration:none;vertical-align:middl=
+e;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D=
+"padding-top:6px;font-size:12px;color:#252525;text-align:center;width:100%"=
+> <tr> <td style=3D"font-family:Arial">  You have received this email becau=
+se you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://ww=
+w.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DMzA3NjU2MTM5MDU4NTY5OTg1NA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9J=
+lC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span=
+ style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https:=
+//www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DMzA3NjU2MTM5MDU4NTY5OTg1NA" style=3D"text-decoration:none;color:#427fe=
+d">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"paddin=
+g:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/al=
+erts/feeds/11904403995941195721/13269326071362937275" style=3D"text-decorat=
+ion:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/=
+rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;verti=
+cal-align:middle"> <span style=3D"display:inline;line-height:16px;vertical-=
+align:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr>=
+ <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https:=
+//www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DMzA3NjU2MTM5MDU4NTY5OTg1NA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5=
+Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=
+=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedback <=
+/div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--f403045f2ce4db9ccf0566f6b9d8--

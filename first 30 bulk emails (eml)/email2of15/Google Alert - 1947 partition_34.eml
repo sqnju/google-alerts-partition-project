@@ -1,0 +1,321 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:8f0c:0:0:0:0:0 with SMTP id c12csp3172634iok;
+        Sun, 31 Jan 2021 04:38:39 -0800 (PST)
+X-Received: by 2002:a25:e606:: with SMTP id d6mr19407789ybh.82.1612096719364;
+        Sun, 31 Jan 2021 04:38:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1612096719; cv=none;
+        d=google.com; s=arc-20160816;
+        b=c57pbZj8uKNi3jbDo+BINoTEL28b0EDV7miwhUJ512RgwCwiqCTnJzJnkZYOlDXADp
+         +qZ0AqXq4PrlXZN6YmwJyrGCWpSnIUjSrfrbRzuW4dvgAsbih7boLjsFXtR+KgQgYmpm
+         7qXxC/Sod4yqr5xnD642wVljtOOHksV0+DvyyYey1NFE51AaHK6HWOCtFbyfrGlvuAdc
+         nkY6OVzwIGAdbr+Dzg/w12SNHI9nk5FvIw2AgIUC5ER21OWtQgXzDwEy0BJQtEt39rMw
+         0YGbTuQeE9uK3cOPSGNmN/d/yMhv3nChrVm0COoxe4q/edbDsynpuonD3qSaOzmRaQVf
+         8fEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=vnv3Yro9lGWIhIzPph9nduE+6alD+7WyJWh7JJ7HNu4=;
+        b=l6j5wh0bXvQr/y1zCjpACjWikrrxikONW0OEO1qOJE8pAXIFIrXPc7KknTTj6HTT1f
+         5IW/cSkGVTv4CmxkhizImDfptDHDebB07LBmPbmNpUQALAapJO3zda7tcNfMNWMt8qMo
+         rxAQ4npTppxyIDEQb9IH+UYFVM3G/t3L4/ohqy/qvi8LtCSy9qJg7eFU9s8jM38HTm8B
+         BWiDFMPCVPW5qI+7X5OD1BJE630rb5lWcTeCybDE5qbtVmGvjgZBeXnBLRPFJ/RkuoD/
+         z16H2HMBzgWig6ECu6W5+mwyzIYL8T2z65vEExYvwIgaxBSu9w5waGffrSoLz8jKTtMK
+         LCqQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=NbyK031u;
+       spf=pass (google.com: domain of 3zqqwybqkahkdlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3zqQWYBQKAHkdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3zqQWYBQKAHkdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id r18sor3877146ybs.170.2021.01.31.04.38.38
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 31 Jan 2021 04:38:39 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3zqqwybqkahkdlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=NbyK031u;
+       spf=pass (google.com: domain of 3zqqwybqkahkdlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3zqQWYBQKAHkdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=vnv3Yro9lGWIhIzPph9nduE+6alD+7WyJWh7JJ7HNu4=;
+        b=NbyK031uqCGDfpOv8Wbp4hC7hVLc41xyUz7PXlMmp5/PJdijuK29DdgR8NSL8/Rnb2
+         mw3nUCuDdiSOmDCisut6EdTT6LP0CJj87JwaAIrd2lNGbx9OwSFPvJBh9tU5QzTVHVOb
+         kPvqK58qL//my5jHTQqSw52kN1scZo0ZyppyVKOyB7RgD5ClbDP4KBRnK9/wwnYx2R95
+         Q4GY1gyyfkIp6mXgi7vKCa2Qn/cKYZW7WIhqEexPA9CO+XCmQp2LaGX3nHasuRZe5UpM
+         KUk+/yQqUfssGnMrUDNbdktgwbcx3OBnHvpsjyJ4KmcpUPjNb3hwuz4vzuQvKUEMA30m
+         D6Aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=vnv3Yro9lGWIhIzPph9nduE+6alD+7WyJWh7JJ7HNu4=;
+        b=NvfJ0DTSIbUp8x/bnRMMtpX20G4J2EumytJkzIll81VzpqosvgRSDzihTM3Mjgt+DL
+         8yglzJ73awo6VVUxGW2c7kQuHAxWKPPalfdIB2o+6CTBptTVa32AYv+mhlxam+vt38O2
+         2+65eLjBnEJfET3X7lciaF+pQr8w+fSD6Jn8vIyM8px0hbCw09T7nxV91Du0p/KxzX/u
+         uPIcBM2y94Doj0AmZWF7ktCMmHEVd9SJXHJTI9azo+FfYKgcv4uUHOA/jZgVFuMQzGQQ
+         nnAm4uuZ4DQFs+FKGz40b2Ek6eK5ocz6pWSLvQkzmvE9KWXh5031YUEppBhtePVTEbQz
+         BJOw==
+X-Gm-Message-State: AOAM531sRrb2NTfBNYeFFCv/UdVnk0DJYiabLVp9gWhuu1FrpS/oxwA1
+	z+lryOyYK8M=
+X-Google-Smtp-Source: ABdhPJw+ZNC8hT69QYRdTLh0fI8Jtc6l/EgD4cJa/GIcIYp0i8CFzm5i9HVeG7UBepa//07gs+o=
+MIME-Version: 1.0
+X-Received: by 2002:a5b:108:: with SMTP id 8mr5770158ybx.398.1612096718743;
+ Sun, 31 Jan 2021 04:38:38 -0800 (PST)
+Date: Sun, 31 Jan 2021 04:38:38 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000043a85705ba3184a9@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000043a83705ba3184a6"
+
+--00000000000043a83705ba3184a6
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpJbmRp
+YSdzIE1vZGkgc2xhbXMgbW9udGhzLWxvbmcgZmFybSBwcm90ZXN0cyBhcyAnaW5zdWx0JyB0byBj
+b3VudHJ5DQpQUkVTU1RWDQpLYXNobWlyIGhhcyBiZWVuIHNwbGl0IGJldHdlZW4gSW5kaWEgYW5k
+IFBha2lzdGFuIHNpbmNlIHBhcnRpdGlvbiBpbiAxOTQ3Lg0KQm90aCBjb3VudHJpZXMgY2xhaW0g
+YWxsIG9mIEthc2htaXIgYW5kIGhhdmUgZm91Z2h0IHRocmVlIHdhcnMgb3ZlciB0aGUgLi4uDQo8
+aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cucHJl
+c3N0di5jb20vRGV0YWlsLzIwMjEvMDEvMzEvNjQ0MjM0L0luZGlhLU5hcmVuZHJhLU1vZGktcHJv
+dGVzdC1OZXctRGVsaGkmY3Q9Z2EmY2Q9Q0FFWUFDb1ROalV3T0RJME16VXhNRE00TWprMU5qUTRP
+VElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkhuNllRbHpT
+UWdVQmN1bThPeE96dWE0anltVkE+DQoNClBha2lzdGFuIGV4cG9zZXMgSW5kaWEncyB1Z2x5IGZh
+Y2UgYmVmb3JlIHdvcmxkIGluIHBvc3QgQXVndXN0IDUgc2NlbmFyaW86DQpBUEhDDQpEYWlseSBU
+aW1lcw0KSW4gdmlvbGF0aW9uIG9mIEluZGlhbiBzdWItY29udGluZW50J3MgcGFydGl0aW9uIGZv
+cm11bGEsIGhlIHNhaWQsIEluZGlhDQppbGxlZ2FsbHkgaGVsZCB0aGUgTXVzbGltIG1ham9yaXR5
+IGFyZWEgb2YgS2FzaG1pciBhbmQgbGV0IGEgcmVpZ24gb2YgdGVycm9yDQp0aGVyZSB0byAuLi4N
+CjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL2RhaWx5
+dGltZXMuY29tLnBrLzcxODkyNS9wYWtpc3Rhbi1leHBvc2VzLWluZGlhcy11Z2x5LWZhY2UtYmVm
+b3JlLXdvcmxkLWluLXBvc3QtYXVndXN0LTUtc2NlbmFyaW8tYXBoYy8mY3Q9Z2EmY2Q9Q0FFWUFT
+b1ROalV3T0RJME16VXhNRE00TWprMU5qUTRPVElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIw
+NlpXNDZWVk0mdXNnPUFGUWpDTkhjVGRMc3pINExPM0puaWVkSXZiejR6dFBfX0E+DQoNCg0KLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3
+dy5nb29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMm
+bXNnaWQ9TmpVd09ESTBNelV4TURNNE1qazFOalE0T1Emcz1BQjJYcTRqYm02aUtEeG1nN2x1NmFo
+bnRzTG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxodHRw
+czovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZt
+c2dpZD1OalV3T0RJME16VXhNRE00TWprMU5qUTRPUT4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91
+ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21h
+aWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TmpVd09ESTBNelV4TURNNE1qazFOalE0T1E+DQo=
+--00000000000043a83705ba3184a6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 31, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "India's Modi slams months-long farm protests as 'insult' =
+to country"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Pakistan exposes India's ugly face before world in post A=
+ugust 5 scenario: APHC"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1612092616\u0026end=3D1612096718\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNjUwODI0MzUxMDM4Mjk1NjQ4OQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "India's Modi slams months-long farm protests as 'insult' to=
+ country",
+      "description": "Kashmir has been split between India and Pakistan sin=
+ce partition in 1947. Both countries claim all of Kashmir and have fought t=
+hree wars over the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.presstv.com/Detail/2021/01/31/644234/India-Narendra-Modi-protest-N=
+ew-Delhi\u0026ct=3Dga\u0026cd=3DCAEYACoTNjUwODI0MzUxMDM4Mjk1NjQ4OTIaNDQyOGY=
+wZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHn6YQlzSQgUBcum8OxOzua4jymVA"
+    }, {
+      "type": "LINK",
+      "title": "Pakistan exposes India's ugly face before world in post Aug=
+ust 5 scenario: APHC",
+      "description": "In violation of Indian sub-continent's partition form=
+ula, he said, India illegally held the Muslim majority area of Kashmir and =
+let a reign of terror there to ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://dailytimes.com.pk/718925/pakistan-exposes-indias-ugly-face-before-worl=
+d-in-post-august-5-scenario-aphc/\u0026ct=3Dga\u0026cd=3DCAEYASoTNjUwODI0Mz=
+UxMDM4Mjk1NjQ4OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHcTd=
+LszH4LO3JniedIvbz4ztP__A"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNjUwODI0MzUxMDM4Mjk1NjQ4OQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM2NTA4MjQzNTEwMzgyOTU2NDg5" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 31, 2021<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.=
+presstv.com/Detail/2021/01/31/644234/India-Narendra-Modi-protest-New-Delhi&=
+amp;ct=3Dga&amp;cd=3DCAEYACoTNjUwODI0MzUxMDM4Mjk1NjQ4OTIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHn6YQlzSQgUBcum8OxOzua4jymVA" itemprop=3D=
+"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:=
+16px;line-height:20px"> <span itemprop=3D"name"><b>India&#39;s</b> Modi sla=
+ms months-long farm protests as &#39;insult&#39; to country</span> </a> </s=
+pan>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publis=
+her" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"co=
+lor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373=
+"> <span itemprop=3D"name">PRESSTV</span> </a> </div> <div itemprop=3D"desc=
+ription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line=
+-height:18px">Kashmir has been split between <b>India</b> and Pakistan sinc=
+e <b>partition</b> in <b>1947</b>. Both countries claim all of Kashmir and =
+have fought three wars over the&nbsp;...</div> </div>   <table> <tr> <td wi=
+dth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/a=
+lerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.presstv.com/Detail/202=
+1/01/31/644234/India-Narendra-Modi-protest-New-Delhi&amp;ss=3Dfb&amp;rt=3DI=
+ndia%27s+Modi+slams+months-long+farm+protests+as+%27insult%27+to+country&am=
+p;cd=3DKhM2NTA4MjQzNTEwMzgyOTU2NDg5Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&a=
+mp;ssp=3DAMJHsmXA_M0SZS4ZkryxNq14h1YdX1uMjA" style=3D"text-decoration:none"=
+> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.=
+png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.presstv.com/Detail/2021/01/31/64423=
+4/India-Narendra-Modi-protest-New-Delhi&amp;ss=3Dtw&amp;rt=3DIndia%27s+Modi=
++slams+months-long+farm+protests+as+%27insult%27+to+country&amp;cd=3DKhM2NT=
+A4MjQzNTEwMzgyOTU2NDg5Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJH=
+smXA_M0SZS4ZkryxNq14h1YdX1uMjA" style=3D"text-decoration:none"> <img alt=3D=
+"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px =
+15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?=
+ffu=3Dhttps://www.presstv.com/Detail/2021/01/31/644234/India-Narendra-Modi-=
+protest-New-Delhi&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DNjUwODI0MzUxMDM4Mjk1NjQ4OQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-siz=
+e:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> =
+<td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=
+=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td s=
+tyle=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #=
+e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+https://dailytimes.com.pk/718925/pakistan-exposes-indias-ugly-face-before-w=
+orld-in-post-august-5-scenario-aphc/&amp;ct=3Dga&amp;cd=3DCAEYASoTNjUwODI0M=
+zUxMDM4Mjk1NjQ4OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHcTd=
+LszH4LO3JniedIvbz4ztP__A" itemprop=3D"url" style=3D"color:#427fed;display:i=
+nline;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=
+=3D"name">Pakistan exposes <b>India&#39;s</b> ugly face before world in pos=
+t August 5 scenario: APHC</span> </a> </span>  <div> <div style=3D"padding:=
+2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"ht=
+tp://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a st=
+yle=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">Daily T=
+imes</span> </a> </div> <div itemprop=3D"description" style=3D"color:#25252=
+5;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">In violation of =
+Indian sub-continent&#39;s <b>partition</b> formula, he said, <b>India</b> =
+illegally held the Muslim majority area of Kashmir and let a reign of terro=
+r there to&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"p=
+adding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&a=
+mp;gl=3DUS&amp;ru=3Dhttps://dailytimes.com.pk/718925/pakistan-exposes-india=
+s-ugly-face-before-world-in-post-august-5-scenario-aphc/&amp;ss=3Dfb&amp;rt=
+=3DPakistan+exposes+India%27s+ugly+face+before+world+in+post+August+5+scena=
+rio:+APHC&amp;cd=3DKhM2NTA4MjQzNTEwMzgyOTU2NDg5Mho0NDI4ZjBlOWIwZDU1NmMxOmNv=
+bTplbjpVUw&amp;ssp=3DAMJHsmVkYIgLhTMtu96tls1xEy4JxVKO7A" style=3D"text-deco=
+ration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/i=
+mages/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td wid=
+th=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/al=
+erts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://dailytimes.com.pk/718925/pa=
+kistan-exposes-indias-ugly-face-before-world-in-post-august-5-scenario-aphc=
+/&amp;ss=3Dtw&amp;rt=3DPakistan+exposes+India%27s+ugly+face+before+world+in=
++post+August+5+scenario:+APHC&amp;cd=3DKhM2NTA4MjQzNTEwMzgyOTU2NDg5Mho0NDI4=
+ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVkYIgLhTMtu96tls1xEy4JxVKO7A=
+" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.g=
+static.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"=
+></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a hr=
+ef=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://dailytimes.com.p=
+k/718925/pakistan-exposes-indias-ugly-face-before-world-in-post-august-5-sc=
+enario-aphc/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNj=
+UwODI0MzUxMDM4Mjk1NjQ4OQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" s=
+tyle=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10p=
+x"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td s=
+tyle=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D=
+"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:mi=
+ddle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:=
+1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/ale=
+rts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1612092616&amp;=
+end=3D1612096718&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DNjUwODI0MzUxMDM4Mjk1NjQ4OQ#history" style=3D"text-decoration:none;vertic=
+al-align:middle;color:#427fed">  See more results  </a> <span style=3D"font=
+-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a hre=
+f=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DNjUwODI0MzUxMDM4Mjk1NjQ4OQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjUwODI0MzUxMDM4Mjk1Nj=
+Q4OQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px =
+4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjUwODI0MzUxMDM4Mjk1NjQ4O=
+Q" style=3D"text-decoration:none;color:#427fed">  View all your alerts  </a=
+> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1190440399594119572=
+1/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img =
+src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=
+=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=
+=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this al=
+ert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px =
+0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjUwODI0MzUxMDM4Mjk1NjQ4O=
+Q&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text=
+-decoration:none;color:#427fed"> <div style=3D"display:inline;line-height:1=
+6px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> =
+</div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000043a83705ba3184a6--

@@ -1,0 +1,252 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:c582:0:0:0:0:0 with SMTP id v124csp3231259iof;
+        Mon, 23 Nov 2020 00:16:00 -0800 (PST)
+X-Received: by 2002:a25:5806:: with SMTP id m6mr47410594ybb.449.1606119360593;
+        Mon, 23 Nov 2020 00:16:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1606119360; cv=none;
+        d=google.com; s=arc-20160816;
+        b=rxATGheUfKkXCUTFT6IDP5jErcv+dKmJye/N7nCTFR1iQM3CpKoGw2FbTlVuo2l/Nk
+         hUV1UWkZTgEQW6/VOAFU6IG8UWHpz2dpGg3PRbnv9n/xfb0e/uatt2jTKiHaAK/2XXil
+         1fd0VWz8+UNmyYUv47vXdusgq5uIWW61gpgxFGBX42xgl58whrvX741qzQwLGsiTvanZ
+         tRNQAByHL4tLl8lRTDkUrmHqNNGLIMupgstPCvt92L4K3+K4gS3db+UWorWEdDxgbCVU
+         j24WS973MCGOIL2dGgrxgBFkk6Az9LM6GACVJPfuiRTeKQqF6qOqOjnsqc8mC4DQamiM
+         WgYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=ZJQDmOjs9TFxygCLVcgM1ZCL/xCxv1AVnyWLDKw7hh8=;
+        b=qbQLiCrX7GeoVa9X/4gSQaM2tPiBkxeYEji/XcJZo4WzAyZPQv+7sJbzpc+SHdsh9G
+         d2ULAFrACQTzfYPVYtORmHVD0Yi7d3XG2qBm0/J7KK8tdJul0A8RR0pfAHIUYtplkocD
+         yz3D6RTWkniE3Ft4aVwK7ri+aTnKgjHHG7kdGKYnBjizTXwbkGgaNnD3tM0krdE7YkNx
+         hQO/69kE2MZTI4boo24brlEJqACIKJbfIiaB2n5RIW/RtyCwpnMRTAfD6q8rQrAcMEgX
+         WSLnMFpgAQbR9z4/ZzZv48IbNMD8DpiHoSOxFHSdiLT3LpgKkddAwJYfwpNdhrvFMVVK
+         Z0xQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=QQxaCtmO;
+       spf=pass (google.com: domain of 3wg-7xxqkaje19916zv6zced-89cza6j19916z.x97@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3wG-7XxQKAJE19916zv6zCED-89CzA6J19916z.x97@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3wG-7XxQKAJE19916zv6zCED-89CzA6J19916z.x97@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id v8sor2499162ybj.172.2020.11.23.00.16.00
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 23 Nov 2020 00:16:00 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3wg-7xxqkaje19916zv6zced-89cza6j19916z.x97@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=QQxaCtmO;
+       spf=pass (google.com: domain of 3wg-7xxqkaje19916zv6zced-89cza6j19916z.x97@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3wG-7XxQKAJE19916zv6zCED-89CzA6J19916z.x97@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=ZJQDmOjs9TFxygCLVcgM1ZCL/xCxv1AVnyWLDKw7hh8=;
+        b=QQxaCtmOr6sogVce1FTdip/k4B3MDKbR93ifAbHsPtSpvC2sE7oEvXOtwD04zadhdQ
+         ENISv0A/PCaVXo3RrvmWGtqUHtMwEvCKKL7aXm9j5Bgpm48OeD9Qr8O4gxduQ8L62T1c
+         5gkxMlVTfaNfffhYKdhxpC0rDr6SekzSN3zm4QmtTRDA8Q4BzLrDlcjRUa0WRXV6sbll
+         XPiG3qIxGp9bCg33beusr1NBf5rnaJ4bfcPLqIruOo9jFxr0kYiax2T06NFs49eNg9/I
+         C/cJisV1PRP2fPbXRHb3KMsOAFNB/Rqs0qkLfGKULePczk+f1ugewzO1QNi5hczM0nPD
+         uoeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=ZJQDmOjs9TFxygCLVcgM1ZCL/xCxv1AVnyWLDKw7hh8=;
+        b=UBt0WsoTd3YxXFRe7rZQl4zgcNN83FDMqziMHtYgbkscxjzQXMQXw12VRDvy9j6LAm
+         F6B/eL1cJlZF1rg9lIrRc4Riai4PCQLIoUVdoS9XBntEIEqLGZ33gMxhkXyPEpOYBudR
+         i3pt2xXQSHoI/TTq0tx62cVjyl87rC+Tq833o5rhjAAqcjJC0Mj4tnKg2j9xk4ySGi1O
+         lPAvU2o9vvmrterMG/VKDT3NmPwq4SAujnz/Ei9YdswWDHYodwxEhUrDu+LB7tM+Ottd
+         CP8jo8/zauXR5WI6fGnb30eDmIS0YWGXCRbS02bhzNzyecf9DwNxVQOL/9qVCBHWU4mC
+         /BeQ==
+X-Gm-Message-State: AOAM530guNkqZjzy6JFVcHIgKWoGQ4xgQFhOEYusY2coHGGMR+6igRnU
+	/7msEfBV5YQ=
+X-Google-Smtp-Source: ABdhPJx0KnHmxL4REO2BLUImV3u0eRrGAgSDFh9vSlqQKoUcghGA+LktpbEhlUVQQD6ozZdlbik=
+MIME-Version: 1.0
+X-Received: by 2002:a25:d215:: with SMTP id j21mr34200738ybg.279.1606119360351;
+ Mon, 23 Nov 2020 00:16:00 -0800 (PST)
+Date: Mon, 23 Nov 2020 00:16:00 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000f0cdab05b4c1cd32@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000f0cd8705b4c1cd2f"
+
+--000000000000f0cd8705b4c1cd2f
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkd1cmto
+YSByZWdpbWVudHMgaW4gSW5kaWE6IEhlcmUgaXMgd2hhdCB5b3UgbWF5IG5vdCBrbm93DQpPbmxp
+bmUgS2hhYmFyIChFbmdsaXNoKQ0KR3Vya2hhIHNvbGRpZXJzIGZvdWdodCBicmF2ZWx5IGluIHRo
+ZSBBbmdsby1OZXBhbCB3YXIuIEFmdGVyIHRoZSBwYXJ0aXRpb24NCm9mIEluZGlhLCBzZXZlbiBv
+ZiB0aGUgMTAgR3Vya2hhIHJlZ2ltZW50cyB3ZXJlIHRyYW5zZmVycmVkIHRvIHRoZSBJbmRpYW4N
+CkFybXkgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0
+cHM6Ly9lbmdsaXNoLm9ubGluZWtoYWJhci5jb20vZ3Vya2hhLXJlZ2ltZW50cy1pbi1pbmRpYS1o
+ZXJlLWlzLXdoYXQteW91LW1heS1ub3Qta25vdy5odG1sJmN0PWdhJmNkPUNBRVlBQ29UTVRjd01U
+QTJNVFE1TVRnNU1UTXdNVFl4T0RJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZN
+JnVzZz1BRlFqQ05IYVBLc2JodGlkRm94SVIxNWFReEFTZmQzS213Pg0KDQoNCi0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0N
+ClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1U
+Y3dNVEEyTVRRNU1UZzVNVE13TVRZeE9BJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1q
+OUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cu
+Z29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRj
+d01UQTJNVFE1TVRnNU1UTXdNVFl4T0E+DQoNClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIgYWxlcnRz
+Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVu
+JmdsPVVTJm1zZ2lkPU1UY3dNVEEyTVRRNU1UZzVNVE13TVRZeE9BPg0K
+--000000000000f0cd8705b4c1cd2f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: November 23, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Gurkha regiments in India: Here is what you may not know"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1606097761\u0026end=3D1606119360\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTcwMTA2MTQ5MTg5MTMwMTYxOA#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Gurkha regiments in India: Here is what you may not know",
+      "description": "Gurkha soldiers fought bravely in the Anglo-Nepal war=
+. After the partition of India, seven of the 10 Gurkha regiments were trans=
+ferred to the Indian Army ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://english.onlinekhabar.com/gurkha-regiments-in-india-here-is-what-you-ma=
+y-not-know.html\u0026ct=3Dga\u0026cd=3DCAEYACoTMTcwMTA2MTQ5MTg5MTMwMTYxODIa=
+NDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHaPKsbhtidFoxIR15aQxAS=
+fd3Kmw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTcwMTA2MTQ5MTg5MTMwMTYxOA" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMxNzAxMDYxNDkxODkxMzAxNjE4" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">November 23, 2020=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://eng=
+lish.onlinekhabar.com/gurkha-regiments-in-india-here-is-what-you-may-not-kn=
+ow.html&amp;ct=3Dga&amp;cd=3DCAEYACoTMTcwMTA2MTQ5MTg5MTMwMTYxODIaNDQyOGYwZT=
+liMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHaPKsbhtidFoxIR15aQxASfd3Kmw" ite=
+mprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;fo=
+nt-size:16px;line-height:20px"> <span itemprop=3D"name">Gurkha regiments in=
+ <b>India</b>: Here is what you may not know</span> </a> </span>  <div> <di=
+v style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=
+=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;fo=
+nt-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemp=
+rop=3D"name">Online Khabar (English)</span> </a> </div> <div itemprop=3D"de=
+scription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;li=
+ne-height:18px">Gurkha soldiers fought bravely in the Anglo-Nepal war. Afte=
+r the <b>partition</b> of <b>India</b>, seven of the 10 Gurkha regiments we=
+re transferred to the Indian Army&nbsp;...</div> </div>   <table> <tr> <td =
+width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com=
+/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://english.onlinekhabar.com=
+/gurkha-regiments-in-india-here-is-what-you-may-not-know.html&amp;ss=3Dfb&a=
+mp;rt=3DGurkha+regiments+in+India:+Here+is+what+you+may+not+know&amp;cd=3DK=
+hMxNzAxMDYxNDkxODkxMzAxNjE4Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=
+=3DAMJHsmXz1BMesBXfNdxdPsV7FPSNGXKnOg" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://english.onlinekhabar.com/gurkha-regiments-in-=
+india-here-is-what-you-may-not-know.html&amp;ss=3Dtw&amp;rt=3DGurkha+regime=
+nts+in+India:+Here+is+what+you+may+not+know&amp;cd=3DKhMxNzAxMDYxNDkxODkxMz=
+AxNjE4Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXz1BMesBXfNdxd=
+PsV7FPSNGXKnOg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D=
+"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16=
+" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://en=
+glish.onlinekhabar.com/gurkha-regiments-in-india-here-is-what-you-may-not-k=
+now.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTcwMT=
+A2MTQ5MTg5MTMwMTYxOA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mid=
+dle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle=
+;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px =
+solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1606097761&amp;end=
+=3D1606119360&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TcwMTA2MTQ5MTg5MTMwMTYxOA#history" style=3D"text-decoration:none;vertical-a=
+lign:middle;color:#427fed">  See more results  </a> <span style=3D"font-siz=
+e:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D=
+"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DMTcwMTA2MTQ5MTg5MTMwMTYxOA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"=
+text-decoration:none;vertical-align:middle;color:#427fed">Edit this alert</=
+a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;co=
+lor:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Ar=
+ial">  You have received this email because you have subscribed to <b>Googl=
+e Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTcwMTA2MTQ5MTg5MTMwMTYxO=
+A&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration=
+:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px=
+;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTcwMTA2MTQ5MTg5MTMwMTYxOA" =
+style=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> <=
+/div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Ar=
+ial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/1=
+3269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=
+=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D=
+"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D=
+"display:inline;line-height:16px;vertical-align:middle"> Receive this alert=
+ as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px=
+ 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTcwMTA2MTQ5MTg5MTMwMTYxOA&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-de=
+coration:none;color:#427fed"> <div style=3D"display:inline;line-height:16px=
+;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </d=
+iv> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000f0cd8705b4c1cd2f--

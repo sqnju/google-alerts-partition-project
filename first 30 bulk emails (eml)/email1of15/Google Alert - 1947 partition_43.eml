@@ -1,0 +1,309 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6838:36c6:0:0:0:0 with SMTP id mx6csp1559293nkb;
+        Thu, 6 May 2021 07:18:27 -0700 (PDT)
+X-Received: by 2002:a25:243:: with SMTP id 64mr5857898ybc.359.1620310707702;
+        Thu, 06 May 2021 07:18:27 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1620310707; cv=none;
+        d=google.com; s=arc-20160816;
+        b=L8yiCubXjX2R10vR1oSncjqFM28n39baxEz+vBdcdAidry04bS4h8PLxa5EMlQWPOh
+         /yoFIoYcaDcRt7W0N+PSTxvlnt+EfRFvfS6EqaQQq80QI/vOLoxxI4InaRDW7JRUr1KI
+         KJEoEWZ+TnruxGg6vIqOF5yTvrmVvyw8nMr3Vxs+rAmcC3rPvjygFFPMQD0EVkMguBEe
+         R7tUmOy38UtKlju5ZI3ylJawhTfUfwuXva0J8Ax9B8qRgbsvx3CWDS2IS0Ly4KGIQ3xm
+         Ljw96v2h1s5Iu8MipCApfRJ4MSSlEKSgPPYoaT2F6XzErOnQpDSN+LE/XkstE+RGqn4u
+         90zQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=urbuh53MEwnynKD+CNoPq8TMvwbdpkG+jxf3VN8GGW4=;
+        b=NfJ69ruS8blusPwQBL6qsJAHfIaZHlG86R3eFo1oQdKkQzbkGY2Q2qWguSV2m4y+wj
+         MucIakBNbtaXmA4J5KsA1TsMtSHbgMmVw8Yh8nw4SnWFQRbaURZGfqVD4LU+AIu+xHpX
+         oW845G5rbEcZ5BNbVFl9hAgweG5cv91OqumC+rf7Apxx+VfgbgC20ibiti5ejhQlbqmV
+         d8sLKED4gUDXC6AznF0D8fxVSSAx72qKeAi8arHzrHZ0sJEOLCxWNVhZWEvKwjaDAa1R
+         AtQeGEzut4LAGAC/5Qc0nfa1H/3/LSF0JwGxmtujXat/PeGPesoqjZazwGYXlSMv4Hc8
+         xndA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=eT5Qilh5;
+       spf=pass (google.com: domain of 3s_qtybqkaaqksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3s_qTYBQKAAQksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3s_qTYBQKAAQksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id w2sor796929ybo.129.2021.05.06.07.18.27
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Thu, 06 May 2021 07:18:27 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3s_qtybqkaaqksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=eT5Qilh5;
+       spf=pass (google.com: domain of 3s_qtybqkaaqksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3s_qTYBQKAAQksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=urbuh53MEwnynKD+CNoPq8TMvwbdpkG+jxf3VN8GGW4=;
+        b=eT5Qilh5f63xKvixXaM/7dlN/6VEHoJr8ji40xaXyMDDm354qW4QIkcv+2OBiQ8xua
+         oMvDfMVMk12vbuWF9tqJn5CJw4suiwUKLjivM8+oSk39GkmX0s1ne9rl6JCcx4otx/6Q
+         HfU8LciHk20h6wctwiW71TefR4g9NvJ6RpuBwo439x1bepL+lXZVqleW1OlIFrct93X+
+         NRybTdyVbkIm02WYZ0M8M9a2yWxTTcj3hvhNm7/98A4ASBERmJbu49CaaWOHLXoA0SNE
+         rtru0pzhjBZO0wPyBJL/IKjILR6QW4s0MyRc7dOeRSBPkXDsbSA6qSa5fj++G5QAMyu6
+         VyLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=urbuh53MEwnynKD+CNoPq8TMvwbdpkG+jxf3VN8GGW4=;
+        b=tac9srbjBAY5Cz/R1R+uxWKDiE/iP2yV8vOEJ8JgmPDL54/hqt9/EoCCrrpV9ONe+L
+         ZhEeUUEuLXFho5gVpMK9vdTOzetp81wX4639SOqOWlOkInwa9WMqs4E2tT77+paKXvsN
+         NPk/b25nLDZP+8TbE6OujOvMcXd92CdVmlmQbqtfapUGAz6OPF1+31UscEBGRBX4SjmL
+         hOToiQw4R7OeHJwwUjIvA/pFlBJ9uXhL8tqCsRHfulRMRoVXv2PgeeluRipvXT1rKTyn
+         fuinPrvuefCU0hO7NYHckOkbMuZuhj/IfS7c4quKE7ALF7EYjpZM6I01UGuJywkH9dil
+         zxjA==
+X-Gm-Message-State: AOAM531venU9ns2LMTi1x1DbEolqtyt/YTbN7lEbxBrRJs0Kk+K/jIRd
+	LfUj+Ns8ggs=
+X-Google-Smtp-Source: ABdhPJxxNHvRm4Am9SnmwewYzXOeGKslM+0rwfavicVmy2OIbw1MCgk/ksMOqy04izDJoifbZ0E=
+MIME-Version: 1.0
+X-Received: by 2002:a25:d9ce:: with SMTP id q197mr6545967ybg.276.1620310707542;
+ Thu, 06 May 2021 07:18:27 -0700 (PDT)
+Date: Thu, 06 May 2021 07:18:27 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000261a6105c1a9fc3b@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000261a3c05c1a9fc38"
+
+--000000000000261a3c05c1a9fc38
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDIgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClBhcnRp
+dGlvbiBhcyBCb3JkZXItTWFraW5nOiBFYXN0IEJlbmdhbCwgRWFzdCBQYWtpc3RhbiBhbmQgQmFu
+Z2xhZGVzaA0KVGhpcyBib29rIGNyaXRpY2FsbHkgYW5hbHlzZXMgUGFydGl0aW9uIGV4cGVyaWVu
+Y2VzIGZyb20gRWFzdCBCZW5nYWwgaW4NCjE5NDcgYW5kIGl0cyBwcm9sb25nZWQgYWZ0ZXJtYXRo
+IGxlYWRpbmcgdG8gdGhlIGNyZWF0aW9uIG9mIEJhbmdsYWRlc2ggaW4NCjE5NzEgLi4uDQo8aHR0
+cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cucm91dGxl
+ZGdlLmNvbS9QYXJ0aXRpb24tYXMtQm9yZGVyLU1ha2luZy1FYXN0LUJlbmdhbC1FYXN0LVBha2lz
+dGFuLWFuZC1CYW5nbGFkZXNoL0ZlcmRvdXMvcC9ib29rLzk3ODAzNjc1NjMxMTAmY3Q9Z2EmY2Q9
+Q0FFWUFDb1ROekl4TkRRME1EWTVPREUyTnpFNE5qQTNOeklhTkRReU9HWXdaVGxpTUdRMU5UWmpN
+VHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkUtdjFaNXNjdmJVZ1R3MHhZc0RzaG8zVUNJM0E+DQoN
+CkRpdmlzaW9uIFBhcnRpdGlvbiBvZiBJbmRpYSAoUGFnZSAxKSAtIExpbmUuMTdRUS5jb20NClRo
+aXMgcGFnZSBpcyBhYm91dCBEaXZpc2lvbiBQYXJ0aXRpb24gb2YgSW5kaWEsY29udGFpbnMgVG9w
+IDEwIFJlYXNvbnMNCkJlaGluZCB0aGUgSW5kby1QYWsgQ29uZmxpY3QgVGhhdCBFdmVyeSBJbmRp
+YW4gU2hvdWxkIEtub3csMTk0NzogUGFydGl0aW9uDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL2xpbmUuMTdxcS5jb20vYXJ0aWNsZXMvdXRx
+cnRocnguaHRtbCZjdD1nYSZjZD1DQUVZQVNvVE56SXhORFEwTURZNU9ERTJOekU0TmpBM056SWFO
+RFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOR1Q3OWVlX2ZpSF80
+aG5mVFlyRjlIZDh3MTdFdz4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMg
+R29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3Vy
+Y2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1Oekl4TkRRME1EWTVPREUyTnpFNE5qQTNO
+dyZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFu
+b3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU56SXhORFEwTURZNU9ERTJOekU0TmpBM053
+Pg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1Oekl4TkRRME1E
+WTVPREUyTnpFNE5qQTNOdz4NCg==
+--000000000000261a3c05c1a9fc38
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: May 6, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Partition as Border-Making: East Bengal, East Pakistan an=
+d Bangladesh"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Division Partition of India (Page 1) - Line.17QQ.com"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1620300799\u0026end=3D1620310707\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzIxNDQ0MDY5ODE2NzE4NjA3Nw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Partition as Border-Making: East Bengal, East Pakistan and =
+Bangladesh",
+      "description": "This book critically analyses Partition experiences f=
+rom East Bengal in 1947 and its prolonged aftermath leading to the creation=
+ of Bangladesh in 1971 ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.routledge.com/Partition-as-Border-Making-East-Bengal-East-Pakistan=
+-and-Bangladesh/Ferdous/p/book/9780367563110\u0026ct=3Dga\u0026cd=3DCAEYACo=
+TNzIxNDQ0MDY5ODE2NzE4NjA3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=
+=3DAFQjCNE-v1Z5scvbUgTw0xYsDsho3UCI3A"
+    }, {
+      "type": "LINK",
+      "title": "Division Partition of India (Page 1) - Line.17QQ.com",
+      "description": "This page is about Division Partition of India,contai=
+ns Top 10 Reasons Behind the Indo-Pak Conflict That Every Indian Should Kno=
+w,1947: Partition ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://line.17qq.com/articles/utqrthrx.html\u0026ct=3Dga\u0026cd=3DCAEYASoTNz=
+IxNDQ0MDY5ODE2NzE4NjA3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAF=
+QjCNGT79ee_fiH_4hnfTYrF9Hd8w17Ew"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzIxNDQ0MDY5ODE2NzE4NjA3Nw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3MjE0NDQwNjk4MTY3MTg2MDc3" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">May 6, 2021</a> <=
+/div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D"=
+padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bott=
+om:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WEB </=
+span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertica=
+l-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px =
+0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dht=
+tps://www.routledge.com/Partition-as-Border-Making-East-Bengal-East-Pakista=
+n-and-Bangladesh/Ferdous/p/book/9780367563110&amp;ct=3Dga&amp;cd=3DCAEYACoT=
+NzIxNDQ0MDY5ODE2NzE4NjA3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DA=
+FQjCNE-v1Z5scvbUgTw0xYsDsho3UCI3A" style=3D"color:#427fed;display:inline;te=
+xt-decoration:none;font-size:16px;line-height:20px"> <span><b>Partition</b>=
+ as Border-Making: East Bengal, East Pakistan and Bangladesh</span> </a> </=
+span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#7=
+37373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <sp=
+an>Routledge</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px=
+ 0px 0px;font-size:12px;line-height:18px">This book critically analyses <b>=
+Partition</b> experiences from East Bengal in <b>1947</b> and its prolonged=
+ aftermath leading to the creation of Bangladesh in 1971&nbsp;...</div> </d=
+iv>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://w=
+ww.routledge.com/Partition-as-Border-Making-East-Bengal-East-Pakistan-and-B=
+angladesh/Ferdous/p/book/9780367563110&amp;ss=3Dfb&amp;rt=3DPartition+as+Bo=
+rder-Making:+East+Bengal,+East+Pakistan+and+Bangladesh&amp;cd=3DKhM3MjE0NDQ=
+wNjk4MTY3MTg2MDc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU5H=
+cQWdpB0_beRastB4n2-VVGpmQ" style=3D"text-decoration:none"> <img alt=3D"Face=
+book" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttps://www.routledge.com/Partition-as-Border-Making-East-Bengal-=
+East-Pakistan-and-Bangladesh/Ferdous/p/book/9780367563110&amp;ss=3Dtw&amp;r=
+t=3DPartition+as+Border-Making:+East+Bengal,+East+Pakistan+and+Bangladesh&a=
+mp;cd=3DKhM3MjE0NDQwNjk4MTY3MTg2MDc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&=
+amp;ssp=3DAMJHsmU5HcQWdpB0_beRastB4n2-VVGpmQ" style=3D"text-decoration:none=
+"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.=
+png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"paddin=
+g:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/al=
+erts/feedback?ffu=3Dhttps://www.routledge.com/Partition-as-Border-Making-Ea=
+st-Bengal-East-Pakistan-and-Bangladesh/Ferdous/p/book/9780367563110&amp;sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzIxNDQ0MDY5ODE2NzE4Nj=
+A3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irreleva=
+nt </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-righ=
+t:18px"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=
+=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4=
+e4;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://lin=
+e.17qq.com/articles/utqrthrx.html&amp;ct=3Dga&amp;cd=3DCAEYASoTNzIxNDQ0MDY5=
+ODE2NzE4NjA3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGT79ee_=
+fiH_4hnfTYrF9Hd8w17Ew" style=3D"color:#427fed;display:inline;text-decoratio=
+n:none;font-size:16px;line-height:20px"> <span>Division <b>Partition</b> of=
+ India (Page 1) - Line.17QQ.com</span> </a> </span>  <div> <div style=3D"pa=
+dding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a sty=
+le=3D"text-decoration:none;color:#737373"> <span>LINE - 17QQ</span> </a> </=
+div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;lin=
+e-height:18px">This page is about Division Partition of India,contains Top =
+10 Reasons Behind the Indo-Pak Conflict That Every Indian Should Know,<b>19=
+47</b>: <b>Partition</b>&nbsp;...</div> </div>   <table> <tr> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://line.17qq.com/articles/utqrthrx.h=
+tml&amp;ss=3Dfb&amp;rt=3DDivision+Partition+of+India+(Page+1)+-+Line.17QQ.c=
+om&amp;cd=3DKhM3MjE0NDQwNjk4MTY3MTg2MDc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjp=
+VUw&amp;ssp=3DAMJHsmX9sJVUW98iVbdg1Qppz74pq4Qs6g" style=3D"text-decoration:=
+none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/f=
+b-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"1=
+6" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sh=
+are?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://line.17qq.com/articles/utqrthrx.ht=
+ml&amp;ss=3Dtw&amp;rt=3DDivision+Partition+of+India+(Page+1)+-+Line.17QQ.co=
+m&amp;cd=3DKhM3MjE0NDQwNjk4MTY3MTg2MDc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpV=
+Uw&amp;ssp=3DAMJHsmX9sJVUW98iVbdg1Qppz74pq4Qs6g" style=3D"text-decoration:n=
+one"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-=
+24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"pad=
+ding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com=
+/alerts/feedback?ffu=3Dhttps://line.17qq.com/articles/utqrthrx.html&amp;sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzIxNDQ0MDY5ODE2NzE4Nj=
+A3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irreleva=
+nt </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-righ=
+t:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"ba=
+ckground-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:cent=
+er;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;fo=
+nt-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iK=
+Dxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1620300799&amp;end=3D1620310707&amp=
+;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzIxNDQ0MDY5ODE2Nz=
+E4NjA3Nw#history" style=3D"text-decoration:none;vertical-align:middle;color=
+:#427fed">  See more results  </a> <span style=3D"font-size:12px;padding-le=
+ft:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.goog=
+le.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+NzIxNDQ0MDY5ODE2NzE4NjA3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&=
+amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:no=
+ne;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  <=
+/table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-a=
+lign:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have re=
+ceived this email because you have subscribed to <b>Google Alerts</b>. <div=
+> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DNzIxNDQ0MDY5ODE2NzE4NjA3Nw&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed=
+">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</=
+span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzIxNDQ0MDY5ODE2NzE4NjA3Nw" style=3D"text-dec=
+oration:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr>=
+ <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"=
+https://www.google.com/alerts/feeds/11904403995941195721/132693260713629372=
+75" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.g=
+static.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padd=
+ing:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;l=
+ine-height:16px;vertical-align:middle"> Receive this alert as RSS feed </sp=
+an> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:=
+Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzIxNDQ0MDY5ODE2NzE4NjA3Nw&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;col=
+or:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:m=
+iddle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[i=
+f mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000261a3c05c1a9fc38--

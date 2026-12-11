@@ -1,0 +1,309 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a19:178b:0:0:0:0:0 with SMTP id 11-v6csp3637883lfx;
+        Sun, 3 Jun 2018 22:48:31 -0700 (PDT)
+X-Received: by 2002:a0d:f781:: with SMTP id h123-v6mr10323508ywf.218.1528091311182;
+        Sun, 03 Jun 2018 22:48:31 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1528091311; cv=none;
+        d=google.com; s=arc-20160816;
+        b=AItxdkkuFFkZsQ/I/jpDbdklzintFqUhWtZlwoiCCJJfLyqmwVt2Dt6UPaJHnVEhQl
+         TbUUb3wO00H83IPD83gnpGpye7v7REDkMrv0ywzmrlIr4VFWo48Kr/RDdSDdGKVOV5tM
+         AoBHvKVxUaE9kGu03v2cIgWLkerkJkYZLZtbo5PAHBZLvINnh6jVbcMbgqpS62RwLTdX
+         9A54v5r7bykt4buidk2PLSj6egUaaAmM+clRfchwwkFJSQqqMcZeqkaiMmRxDHefC5D9
+         /5DsFJTy2gY9gdRBh5pSgBfeCnRM7LVp3a6L1Nsdzs7nOL4D+6wLUIK42sJZyu6Ym/GJ
+         9mqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=TXE7DgjWKBxQGvZ3mGORzbyDL5I1yBdxCZBXdgHaDjE=;
+        b=O5y78ubv7SW0TNHOoCb/tQEgtMm5wpqLH7T4DsYZcTVid/3j1lJ/vtPW092ohDAbIC
+         BtxTG/MnlgJ5kitbqIOB2OHx4Md0lsLK7iAnhjy+sETGR814aZgDMO6CfkQG0sVj3bWu
+         Hbl2nYITCB94cLFjUguqivgDRMhvr3PZsWeGsmDacEAhi2jkR9e7j8V3nUpsEr0PVE7F
+         S2uVvHFYLyTL6+o3dcWNa/kR3zDOz7FmFPabElM2sP3I8xLwvKJ/+N7xcaqf8dEKFusW
+         LV39mjhBfrdgpBcGK2nYOyxZTd474vzEUMFAb6fWS0KoybUhOreb6HXWkdf3Qze+k6kH
+         +lKg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=tpy/W/Wz;
+       spf=pass (google.com: domain of 3rtiuwxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3rtIUWxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3rtIUWxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id n62-v6sor8812051ywe.232.2018.06.03.22.48.30
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 03 Jun 2018 22:48:31 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3rtiuwxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=tpy/W/Wz;
+       spf=pass (google.com: domain of 3rtiuwxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3rtIUWxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=TXE7DgjWKBxQGvZ3mGORzbyDL5I1yBdxCZBXdgHaDjE=;
+        b=tpy/W/WzzBv5pT6ACG7MEtbWwkbD3GnGCIMacOa7+CcEsiupxwP1gbUuWDONM95xCQ
+         0ZtfOEXnJRxnLcOTbSVAdoo1zpqRJZeX7Md2Jb2NcKLf44VzRlp1DZYheGIaNEbm1hse
+         0skYpZ7NupWO8s9+66WBEIukGyhcjK+MREBlVT5CGGISJoHYxIcj7IeQMfFJ3TCf8asL
+         j0bYTg5Fraz+PNtb43tn9PUVcGxT4owFWDexj7lZ8Na6qTnU7QfYF1+R64lVDuxBITwS
+         c6PJ9UsDvRgAxCMYZDZtv3Zsp74rYXOv9XaNZFW6i92QKbNlnU6CB4vloMAH+pY3v/CF
+         F8yQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=TXE7DgjWKBxQGvZ3mGORzbyDL5I1yBdxCZBXdgHaDjE=;
+        b=ct07/MkRP4HFjuXRZ/MtsfW8rn4jz19vYSw0ldUy0hGPmZkxxgZ52m3VoesQZLi63U
+         l8Z53O4zY5m4+57J4KXJbyOK+ygp6V0mI8Uv9UF/dX27lRMLU9bk2pcQFZq1/xIdb7vp
+         WA0uKjpf4dv8wqkQcMmCqiOG4P0GgaaiVqeBZK4vD1bY9sVV4PHlQDjRqQp3CG3SxiWF
+         wHiYGQQRxwhfNN5QSH3mQnz4qgCrouSqkw1ZMg6eVWW75KiBBDsF5hS0+v/48p5XEjGU
+         635UYZJq1lo/nq9Zjls/sBnEcM6ZpSvvMHD/q/dOEDn+dl3Gz6kzGLDkSv2g2R3cnGsm
+         oPjQ==
+X-Gm-Message-State: ALKqPwci6H11vaka6uan40e0mH1fxoUhsOdQ0vUfJAC5JJ6wfk0NNMXp
+	5o8P4kflUYg=
+X-Google-Smtp-Source: ADUXVKKNkYig52lxAQxtQhh0BrphDyawgc7Pq3XcH+sFmr9ofFovs60lnpSYQjpyC5fME2YwRso=
+MIME-Version: 1.0
+X-Received: by 2002:a81:6605:: with SMTP id a5-v6mr5376239ywc.200.1528091310778;
+ Sun, 03 Jun 2018 22:48:30 -0700 (PDT)
+Date: Sun, 03 Jun 2018 22:48:30 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000c36c92056dca7bf9@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000c36c55056dca7bf6"
+
+--000000000000c36c55056dca7bf6
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 2 new results for [1947 partition] ===
+
+Desi Infotainer
+a year ago. 147.4k 1.9k 80 1.1k. Pind Sur Singh Chak 53, A Village Of
+Dhillon Jatt Community (Punjab Partition 1947). 10 months ago. 129.2k 1.3k
+90 ...
+<https://www.google.com/url?rct=j&sa=t&url=https://pandarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos&ct=ga&cd=CAEYACoUMTYzMzIwMDAwMjYzMjU5ODgyNzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNGdHB5vAyK0_TMExLJzjKOf1nMPoA>
+
+Partition
+How to Create a Recovery Partition HP in Telugu || Srlaptopcare || ...
+PIND~AKBAR DI DASTAN~TEH/DASKA//DISTT/SIALKOT 1947 PARTITION ...
+<https://www.google.com/url?rct=j&sa=t&url=https://cn-tv.org/on/partition&ct=ga&cd=CAEYASoUMTYzMzIwMDAwMjYzMjU5ODgyNzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNG9U7ZnWh0ORMUbzJdiRRI4dff_qw>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTYzMzIwMDAwMjYzMjU5ODgyNzA&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTYzMzIwMDAwMjYzMjU5ODgyNzA>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTYzMzIwMDAwMjYzMjU5ODgyNzA>
+
+--000000000000c36c55056dca7bf6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: June 4, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Desi Infotainer"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Partition"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1528087232\u0026end=3D1528091310\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTYzMzIwMDAwMjYzMjU5ODgyNzA=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Desi Infotainer",
+      "description": "a year ago. 147.4k 1.9k 80 1.1k. Pind Sur Singh Chak =
+53, A Village Of Dhillon Jatt Community (Punjab Partition 1947). 10 months =
+ago. 129.2k 1.3k 90 ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://pandarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos\u0026ct=3Dga\u00=
+26cd=3DCAEYACoUMTYzMzIwMDAwMjYzMjU5ODgyNzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVu=
+OlVT\u0026usg=3DAFQjCNGdHB5vAyK0_TMExLJzjKOf1nMPoA"
+    }, {
+      "type": "LINK",
+      "title": "Partition",
+      "description": "How to Create a Recovery Partition HP in Telugu || Sr=
+laptopcare || ... PIND~AKBAR DI DASTAN~TEH/DASKA//DISTT/SIALKOT 1947 PARTIT=
+ION ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://cn-tv.org/on/partition\u0026ct=3Dga\u0026cd=3DCAEYASoUMTYzMzIwMDAwMjYz=
+MjU5ODgyNzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNG9U7ZnWh0=
+ORMUbzJdiRRI4dff_qw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTYzMzIwMDAwMjYzMjU5ODgyNzA" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNjMzMjAwMDAyNjMyNTk4ODI3MA" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px =
+0px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span st=
+yle=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ve=
+rtical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px=
+"> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px=
+">&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">June 4, 2018</=
+a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+WEB </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;ver=
+tical-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px =
+0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://pandarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos&amp;ct=3Dg=
+a&amp;cd=3DCAEYACoUMTYzMzIwMDAwMjYzMjU5ODgyNzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29t=
+OmVuOlVT&amp;usg=3DAFQjCNGdHB5vAyK0_TMExLJzjKOf1nMPoA" style=3D"color:#427f=
+ed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> <s=
+pan>Desi Infotainer</span> </a> </span>  <div> <div style=3D"padding:2px 0p=
+x 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-d=
+ecoration:none;color:#737373"> <span>Social statistics, analyze any account=
+ in Instagram, YouTube, Twitter, Twitch, VK / PandaRank</span> </a> </div> =
+<div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-hei=
+ght:18px">a year ago. 147.4k 1.9k 80 1.1k. Pind Sur Singh Chak 53, A Villag=
+e Of Dhillon Jatt Community (Punjab <b>Partition 1947</b>). 10 months ago. =
+129.2k 1.3k 90&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://pandarank.com/youtube/UC36M5bTVxchPhJOtc=
+SOvs4Q/videos&amp;ss=3Dgp&amp;rt=3DDesi+Infotainer&amp;cd=3DKhQxNjMzMjAwMDA=
+yNjMyNTk4ODI3MDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWvh-E1=
+YRtz4TBpAtHOjiYo_-gUJw" style=3D"text-decoration:none"> <img alt=3D"Google =
+Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttps://pandarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos&amp=
+;ss=3Dfb&amp;rt=3DDesi+Infotainer&amp;cd=3DKhQxNjMzMjAwMDAyNjMyNTk4ODI3MDIa=
+NDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWvh-E1YRtz4TBpAtHOjiYo_=
+-gUJw" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https:/=
+/www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://p=
+andarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos&amp;ss=3Dtw&amp;rt=3DD=
+esi+Infotainer&amp;cd=3DKhQxNjMzMjAwMDAyNjMyNTk4ODI3MDIaNDQyOGYwZTliMGQ1NTZ=
+jMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWvh-E1YRtz4TBpAtHOjiYo_-gUJw" style=3D"tex=
+t-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/ale=
+rts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <t=
+d style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://=
+www.google.com/alerts/feedback?ffu=3Dhttps://pandarank.com/youtube/UC36M5bT=
+VxchPhJOtcSOvs4Q/videos&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTYzMzIwMDAwMjYzMjU5ODgyNzA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;f=
+ont-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div>=
+ </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"pa=
+dding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-alig=
+n:top;border-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=
+=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj=
+&amp;sa=3Dt&amp;url=3Dhttps://cn-tv.org/on/partition&amp;ct=3Dga&amp;cd=3DC=
+AEYASoUMTYzMzIwMDAwMjYzMjU5ODgyNzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp=
+;usg=3DAFQjCNG9U7ZnWh0ORMUbzJdiRRI4dff_qw" style=3D"color:#427fed;display:i=
+nline;text-decoration:none;font-size:16px;line-height:20px"> <span><b>Parti=
+tion</b></span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px">=
+ <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:n=
+one;color:#737373"> <span>cn-tv.org</span> </a> </div> <div style=3D"color:=
+#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">How to Cre=
+ate a Recovery <b>Partition</b> HP in Telugu || Srlaptopcare || ... PIND~AK=
+BAR DI DASTAN~TEH/DASKA//DISTT/SIALKOT <b>1947 PARTITION</b>&nbsp;...</div>=
+ </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a hre=
+f=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps=
+://cn-tv.org/on/partition&amp;ss=3Dgp&amp;rt=3DPartition&amp;cd=3DKhQxNjMzM=
+jAwMDAyNjMyNTk4ODI3MDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsm=
+Wuy3R0gTPTkYbWFP3snxu5-UxMcw" style=3D"text-decoration:none"> <img alt=3D"G=
+oogle Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://cn-tv.org/on/partition&amp;ss=3Dfb&amp;rt=3DPartit=
+ion&amp;cd=3DKhQxNjMzMjAwMDAyNjMyNTk4ODI3MDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;ssp=3DAMJHsmWuy3R0gTPTkYbWFP3snxu5-UxMcw" style=3D"text-decoratio=
+n:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images=
+/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://cn-tv.org/on/partition&amp;ss=3D=
+tw&amp;rt=3DPartition&amp;cd=3DKhQxNjMzMjAwMDAyNjMyNTk4ODI3MDIaNDQyOGYwZTli=
+MGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWuy3R0gTPTkYbWFP3snxu5-UxMcw" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttps://cn-tv.org/on/partition&=
+amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzMzIwMDAwMjY=
+zMjU5ODgyNzA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text=
+-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as =
+irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padd=
+ing-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" sty=
+le=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-al=
+ign:center;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e=
+4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2X=
+q4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1528087232&amp;end=3D152809=
+1310&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzMzIwMD=
+AwMjYzMjU5ODgyNzA#history" style=3D"text-decoration:none;vertical-align:mid=
+dle;color:#427fed">  See more results  </a> <span style=3D"font-size:12px;p=
+adding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https:/=
+/www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTYzMzIwMDAwMjYzMjU5ODgyNzA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td=
+> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#252=
+525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  Y=
+ou have received this email because you have subscribed to <b>Google Alerts=
+</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalerts=
+mail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzMzIwMDAwMjYzMjU5ODgyNzA&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;c=
+olor:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:=
+#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzMzIwMDAwMjYzMjU5ODgyNzA" style=
+=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> </div>=
+ </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial">=
+ <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/132693=
+26071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"h=
+ttps://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" s=
+tyle=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"disp=
+lay:inline;line-height:16px;vertical-align:middle"> Receive this alert as R=
+SS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzMzIwMDAwMjYzMjU5ODgyNzA&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decora=
+tion:none;color:#427fed"> <div style=3D"display:inline;line-height:16px;ver=
+tical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> =
+</div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--000000000000c36c55056dca7bf6--

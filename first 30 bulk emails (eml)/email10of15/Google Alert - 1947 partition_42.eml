@@ -1,0 +1,253 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a19:1783:0:0:0:0:0 with SMTP id 3-v6csp57222lfx;
+        Mon, 18 Jun 2018 15:38:31 -0700 (PDT)
+X-Received: by 2002:a81:7891:: with SMTP id t139-v6mr6952410ywc.305.1529361510953;
+        Mon, 18 Jun 2018 15:38:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1529361510; cv=none;
+        d=google.com; s=arc-20160816;
+        b=GT35xhqTfb2hlA9KxjoQ/BgOsfl3mn/+Bhc1+4F9zc4fksUuAt/4HQ4FoTCu3f4PyQ
+         KXc7qkm9iXOK/lHywFb4MMLUDpkwCt7zzRRe6vpOuZ547qdmEVZquZW8wQX917YdCMtK
+         YhJiv1N/4YwpPr6CM7nJWfe/i2tBO/bUrFXwKBM0sj7yzzJjBoPv+ETmIPm9S714hXXy
+         RDdEmBmt6jTu+xkQGp1iq9bHghgM1xQT8eEZiNCkg6hWdMVXu+Y9U/6DMM1HedZPYBl1
+         PfDD8b+ksHG9Ls8sH6x3REwD9KwK/XVCw9lYzYw/bHVeKEk0NedRvTgPXHGXNV7/3oSg
+         GOsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=EW570rNDaeCR/ZHHPuIwR6aH9y2FQtsVCg7btp5xZWg=;
+        b=yna4/t0hIoq3PR2seFhDQf9dVYQARea0aZnqu+VZ9WCU1CCrsHYG0s6ODA2xtIcrSp
+         UdaoLFPvDygM2VaZqJhVLcwCR8zbfjH7p3+zIS4au13oUcopG0ByGC0frnraNI+a2BHH
+         Oat3wXjgtTg9cS6sZdkceWXRBUDU8K5R4UTBO7ucYeJZoM5jNRoVeYdrUa/98XAWOsNV
+         3ZonGZrwHJfLVRZVwBatbgb2eatGD/qzIW00CICY3/1c4z10ccsMbV+mwk0XnPqr949j
+         d96u6FI+akbQXc/7x84Xj5v9vP4CT75+P+Xnv/Ol4Pc33L7sOrdXg8xz24e04+hXZiwH
+         G4gA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=oHFzzoLs;
+       spf=pass (google.com: domain of 3zjqowxqkae8x55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ZjQoWxQKAE8x55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3ZjQoWxQKAE8x55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id p17-v6sor3814103ywm.372.2018.06.18.15.38.30
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 18 Jun 2018 15:38:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3zjqowxqkae8x55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=oHFzzoLs;
+       spf=pass (google.com: domain of 3zjqowxqkae8x55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ZjQoWxQKAE8x55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=EW570rNDaeCR/ZHHPuIwR6aH9y2FQtsVCg7btp5xZWg=;
+        b=oHFzzoLsvUXmVHkT1BP2iusERoKNcme2ZtkaqZUOB2aP2tsD8jAtSMa3HWYVm56dKP
+         CPbuwlsR1Qr9pcl6rEEJMXLej2qCFtz79+ObWwTLjATUutCBqFSolO+k3IZrRlW2A4S/
+         zMk7b99qdmVbKEujy2Y2M/YVJYiKV7brzWOrPY1i9P2s97rlfe2+bjZUXqn3rlXmoMyy
+         Q2yHAHQUjH2cblurq3fo4eSmbWZZEerW4hTO6K4zLNs9ambQjTW6F2ekaqoqMT7pK7aK
+         ywnD/6PaPhaklFVsZWPg4QmtLBtbce9nZo9QkIJVPw9Mcjjg9tDcltDEgXTMB+caX9jh
+         KPzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=EW570rNDaeCR/ZHHPuIwR6aH9y2FQtsVCg7btp5xZWg=;
+        b=R6xYnrO6FS67uHCT83lkPOE2khAlQMDqlZkDRsEOZKc3cXfbB5n1N1XSgD1evEvzaP
+         1Zz/shEcwUh/TmA2Kg7qF5Fp78nAuoTzN4IpQ3yJievLohhlr8AURAVPGeG0e5xM/vJo
+         qZtViqMe3QC92CWxrRpN++gbdavNEIZmGAdnhFG0AvqZtVcln/vdppncearu7/TvUwtf
+         D71Cv3lz6uxs6NFPiMITYYR01pYBZ7EBgUA8JqdDJSIih/hQeEZOCKIbJwVL2IV6mdRG
+         2ga0TRRHSkeZD1VHj6YEV8q2NAF3Yerh6NrG6FNYVcHeq9FVo26IcqkKez7dbHWrniH4
+         mBcg==
+X-Gm-Message-State: APt69E3rHEtfiUCMgIL2PVNoKzavT4Chh3VsOrWA+U+5PTKOJERmncpq
+	zxPKz9Iedy8=
+X-Google-Smtp-Source: ADUXVKIYSit0LF0JVZdtz9mTCMRoj0SEf26YBzXKcJqFi4+0e8vFpIdmeQ4/UyZ7oFkYxv8LG44=
+MIME-Version: 1.0
+X-Received: by 2002:a81:ad45:: with SMTP id l5-v6mr4053324ywk.230.1529361510347;
+ Mon, 18 Jun 2018 15:38:30 -0700 (PDT)
+Date: Mon, 18 Jun 2018 15:38:30 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000008eb613056ef23949@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000008eb5e3056ef23946"
+
+--0000000000008eb5e3056ef23946
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 1 new result for [1947 partition] ===
+
+Partition of Indian Subcontinent (1947)
+I assume you are referring to a device such as this. I can only speculate
+as I do not have access wiring diagram of an airplane with public accessible
+...
+<https://www.google.com/url?rct=j&sa=t&url=https://www.quora.com/topic/Partition-of-Indian-Subcontinent-1947&ct=ga&cd=CAEYACoUMTUzNTk2NDc3Mzc5NTUxMTk3MjcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNEAUlq4pLcmG0OOGzIofZv0Yre7yw>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTUzNTk2NDc3Mzc5NTUxMTk3Mjc&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTUzNTk2NDc3Mzc5NTUxMTk3Mjc>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTUzNTk2NDc3Mzc5NTUxMTk3Mjc>
+
+--0000000000008eb5e3056ef23946
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: June 18, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Partition of Indian Subcontinent (1947)"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1529343368\u0026end=3D1529361510\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTUzNTk2NDc3Mzc5NTUxMTk3Mjc=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Partition of Indian Subcontinent (1947)",
+      "description": "I assume you are referring to a device such as this. =
+I can only speculate as I do not have access wiring diagram of an airplane =
+with public accessible ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.quora.com/topic/Partition-of-Indian-Subcontinent-1947\u0026ct=3Dga=
+\u0026cd=3DCAEYACoUMTUzNTk2NDc3Mzc5NTUxMTk3MjcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29t=
+OmVuOlVT\u0026usg=3DAFQjCNEAUlq4pLcmG0OOGzIofZv0Yre7yw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTUzNTk2NDc3Mzc5NTUxMTk3Mjc" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNTM1OTY0NzczNzk1NTExOTcyNw" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px =
+0px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span st=
+yle=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ve=
+rtical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px=
+"> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px=
+">&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">June 18, 2018<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ WEB </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td =
+style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;ve=
+rtical-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px=
+ 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://www.quora.com/topic/Partition-of-Indian-Subcontinent-1947&amp;ct=
+=3Dga&amp;cd=3DCAEYACoUMTUzNTk2NDc3Mzc5NTUxMTk3MjcyGjQ0MjhmMGU5YjBkNTU2YzE6=
+Y29tOmVuOlVT&amp;usg=3DAFQjCNEAUlq4pLcmG0OOGzIofZv0Yre7yw" style=3D"color:#=
+427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"=
+> <span><b>Partition</b> of Indian Subcontinent (<b>1947</b>)</span> </a> <=
+/span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#=
+737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <s=
+pan>Quora</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0p=
+x 0px;font-size:12px;line-height:18px">I assume you are referring to a devi=
+ce such as this. I can only speculate as I do not have access wiring diagra=
+m of an airplane with public accessible&nbsp;...</div> </div>   <table> <tr=
+> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goog=
+le.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.quora.com/topi=
+c/Partition-of-Indian-Subcontinent-1947&amp;ss=3Dgp&amp;rt=3DPartition+of+I=
+ndian+Subcontinent+(1947)&amp;cd=3DKhQxNTM1OTY0NzczNzk1NTExOTcyNzIaNDQyOGYw=
+ZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVLbrdxQvrE_pCUEK-3FiVZ9qB7Cg" s=
+tyle=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.=
+gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16=
+"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https=
+://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.quo=
+ra.com/topic/Partition-of-Indian-Subcontinent-1947&amp;ss=3Dfb&amp;rt=3DPar=
+tition+of+Indian+Subcontinent+(1947)&amp;cd=3DKhQxNTM1OTY0NzczNzk1NTExOTcyN=
+zIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVLbrdxQvrE_pCUEK-3Fi=
+VZ9qB7Cg" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"http=
+s://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" wid=
+th=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//www.quora.com/topic/Partition-of-Indian-Subcontinent-1947&amp;ss=3Dtw&amp=
+;rt=3DPartition+of+Indian+Subcontinent+(1947)&amp;cd=3DKhQxNTM1OTY0NzczNzk1=
+NTExOTcyNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVLbrdxQvrE_=
+pCUEK-3FiVZ9qB7Cg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/www.quora.com/topic/Partition-of-Indian-Subcontinent-1947&amp;source=3Dale=
+rtsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTUzNTk2NDc3Mzc5NTUxMTk3Mjc&amp=
+;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none=
+;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> =
+</td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px">=
+</td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background=
+-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;paddi=
+ng:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-famil=
+y:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6=
+ahntsLmimj9JlC5Aalg&amp;start=3D1529343368&amp;end=3D1529361510&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTUzNTk2NDc3Mzc5NTUxMTk3M=
+jc#history" style=3D"text-decoration:none;vertical-align:middle;color:#427f=
+ed">  See more results  </a> <span style=3D"font-size:12px;padding-left:15p=
+x;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.com=
+/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTUzNT=
+k2NDc3Mzc5NTUxMTk3Mjc&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;e=
+mail=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:none;ve=
+rtical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </tabl=
+e> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-align:=
+center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have receive=
+d this email because you have subscribed to <b>Google Alerts</b>. <div> <a =
+href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DMTUzNTk2NDc3Mzc5NTUxMTk3Mjc&amp;s=3DAB2Xq4jbm6iKD=
+xmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Un=
+subscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span=
+> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DMTUzNTk2NDc3Mzc5NTUxMTk3Mjc" style=3D"text-decorati=
+on:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr>=
+ <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https=
+://www.google.com/alerts/feeds/11904403995941195721/13269326071362937275" s=
+tyle=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gstati=
+c.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0=
+px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line-h=
+eight:16px;vertical-align:middle"> Receive this alert as RSS feed </span> <=
+/a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial=
+"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den=
+&amp;gl=3DUS&amp;msgid=3DMTUzNTk2NDc3Mzc5NTUxMTk3Mjc&amp;s=3DAB2Xq4jbm6iKDx=
+mg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#=
+427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:middl=
+e"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if ms=
+o]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--0000000000008eb5e3056ef23946--

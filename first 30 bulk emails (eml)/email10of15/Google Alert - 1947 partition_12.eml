@@ -1,0 +1,331 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:7606:0:0:0:0:0 with SMTP id g6-v6csp2256722iom;
+        Sat, 21 Jul 2018 20:11:41 -0700 (PDT)
+X-Received: by 2002:a81:7895:: with SMTP id t143-v6mr3916982ywc.305.1532229101331;
+        Sat, 21 Jul 2018 20:11:41 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1532229101; cv=none;
+        d=google.com; s=arc-20160816;
+        b=eFKTUNQqyGY2fCl9Xky6ejrqf5J+/Z1PFc+/v8zMTxDqo5n7C06UZUQyYyvfWUwU0J
+         zE7rWQBmT4KLxBS+x356tWJYmGh02goNOfbij+NcReVD/gbJ8WwRVVUi6VUFeK0XYjXa
+         C2SrdbI/63KU5qHszIrqb8/ueCF6kzGTazc2HLWkLAWrI04kcMnnTAZMelIhJmrx9/sf
+         5WfkUC3tuBFKD/0P0GHjCiO/m0gyhhOyVrdcmVXFyV7YhevNDOD2khsqVwH9AtnSn6+m
+         8+v/lkvPJiR+GoU7O3tZhJ6JILrjF05L7eNr2G28ihkfzrrxhVNyrwpQLJL/MWwApCWb
+         Fgdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=zoy+7LKKjCm5Jw4dPypu2UhjlaWUqES/n38JJDG/78Y=;
+        b=soj8zb8aRkojt92ZjvMpaxQ3mlFuKZAY2nquRBMvRzC7p6Y6LdTFBc+hDYl92vFeqH
+         3jEq/m45k7l9eNfoBESp9IuvJa1DBcRa5z4iixN0xh+6Er9WfS8H9qBZxhiPiUjgLpKL
+         jk5hiGj8a+ZCsfpi9vy9ChxdrBD4GB1x5yIO6/zyDKq7PHMyp6H7xHEwcBny8BIFLmBs
+         y72VpUE413Wp8dlhjdfpZDXfXkQMP9qPnBmhn6yFUDQP3v7EXnsZN1VvEpdHVmsiVuPK
+         C7hQrQs5jiFo6qFleXkn7fvH1IvaLvv2cj5YJ4eT9KK/u1j5EmSFb9+n193XwVXh6KcA
+         C0/w==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=AmHBFngY;
+       spf=pass (google.com: domain of 37pvtwxqkaakpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=37PVTWxQKAAkpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <37PVTWxQKAAkpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id a66-v6sor1147519ywg.521.2018.07.21.20.11.40
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 21 Jul 2018 20:11:41 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 37pvtwxqkaakpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=AmHBFngY;
+       spf=pass (google.com: domain of 37pvtwxqkaakpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=37PVTWxQKAAkpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=zoy+7LKKjCm5Jw4dPypu2UhjlaWUqES/n38JJDG/78Y=;
+        b=AmHBFngYP4sAvZ58JFHyOSKRP1ns3KG5MUTgUACa4HjvFNsjl6zIfjMl7iMwcBGQnt
+         tzHeO0x71KlXeAwI3fbi3jTHEB+CYs93Oydxt/GtUuySaewVfeahlzl8nxKvDWpFeCMg
+         5K/rwgetKlbIoduHQnnsq86Oy/hySOAe7iy2AyHGXLcfLoj2TikuNeV42XAMuZACzook
+         H1HptpsfcPq/IeP2lcw/AP3wzCInxm8ERuT+eZ7fF1jticpJvqfNu8pG3ZIDKiHYGMLY
+         7rnSyEQolw2+yOjk+6hewuD0h0yJZrv40jciucAOhq/z+CrpS/Ih3BeI21XdiGfpjox/
+         4fuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=zoy+7LKKjCm5Jw4dPypu2UhjlaWUqES/n38JJDG/78Y=;
+        b=kt2S7atRCJccJ5p3b8OvDUIZNVOw3QCpSu0arzw53n3wL7Zzz4u2ZWamVNSUpi+dDc
+         vLW62Pz+dPJBtqQSgiBCg3rplAmPnHbwB6g2dId2OJHOYMoE686ult2SgX07Q4Yuov3i
+         /g5JBNvddeaW42Ml87g5+XS/ojThU0HCW3X33wysXJ2nmtYgQZeNJN549q77TFZ2Y2lS
+         ufZFh9sK+OBD9rByJIkcW1OuP26ejMqZp1uFyciIAL3CFTc2TljCYkvE1Mc48lK74Wdp
+         a1DFpULPH3O2oXKhzwLi5qnjnfUtVAiHAm6DNKY7mmu2iu/Yax5xZy2y8gN/HkTrukFg
+         Rk+A==
+X-Gm-Message-State: AOUpUlHTU2edvBLQ8N4tPV/prw/SVDR7NCksFUH8WTVKelKIh9eN8y5L
+	+Cf6/SjMH14=
+X-Google-Smtp-Source: AAOMgpea2Nw7armbSOcEuvLFxgCyWpU6KBkOJKVxl0GDXD1NRyeoV7xtrhL3MuXNXwjz73TkLGc=
+MIME-Version: 1.0
+X-Received: by 2002:a81:4b90:: with SMTP id y138-v6mr2530030ywa.186.1532229100782;
+ Sat, 21 Jul 2018 20:11:40 -0700 (PDT)
+Date: Sat, 21 Jul 2018 20:11:40 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000004446ea05718de3b4@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000004446ba05718de3b1"
+
+--0000000000004446ba05718de3b1
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpGaXJz
+dCBhbWVuZCwgdGhlbiBwYXNzIGFsbCBXb21lbidzIEJpbGxzDQpUaGUgU3VuZGF5IEd1YXJkaWFu
+DQouLi4gb2YgdGhyZWF0IGFuZCBzZXBhcmF0ZW5lc3MgYXJlIHdoYXQgZmFjaWxpdGF0ZWQgYW4g
+ZXZlbnQgdGhhdCBoYXMgbW9zdA0KaGFybWVkIHRoZSBNdXNsaW0gY29tbXVuaXR5IGluIHRoZSBz
+dWJjb250aW5lbnQsIHRoZSAxOTQ3IHBhcnRpdGlvbi4gVGhlDQp0aW55IC4uLg0KPGh0dHBzOi8v
+d3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3LnN1bmRheWd1YXJk
+aWFubGl2ZS5jb20vb3Bpbmlvbi9maXJzdC1hbWVuZC1wYXNzLXdvbWVucy1iaWxscyZjdD1nYSZj
+ZD1DQUVZQUNvVE5qazRNall5TmpNM01qazBNREl3TnpRek16SWFORFF5T0dZd1pUbGlNR1ExTlRa
+ak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOR2lzaUtpaVNKTUlXbnYzVUdlRVFjQ0JiSzl2Zz4N
+Cg0KNSBwb3dlcmZ1bCB3b21lbiB3aG8gYXJlIHJhaXNpbmcgSW5kaWFuIENpbmVtYSdzIGJhciBp
+bnRlcm5hdGlvbmFsbHkhDQpCb2xseXdvcm0NClRoZSBmaWxtIHRhbGtzIGFib3V0IHRoZSBwYXJ0
+aXRpb24gb2YgMTk0NyBpbiB0aGUgc2ltcGxlc3Qgd2F5IHBvc3NpYmxlLA0KdGhyb3VnaCB0aGUg
+ZXllcyBvZiB0aGUgY2hpbGQuIERlZXBhIGhhcyBtYWRlIHR3byBvdGhlciBmaWxtcyBpbiB0aGUN
+CnRyaWxvZ3ksIEZpcmUgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9
+dCZ1cmw9aHR0cDovL2JvbGx5d29ybS5jb20vZmVhdHVyZXMvNS1wb3dlcmZ1bC13b21lbi13aG8t
+YXJlLXJhaXNpbmctaW5kaWFuLWNpbmVtYXMtYmFyLWludGVybmF0aW9uYWxseS8mY3Q9Z2EmY2Q9
+Q0FFWUFTb1ROams0TWpZeU5qTTNNamswTURJd056UXpNeklhTkRReU9HWXdaVGxpTUdRMU5UWmpN
+VHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkUtZjJCaTdOX3BUWG9WelJoTXpwd2VWbXhRRlE+DQoN
+Cg0KLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRw
+czovL3d3dy5nb29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4m
+Z2w9VVMmbXNnaWQ9TmprNE1qWXlOak0zTWprME1ESXdOelF6TXcmcz1BQjJYcTRqYm02aUtEeG1n
+N2x1NmFobnRzTG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoN
+CjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZn
+bD1VUyZtc2dpZD1Oams0TWpZeU5qTTNNamswTURJd056UXpNdz4NCg0KU2lnbiBpbiB0byBtYW5h
+Z2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFs
+ZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TmprNE1qWXlOak0zTWprME1ESXdOelF6TXc+DQo=
+--0000000000004446ba05718de3b1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: July 22, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "First amend, then pass all Women's Bills"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "5 powerful women who are raising Indian Cinema's bar inte=
+rnationally!"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1532222978\u0026end=3D1532229100\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNjk4MjYyNjM3Mjk0MDIwNzQzMw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "First amend, then pass all Women's Bills",
+      "description": "... of threat and separateness are what facilitated a=
+n event that has most harmed the Muslim community in the subcontinent, the =
+1947 partition. The tiny ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.sundayguardianlive.com/opinion/first-amend-pass-womens-bills\u0026=
+ct=3Dga\u0026cd=3DCAEYACoTNjk4MjYyNjM3Mjk0MDIwNzQzMzIaNDQyOGYwZTliMGQ1NTZjM=
+Tpjb206ZW46VVM\u0026usg=3DAFQjCNGisiKiiSJMIWnv3UGeEQcCBbK9vg"
+    }, {
+      "type": "LINK",
+      "title": "5 powerful women who are raising Indian Cinema's bar intern=
+ationally!",
+      "description": "The film talks about the partition of 1947 in the sim=
+plest way possible, through the eyes of the child. Deepa has made two other=
+ films in the trilogy, Fire ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://bollyworm.com/features/5-powerful-women-who-are-raising-indian-cinemas-=
+bar-internationally/\u0026ct=3Dga\u0026cd=3DCAEYASoTNjk4MjYyNjM3Mjk0MDIwNzQ=
+zMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNE-f2Bi7N_pTXoVzRh=
+MzpweVmxQFQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNjk4MjYyNjM3Mjk0MDIwNzQzMw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM2OTgyNjI2MzcyOTQwMjA3NDMz" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">July 22, 2018</a>=
+ </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.s=
+undayguardianlive.com/opinion/first-amend-pass-womens-bills&amp;ct=3Dga&amp=
+;cd=3DCAEYACoTNjk4MjYyNjM3Mjk0MDIwNzQzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46V=
+VM&amp;usg=3DAFQjCNGisiKiiSJMIWnv3UGeEQcCBbK9vg" itemprop=3D"url" style=3D"=
+color:#427fed;display:inline;text-decoration:none;font-size:16px;line-heigh=
+t:20px"> <span itemprop=3D"name">First amend, then pass all Women&#39;s Bil=
+ls</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div =
+itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organiz=
+ation" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:=
+none;color:#737373"> <span itemprop=3D"name">The Sunday Guardian</span> </a=
+> </div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0=
+px 0px 0px;font-size:12px;line-height:18px">... of threat and separateness =
+are what facilitated an event that has most harmed the Muslim community in =
+the subcontinent, the <b>1947 partition</b>. The tiny&nbsp;...</div> </div>=
+   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"ht=
+tps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.=
+sundayguardianlive.com/opinion/first-amend-pass-womens-bills&amp;ss=3Dgp&am=
+p;rt=3DFirst+amend,+then+pass+all+Women%27s+Bills&amp;cd=3DKhM2OTgyNjI2Mzcy=
+OTQwMjA3NDMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXkIux5Og=
+gnEDbjGHyrIdfKIlhrKA" style=3D"text-decoration:none"> <img alt=3D"Google Pl=
+us" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" he=
+ight=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right=
+:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&a=
+mp;ru=3Dhttps://www.sundayguardianlive.com/opinion/first-amend-pass-womens-=
+bills&amp;ss=3Dfb&amp;rt=3DFirst+amend,+then+pass+all+Women%27s+Bills&amp;c=
+d=3DKhM2OTgyNjI2MzcyOTQwMjA3NDMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;=
+ssp=3DAMJHsmXkIux5OggnEDbjGHyrIdfKIlhrKA" style=3D"text-decoration:none"> <=
+img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.sundayguardianlive.com/opinion/first=
+-amend-pass-womens-bills&amp;ss=3Dtw&amp;rt=3DFirst+amend,+then+pass+all+Wo=
+men%27s+Bills&amp;cd=3DKhM2OTgyNjI2MzcyOTQwMjA3NDMzMho0NDI4ZjBlOWIwZDU1NmMx=
+OmNvbTplbjpVUw&amp;ssp=3DAMJHsmXkIux5OggnEDbjGHyrIdfKIlhrKA" style=3D"text-=
+decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alert=
+s/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td =
+style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://ww=
+w.google.com/alerts/feedback?ffu=3Dhttps://www.sundayguardianlive.com/opini=
+on/first-amend-pass-womens-bills&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DNjk4MjYyNjM3Mjk0MDIwNzQzMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;colo=
+r:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div=
+> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscop=
+e=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18=
+px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-=
+top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"pad=
+ding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=
+=3Dt&amp;url=3Dhttp://bollyworm.com/features/5-powerful-women-who-are-raisi=
+ng-indian-cinemas-bar-internationally/&amp;ct=3Dga&amp;cd=3DCAEYASoTNjk4MjY=
+yNjM3Mjk0MDIwNzQzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNE-=
+f2Bi7N_pTXoVzRhMzpweVmxQFQ" itemprop=3D"url" style=3D"color:#427fed;display=
+:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itempr=
+op=3D"name">5 powerful women who are raising Indian Cinema&#39;s bar intern=
+ationally!</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px=
+"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org=
+/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-dec=
+oration:none;color:#737373"> <span itemprop=3D"name">Bollyworm</span> </a> =
+</div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px=
+ 0px 0px;font-size:12px;line-height:18px">The film talks about the <b>parti=
+tion</b> of <b>1947</b> in the simplest way possible, through the eyes of t=
+he child. Deepa has made two other films in the trilogy, Fire&nbsp;...</div=
+> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a hr=
+ef=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp=
+://bollyworm.com/features/5-powerful-women-who-are-raising-indian-cinemas-b=
+ar-internationally/&amp;ss=3Dgp&amp;rt=3D5+powerful+women+who+are+raising+I=
+ndian+Cinema%27s+bar+internationally!&amp;cd=3DKhM2OTgyNjI2MzcyOTQwMjA3NDMz=
+Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVRjdvIDdk5Mv6lkuubh0=
+Lkr8dktA" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"h=
+ttps://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" =
+width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a hr=
+ef=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp=
+://bollyworm.com/features/5-powerful-women-who-are-raising-indian-cinemas-b=
+ar-internationally/&amp;ss=3Dfb&amp;rt=3D5+powerful+women+who+are+raising+I=
+ndian+Cinema%27s+bar+internationally!&amp;cd=3DKhM2OTgyNjI2MzcyOTQwMjA3NDMz=
+Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVRjdvIDdk5Mv6lkuubh0=
+Lkr8dktA" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"http=
+s://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" wid=
+th=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp:/=
+/bollyworm.com/features/5-powerful-women-who-are-raising-indian-cinemas-bar=
+-internationally/&amp;ss=3Dtw&amp;rt=3D5+powerful+women+who+are+raising+Ind=
+ian+Cinema%27s+bar+internationally!&amp;cd=3DKhM2OTgyNjI2MzcyOTQwMjA3NDMzMh=
+o0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVRjdvIDdk5Mv6lkuubh0Lk=
+r8dktA" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https:/=
+/www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://bollyworm.=
+com/features/5-powerful-women-who-are-raising-indian-cinemas-bar-internatio=
+nally/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjk4MjYy=
+NjM3Mjk0MDIwNzQzMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mid=
+dle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle=
+;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px =
+solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1532222978&amp;end=
+=3D1532229100&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DN=
+jk4MjYyNjM3Mjk0MDIwNzQzMw#history" style=3D"text-decoration:none;vertical-a=
+lign:middle;color:#427fed">  See more results  </a> <span style=3D"font-siz=
+e:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D=
+"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DNjk4MjYyNjM3Mjk0MDIwNzQzMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"=
+text-decoration:none;vertical-align:middle;color:#427fed">Edit this alert</=
+a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;co=
+lor:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Ar=
+ial">  You have received this email because you have subscribed to <b>Googl=
+e Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjk4MjYyNjM3Mjk0MDIwNzQzM=
+w&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration=
+:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px=
+;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjk4MjYyNjM3Mjk0MDIwNzQzMw" =
+style=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> <=
+/div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Ar=
+ial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/1=
+3269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=
+=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D=
+"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D=
+"display:inline;line-height:16px;vertical-align:middle"> Receive this alert=
+ as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px=
+ 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjk4MjYyNjM3Mjk0MDIwNzQzMw&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-de=
+coration:none;color:#427fed"> <div style=3D"display:inline;line-height:16px=
+;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </d=
+iv> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--0000000000004446ba05718de3b1--

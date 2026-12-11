@@ -1,0 +1,345 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6602:1244:0:0:0:0 with SMTP id o4csp4722317iou;
+        Wed, 3 Mar 2021 22:50:08 -0800 (PST)
+X-Received: by 2002:a25:99c1:: with SMTP id q1mr4202789ybo.167.1614840608260;
+        Wed, 03 Mar 2021 22:50:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1614840608; cv=none;
+        d=google.com; s=arc-20160816;
+        b=qPE10GzRG1Y92IbsX3/YltKaivx7KjwSWKfoFnIjX8m9QuMBybml6dYRJaCs/Jt84i
+         CugB5VyoeaCCVBNhhQh2dl/exGnhN4Qrw2WfkMH8TmsSkltEkc9Q92kKBsWgtljJLYUE
+         OmyA7wFNAEhMUxFHyX6RLPLSLVZIsDHQkwB0ZIqO36IVhMtoyQJW2bXlR+R4CW/1pWU/
+         sCYaKAqnomEG5aQU1Je9AoQ4SD640eePprbsvhM6QEl1qszKisUJ9OAp+JboStW5g/MR
+         em4REg4eHEOk8nIa8FjkhYgObFpe64ghzekL4Avb2KY8bIkNMzS5H380AbDPQOoAAyS9
+         RkvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=XJVsPeVDUQepPT2jGVZOYlgLqgB3KZJ8/nH+k48a/Hs=;
+        b=x7bdJfrXu3k2mGWECHiPzW7sJEKqjqmeWueWv3uAbVAVyPUXIDjzCWa+VsPW4DKyRg
+         4lNKuSBRhH+tZfzZ9Zd5+/6HOyq3Rs8sutDVu7uzkam8Miq1Ki4l2mGBdkfAyJBG1Fh0
+         wcR3rXLQI1LiGeQ/IQdM5MwTqnBO9LKEs3wT1kaQk8UFEcBVoyK8U6TJfNDS9ug7XoYO
+         5DI+dKk9uFx89SHUjV7EUIGdZ05x2jLazUfdEku3ee69rq2iPa3Wll7Xkz9yw53BO0r2
+         uN0WuIuLHQw437rk+3kKF6AlW0U3NB1TndBRca88auXf9yRqrxPE/06R7/nwfUliMtpC
+         10Iw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=X2Imoq4E;
+       spf=pass (google.com: domain of 3iinaybqkadetbbtyrnyregf-abercyltbbtyr.pbz@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3IINAYBQKADETbbTYRNYRegf-abeRcYlTbbTYR.PbZ@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3IINAYBQKADETbbTYRNYRegf-abeRcYlTbbTYR.PbZ@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id g7sor7784643ybo.81.2021.03.03.22.50.08
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 03 Mar 2021 22:50:08 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3iinaybqkadetbbtyrnyregf-abercyltbbtyr.pbz@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=X2Imoq4E;
+       spf=pass (google.com: domain of 3iinaybqkadetbbtyrnyregf-abercyltbbtyr.pbz@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3IINAYBQKADETbbTYRNYRegf-abeRcYlTbbTYR.PbZ@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=XJVsPeVDUQepPT2jGVZOYlgLqgB3KZJ8/nH+k48a/Hs=;
+        b=X2Imoq4ECClTOe+gsXv9by3PpTT5jt11X9WxPECm+0SbKkkvuhI3chZcOvw7oSVQ1o
+         kf3DRMGr90N/9PWinR1SFLsniS3Wzasu7k3nsMKKZUpg3Dw1lZxZ2rfoctGtaH6AbgO4
+         0dJ0s4M6Kbh3o8xNI2obf5lEGXP1bVPOTnOD9bz+StsqVR6vHzrJ0LXxYsS2TDTrcfWa
+         pGnH/MbJZ6Vk5omk1tM3sp+Pj24NwddWb6vLCjxLGg3EsioZEWRzRzo+TLuC4e7hDKcs
+         nh/5sTJ9GJV5ibbikCcrVQjNTuoFiGHIbaM6Hqq62z2sXK+FrkIlIwmsjFzE2tBLO9U9
+         //mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=XJVsPeVDUQepPT2jGVZOYlgLqgB3KZJ8/nH+k48a/Hs=;
+        b=gE3NbEN1WZtHNZ5eoxgALPzTS5usQLL3fpGO16CBdZMnE8Qq179Tpmv3TJ0lcnUhae
+         4UyTcZit+yCYxzwQtdz2y8Vv/wWAUaHWI+71XvCKs6xQwJ3/c+ofqk3JJuPqGFguCpFI
+         zIo0G6PYpLMdxsMIJcAxWA9FIKPEXHhe7EHLcKe8cLDH173Iq64n4V2xLcqZ+6HAkpkT
+         I5DluAnqnGcqL8HP3ORc14Y6kNfikK8WBMd4dt/4gUhN9hUFDQ0WJMaiF5aZSB/esNUx
+         TB8Ki0zrcQdjBCoU+xpRI3lepp8SCT6KVZO+JwAyrBx5CtPULmcBvHqk/SiP0KBRAK58
+         04Kw==
+X-Gm-Message-State: AOAM5319dMY0tEIbl+m1WXdhQW5E45woRyX+6Y4G4MHWWYCCF63TJoo4
+	hWOxAtI+Pjo=
+X-Google-Smtp-Source: ABdhPJxihCVTKaCEkTsB++WJk2lPqtzx/ps/5gaLfLz/JVvUg64ZVJcVAnVmJhDq7Ko19XcEslU=
+MIME-Version: 1.0
+X-Received: by 2002:a25:2ac3:: with SMTP id q186mr4581478ybq.213.1614840608063;
+ Wed, 03 Mar 2021 22:50:08 -0800 (PST)
+Date: Wed, 03 Mar 2021 22:50:08 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000d0019f05bcb06081@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000d0018405bcb0607e"
+
+--000000000000d0018405bcb0607e
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpZb3Vz
+dWYncyBib29rIG9uIHBhcnRpdGlvbiBoaXN0b3J5IGxhdW5jaGVkDQpuZXdhZ2ViZC5uZXQNCllv
+dXN1ZiBjb21tZW50ZWQgb24gdGhlIGJvb2sgZXhjZXJwdCBtZW50aW9uaW5nIHRoZSBjb21wYXJh
+dGl2ZSBwYXJ0aXRpb24NCmhpc3Rvcnkgb2YgMTk0Ny4gVGhlIGd1ZXN0cyBtZW50aW9uZWQgJ+KA
+piB0aGUgcGFydGl0aW9uIHdhcyBjb21wbGV0ZWx5IC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5j
+b20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3Lm5ld2FnZWJkLm5ldC9hcnRpY2xlLzEz
+MTc0NS95b3VzdWZzLWJvb2stb24tcGFydGl0aW9uLWhpc3RvcnktbGF1bmNoZWQmY3Q9Z2EmY2Q9
+Q0FFWUFDb1VNVE0wTXpNek16QTVOekUyTVRrNE56STJNakl5R2pRME1qaG1NR1U1WWpCa05UVTJZ
+ekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05GdUlrdi16RVBJUjRZYzQtcWdETnFfQkY1dlNBPg0K
+DQpUaGUgc3Rvcnkgb2YgemluYyBidWxsZXRzDQpGaWVsZHNwb3J0cyBOZXdzDQpJbiAxOTQ3LCBO
+b3NsZXIgY2FtZSBvdXQgd2l0aCB0aGUgTm9zbGVyIHBhcnRpdGlvbiBkZXNpZ24sIHNpbWlsYXIg
+dG8gdGhlDQpSV1MgJ0gnIGRlc2lnbiwgd2hpY2ggZGl2aWRlZCB0aGUgYnVsbGV0IGludG8gdHdv
+LiB0aGUgdG9wIGhhbGYgd2FzDQpjb2xsYXBzaWJsZSAuLi4NCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5maWVsZHNwb3J0c2NoYW5uZWwudHYv
+emluY2J1bGxldHMvJmN0PWdhJmNkPUNBRVlBU29VTVRNME16TXpNekE1TnpFMk1UazROekkyTWpJ
+eUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNORWppNTFJOUJ4
+cUhLSFpmMWp0WXlJajZ0NTZUZz4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRo
+aXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9z
+b3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVE0wTXpNek16QTVOekUyTVRrNE56
+STJNakkmcz1BQjJYcTRqYm02aUtEeG1nN2x1NmFobnRzTG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0
+ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9z
+b3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVE0wTXpNek16QTVOekUyTVRrNE56
+STJNakk+DQoNClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdv
+b2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UTTBN
+ek16TXpBNU56RTJNVGs0TnpJMk1qST4NCg==
+--000000000000d0018405bcb0607e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 4, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Yousuf's book on partition history launched"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "The story of zinc bullets"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1614817544\u0026end=3D1614840608\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTM0MzMzMzA5NzE2MTk4NzI2MjI=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Yousuf's book on partition history launched",
+      "description": "Yousuf commented on the book excerpt mentioning the c=
+omparative partition history of 1947. The guests mentioned '=E2=80=A6 the p=
+artition was completely ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.newagebd.net/article/131745/yousufs-book-on-partition-history-laun=
+ched\u0026ct=3Dga\u0026cd=3DCAEYACoUMTM0MzMzMzA5NzE2MTk4NzI2MjIyGjQ0MjhmMGU=
+5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFuIkv-zEPIR4Yc4-qgDNq_BF5vSA"
+    }, {
+      "type": "LINK",
+      "title": "The story of zinc bullets",
+      "description": "In 1947, Nosler came out with the Nosler partition de=
+sign, similar to the RWS 'H' design, which divided the bullet into two. the=
+ top half was collapsible ...",
+      "image_url": "https://i.ytimg.com/vi/P4jQsaqBGOY/maxresdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.fieldsportschannel.tv/zincbullets/\u0026ct=3Dga\u0026cd=3DCAEYASoU=
+MTM0MzMzMzA5NzE2MTk4NzI2MjIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=
+=3DAFQjCNEji51I9BxqHKHZf1jtYyIj6t56Tg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTM0MzMzMzA5NzE2MTk4NzI2MjI" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMzQzMzMzMDk3MTYxOTg3MjYyMg" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 4, 2021</=
+a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.n=
+ewagebd.net/article/131745/yousufs-book-on-partition-history-launched&amp;c=
+t=3Dga&amp;cd=3DCAEYACoUMTM0MzMzMzA5NzE2MTk4NzI2MjIyGjQ0MjhmMGU5YjBkNTU2YzE=
+6Y29tOmVuOlVT&amp;usg=3DAFQjCNFuIkv-zEPIR4Yc4-qgDNq_BF5vSA" itemprop=3D"url=
+" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px=
+;line-height:20px"> <span itemprop=3D"name">Yousuf&#39;s book on <b>partiti=
+on</b> history launched</span> </a> </span>  <div> <div style=3D"padding:2p=
+x 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http=
+://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a styl=
+e=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">newagebd.=
+net</span> </a> </div> <div itemprop=3D"description" style=3D"color:#252525=
+;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Yousuf commented =
+on the book excerpt mentioning the comparative <b>partition</b> history of =
+<b>1947</b>. The guests mentioned &#39;=E2=80=A6 the <b>partition</b> was c=
+ompletely&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"pa=
+dding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&am=
+p;gl=3DUS&amp;ru=3Dhttps://www.newagebd.net/article/131745/yousufs-book-on-=
+partition-history-launched&amp;ss=3Dfb&amp;rt=3DYousuf%27s+book+on+partitio=
+n+history+launched&amp;cd=3DKhQxMzQzMzMzMDk3MTYxOTg3MjYyMjIaNDQyOGYwZTliMGQ=
+1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWWhC_-pYTlU8lAloK1Y9tLjytbMg" style=3D=
+"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.co=
+m/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </t=
+d> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.newagebd.net/=
+article/131745/yousufs-book-on-partition-history-launched&amp;ss=3Dtw&amp;r=
+t=3DYousuf%27s+book+on+partition+history+launched&amp;cd=3DKhQxMzQzMzMzMDk3=
+MTYxOTg3MjYyMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWWhC_-p=
+YTlU8lAloK1Y9tLjytbMg" style=3D"text-decoration:none"> <img alt=3D"Twitter"=
+ src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" heigh=
+t=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font=
+-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhtt=
+ps://www.newagebd.net/article/131745/yousufs-book-on-partition-history-laun=
+ched&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM0MzMzMz=
+A5NzE2MTk4NzI2MjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D=
+"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Fla=
+g as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D=
+"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://s=
+chema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padd=
+ing:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-=
+family:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp=
+;url=3Dhttps://www.fieldsportschannel.tv/zincbullets/&amp;ct=3Dga&amp;cd=3D=
+CAEYASoUMTM0MzMzMzA5NzE2MTk4NzI2MjIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&am=
+p;usg=3DAFQjCNEji51I9BxqHKHZf1jtYyIj6t56Tg" style=3D"text-decoration:none">=
+ <table align=3D"right" style=3D"display:inline;border-collapse:collapse"> =
+<tr> <td style=3D"padding-left:18px"></td> <td height=3D"100" width=3D"100"=
+ valign=3D"bottom" style=3D"padding:0px 0px 0px 0px;background-repeat:no-re=
+peat;text-align:center;background-image:url(https://encrypted-tbn1.gstatic.=
+com/images?q=3Dtbn:ANd9GcTvjJCxoF6-XxAgiOvde8lKIPuF8vnq1SqWqoK4EoQLcyFeWKTn=
+W59S04nj);border:1px solid #e4e4e4"> <link href=3D"https://encrypted-tbn1.g=
+static.com/images?q=3Dtbn:ANd9GcT3C-9an7D_lGu15Eu8YPtMxyIDnSof8BXL2JVJCnLjM=
+SxxEueO7Arm5laOJHg" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcTvjJCxoF6-XxAgiOvde8lKIPu=
+F8vnq1SqWqoK4EoQLcyFeWKTnW59S04nj"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.fieldsportschannel.tv/zincbullets/&amp;ct=3Dga&amp;c=
+d=3DCAEYASoUMTM0MzMzMzA5NzE2MTk4NzI2MjIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlV=
+T&amp;usg=3DAFQjCNEji51I9BxqHKHZf1jtYyIj6t56Tg" itemprop=3D"url" style=3D"c=
+olor:#427fed;display:inline;text-decoration:none;font-size:16px;line-height=
+:20px"> <span itemprop=3D"name">The story of zinc bullets</span> </a> </spa=
+n>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publishe=
+r" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"colo=
+r:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373">=
+ <span itemprop=3D"name">Fieldsports News</span> </a> </div> <div itemprop=
+=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:1=
+2px;line-height:18px">In <b>1947</b>, Nosler came out with the Nosler <b>pa=
+rtition</b> design, similar to the RWS &#39;H&#39; design, which divided th=
+e bullet into two. the top half was collapsible&nbsp;...</div> </div>   <ta=
+ble> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.fields=
+portschannel.tv/zincbullets/&amp;ss=3Dfb&amp;rt=3DThe+story+of+zinc+bullets=
+&amp;cd=3DKhQxMzQzMzMzMDk3MTYxOTg3MjYyMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46V=
+VM&amp;ssp=3DAMJHsmUskgc5ns7O1mCXHLLxXj03PdO2uw" style=3D"text-decoration:n=
+one"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb=
+-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16=
+" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sha=
+re?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.fieldsportschannel.tv/zincbulle=
+ts/&amp;ss=3Dtw&amp;rt=3DThe+story+of+zinc+bullets&amp;cd=3DKhQxMzQzMzMzMDk=
+3MTYxOTg3MjYyMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUskgc5=
+ns7O1mCXHLLxXj03PdO2uw" style=3D"text-decoration:none"> <img alt=3D"Twitter=
+" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;fon=
+t-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dht=
+tps://www.fieldsportschannel.tv/zincbullets/&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTM0MzMzMzA5NzE2MTk4NzI2MjI&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-alig=
+n:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </=
+table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>   =
+ <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8=
+;font-size:14px;vertical-align:middle;text-align:center;padding:10px 10px 1=
+0px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a h=
+ref=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC=
+5Aalg&amp;start=3D1614817544&amp;end=3D1614840608&amp;source=3Dalertsmail&a=
+mp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM0MzMzMzA5NzE2MTk4NzI2MjI#history" sty=
+le=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See more =
+results  </a> <span style=3D"font-size:12px;padding-left:15px;padding-right=
+:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM0MzMzMzA5NzE2MTk4N=
+zI2MjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%=
+401947partitionarchive.org" style=3D"text-decoration:none;vertical-align:mi=
+ddle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=
+=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;width:10=
+0%"> <tr> <td style=3D"font-family:Arial">  You have received this email be=
+cause you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https:/=
+/www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DMTM0MzMzMzA5NzE2MTk4NzI2MjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmi=
+mj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <=
+span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"ht=
+tps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTM0MzMzMzA5NzE2MTk4NzI2MjI" style=3D"text-decoration:none;color:#=
+427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"p=
+adding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts/feeds/11904403995941195721/13269326071362937275" style=3D"text-de=
+coration:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/im=
+ages/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;=
+vertical-align:middle"> <span style=3D"display:inline;line-height:16px;vert=
+ical-align:middle"> Receive this alert as RSS feed </span> </a> </td> </tr>=
+ <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&am=
+p;msgid=3DMTM0MzMzMzA5NzE2MTk4NzI2MjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div s=
+tyle=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedba=
+ck </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000d0018405bcb0607e--

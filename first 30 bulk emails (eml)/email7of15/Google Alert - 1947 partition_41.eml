@@ -1,0 +1,452 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp4383492ioa;
+        Tue, 18 Dec 2018 10:46:52 -0800 (PST)
+X-Received: by 2002:a0d:dfcb:: with SMTP id i194mr18205526ywe.342.1545158812354;
+        Tue, 18 Dec 2018 10:46:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1545158812; cv=none;
+        d=google.com; s=arc-20160816;
+        b=q/SACdSp09qZFw27oe9vDxxNQKoqeovLlb4Z+52/rKXuJvBOH6yOCqLanYlsgqtmVu
+         nwxipFkDH9dwqsSn8RwWP6lW0t6U1C7S1sX71v3Ja88k8wcB9xVTol8RReiX1V/Dhnpo
+         HsrBDoSgEDErc0ZXHbiwskOP6HHkNG5+KxPc1MG+xUs6D0uHA6E4k4TTbkkd9BH1Pygx
+         Dq3c4mwSjEutAmRqS8CEUQ9b0aPkm0lQCriteObedVqQUtcehnIT04XP/gSqMrNfVHn7
+         WwuVMVYW2iUO0IMJ81Y7HkfspiemGGH/bBuHGfoI4iPzbbEP/+SXvYjvdRooMdopTJKz
+         7y8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=yu9xreN9EuHUYB0ONLBSS1RDaK2FyH7pI0hQp78Hrjk=;
+        b=lUmkXwywyuL0mRYmtx2qoJnbFDqZFLjVhLxtppbHkevSSiLOhk7zAD6a2c+zEpcwzl
+         Bnq/tJHqXB1OrDURRw0/IJvwKYeu4v1oI2bflPiOf2mfGCwpzzDnHZWX0ZGv2ObiX5ob
+         7knXIokyNpeFoqkdcZtshV0pCo6jv/R6KDd9ooR3UM6v1xhwZuQ4g+e0wDrSX3dOZzPD
+         e2B0iz+QKRlDtZUBwCTTm84DkG1NtIyFRnopWTwppAwin8L8iV+kniv/qURJVl8iYjHD
+         hPS2aZn/XKyyIJwgbDcP0znIhCn6CwuPHTdlOS0e5Ysn7mGx/xEi5UAYLfxyc3udSxh4
+         5Utg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="fJz/ffnY";
+       spf=pass (google.com: domain of 3neazxbqkagknvvnslhslyaz-uvylwsfnvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nEAZXBQKAGkNVVNSLHSLYaZ-UVYLWSfNVVNSL.JVT@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3nEAZXBQKAGkNVVNSLHSLYaZ-UVYLWSfNVVNSL.JVT@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id x17sor7537555ybq.44.2018.12.18.10.46.52
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 18 Dec 2018 10:46:52 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3neazxbqkagknvvnslhslyaz-uvylwsfnvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="fJz/ffnY";
+       spf=pass (google.com: domain of 3neazxbqkagknvvnslhslyaz-uvylwsfnvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nEAZXBQKAGkNVVNSLHSLYaZ-UVYLWSfNVVNSL.JVT@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=yu9xreN9EuHUYB0ONLBSS1RDaK2FyH7pI0hQp78Hrjk=;
+        b=fJz/ffnYSQL8x8TguTcC0yn2xLh7CriAtk2jXAaPNNvg6QA+/hlDnS5YnA0iec0snj
+         NOv9/VX11kjxsiuGqA8nFLPP4/uA1n7ASi4IewEEMRqN0WfjIwGnjqKrXLLtaeEVviI1
+         9Aqvydkru4tdDfHGxtP3Dj6c9WdjEihVZ9uyV1bDbKT/eTE3Du3fqv1Chw9xWVeWoDWT
+         Bn8JOS37MOBUVkFPQHKc6ThJjINyBGbkRVAY6xTatOjYa1WmfBdUZcQekSLUZAIQp/Mq
+         KBn+1vDmVlRd7KTFDyzLS9M67zgg1V54vzuBrTgSCrAqr6ZUOADDRSbqLeGVNf4Saq0l
+         0kYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=yu9xreN9EuHUYB0ONLBSS1RDaK2FyH7pI0hQp78Hrjk=;
+        b=QtdZCd2kZ4+roJbVcDU4Ofg76B8I7JiMT3RmOT3WBdGUwj3HYbeAW5z9QPNnyjzD/J
+         QO+W+tfwzdogXeHpfzEh3RBMFQWQIg57K8UsoW2SwEuO2jvp8rl09Hixu6by4rHHWavQ
+         GTE61lGcIdGZBomeieu8RHRSecxUERNDWOIqXrwSKN7M23vRfeicfXXHl1fx+AaHGUmM
+         tTm/N0yIlPrwgRNusdn8l9ZZU/MJo5kDn+bpxBnbkv3HyZgAZlFOaioQC+KQx4Qa4YfL
+         6J3agszOZ8ys4RBUQzbeSlJ7mitHWQVwkGm0nCMbqDIIi/GfFuDWvkzvJQxjM2kkDuB3
+         ZQ5A==
+X-Gm-Message-State: AA+aEWZYDNOImkSh2ByMY0Yx3iHKiD2rGsj5enRcpNwUqV4H8/rAif1k
+	Jm7WTg+zwms=
+X-Google-Smtp-Source: AFSGD/V5ZRVBsxy8SD/X9eN7CBzrGd5fMmwrMqa3wqWsAWKuA7691D0HkzkbTgO/B+QR40sHGTw=
+MIME-Version: 1.0
+X-Received: by 2002:a25:4212:: with SMTP id p18mr9554044yba.78.1545158812056;
+ Tue, 18 Dec 2018 10:46:52 -0800 (PST)
+Date: Tue, 18 Dec 2018 10:46:52 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000001d3f2c057d50526e@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000001d3ede057d50526b"
+
+--0000000000001d3ede057d50526b
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAzIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpXb3Js
+ZCBWaWV3OiBLYXNobWlyIExvY2tlZCBEb3duIEFmdGVyIEluZGlhbiBTZWN1cml0eSBGb3JjZXMg
+S2lsbCBTZXZlbg0KQ2l2aWxpYW5zDQpCcmVpdGJhcnQgTmV3cw0KTm93LCBhcyB0aGUgc3Vydml2
+b3JzIG9mIHRoZSAxOTQ3IFBhcnRpdGlvbiBXYXIgaGF2ZSBhbG1vc3QgYWxsIGRpZWQgb2ZmLA0K
+bGVhdmluZyBiZWhpbmQgeW91bmdlciBnZW5lcmF0aW9ucyB3aXRoIG5vIGZlYXIgb2YgcmVwZWF0
+aW5nIHBhc3QgZGlzYXN0ZXJzLA0KLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0
+PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cuYnJlaXRiYXJ0LmNvbS9uYXRpb25hbC1zZWN1cml0eS8y
+MDE4LzEyLzE4L3dvcmxkLXZpZXcta2FzaG1pci1sb2NrZWQtZG93bi1hZnRlci1pbmRpYW4tc2Vj
+dXJpdHktZm9yY2VzLWtpbGwtc2V2ZW4tY2l2aWxpYW5zLyZjdD1nYSZjZD1DQUVZQUNvVE5UUTJO
+akU0TWpVeE16VXdNekEwTkRVNE5qSWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZW
+TSZ1c2c9QUZRakNOSGxYQlQ3dnBrUElGSlZzYU1wQ3lNamEwRS1vdz4NCg0KRGVsaGkgSEM6ICcx
+OTg0IE1hc3NhY3JlIGEgQ3JpbWUgQWdhaW5zdCBIdW1hbml0eSwgSW5kaWEgTXVzdCBQbHVnIExl
+Z2FsDQpMb29waG9sZXMnDQpUaGUgV2lyZQ0KSW4gdGhlIHN1bW1lciBvZiAxOTQ3LCBkdXJpbmcg
+cGFydGl0aW9uLCB0aGlzIGNvdW50cnkgd2l0bmVzc2VkIGhvcnJpZmljDQptYXNzIGNyaW1lcyB3
+aGVyZSBzZXZlcmFsIGxha2hzIG9mIGNpdmlsaWFucywgaW5jbHVkaW5nIFNpa2hzLCBNdXNsaW1z
+IGFuZA0KLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0
+cHM6Ly90aGV3aXJlLmluL2NvbW11bmFsaXNtL2RlbGhpLWhjLTE5ODQtbWFzc2FjcmVzLWEtY3Jp
+bWUtYWdhaW5zdC1odW1hbml0eS1pbmRpYS1tdXN0LXBsdWctbGVnYWwtbG9vcGhvbGVzJmN0PWdh
+JmNkPUNBRVlBU29UTlRRMk5qRTRNalV4TXpVd016QTBORFU0TmpJYU5EUXlPR1l3WlRsaU1HUTFO
+VFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05HVm96VlBCNlduZGVqTjRPMERxNHE2a3FnYWJB
+Pg0KDQpUaG9zZSBiZWhpbmQgMjAwMiBHdWphcmF0LCBNdXphZmZhcm5hZ2FyIHJpb3RzIHNob3Vs
+ZCBhbHNvIGJlIHB1bmlzaGVkOg0KQXJ2aW5kIEtlanJpd2FsDQpaZWUgTmV3cw0KV2hpbGUgYW5u
+b3VuY2luZyB0aGUgdmVyZGljdCwgdGhlIGNvdXJ0IG9ic2VydmVkLCDigJxJbiB0aGUgc3VtbWVy
+IG9mIDE5NDcsDQpkdXJpbmcgcGFydGl0aW9uLCBzZXZlcmFsIHBlb3BsZSB3ZXJlIG1hc3NhY3Jl
+ZC4gMzcgeWVhcnMgbGF0ZXIgRGVsaGkgd2FzDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29t
+L3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vemVlbmV3cy5pbmRpYS5jb20vaW5kaWEvdGhvc2Ut
+YmVoaW5kLTIwMDItZ3VqYXJhdC1tdXphZmZhcm5hZ2FyLXJpb3RzLXNob3VsZC1hbHNvLWJlLXB1
+bmlzaGVkLWFydmluZC1rZWpyaXdhbC0yMTY0MTA4Lmh0bWwmY3Q9Z2EmY2Q9Q0FFWUFpb1ROVFEy
+TmpFNE1qVXhNelV3TXpBME5EVTROaklhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZW
+Vk0mdXNnPUFGUWpDTkZFb0dKM0dRRTJOaUJlZUdvQ2VWZ1lCSTFoMUE+DQoNCg0KLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29n
+bGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9
+TlRRMk5qRTRNalV4TXpVd016QTBORFU0Tmcmcz1BQjJYcTRqYm02aUtEeG1nN2x1NmFobnRzTG1p
+bWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3
+dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1O
+VFEyTmpFNE1qVXhNelV3TXpBME5EVTROZz4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVy
+dHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9
+ZW4mZ2w9VVMmbXNnaWQ9TlRRMk5qRTRNalV4TXpVd016QTBORFU0Tmc+DQo=
+--0000000000001d3ede057d50526b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 18, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "World View: Kashmir Locked Down After Indian Security For=
+ces Kill Seven Civilians"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Delhi HC: '1984 Massacre a Crime Against Humanity, India =
+Must Plug Legal Loopholes'"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Those behind 2002 Gujarat, Muzaffarnagar riots should als=
+o be punished: Arvind Kejriwal"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1545129724\u0026end=3D1545158812\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNTQ2NjE4MjUxMzUwMzA0NDU4Ng#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "World View: Kashmir Locked Down After Indian Security Force=
+s Kill Seven Civilians",
+      "description": "Now, as the survivors of the 1947 Partition War have =
+almost all died off, leaving behind younger generations with no fear of rep=
+eating past disasters, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.breitbart.com/national-security/2018/12/18/world-view-kashmir-lock=
+ed-down-after-indian-security-forces-kill-seven-civilians/\u0026ct=3Dga\u00=
+26cd=3DCAEYACoTNTQ2NjE4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46=
+VVM\u0026usg=3DAFQjCNHlXBT7vpkPIFJVsaMpCyMja0E-ow"
+    }, {
+      "type": "LINK",
+      "title": "Delhi HC: '1984 Massacre a Crime Against Humanity, India Mu=
+st Plug Legal Loopholes'",
+      "description": "In the summer of 1947, during partition, this country=
+ witnessed horrific mass crimes where several lakhs of civilians, including=
+ Sikhs, Muslims and ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://thewire.in/communalism/delhi-hc-1984-massacres-a-crime-against-humanit=
+y-india-must-plug-legal-loopholes\u0026ct=3Dga\u0026cd=3DCAEYASoTNTQ2NjE4Mj=
+UxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNGVoz=
+VPB6WndejN4O0Dq4q6kqgabA"
+    }, {
+      "type": "LINK",
+      "title": "Those behind 2002 Gujarat, Muzaffarnagar riots should also =
+be punished: Arvind Kejriwal",
+      "description": "While announcing the verdict, the court observed, =E2=
+=80=9CIn the summer of 1947, during partition, several people were massacre=
+d. 37 years later Delhi was ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://zeenews.india.com/india/those-behind-2002-gujarat-muzaffarnagar-riots-s=
+hould-also-be-punished-arvind-kejriwal-2164108.html\u0026ct=3Dga\u0026cd=3D=
+CAEYAioTNTQ2NjE4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u00=
+26usg=3DAFQjCNFEoGJ3GQE2NiBeeGoCeVgYBI1h1A"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMzUwMzA0NDU4Ng" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM1NDY2MTgyNTEzNTAzMDQ0NTg2" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 18, 2018=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www=
+.breitbart.com/national-security/2018/12/18/world-view-kashmir-locked-down-=
+after-indian-security-forces-kill-seven-civilians/&amp;ct=3Dga&amp;cd=3DCAE=
+YACoTNTQ2NjE4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;us=
+g=3DAFQjCNHlXBT7vpkPIFJVsaMpCyMja0E-ow" itemprop=3D"url" style=3D"color:#42=
+7fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> =
+<span itemprop=3D"name">World View: Kashmir Locked Down After Indian Securi=
+ty Forces Kill Seven Civilians</span> </a> </span>  <div> <div style=3D"pad=
+ding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=
+=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px">=
+ <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">B=
+reitbart News</span> </a> </div> <div itemprop=3D"description" style=3D"col=
+or:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Now, as=
+ the survivors of the <b>1947 Partition</b> War have almost all died off, l=
+eaving behind younger generations with no fear of repeating past disasters,=
+&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttps://www.breitbart.com/national-security/2018/12/18/world-view=
+-kashmir-locked-down-after-indian-security-forces-kill-seven-civilians/&amp=
+;ss=3Dgp&amp;rt=3DWorld+View:+Kashmir+Locked+Down+After+Indian+Security+For=
+ces+Kill+Seven+Civilians&amp;cd=3DKhM1NDY2MTgyNTEzNTAzMDQ0NTg2Mho0NDI4ZjBlO=
+WIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUEl_rs77LXcM64RmGm3ovPYQAJPw" sty=
+le=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gs=
+tatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16">=
+</a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https:/=
+/www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.breit=
+bart.com/national-security/2018/12/18/world-view-kashmir-locked-down-after-=
+indian-security-forces-kill-seven-civilians/&amp;ss=3Dfb&amp;rt=3DWorld+Vie=
+w:+Kashmir+Locked+Down+After+Indian+Security+Forces+Kill+Seven+Civilians&am=
+p;cd=3DKhM1NDY2MTgyNTEzNTAzMDQ0NTg2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&a=
+mp;ssp=3DAMJHsmUEl_rs77LXcM64RmGm3ovPYQAJPw" style=3D"text-decoration:none"=
+> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.=
+png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.breitbart.com/national-security/201=
+8/12/18/world-view-kashmir-locked-down-after-indian-security-forces-kill-se=
+ven-civilians/&amp;ss=3Dtw&amp;rt=3DWorld+View:+Kashmir+Locked+Down+After+I=
+ndian+Security+Forces+Kill+Seven+Civilians&amp;cd=3DKhM1NDY2MTgyNTEzNTAzMDQ=
+0NTg2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUEl_rs77LXcM64R=
+mGm3ovPYQAJPw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"=
+https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16"=
+ width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:=
+Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www=
+.breitbart.com/national-security/2018/12/18/world-view-kashmir-locked-down-=
+after-indian-security-forces-kill-seven-civilians/&amp;source=3Dalertsmail&=
+amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMzUwMzA0NDU4Ng&amp;s=3DAB2X=
+q4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical=
+-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </t=
+r> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </t=
+r>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertica=
+l-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div> =
+ <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com=
+/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://thewire.in/communalism/delhi-hc-1=
+984-massacres-a-crime-against-humanity-india-must-plug-legal-loopholes&amp;=
+ct=3Dga&amp;cd=3DCAEYASoTNTQ2NjE4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM&amp;usg=3DAFQjCNGVozVPB6WndejN4O0Dq4q6kqgabA" itemprop=3D"url=
+" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px=
+;line-height:20px"> <span itemprop=3D"name">Delhi HC: &#39;1984 Massacre a =
+Crime Against Humanity, India Must Plug Legal Loopholes&#39;</span> </a> </=
+span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publi=
+sher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"c=
+olor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#73737=
+3"> <span itemprop=3D"name">The Wire</span> </a> </div> <div itemprop=3D"de=
+scription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;li=
+ne-height:18px">In the summer of <b>1947</b>, during <b>partition</b>, this=
+ country witnessed horrific mass crimes where several lakhs of civilians, i=
+ncluding Sikhs, Muslims and&nbsp;...</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://thewire.in/communalism/delhi-=
+hc-1984-massacres-a-crime-against-humanity-india-must-plug-legal-loopholes&=
+amp;ss=3Dgp&amp;rt=3DDelhi+HC:+%271984+Massacre+a+Crime+Against+Humanity,+I=
+ndia+Must+Plug+Legal+Loopholes%27&amp;cd=3DKhM1NDY2MTgyNTEzNTAzMDQ0NTg2Mho0=
+NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmW3sZjKTy5V7bV0HussN5LTcx=
+dZSg" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https=
+://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" widt=
+h=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//thewire.in/communalism/delhi-hc-1984-massacres-a-crime-against-humanity-i=
+ndia-must-plug-legal-loopholes&amp;ss=3Dfb&amp;rt=3DDelhi+HC:+%271984+Massa=
+cre+a+Crime+Against+Humanity,+India+Must+Plug+Legal+Loopholes%27&amp;cd=3DK=
+hM1NDY2MTgyNTEzNTAzMDQ0NTg2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=
+=3DAMJHsmW3sZjKTy5V7bV0HussN5LTcxdZSg" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://thewire.in/communalism/delhi-hc-1984-massacre=
+s-a-crime-against-humanity-india-must-plug-legal-loopholes&amp;ss=3Dtw&amp;=
+rt=3DDelhi+HC:+%271984+Massacre+a+Crime+Against+Humanity,+India+Must+Plug+L=
+egal+Loopholes%27&amp;cd=3DKhM1NDY2MTgyNTEzNTAzMDQ0NTg2Mho0NDI4ZjBlOWIwZDU1=
+NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmW3sZjKTy5V7bV0HussN5LTcxdZSg" style=3D"t=
+ext-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/a=
+lerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:=
+//www.google.com/alerts/feedback?ffu=3Dhttps://thewire.in/communalism/delhi=
+-hc-1984-massacres-a-crime-against-humanity-india-must-plug-legal-loopholes=
+&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMz=
+UwMzA0NDU4Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text=
+-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as =
+irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padd=
+ing-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema=
+.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:1=
+8px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-famil=
+y:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://zeenews.=
+india.com/india/those-behind-2002-gujarat-muzaffarnagar-riots-should-also-b=
+e-punished-arvind-kejriwal-2164108.html&amp;ct=3Dga&amp;cd=3DCAEYAioTNTQ2Nj=
+E4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNF=
+EoGJ3GQE2NiBeeGoCeVgYBI1h1A" itemprop=3D"url" style=3D"color:#427fed;displa=
+y:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itemp=
+rop=3D"name">Those behind 2002 Gujarat, Muzaffarnagar riots should also be =
+punished: Arvind Kejriwal</span> </a> </span>  <div> <div style=3D"padding:=
+2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"ht=
+tp://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a st=
+yle=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">Zee New=
+s</span> </a> </div> <div itemprop=3D"description" style=3D"color:#252525;p=
+adding:2px 0px 0px 0px;font-size:12px;line-height:18px">While announcing th=
+e verdict, the court observed, =E2=80=9CIn the summer of <b>1947</b>, durin=
+g <b>partition</b>, several people were massacred. 37 years later Delhi was=
+&nbsp;...</div> </div>    <div style=3D"font-size:12px;line-height:18px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://w=
+ww.newsnation.in/india-news/day-after-conviction-in-1984-anti-sikh-riots-sa=
+jjan-kumar-quits-congress-article-209252.html&amp;ct=3Dga&amp;cd=3DCAEYAioT=
+NTQ2NjE4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DA=
+FQjCNH1SAhHNgdJkxOHlRjiG8iQdxEHXQ" style=3D"color:#427FED;text-decoration:n=
+one">Day after conviction in 1984 anti-Sikh riots, Sajjan Kumar quits Congr=
+ess</a> <span style=3D"color:#737373"> - <a style=3D"text-decoration:none;c=
+olor:#737373">News Nation</a></span> </div><div style=3D"font-size:12px;lin=
+e-height:18px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&am=
+p;url=3Dhttps://www.devdiscourse.com/article/politics/292316-sajjan-kumar-c=
+onvicted-in-1984-anti-sikh-riots-case-by-delhi-high-court&amp;ct=3Dga&amp;c=
+d=3DCAEYAioTNTQ2NjE4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM=
+&amp;usg=3DAFQjCNF_itA_GUzSZ0VqS6U8M_3TU3rrsg" style=3D"color:#427FED;text-=
+decoration:none">Sajjan Kumar convicted in 1984 anti-Sikh riots case by Del=
+hi high court</a> <span style=3D"color:#737373"> - <a style=3D"text-decorat=
+ion:none;color:#737373">Devdiscourse</a></span> </div><div style=3D"font-si=
+ze:12px;line-height:18px"> <a href=3D"https://www.google.com/url?rct=3Dj&am=
+p;sa=3Dt&amp;url=3Dhttps://www.newkerala.com/news/read/79580/hc-convicts-sa=
+jjan-in-1984-riots-case-sentences-him-to-life-bjp-targets-cong.html&amp;ct=
+=3Dga&amp;cd=3DCAEYAioTNTQ2NjE4MjUxMzUwMzA0NDU4NjIaNDQyOGYwZTliMGQ1NTZjMTpj=
+b206ZW46VVM&amp;usg=3DAFQjCNFpOo5HFPGR1xqejrSDaiJThjnnOw" style=3D"color:#4=
+27FED;text-decoration:none">HC convicts Sajjan in 1984 riots case, sentence=
+s him to life; BJP targets Cong</a> <span style=3D"color:#737373"> - <a sty=
+le=3D"text-decoration:none;color:#737373">New Kerala</a></span> </div>   <d=
+iv style=3D"padding:0px 0px 8px 0px"> <a href=3D"http://news.google.com/new=
+s/story?ncl=3Dhttp://zeenews.india.com/india/those-behind-2002-gujarat-muza=
+ffarnagar-riots-should-also-be-punished-arvind-kejriwal-2164108.html&amp;hl=
+=3Den&amp;geo=3DUS" target=3D"_blank" style=3D"font-size:10px;color:#427FED=
+;text-decoration:none"> Full Coverage </a> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://zeenews.india.com/india/those-=
+behind-2002-gujarat-muzaffarnagar-riots-should-also-be-punished-arvind-kejr=
+iwal-2164108.html&amp;ss=3Dgp&amp;rt=3DThose+behind+2002+Gujarat,+Muzaffarn=
+agar+riots+should+also+be+punished:+Arvind+Kejriwal&amp;cd=3DKhM1NDY2MTgyNT=
+EzNTAzMDQ0NTg2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVzcEtT=
+NanvLcaLAfN4ZsJkNNlEXg" style=3D"text-decoration:none"> <img alt=3D"Google =
+Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttp://zeenews.india.com/india/those-behind-2002-gujarat-muzaffar=
+nagar-riots-should-also-be-punished-arvind-kejriwal-2164108.html&amp;ss=3Df=
+b&amp;rt=3DThose+behind+2002+Gujarat,+Muzaffarnagar+riots+should+also+be+pu=
+nished:+Arvind+Kejriwal&amp;cd=3DKhM1NDY2MTgyNTEzNTAzMDQ0NTg2Mho0NDI4ZjBlOW=
+IwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVzcEtTNanvLcaLAfN4ZsJkNNlEXg" styl=
+e=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstati=
+c.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www=
+.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://zeenews.india.=
+com/india/those-behind-2002-gujarat-muzaffarnagar-riots-should-also-be-puni=
+shed-arvind-kejriwal-2164108.html&amp;ss=3Dtw&amp;rt=3DThose+behind+2002+Gu=
+jarat,+Muzaffarnagar+riots+should+also+be+punished:+Arvind+Kejriwal&amp;cd=
+=3DKhM1NDY2MTgyNTEzNTAzMDQ0NTg2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmVzcEtTNanvLcaLAfN4ZsJkNNlEXg" style=3D"text-decoration:none"> <i=
+mg alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" =
+border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px=
+ 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/=
+feedback?ffu=3Dhttp://zeenews.india.com/india/those-behind-2002-gujarat-muz=
+affarnagar-riots-should-also-be-punished-arvind-kejriwal-2164108.html&amp;s=
+ource=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMzUwMzA0=
+NDU4Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decor=
+ation:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrele=
+vant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-ri=
+ght:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"=
+background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:ce=
+nter;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1545129724&amp;end=3D1545158812&a=
+mp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMzUw=
+MzA0NDU4Ng#history" style=3D"text-decoration:none;vertical-align:middle;col=
+or:#427fed">  See more results  </a> <span style=3D"font-size:12px;padding-=
+left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.go=
+ogle.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DNTQ2NjE4MjUxMzUwMzA0NDU4Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration=
+:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>=
+  </table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;tex=
+t-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have=
+ received this email because you have subscribed to <b>Google Alerts</b>. <=
+div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&am=
+p;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMzUwMzA0NDU4Ng&amp;s=3DAB2Xq4=
+jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427=
+fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">=
+|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMzUwMzA0NDU4Ng" style=3D"text-de=
+coration:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr=
+> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feeds/11904403995941195721/13269326071362937=
+275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.=
+gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"pad=
+ding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;=
+line-height:16px;vertical-align:middle"> Receive this alert as RSS feed </s=
+pan> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DNTQ2NjE4MjUxMzUwMzA0NDU4Ng&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;co=
+lor:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:=
+middle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[=
+if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--0000000000001d3ede057d50526b--

@@ -1,0 +1,522 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:9818:0:0:0:0:0 with SMTP id s24-v6csp3289011ioj;
+        Mon, 5 Nov 2018 14:08:42 -0800 (PST)
+X-Received: by 2002:a81:708f:: with SMTP id l137-v6mr22370699ywc.146.1541455722386;
+        Mon, 05 Nov 2018 14:08:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1541455722; cv=none;
+        d=google.com; s=arc-20160816;
+        b=bLEMpu6gL+ixZfrCWsm8MObHZh+l4uvZ8DSJZtZ4h+h590F4aWezSdGN1WkwqjWWtZ
+         jTCx/lyQwONfy1rhUWcygmkzgt1u1I75W0D1HiC8iIyrmSJnkguVtlEwZB28sdEs1xU6
+         fvKaIEfYfI6gHf5UXV9YMr96OzUmwI4yhy+7CyvD/mQfSS5HicVAR551J8TnIJMijPDs
+         Oro0QJE4KpLxWlL8UA3x6gK0BorbOP9nK06SW+H8euJK6ngy0Vl5HPJDoeFDzui61OVA
+         uhu5iH07UP8gA7x8mBiAAm7Hm0wsHjunB1ZOAnIn0k8e5/8boCMoOv/UMFtJF8VSohKe
+         EgvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=BibXYPiki6yeihjjz+xeS/aOKXjq13P9IIlPeOOOscc=;
+        b=S7YDo6McX7gigl9lj3ce8AM8Y8zUHPI9rJLyZ/X+p2DA1LJjYjNo59WUHUx47/9CDM
+         +l3z+1DekI5KTYOOFMuBwXE9euSEoIqAhaR5NAFGusmjYoHi4vyPY/7fCEVd0oZkH808
+         LUMuLVEOTsGegcTdVnEW6g2hvoN58kQRGxRB9mVjQ3aKF6GpD5tyEztXxGsuoOgeWcnF
+         AqknRpQHpANWQdFZ4O20tvq9siSsE9t8jSSRmOS+aujMnBGgbyNKWsC+hAA7DK3vJxJ6
+         xT9ARZnS+Eylo+QRG9yyJ8z9gbLDVZCr+Y7/SB8VgwO+hMZUi5prZwoOLWy+G+in7TZR
+         y27w==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=VTywW7Wj;
+       spf=pass (google.com: domain of 3ab_gwxqkafay66y3ws3w9ba-569w73gy66y3w.u64@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ab_gWxQKAFAy66y3ws3w9BA-569w73Gy66y3w.u64@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3ab_gWxQKAFAy66y3ws3w9BA-569w73Gy66y3w.u64@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id n14-v6sor2534637ybd.194.2018.11.05.14.08.41
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 05 Nov 2018 14:08:42 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3ab_gwxqkafay66y3ws3w9ba-569w73gy66y3w.u64@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=VTywW7Wj;
+       spf=pass (google.com: domain of 3ab_gwxqkafay66y3ws3w9ba-569w73gy66y3w.u64@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ab_gWxQKAFAy66y3ws3w9BA-569w73Gy66y3w.u64@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=BibXYPiki6yeihjjz+xeS/aOKXjq13P9IIlPeOOOscc=;
+        b=VTywW7WjSLjxTAsvq/Vsgqe2VSoXDa5tMFd5pieEXK52zzdsPfh4d5FOARfKz2wUQZ
+         9xq8kOI2cRTYk1DpOtzRYrX/zxm9qv4+TeH4wCTPFd8CbFfAUETidgJEL9zgvb3EksLw
+         4NWihUOJ8tN6OWAxEskGV/qi7DQlsTlQA/dx4v2YNGnLsC0wSp4R7W578wiuKdSgMNFs
+         dbPIIAzgtgglzuxW2vXcMURR3UA2aaTlcImF827AsJzIJy9ftdDvidlzwyNO0YMNRfOw
+         7PqjtMfCTofVlvPUATn/Nj0e7UZWhzhkuSJS4JW9Hkvn5eHMpR4CMCs1isUbSv+BbtYZ
+         2zDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=BibXYPiki6yeihjjz+xeS/aOKXjq13P9IIlPeOOOscc=;
+        b=WMxVX0U0X66jmrOFK+gWmE5hxAxftqrOSqPizOokqG1+wSsMudmp4JXcw58R9XJmHw
+         cxnSMpsVwRNDX3TfRbq9QXDrKewKatjcAZ1dJsMdK7dZtR6pP5lRvrgNW6NoRLMSJT4I
+         W/6vCPiV+VwiyPQ8//+ZdJE+PJRyvIaD0eCvwT+n26LlUAoSsYnVhgbb/BMFZ1z3InHv
+         Q1EmiDEg2UPEgudxVLlR8mQ2XmBYhtJ7K298nubSYK7BS57gwbrGeYnYSXhKziBTGQhZ
+         tl52CVrKBhYKokxsujXcIMYBPOWP6rnwei0TcLGmFmN7WpebYhEfBRqN6XAjXLyH8wRg
+         x0yA==
+X-Gm-Message-State: AGRZ1gJaKmhCdDPp6xJcK3mYAypCAiYt9H37vVBVI0+NgTZKhML+GhRs
+	Iyon38CUptY=
+X-Google-Smtp-Source: AJdET5dg/VHU6Ql2HE8bwlAYV0M80HUjnl+qEQxHIIb8X4javhvTbBBNhiZhNg79A647o+m+Gj8=
+MIME-Version: 1.0
+X-Received: by 2002:a25:6705:: with SMTP id b5-v6mr11999877ybc.87.1541455721540;
+ Mon, 05 Nov 2018 14:08:41 -0800 (PST)
+Date: Mon, 05 Nov 2018 14:08:41 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000b82de10579f220fe@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000b82dc00579f220fb"
+
+--000000000000b82dc00579f220fb
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSA0IG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpXaHkg
+SSB0aGluayBOZWhydSBmYW5zIGFuZCBNb2RpIGJoYWt0cyBhcmUgcmVhbGx5IHRoZSBzYW1lDQpE
+YWlseU8NCk1vc3QgJ2ludGVsbGVjdHVhbHMnIGluIEluZGlhICh3aG9zZSByYW5rcyBtb3N0IGFj
+YWRlbWljcywgd3JpdGVycywNCm1lZGlhcGVyc29ucywgZXRjLiwgY2xhaW0gdG8gYmVsb25nIHRv
+KSBwcm9mZXNzIHRvIGJlIE5laHJ1aXRlcy4gSW4gb3RoZXINCndvcmRzLCB0aGV5IC4uLg0KPGh0
+dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3LmRhaWx5
+by5pbi9wb2xpdGljcy9maWdodC1iZXR3ZWVuLWxlZnQtYW5kLXJpZ2h0LXdoeS1pLXRoaW5rLW5l
+aHJ1LWZhbnMtYW5kLW1vZGktYmhha3RzLWFyZS1yZWFsbHktdGhlLXNhbWUvc3RvcnkvMS8yNzYy
+My5odG1sJmN0PWdhJmNkPUNBRVlBQ29VTVRFNE56WTFNemMzT0RFek1qZzFNRFEzTXpreUdqUTBN
+amhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNORlIxeW1WSS1XZjIzNHJD
+QXI4cUVwQnN6d1RmQT4NCg0KVGhlIERvY3RvciBpcyBpbiBwYWluIGFzIFlheiBkaXNjb3ZlcnMg
+aGVyIGZhbWlseSBpbiBQYWtpc3RhbiBpbiBEb2N0b3IgV2hvDQplcGlzb2RlIDYgdHJhaWxlcg0K
+RGlnaXRhbFNweS5jb20NCkRvY3RvciBXaG8ncyByZXR1cm4gdG8gdGhlIHJlYWxtcyBvZiBzY2kt
+ZmkgYXBwZWFycyB0byBoYXZlIGJlZW4NCnNob3J0LWxpdmVkLiBUZWFtIFRBUkRJUyBtYXkgaGF2
+ZSBiZWVuIHNhdmluZyBhIHNwYWNlc2hpcCB0aGlzIHdlZWssIGJ1dA0KZXBpc29kZSAuLi4NCjxo
+dHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vd3d3LmRpZ2l0
+YWxzcHkuY29tL3R2L2RvY3Rvci13aG8vbmV3cy9hODY5OTQxL2RvY3Rvci13aG8tZXBpc29kZS02
+LXRyYWlsZXIteWF6LXBha2lzdGFuLyZjdD1nYSZjZD1DQUVZQVNvVU1URTROelkxTXpjM09ERXpN
+amcxTURRM016a3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpD
+TkdJckJndVhlYlJWbllxS0M5UlVvNFVuZF82WGc+DQoNClNpbmRoJ3MgY2hhbmdpbmcgaGlzdG9y
+eQ0KVGhlIE5ld3MgSW50ZXJuYXRpb25hbA0KQXMgYSByZXN1bHQsIG1hbnkgU2luZGhpIHRyaWJl
+cyBjb252ZXJ0ZWQgdG8gSXNsYW0sIHdoaWNoIGRpdmlkZWQgc29jaWV0eQ0KYmV0d2VlbiB0aGUg
+Zm9sbG93ZXJzIG9mIHR3byAuLi4gVGhlIHRoaXJkIHBlcmlvZCBiZWdhbiB3aXRoIFBhcnRpdGlv
+biBpbg0KMTk0Ny4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1o
+dHRwczovL3d3dy50aGVuZXdzLmNvbS5way9wcmludC8zODk2NjMtc2luZGgtcy1jaGFuZ2luZy1o
+aXN0b3J5JmN0PWdhJmNkPUNBRVlBaW9VTVRFNE56WTFNemMzT0RFek1qZzFNRFEzTXpreUdqUTBN
+amhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNOSHBBN19IVVRFaE9GOGI1
+VHRBRGhjVTJuYmFHQT4NCg0KVGhlYXRyZSB0byBob3N0IHJldHVybiBvZiBwbGF5IGFib3V0IHBv
+bGl0aWNhbCBjb252dWxzaW9uIHdoaWNoIHRvcmUgSW5kaWENCmFwYXJ0DQpLZWlnaGxleSBOZXdz
+DQpBIFBMQVkgYnkgYSB3cml0ZXIgYW5kIGJyb2FkY2FzdGVyIG9yaWdpbmFsbHkgZnJvbSBLZWln
+aGxleSBpcyByZXR1cm5pbmcgdG8NCkxlZWRzIFBsYXlob3VzZSBhbmQgY29taW5nIHRvIHRoZSBC
+cmFkZm9yZCBBbGhhbWJyYSBmb2xsb3dpbmcgYSAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29t
+L3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5rZWlnaGxleW5ld3MuY28udWsvbmV3cy8x
+NzIwMTU5OC50aGVhdHJlLXRvLWhvc3QtcmV0dXJuLW9mLXBsYXktYWJvdXQtcG9saXRpY2FsLWNv
+bnZ1bHNpb24td2hpY2gtdG9yZS1pbmRpYS1hcGFydC8mY3Q9Z2EmY2Q9Q0FFWUF5b1VNVEU0TnpZ
+MU16YzNPREV6TWpnMU1EUTNNemt5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZU
+JnVzZz1BRlFqQ05FcDBxM3F0cE5rU0RIaTF4WmdOVGl5Yi1mQUdnPg0KDQoNCi0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0N
+ClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1U
+RTROelkxTXpjM09ERXpNamcxTURRM016ayZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWlt
+ajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3
+Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1U
+RTROelkxTXpjM09ERXpNamcxTURRM016az4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVy
+dHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9
+ZW4mZ2w9VVMmbXNnaWQ9TVRFNE56WTFNemMzT0RFek1qZzFNRFEzTXprPg0K
+--000000000000b82dc00579f220fb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: November 5, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Why I think Nehru fans and Modi bhakts are really the sam=
+e"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "The Doctor is in pain as Yaz discovers her family in Paki=
+stan in Doctor Who episode 6 trailer"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Sindh's changing history"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1541364427\u0026end=3D1541455721\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3Mzk=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Why I think Nehru fans and Modi bhakts are really the same"=
+,
+      "description": "Most 'intellectuals' in India (whose ranks most acade=
+mics, writers, mediapersons, etc., claim to belong to) profess to be Nehrui=
+tes. In other words, they ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.dailyo.in/politics/fight-between-left-and-right-why-i-think-nehru-=
+fans-and-modi-bhakts-are-really-the-same/story/1/27623.html\u0026ct=3Dga\u0=
+026cd=3DCAEYACoUMTE4NzY1Mzc3ODEzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmV=
+uOlVT\u0026usg=3DAFQjCNFR1ymVI-Wf234rCAr8qEpBszwTfA"
+    }, {
+      "type": "LINK",
+      "title": "The Doctor is in pain as Yaz discovers her family in Pakist=
+an in Doctor Who episode 6 trailer",
+      "description": "Doctor Who's return to the realms of sci-fi appears t=
+o have been short-lived. Team TARDIS may have been saving a spaceship this =
+week, but episode ...",
+      "image_url": "http://digitalspyuk.cdnds.net/18/44/320x320/square-1541=
+363557-episode-6-trailer-demons-of-the-punjab-doctor-who-series-11-youtube-=
+google-chrome-04-11-2018-20-19-38-2.png",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.digitalspy.com/tv/doctor-who/news/a869941/doctor-who-episode-6-trai=
+ler-yaz-pakistan/\u0026ct=3Dga\u0026cd=3DCAEYASoUMTE4NzY1Mzc3ODEzMjg1MDQ3Mz=
+kyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNGIrBguXebRVnYqKC9RU=
+o4Und_6Xg"
+    }, {
+      "type": "LINK",
+      "title": "Sindh's changing history",
+      "description": "As a result, many Sindhi tribes converted to Islam, w=
+hich divided society between the followers of two ... The third period bega=
+n with Partition in 1947.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thenews.com.pk/print/389663-sindh-s-changing-history\u0026ct=3Dga\=
+u0026cd=3DCAEYAioUMTE4NzY1Mzc3ODEzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tO=
+mVuOlVT\u0026usg=3DAFQjCNHpA7_HUTEhOF8b5TtADhcU2nbaGA"
+    }, {
+      "type": "LINK",
+      "title": "Theatre to host return of play about political convulsion w=
+hich tore India apart",
+      "description": "A PLAY by a writer and broadcaster originally from Ke=
+ighley is returning to Leeds Playhouse and coming to the Bradford Alhambra =
+following a ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.keighleynews.co.uk/news/17201598.theatre-to-host-return-of-play-ab=
+out-political-convulsion-which-tore-india-apart/\u0026ct=3Dga\u0026cd=3DCAE=
+YAyoUMTE4NzY1Mzc3ODEzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026=
+usg=3DAFQjCNEp0q3qtpNkSDHi1xZgNTiyb-fAGg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3Mzk" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">November 5, 201=
+8</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a=
+ href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://ww=
+w.dailyo.in/politics/fight-between-left-and-right-why-i-think-nehru-fans-an=
+d-modi-bhakts-are-really-the-same/story/1/27623.html&amp;ct=3Dga&amp;cd=3DC=
+AEYACoUMTE4NzY1Mzc3ODEzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp=
+;usg=3DAFQjCNFR1ymVI-Wf234rCAr8qEpBszwTfA" itemprop=3D"url" style=3D"color:=
+#427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px=
+"> <span itemprop=3D"name">Why I think Nehru fans and Modi bhakts are reall=
+y the same</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px=
+"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org=
+/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-dec=
+oration:none;color:#737373"> <span itemprop=3D"name">DailyO</span> </a> </d=
+iv> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0p=
+x 0px;font-size:12px;line-height:18px">Most &#39;intellectuals&#39; in Indi=
+a (whose ranks most academics, writers, mediapersons, etc., claim to belong=
+ to) profess to be Nehruites. In other words, they&nbsp;...</div> </div>   =
+<table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https=
+://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dai=
+lyo.in/politics/fight-between-left-and-right-why-i-think-nehru-fans-and-mod=
+i-bhakts-are-really-the-same/story/1/27623.html&amp;ss=3Dgp&amp;rt=3DWhy+I+=
+think+Nehru+fans+and+Modi+bhakts+are+really+the+same&amp;cd=3DKhQxMTg3NjUzN=
+zc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVn4C=
+UoB0_-nJuQugcppqbs2Qc_BQ" style=3D"text-decoration:none"> <img alt=3D"Googl=
+e Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0=
+" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttps://www.dailyo.in/politics/fight-between-left-and-right-why=
+-i-think-nehru-fans-and-modi-bhakts-are-really-the-same/story/1/27623.html&=
+amp;ss=3Dfb&amp;rt=3DWhy+I+think+Nehru+fans+and+Modi+bhakts+are+really+the+=
+same&amp;cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206Z=
+W46VVM&amp;ssp=3DAMJHsmVn4CUoB0_-nJuQugcppqbs2Qc_BQ" style=3D"text-decorati=
+on:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/image=
+s/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dailyo.in/politics/fight-=
+between-left-and-right-why-i-think-nehru-fans-and-modi-bhakts-are-really-th=
+e-same/story/1/27623.html&amp;ss=3Dtw&amp;rt=3DWhy+I+think+Nehru+fans+and+M=
+odi+bhakts+are+really+the+same&amp;cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQ=
+yOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVn4CUoB0_-nJuQugcppqbs2Qc_=
+BQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www=
+.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"1=
+6"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a =
+href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.dailyo.in/=
+politics/fight-between-left-and-right-why-i-think-nehru-fans-and-modi-bhakt=
+s-are-really-the-same/story/1/27623.html&amp;source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3Mzk&amp;s=3DAB2Xq4jbm6iKD=
+xmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:mi=
+ddle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </tabl=
+e>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr=
+ itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"paddin=
+g-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:to=
+p;border-top:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.g=
+oogle.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.digitalspy.com/tv/doc=
+tor-who/news/a869941/doctor-who-episode-6-trailer-yaz-pakistan/&amp;ct=3Dga=
+&amp;cd=3DCAEYASoUMTE4NzY1Mzc3ODEzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tO=
+mVuOlVT&amp;usg=3DAFQjCNGIrBguXebRVnYqKC9RUo4Und_6Xg" style=3D"text-decorat=
+ion:none"> <table align=3D"right" style=3D"display:inline;border-collapse:c=
+ollapse"> <tr> <td style=3D"padding-left:18px"></td> <td background=3D"http=
+s://encrypted-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcT-24equLqilT0u7-CX8hFYn=
+qodqGg614pcZlqQtRcZ6GMtDNGT_dY3dBk" height=3D"100" width=3D"100" valign=3D"=
+bottom" style=3D"padding:0px 0px 0px 0px;background-repeat:no-repeat;text-a=
+lign:center;border:1px solid #e4e4e4"> <link href=3D"https://encrypted-tbn1=
+.gstatic.com/images?q=3Dtbn:ANd9GcRzCBKeyqjVYM95J84Q1G8f6WJDSKM-fmG2HJKeiFo=
+TKQPmkL3W6D9Tl9U1HQ" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcT-24equLqilT0u7-CX8hFYnqo=
+dqGg614pcZlqQtRcZ6GMtDNGT_dY3dBk"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttp://www.digitalspy.com/tv/doctor-who/news/a869941/doctor-who-=
+episode-6-trailer-yaz-pakistan/&amp;ct=3Dga&amp;cd=3DCAEYASoUMTE4NzY1Mzc3OD=
+EzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNGIrBguXe=
+bRVnYqKC9RUo4Und_6Xg" itemprop=3D"url" style=3D"color:#427fed;display:inlin=
+e;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"=
+name">The Doctor is in pain as Yaz discovers her family in Pakistan in Doct=
+or Who episode 6 trailer</span> </a> </span>  <div> <div style=3D"padding:2=
+px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"htt=
+p://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a sty=
+le=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">DigitalS=
+py.com</span> </a> </div> <div itemprop=3D"description" style=3D"color:#252=
+525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Doctor Who&#39=
+;s return to the realms of sci-fi appears to have been short-lived. Team TA=
+RDIS may have been saving a spaceship this week, but episode&nbsp;...</div>=
+ </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a hre=
+f=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp:=
+//www.digitalspy.com/tv/doctor-who/news/a869941/doctor-who-episode-6-traile=
+r-yaz-pakistan/&amp;ss=3Dgp&amp;rt=3DThe+Doctor+is+in+pain+as+Yaz+discovers=
++her+family+in+Pakistan+in+Doctor+Who+episode+6+trailer&amp;cd=3DKhQxMTg3Nj=
+UzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmX=
+APVWGP5YochowXtDHN7d_02k_rg" style=3D"text-decoration:none"> <img alt=3D"Go=
+ogle Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttp://www.digitalspy.com/tv/doctor-who/news/a869941/docto=
+r-who-episode-6-trailer-yaz-pakistan/&amp;ss=3Dfb&amp;rt=3DThe+Doctor+is+in=
++pain+as+Yaz+discovers+her+family+in+Pakistan+in+Doctor+Who+episode+6+trail=
+er&amp;cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW4=
+6VVM&amp;ssp=3DAMJHsmXAPVWGP5YochowXtDHN7d_02k_rg" style=3D"text-decoration=
+:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/=
+fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.digitalspy.com/tv/doctor-who/n=
+ews/a869941/doctor-who-episode-6-trailer-yaz-pakistan/&amp;ss=3Dtw&amp;rt=
+=3DThe+Doctor+is+in+pain+as+Yaz+discovers+her+family+in+Pakistan+in+Doctor+=
+Who+episode+6+trailer&amp;cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTli=
+MGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXAPVWGP5YochowXtDHN7d_02k_rg" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttp://www.digitalspy.com/tv/do=
+ctor-who/news/a869941/doctor-who-episode-6-trailer-yaz-pakistan/&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3M=
+zk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoratio=
+n:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant=
+ </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:=
+18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Artic=
+le"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12=
+px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> =
+<a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://=
+www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.thenews.com.pk/=
+print/389663-sindh-s-changing-history&amp;ct=3Dga&amp;cd=3DCAEYAioUMTE4NzY1=
+Mzc3ODEzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNHp=
+A7_HUTEhOF8b5TtADhcU2nbaGA" itemprop=3D"url" style=3D"color:#427fed;display=
+:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itempr=
+op=3D"name">Sindh&#39;s changing history</span> </a> </span>  <div> <div st=
+yle=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D""=
+ itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-si=
+ze:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">The News International</span> </a> </div> <div itemprop=3D"descri=
+ption" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-h=
+eight:18px">As a result, many Sindhi tribes converted to Islam, which <b>di=
+vided</b> society between the followers of two ... The third period began w=
+ith <b>Partition</b> in <b>1947</b>.</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thenews.com.pk/print/3896=
+63-sindh-s-changing-history&amp;ss=3Dgp&amp;rt=3DSindh%27s+changing+history=
+&amp;cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46V=
+VM&amp;ssp=3DAMJHsmWkG3DgTnqB5zhk7zl6OQY0k9U8iA" style=3D"text-decoration:n=
+one"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images=
+/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thenews.com.pk/print/389663-=
+sindh-s-changing-history&amp;ss=3Dfb&amp;rt=3DSindh%27s+changing+history&am=
+p;cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&=
+amp;ssp=3DAMJHsmWkG3DgTnqB5zhk7zl6OQY0k9U8iA" style=3D"text-decoration:none=
+"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24=
+.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" s=
+tyle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?=
+hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thenews.com.pk/print/389663-sindh-=
+s-changing-history&amp;ss=3Dtw&amp;rt=3DSindh%27s+changing+history&amp;cd=
+=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+ssp=3DAMJHsmWkG3DgTnqB5zhk7zl6OQY0k9U8iA" style=3D"text-decoration:none"> <=
+img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0p=
+x 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts=
+/feedback?ffu=3Dhttps://www.thenews.com.pk/print/389663-sindh-s-changing-hi=
+story&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE4NzY1M=
+zc3ODEzMjg1MDQ3Mzk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http:=
+//schema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"p=
+adding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://w=
+ww.keighleynews.co.uk/news/17201598.theatre-to-host-return-of-play-about-po=
+litical-convulsion-which-tore-india-apart/&amp;ct=3Dga&amp;cd=3DCAEYAyoUMTE=
+4NzY1Mzc3ODEzMjg1MDQ3MzkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQ=
+jCNEp0q3qtpNkSDHi1xZgNTiyb-fAGg" itemprop=3D"url" style=3D"color:#427fed;di=
+splay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span i=
+temprop=3D"name">Theatre to host return of play about political convulsion =
+which tore India apart</span> </a> </span>  <div> <div style=3D"padding:2px=
+ 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http:=
+//schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=
+=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">Keighley N=
+ews</span> </a> </div> <div itemprop=3D"description" style=3D"color:#252525=
+;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">A PLAY by a write=
+r and broadcaster originally from Keighley is returning to Leeds Playhouse =
+and coming to the Bradford Alhambra following a&nbsp;...</div> </div>   <ta=
+ble> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.keighl=
+eynews.co.uk/news/17201598.theatre-to-host-return-of-play-about-political-c=
+onvulsion-which-tore-india-apart/&amp;ss=3Dgp&amp;rt=3DTheatre+to+host+retu=
+rn+of+play+about+political+convulsion+which+tore+India+apart&amp;cd=3DKhQxM=
+Tg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAM=
+JHsmX-DCPe4gKEQh8wukkj0ANK85HHDA" style=3D"text-decoration:none"> <img alt=
+=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttps://www.keighleynews.co.uk/news/17201598.theatre-t=
+o-host-return-of-play-about-political-convulsion-which-tore-india-apart/&am=
+p;ss=3Dfb&amp;rt=3DTheatre+to+host+return+of+play+about+political+convulsio=
+n+which+tore+India+apart&amp;cd=3DKhQxMTg3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZ=
+TliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmX-DCPe4gKEQh8wukkj0ANK85HHDA" st=
+yle=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gsta=
+tic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></=
+a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://w=
+ww.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.keighle=
+ynews.co.uk/news/17201598.theatre-to-host-return-of-play-about-political-co=
+nvulsion-which-tore-india-apart/&amp;ss=3Dtw&amp;rt=3DTheatre+to+host+retur=
+n+of+play+about+political+convulsion+which+tore+India+apart&amp;cd=3DKhQxMT=
+g3NjUzNzc4MTMyODUwNDczOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJ=
+HsmX-DCPe4gKEQh8wukkj0ANK85HHDA" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttps://www.keighleynews.co.uk/news/17201598.theatre-to-host-retur=
+n-of-play-about-political-convulsion-which-tore-india-apart/&amp;source=3Da=
+lertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3Mzk&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:no=
+ne;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a=
+> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px=
+"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"backgrou=
+nd-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;pad=
+ding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7l=
+u6ahntsLmimj9JlC5Aalg&amp;start=3D1541364427&amp;end=3D1541455721&amp;sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3=
+Mzk#history" style=3D"text-decoration:none;vertical-align:middle;color:#427=
+fed">  See more results  </a> <span style=3D"font-size:12px;padding-left:15=
+px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.co=
+m/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE4N=
+zY1Mzc3ODEzMjg1MDQ3Mzk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </tab=
+le> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-align=
+:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have receiv=
+ed this email because you have subscribed to <b>Google Alerts</b>. <div> <a=
+ href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3D=
+en&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3Mzk&amp;s=3DAB2Xq4jbm6iK=
+Dxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">U=
+nsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</spa=
+n> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den=
+&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3Mzk" style=3D"text-decorat=
+ion:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr=
+> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"http=
+s://www.google.com/alerts/feeds/11904403995941195721/13269326071362937275" =
+style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gstat=
+ic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:=
+0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line-=
+height:16px;vertical-align:middle"> Receive this alert as RSS feed </span> =
+</a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Aria=
+l"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DMTE4NzY1Mzc3ODEzMjg1MDQ3Mzk&amp;s=3DAB2Xq4jbm6iKD=
+xmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:=
+#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:midd=
+le"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if m=
+so]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000b82dc00579f220fb--

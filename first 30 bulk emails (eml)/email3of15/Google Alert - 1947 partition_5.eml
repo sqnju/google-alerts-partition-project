@@ -1,0 +1,258 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a901:0:0:0:0:0 with SMTP id c1csp9627429iod;
+        Mon, 28 Dec 2020 01:37:05 -0800 (PST)
+X-Received: by 2002:a25:107:: with SMTP id 7mr64926824ybb.337.1609148225095;
+        Mon, 28 Dec 2020 01:37:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1609148225; cv=none;
+        d=google.com; s=arc-20160816;
+        b=x0gt6Hl87Cj7LjY50wQx8M6+LgCcO+ygNDgwQg/9YoUABXgKFYtDX328JKqPsX4eR7
+         zYkknMGtmcE7gYyTvJgwqMSu9yTWqm4wYkFOBOlRTlOe/jTlNAjrwkDcIWuqQ+a1vtB6
+         whP5hC+hiSh77ecEphDQExLXhYX3/vMGof5gdfKyuLBkK92+SNUThkNwwx/LescBpYRM
+         KmW2yLBJ9foKO35Zi5uoWUuu/OM8ZHLjI291Ugkt7F9Q95PqKM1j9shQVySPUDG37cvs
+         SjhLEhVjkUoJRCg92IhNOE8ZoZg1cGKgMZdRYB31gie9f6E92k5Ivcodg7aoumMZEQ1r
+         vFpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=qheDCDEaxv6Do6OBlmkVPymkeHBlA3heIzT2jUVj/Sk=;
+        b=ZFdAORAth7lNmHlisXTQBElTsw8mafyOMP6GxkQVO0YOahh9AhZtB2iSuG08tPwWzW
+         4UwUVr1rD2YAigIdnCQQ342mI3Ieaa2dvKvWvgVXddrp9QIOYEj3zo+5S52K3txXPkIJ
+         EdyPjRhkBn4zMV0pqAWkmW+CiDDJwAvWiQVqXA2t/Ut3F8mDKE9jt4o81vcZVkSsv3GY
+         qrar91OYxbMeaHfu+T2MUOUyYPgGGOFF4v8JlD4gqgs4MhxZnkmDcjizxmKDhtBhHaed
+         ef8DzOJxVmDwg8yUapRB1QFlZPWXqJ3XENHQMPnZf/PstiXrZMXBdLKj5uH4BWnrvTfg
+         wqCQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=JIGVTLzR;
+       spf=pass (google.com: domain of 3qkfpxxqkadsdlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3QKfpXxQKADsdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3QKfpXxQKADsdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id w37sor9952996ybi.76.2020.12.28.01.37.04
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 28 Dec 2020 01:37:05 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3qkfpxxqkadsdlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=JIGVTLzR;
+       spf=pass (google.com: domain of 3qkfpxxqkadsdlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3QKfpXxQKADsdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=qheDCDEaxv6Do6OBlmkVPymkeHBlA3heIzT2jUVj/Sk=;
+        b=JIGVTLzRzXzsvBILoFALrO6DEZ0AKdAPwU0dgd45aN0rzAMXCbaiAyIUIQ92pJzHa/
+         eRrXjydCKEJxnuazcjfdBxfJZwga2VFY9RVwgqjTnR8ucHH5m7VZ41tRxpYZfKc+oM3z
+         EVozdcvqBC87DwkDM0aQaXlfDui21nTaWnQjLp0YfO9SgmNfaBiuTJ9BvCV2iyqGQ/og
+         b2j0XCdnGbPOSQ8qG+mQZMbfnEP1cC28nzundwBRtiIFinNnk6LO/2rgPkGpXCVMhoZp
+         6NjdapWEuPNXFZChzNZXMgeSztktdrQHQqZbiAYc2oAVj2Xi7L+I5dfdXurG+Gmh/TVe
+         6akA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=qheDCDEaxv6Do6OBlmkVPymkeHBlA3heIzT2jUVj/Sk=;
+        b=aQd4Ai6S9ugcYtnTarE3gragNIN2LHgT2wTDd3XI7iMM1vTOWZuI3P8Ukly+uvP92I
+         HMvMB+1YH+zLEc4KvhD8JSMzXPycgxqUbjYbVr7AQLp6mCUB1eJExOyKjss10Qh9unBk
+         FrETfTL5aJzeU2s+nMlIF/bDg8WQB4vP0vySXbrDAHDRtIx+iC1EiVJk7YMJCb1A+mur
+         MBNYwDDoLI/dtI/gMRXPHg9TGKS7C0ChwVpcLIK9sthxC8Lo/MV38Gk8bl7QvUIAlW1o
+         6qUrlXojfob52IDCJD+f+aY7hA18i7XzDYJ4VAyTfPJoJKFqXxmh6aHpz8r9ErI06uvm
+         5stw==
+X-Gm-Message-State: AOAM530hU+vH+feFXvptAIppTJ+mYKoBlq1rfD2cCQcmqQnZXuEM3OIY
+	faClDnECwIE=
+X-Google-Smtp-Source: ABdhPJx50qio3mjJCkSGO1/kBZS/jR8w5BNxxqRfPejN2YX41Z0CATbZDik84+Qyu0JDmr6WVVU=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6902:6c6:: with SMTP id m6mr62386186ybt.348.1609148224323;
+ Mon, 28 Dec 2020 01:37:04 -0800 (PST)
+Date: Mon, 28 Dec 2020 01:37:04 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000004d425f05b7830457@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000004d424805b7830454"
+
+--0000000000004d424805b7830454
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkdyYXZl
+IG9mIEluZGlhLVBha2lzdGFuIHdhciBoZXJvIEJyaWdhZGllciBVc21hbiAndmFuZGFsaXNlZCcg
+YXQgRGVsaGkNCmNlbWV0ZXJ5IG5lYXIgSmFtaWENClRoZVByaW50DQpEdXJpbmcgUGFydGl0aW9u
+LCBoZSB3YXMgb2ZmZXJlZCB0aGUgcG9zaXRpb24gb2YgUGFraXN0YW4ncyBBcm15IGNoaWVmLA0K
+d2hpY2ggaGUgZGVjbGluZWQuIEluIERlY2VtYmVyIDE5NDcsIFVzbWFuIHRvb2sgb3ZlciBjb21t
+YW5kIG9mIHRoZSA1MCAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10
+JnVybD1odHRwczovL3RoZXByaW50LmluL2luZGlhL2dyYXZlLW9mLWluZGlhLXBha2lzdGFuLXdh
+ci1oZXJvLWJyaWdhZGllci11c21hbi12YW5kYWxpc2VkLWF0LWRlbGhpLWNlbWV0ZXJ5LW5lYXIt
+amFtaWEvNTc1MDkwLyZjdD1nYSZjZD1DQUVZQUNvVU1UZ3dOekF6TmpNek1Ua3lNVGN6T1RReE16
+QXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkZsSWNxZnha
+SGl3Wk1PeFV1YlJYNXhPZEJVLWc+DQoNCg0KLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0
+aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/
+c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRnd056QXpOak16TVRreU1UY3pP
+VFF4TXpBJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVh
+dGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/
+c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRnd056QXpOak16TVRreU1UY3pP
+VFF4TXpBPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVGd3
+TnpBek5qTXpNVGt5TVRjek9UUXhNekE+DQo=
+--0000000000004d424805b7830454
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 28, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Grave of India-Pakistan war hero Brigadier Usman 'vandali=
+sed' at Delhi cemetery near Jamia"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1609138047\u0026end=3D1609148224\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTgwNzAzNjMzMTkyMTczOTQxMzA=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Grave of India-Pakistan war hero Brigadier Usman 'vandalise=
+d' at Delhi cemetery near Jamia",
+      "description": "During Partition, he was offered the position of Paki=
+stan's Army chief, which he declined. In December 1947, Usman took over com=
+mand of the 50 ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://theprint.in/india/grave-of-india-pakistan-war-hero-brigadier-usman-van=
+dalised-at-delhi-cemetery-near-jamia/575090/\u0026ct=3Dga\u0026cd=3DCAEYACo=
+UMTgwNzAzNjMzMTkyMTczOTQxMzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=
+=3DAFQjCNFlIcqfxZHiwZMOxUubRX5xOdBU-g"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTgwNzAzNjMzMTkyMTczOTQxMzA" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxODA3MDM2MzMxOTIxNzM5NDEzMA" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 28, 20=
+20</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://t=
+heprint.in/india/grave-of-india-pakistan-war-hero-brigadier-usman-vandalise=
+d-at-delhi-cemetery-near-jamia/575090/&amp;ct=3Dga&amp;cd=3DCAEYACoUMTgwNzA=
+zNjMzMTkyMTczOTQxMzAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNF=
+lIcqfxZHiwZMOxUubRX5xOdBU-g" itemprop=3D"url" style=3D"color:#427fed;displa=
+y:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itemp=
+rop=3D"name">Grave of <b>India</b>-Pakistan war hero Brigadier Usman &#39;v=
+andalised&#39; at Delhi cemetery near Jamia</span> </a> </span>  <div> <div=
+ style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=
+=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;fo=
+nt-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemp=
+rop=3D"name">ThePrint</span> </a> </div> <div itemprop=3D"description" styl=
+e=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px"=
+>During <b>Partition</b>, he was offered the position of Pakistan&#39;s Arm=
+y chief, which he declined. In December <b>1947</b>, Usman took over comman=
+d of the 50&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttps://theprint.in/india/grave-of-india-pakistan-war-=
+hero-brigadier-usman-vandalised-at-delhi-cemetery-near-jamia/575090/&amp;ss=
+=3Dfb&amp;rt=3DGrave+of+India-Pakistan+war+hero+Brigadier+Usman+%27vandalis=
+ed%27+at+Delhi+cemetery+near+Jamia&amp;cd=3DKhQxODA3MDM2MzMxOTIxNzM5NDEzMDI=
+aNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXs3h6H6KLAWMdWb8TZqDT7=
+iSdurw" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https:=
+//www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://t=
+heprint.in/india/grave-of-india-pakistan-war-hero-brigadier-usman-vandalise=
+d-at-delhi-cemetery-near-jamia/575090/&amp;ss=3Dtw&amp;rt=3DGrave+of+India-=
+Pakistan+war+hero+Brigadier+Usman+%27vandalised%27+at+Delhi+cemetery+near+J=
+amia&amp;cd=3DKhQxODA3MDM2MzMxOTIxNzM5NDEzMDIaNDQyOGYwZTliMGQ1NTZjMTpjb206Z=
+W46VVM&amp;ssp=3DAMJHsmXs3h6H6KLAWMdWb8TZqDT7iSdurw" style=3D"text-decorati=
+on:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images=
+/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D=
+"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google=
+.com/alerts/feedback?ffu=3Dhttps://theprint.in/india/grave-of-india-pakista=
+n-war-hero-brigadier-usman-vandalised-at-delhi-cemetery-near-jamia/575090/&=
+amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgwNzAzNjMzMTk=
+yMTczOTQxMzA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text=
+-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as =
+irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padd=
+ing-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" sty=
+le=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-al=
+ign:center;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e=
+4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2X=
+q4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1609138047&amp;end=3D160914=
+8224&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgwNzAzNj=
+MzMTkyMTczOTQxMzA#history" style=3D"text-decoration:none;vertical-align:mid=
+dle;color:#427fed">  See more results  </a> <span style=3D"font-size:12px;p=
+adding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https:/=
+/www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTgwNzAzNjMzMTkyMTczOTQxMzA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td=
+> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#252=
+525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  Y=
+ou have received this email because you have subscribed to <b>Google Alerts=
+</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalerts=
+mail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgwNzAzNjMzMTkyMTczOTQxMzA&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;c=
+olor:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:=
+#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgwNzAzNjMzMTkyMTczOTQxMzA" style=
+=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> </div>=
+ </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial">=
+ <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/132693=
+26071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"h=
+ttps://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" s=
+tyle=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"disp=
+lay:inline;line-height:16px;vertical-align:middle"> Receive this alert as R=
+SS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgwNzAzNjMzMTkyMTczOTQxMzA&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decora=
+tion:none;color:#427fed"> <div style=3D"display:inline;line-height:16px;ver=
+tical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> =
+</div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000004d424805b7830454--

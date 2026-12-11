@@ -1,0 +1,500 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a19:1948:0:0:0:0:0 with SMTP id 69-v6csp1200137lfz;
+        Fri, 13 Jul 2018 14:23:51 -0700 (PDT)
+X-Received: by 2002:a25:c641:: with SMTP id k62-v6mr4311990ybf.384.1531517030903;
+        Fri, 13 Jul 2018 14:23:50 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1531517030; cv=none;
+        d=google.com; s=arc-20160816;
+        b=xA9qEUFSeevaZeH0Cgs4e8ZWYU340NsUb4L1gKVRexRgtT8++i1VYIbdD1EaEgyTdH
+         f1kJKiW6gCJcicPaoI6y6T5pnWNMdNqpsx/l0TtfndpYnf65H9y3OhjDywXeET5gVmiA
+         BLk0DXGL8GKEcXvL0nRGnn3EqQlM2K4fbyIFsuYoUCAd05psGZPfc+VCaBQehEnPrJG1
+         0h81/qEnPTV4um9yQ6a2exua4tZL9fcavV/pb3VjVjwOASQvUxZ4zuhj5M5Zsyw2hOuR
+         wit6wGS1pxF9JjgFbiwIXY85oOWIPnvY3DviTXKJKCVVRmK4OzlTpx8SlOoRxJb461Vw
+         QRqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=w7DDzynKziheHD16OcNnEaJF+epl2AAVoRwvuwKckiA=;
+        b=sLlS8Oe68/bztx29eA+C05tvc+HoC+ZK182i6tOqeYJk2GNOSJQFEv+g5pTUyVOmoa
+         ArSSxfhRA5ApRosZba25bn5iUzej/xAzzL/fZaG/PplptdnnK/hqeL0FWmAaZnDRqv9h
+         1Muu1A7R6M96W8rCobTciEVs+4rDS9CDXtJeRm/I5fUeOQsvswIJgfdx9rFZhn09f6/K
+         UzcQlI1BWXbQlEP8fSFIYhr3y3Q73mBAz96LkLUw0lnrbTnZivQ1HB7kKRCcHCo2qpgz
+         O1frt1H6vB5wkkrAdMiWHchynW6j2Xgcu4X7Rc+G3FJ0BD4bFlUGuSd84YqtuwuJSwjk
+         pOtw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=cnJfMWPD;
+       spf=pass (google.com: domain of 3zhhjwxqkajsbjjbg95g9mon-ijm9kgtbjjbg9.7jh@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ZhhJWxQKAJsBJJBG95G9MON-IJM9KGTBJJBG9.7JH@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3ZhhJWxQKAJsBJJBG95G9MON-IJM9KGTBJJBG9.7JH@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id z11-v6sor6557582ywb.34.2018.07.13.14.23.50
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 13 Jul 2018 14:23:50 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3zhhjwxqkajsbjjbg95g9mon-ijm9kgtbjjbg9.7jh@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=cnJfMWPD;
+       spf=pass (google.com: domain of 3zhhjwxqkajsbjjbg95g9mon-ijm9kgtbjjbg9.7jh@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ZhhJWxQKAJsBJJBG95G9MON-IJM9KGTBJJBG9.7JH@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=w7DDzynKziheHD16OcNnEaJF+epl2AAVoRwvuwKckiA=;
+        b=cnJfMWPDoUw/O8CssnFD/rUiWVJrOgPmAjkPfbZ5O0IfvBA9N0ZQ0qxGjEw3E34aEu
+         q/fCUUyw6BOQVQ5CbVhnxl2MqpJ20PbRuJYrIFezH+R0VD0BvMMFvmEZ1neS70Amc4hj
+         1rAacfQDQ5RfJp2HI1Iohpg6asq3DRTjdmz9f1Six8VwhRcpHRVCkWS7080mDsQLnAZ+
+         Koi3VKYjyRj6YD+dnICGLS2wgkoy2i1P9tm5fL75haGr4V5IWAOtadTV+YGwiopAYy9W
+         qYvifOBw2f3L6JWvZvOsH9k+Qf1EzThXa+46fvtZ/YZJqXdxKgFGwS8jKuKtWuHlr5Z1
+         tKow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=w7DDzynKziheHD16OcNnEaJF+epl2AAVoRwvuwKckiA=;
+        b=CRn+BoXwwoCFXxZo4FJ0GpQY11fFCVam45YuwMt1JPfdtN9ENEliXhj2pmDhbdoBkC
+         Gi9GwVGjBy52FRAh4Jvi01cyScWtrgZxETlj82T3vksHCNNMhvhTckm99RAS2VEwMVWG
+         alsxJ1rkkaFAmfp9qqh4XxUE/66E8Bll3HHUT3ShjKGEZ1tZOiXjDkqXZt27HrRKARba
+         jQXtwIaWIveati+vA9dYjCpvS8278RiZrfXf9cHmcVPmjuBfYe53z6kubvJneRmx70Ul
+         c9otfIifCqQjTUecCzmjnM1ISK9BzzmYK73KjbBRkrctzrP8xcHxmW1B960PTuQhoBXL
+         8GbQ==
+X-Gm-Message-State: AOUpUlGh0jZLVY6QqVEeWUIx5uQMyubcxOwWWHYFNWdTGfekd+vAZRQ4
+	NT/schPMjdc=
+X-Google-Smtp-Source: AAOMgpctIftDI4ojIwRZmzLBbGg8b29PuRa7SEAXsw3WbD8vNHHG207RazgYwU19dcEoDiNY/ec=
+MIME-Version: 1.0
+X-Received: by 2002:a81:3788:: with SMTP id e130-v6mr2768019ywa.172.1531517030271;
+ Fri, 13 Jul 2018 14:23:50 -0700 (PDT)
+Date: Fri, 13 Jul 2018 14:23:50 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000008e8baa0570e818e7@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000008e8b730570e818e4"
+
+--0000000000008e8b730570e818e4
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAzIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpDb25n
+cmVzcyBjcmVhdGluZyAncGFydGl0aW9uJyBsaWtlIHNpdHVhdGlvbiwgc2F5cyBOaXJtYWxhIFNp
+dGhhcmFtYW4NCkRlY2NhbiBDaHJvbmljbGUNCkl0J3MgZnJpZ2h0ZW5pbmcgdGhhdCBpdCBtYXkg
+bGVhZCB0byBkaXZpc2lvbiBhbmQgY29tbXVuYWwgZGlzaGFybW9ueSB3aGljaA0KcHJldmFpbGVk
+IGR1cmluZyAxOTQ3IHBhcnRpdGlvbi4gQ29uZ3Jlc3MgcGFydHkgc2hhbGwgYmUgc29sZWx5IHJl
+c3BvbnNpYmxlDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVy
+bD1odHRwczovL3d3dy5kZWNjYW5jaHJvbmljbGUuY29tL25hdGlvbi9jdXJyZW50LWFmZmFpcnMv
+MTMwNzE4L2NvbmdyZXNzLWNyZWF0aW5nLXBhcnRpdGlvbi1saWtlLXNpdHVhdGlvbi1zYXlzLW5p
+cm1hbGEtc2l0aGFyYW1hbi5odG1sJmN0PWdhJmNkPUNBRVlBQ29UT0RZNU1UWXdNVFV3TlRJMk9U
+SXhNRFF6TlRJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05H
+Z2hsQVRpNDJOSms4WkMtOGdlLWdxQllaMXFRPg0KDQpNZWhib29iYSBNdWZ0aSBNYXJ0eXJzIERh
+eSBXYXJuaW5nIHRvIERlbGhpIExpdHRsZSBNb3JlIFRoYW4gSG90IEFpciwgTm8NClRha2VycyBJ
+biBLYXNobWlyDQpUaGUgQ2l0aXplbiAocHJlc3MgcmVsZWFzZSkNCi4uLiBhIHNpZ25pZmljYW50
+IHJvbGUgaW4gbW9iaWxpc2luZyBwdWJsaWMgb3BpbmlvbiB0aHJvdWdob3V0IHZhcmlvdXMNCnBv
+bGl0aWNhbCBzdHJ1Z2dsZXMgaW4gSmFtbXUgYW5kIEthc2htaXIgYmVmb3JlIGFuZCBhZnRlciB0
+aGUgMTk0Nw0KUGFydGl0aW9uPw0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNh
+PXQmdXJsPWh0dHA6Ly93d3cudGhlY2l0aXplbi5pbi9pbmRleC5waHAvZW4vTmV3c0RldGFpbC9p
+bmRleC8zLzE0MzcxL01laGJvb2JhLU11ZnRpLU1hcnR5cnMtRGF5LVdhcm5pbmctdG8tRGVsaGkt
+TGl0dGxlLU1vcmUtVGhhbi1Ib3QtQWlyLU5vLVRha2Vycy1Jbi1LYXNobWlyJmN0PWdhJmNkPUNB
+RVlBU29UT0RZNU1UWXdNVFV3TlRJMk9USXhNRFF6TlRJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRw
+amIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05IVGw3SkVwV2hqWlNObzRoMlVpU0VxaGI4OGpRPg0KDQpO
+aXJtYWxhIFNpdGhhcmFtYW4gc2xhbXMgQ29uZ3Jlc3MgZm9yIHBsYXlpbmcgJ3JlbGlnaW9uIGNh
+cmQnLCBzYXlzIFJhaHVsDQpHYW5kaGkgZW5nYWdpbmcgaW4gLi4uDQpGaXJzdHBvc3QNCkl0J3Mg
+ZnJpZ2h0ZW5pbmcgdGhhdCBpdCBtYXkgbGVhZCB0byBkaXZpc2lvbiBhbmQgY29tbXVuYWwgZGlz
+aGFybW9ueS4uLg0KdGhlIGxpa2VzIG9mIHdoaWNoIHByZXZhaWxlZCBkdXJpbmcgdGhlIFBhcnRp
+dGlvbiBpbiAxOTQ3LiBUaGUgQ29uZ3Jlc3MNCnBhcnR5IC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3LmZpcnN0cG9zdC5jb20vcG9saXRp
+Y3MvbmlybWFsYS1zaXRoYXJhbWFuLXNsYW1zLWNvbmdyZXNzLWZvci1wbGF5aW5nLXJlbGlnaW9u
+LWNhcmQtc2F5cy1yYWh1bC1nYW5kaGktZW5nYWdpbmctaW4tY29tbXVuYWwtcG9saXRpY3MtNDcz
+NjE2MS5odG1sJmN0PWdhJmNkPUNBRVlBaW9UT0RZNU1UWXdNVFV3TlRJMk9USXhNRFF6TlRJYU5E
+UXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05IVC0yYlNiZnFORnhu
+UThSajdoXzc2Q01WenR3Pg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBH
+b29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU9EWTVNVFl3TVRVd05USTJPVEl4TURRek5R
+JnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5v
+dGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNl
+PWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9T0RZNU1UWXdNVFV3TlRJMk9USXhNRFF6TlE+
+DQoNClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5j
+b20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU9EWTVNVFl3TVRV
+d05USTJPVEl4TURRek5RPg0K
+--0000000000008e8b730570e818e4
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: July 13, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Congress creating 'partition' like situation, says Nirmal=
+a Sitharaman"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Mehbooba Mufti Martyrs Day Warning to Delhi Little More T=
+han Hot Air, No Takers In Kashmir"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Nirmala Sitharaman slams Congress for playing 'religion c=
+ard', says Rahul Gandhi engaging in ..."
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1531431169\u0026end=3D1531517030\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DODY5MTYwMTUwNTI2OTIxMDQzNQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Congress creating 'partition' like situation, says Nirmala =
+Sitharaman",
+      "description": "It's frightening that it may lead to division and com=
+munal disharmony which prevailed during 1947 partition. Congress party shal=
+l be solely responsible ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.deccanchronicle.com/nation/current-affairs/130718/congress-creatin=
+g-partition-like-situation-says-nirmala-sitharaman.html\u0026ct=3Dga\u0026c=
+d=3DCAEYACoTODY5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM=
+\u0026usg=3DAFQjCNGghlATi42NJk8ZC-8ge-gqBYZ1qQ"
+    }, {
+      "type": "LINK",
+      "title": "Mehbooba Mufti Martyrs Day Warning to Delhi Little More Tha=
+n Hot Air, No Takers In Kashmir",
+      "description": "... a significant role in mobilising public opinion t=
+hroughout various political struggles in Jammu and Kashmir before and after=
+ the 1947 Partition?",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.thecitizen.in/index.php/en/NewsDetail/index/3/14371/Mehbooba-Mufti-=
+Martyrs-Day-Warning-to-Delhi-Little-More-Than-Hot-Air-No-Takers-In-Kashmir\=
+u0026ct=3Dga\u0026cd=3DCAEYDSoTODY5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliMGQ1=
+NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHTl7JEpWhjZSNo4h2UiSEqhb88jQ"
+    }, {
+      "type": "LINK",
+      "title": "Nirmala Sitharaman slams Congress for playing 'religion car=
+d', says Rahul Gandhi engaging in ...",
+      "description": "It's frightening that it may lead to division and com=
+munal disharmony... the likes of which prevailed during the Partition in 19=
+47. The Congress party ...",
+      "image_url": "https://images.firstpost.com/wp-content/uploads/placeho=
+lder-thumb.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.firstpost.com/politics/nirmala-sitharaman-slams-congress-for-playi=
+ng-religion-card-says-rahul-gandhi-engaging-in-communal-politics-4736161.ht=
+ml\u0026ct=3Dga\u0026cd=3DCAEYEioTODY5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliM=
+GQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHT-2bSbfqNFxnQ8Rj7h_76CMVztw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODY5MTYwMTUwNTI2OTIxMDQzNQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM4NjkxNjAxNTA1MjY5MjEwNDM1" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px =
+0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">July 13, 2018</a>=
+ </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.d=
+eccanchronicle.com/nation/current-affairs/130718/congress-creating-partitio=
+n-like-situation-says-nirmala-sitharaman.html&amp;ct=3Dga&amp;cd=3DCAEYACoT=
+ODY5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DA=
+FQjCNGghlATi42NJk8ZC-8ge-gqBYZ1qQ" itemprop=3D"url" style=3D"color:#427fed;=
+display:inline;text-decoration:none;font-size:16px;line-height:20px"> <span=
+ itemprop=3D"name">Congress creating &#39;<b>partition</b>&#39; like situat=
+ion, says Nirmala Sitharaman</span> </a> </span>  <div> <div style=3D"paddi=
+ng:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D=
+"http://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a=
+ style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">Decc=
+an Chronicle</span> </a> </div> <div itemprop=3D"description" style=3D"colo=
+r:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">It&#39;s=
+ frightening that it may lead to division and communal disharmony which pre=
+vailed during <b>1947 partition</b>. Congress party shall be solely respons=
+ible&nbsp;...</div> </div>    <div style=3D"font-size:12px;line-height:18px=
+"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps=
+://www.deccanherald.com/national/rahul-calling-cong-muslim-681005.html&amp;=
+ct=3Dga&amp;cd=3DCAEYACoTODY5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM&amp;usg=3DAFQjCNHC264eyvcsaqT8Tzd2wbmxLf5I-w" style=3D"color:=
+#427FED;text-decoration:none">Rahul calling Cong &#39;Muslim party&#39; irk=
+s BJP</a> <span style=3D"color:#737373"> - <a style=3D"text-decoration:none=
+;color:#737373">Deccan Herald</a></span> </div><div style=3D"font-size:12px=
+;line-height:18px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3D=
+t&amp;url=3Dhttp://zeenews.india.com/india/congress-playing-dangerous-game-=
+creating-partition-like-situation-bjp-leader-nirmala-sitharaman-2124401.htm=
+l&amp;ct=3Dga&amp;cd=3DCAEYACoTODY5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliMGQ1=
+NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGWOIbVLTZuKWSIUgHT4wdICodRHw" style=3D"=
+color:#427FED;text-decoration:none">Congress playing dangerous game, creati=
+ng <b>Partition</b> like situation: BJP leader Nirmala Sitharaman</a> <span=
+ style=3D"color:#737373"> - <a style=3D"text-decoration:none;color:#737373"=
+>Zee News</a></span> </div><div style=3D"font-size:12px;line-height:18px"> =
+<a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://=
+www.timesnownews.com/india/article/congress-communal-shashi-tharoor-bjp-201=
+9-lok-sabha-elections-muslim-appeasement-nirmala-sitharaman-modi-digvijaya-=
+singh-zia-ul-haq-rk-singh-partition/254115&amp;ct=3Dga&amp;cd=3DCAEYACoTODY=
+5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQj=
+CNExgEAcW6sWr98_lD13n_2zIQX77Q" style=3D"color:#427FED;text-decoration:none=
+">Congress is playing a dangerous game, may lead to communal disharmony, <b=
+>Partition</b>-like situation ...</a> <span style=3D"color:#737373"> - <a s=
+tyle=3D"text-decoration:none;color:#737373">Times Now</a></span> </div>   <=
+div style=3D"padding:0px 0px 8px 0px"> <a href=3D"http://news.google.com/ne=
+ws/story?ncl=3Dhttps://www.deccanchronicle.com/nation/current-affairs/13071=
+8/congress-creating-partition-like-situation-says-nirmala-sitharaman.html&a=
+mp;hl=3Den&amp;geo=3DUS" target=3D"_blank" style=3D"font-size:10px;color:#4=
+27FED;text-decoration:none"> Full Coverage </a> </div>   <table> <tr> <td w=
+idth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/=
+alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.deccanchronicle.com/n=
+ation/current-affairs/130718/congress-creating-partition-like-situation-say=
+s-nirmala-sitharaman.html&amp;ss=3Dgp&amp;rt=3DCongress+creating+%27partiti=
+on%27+like+situation,+says+Nirmala+Sitharaman&amp;cd=3DKhM4NjkxNjAxNTA1MjY5=
+MjEwNDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWWFdyDHZpLRC=
+0u14K9EFvY12NDgQ" style=3D"text-decoration:none"> <img alt=3D"Google Plus" =
+src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttps://www.deccanchronicle.com/nation/current-affairs/130718/congress-=
+creating-partition-like-situation-says-nirmala-sitharaman.html&amp;ss=3Dfb&=
+amp;rt=3DCongress+creating+%27partition%27+like+situation,+says+Nirmala+Sit=
+haraman&amp;cd=3DKhM4NjkxNjAxNTA1MjY5MjEwNDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbT=
+plbjpVUw&amp;ssp=3DAMJHsmWWFdyDHZpLRC0u14K9EFvY12NDgQ" style=3D"text-decora=
+tion:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/ima=
+ges/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.deccanchronicle.com/natio=
+n/current-affairs/130718/congress-creating-partition-like-situation-says-ni=
+rmala-sitharaman.html&amp;ss=3Dtw&amp;rt=3DCongress+creating+%27partition%2=
+7+like+situation,+says+Nirmala+Sitharaman&amp;cd=3DKhM4NjkxNjAxNTA1MjY5MjEw=
+NDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWWFdyDHZpLRC0u14=
+K9EFvY12NDgQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"h=
+ttps://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" =
+width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:A=
+rial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.=
+deccanchronicle.com/nation/current-affairs/130718/congress-creating-partiti=
+on-like-situation-says-nirmala-sitharaman.html&amp;source=3Dalertsmail&amp;=
+hl=3Den&amp;gl=3DUS&amp;msgid=3DODY5MTYwMTUwNTI2OTIxMDQzNQ&amp;s=3DAB2Xq4jb=
+m6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-ali=
+gn:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> <=
+/table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>  =
+  <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"p=
+adding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-ali=
+gn:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <spa=
+n style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?=
+rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.thecitizen.in/index.php/en/NewsDeta=
+il/index/3/14371/Mehbooba-Mufti-Martyrs-Day-Warning-to-Delhi-Little-More-Th=
+an-Hot-Air-No-Takers-In-Kashmir&amp;ct=3Dga&amp;cd=3DCAEYDSoTODY5MTYwMTUwNT=
+I2OTIxMDQzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHTl7JEpWh=
+jZSNo4h2UiSEqhb88jQ" itemprop=3D"url" style=3D"color:#427fed;display:inline=
+;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"n=
+ame">Mehbooba Mufti Martyrs Day Warning to Delhi Little More Than Hot Air, =
+No Takers In Kashmir</span> </a> </span>  <div> <div style=3D"padding:2px 0=
+px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://=
+schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=
+=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">The Citize=
+n (press release)</span> </a> </div> <div itemprop=3D"description" style=3D=
+"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">...=
+ a significant role in mobilising public opinion throughout various politic=
+al struggles in Jammu and Kashmir before and after the <b>1947 Partition</b=
+>?</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"=
+> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.thecitizen.in/index.php/en/NewsDetail/index/3/14371/Mehbooba-=
+Mufti-Martyrs-Day-Warning-to-Delhi-Little-More-Than-Hot-Air-No-Takers-In-Ka=
+shmir&amp;ss=3Dgp&amp;rt=3DMehbooba+Mufti+Martyrs+Day+Warning+to+Delhi+Litt=
+le+More+Than+Hot+Air,+No+Takers+In+Kashmir&amp;cd=3DKhM4NjkxNjAxNTA1MjY5MjE=
+wNDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmX4Wg_hUHa1rZa7Y=
+fDUSXyqmvTJAg" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=
+=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.thecitizen.in/index.php/en/NewsDetail/index/3/14371/Mehbooba-=
+Mufti-Martyrs-Day-Warning-to-Delhi-Little-More-Than-Hot-Air-No-Takers-In-Ka=
+shmir&amp;ss=3Dfb&amp;rt=3DMehbooba+Mufti+Martyrs+Day+Warning+to+Delhi+Litt=
+le+More+Than+Hot+Air,+No+Takers+In+Kashmir&amp;cd=3DKhM4NjkxNjAxNTA1MjY5MjE=
+wNDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmX4Wg_hUHa1rZa7Y=
+fDUSXyqmvTJAg" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D=
+"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16=
+" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a =
+href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dht=
+tp://www.thecitizen.in/index.php/en/NewsDetail/index/3/14371/Mehbooba-Mufti=
+-Martyrs-Day-Warning-to-Delhi-Little-More-Than-Hot-Air-No-Takers-In-Kashmir=
+&amp;ss=3Dtw&amp;rt=3DMehbooba+Mufti+Martyrs+Day+Warning+to+Delhi+Little+Mo=
+re+Than+Hot+Air,+No+Takers+In+Kashmir&amp;cd=3DKhM4NjkxNjAxNTA1MjY5MjEwNDM1=
+Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmX4Wg_hUHa1rZa7YfDUSX=
+yqmvTJAg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https=
+://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" widt=
+h=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial=
+"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://www.theci=
+tizen.in/index.php/en/NewsDetail/index/3/14371/Mehbooba-Mufti-Martyrs-Day-W=
+arning-to-Delhi-Little-More-Than-Hot-Air-No-Takers-In-Kashmir&amp;source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODY5MTYwMTUwNTI2OTIxMDQzNQ&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:no=
+ne;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a=
+> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px=
+"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article">=
+ <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0=
+px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.=
+firstpost.com/politics/nirmala-sitharaman-slams-congress-for-playing-religi=
+on-card-says-rahul-gandhi-engaging-in-communal-politics-4736161.html&amp;ct=
+=3Dga&amp;cd=3DCAEYAioTODY5MTYwMTUwNTI2OTIxMDQzNTIaNDQyOGYwZTliMGQ1NTZjMTpj=
+b206ZW46VVM&amp;usg=3DAFQjCNHT-2bSbfqNFxnQ8Rj7h_76CMVztw" style=3D"text-dec=
+oration:none"> <table align=3D"right" style=3D"display:inline;border-collap=
+se:collapse"> <tr> <td style=3D"padding-left:18px"></td> <td background=3D"=
+https://encrypted-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcSBFRsgxroaDK587CkoS=
+jQzjm4NwfBf8U-Y8Dd7OISmjhH0gWS6VYyVzyGk" height=3D"100" width=3D"100" valig=
+n=3D"bottom" style=3D"padding:0px 0px 0px 0px;background-repeat:no-repeat;t=
+ext-align:center;border:1px solid #e4e4e4"> <link href=3D"https://encrypted=
+-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcTO6cpd0761NVbQfaMMKIESCYj9ZDQxbfkWbM=
+rO0mQa200knVTjYsQS0C6HYy8" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcSBFRsgxroaDK587CkoSjQzjm4=
+NwfBf8U-Y8Dd7OISmjhH0gWS6VYyVzyGk"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.firstpost.com/politics/nirmala-sitharaman-slams-cong=
+ress-for-playing-religion-card-says-rahul-gandhi-engaging-in-communal-polit=
+ics-4736161.html&amp;ct=3Dga&amp;cd=3DCAEYEioTODY5MTYwMTUwNTI2OTIxMDQzNTIaN=
+DQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHT-2bSbfqNFxnQ8Rj7h_76CM=
+Vztw" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decoratio=
+n:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Nirmala Si=
+tharaman slams Congress for playing &#39;religion card&#39;, says Rahul Gan=
+dhi engaging in ...</span> </a> </span>  <div> <div style=3D"padding:2px 0p=
+x 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://s=
+chema.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D=
+"text-decoration:none;color:#737373"> <span itemprop=3D"name">Firstpost</sp=
+an> </a> </div> <div itemprop=3D"description" style=3D"color:#252525;paddin=
+g:2px 0px 0px 0px;font-size:12px;line-height:18px">It&#39;s frightening tha=
+t it may lead to <b>division</b> and communal disharmony... the likes of wh=
+ich prevailed during the <b>Partition</b> in <b>1947</b>. The Congress part=
+y&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://www.firstpost.com/politics/nirmala-sitharaman-slams-cong=
+ress-for-playing-religion-card-says-rahul-gandhi-engaging-in-communal-polit=
+ics-4736161.html&amp;ss=3Dgp&amp;rt=3DNirmala+Sitharaman+slams+Congress+for=
++playing+%27religion+card%27,+says+Rahul+Gandhi+engaging+in+...&amp;cd=3DKh=
+M4NjkxNjAxNTA1MjY5MjEwNDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3D=
+AMJHsmXLZRIR6L4vwggV7Zn2WyNtxH1FHg" style=3D"text-decoration:none"> <img al=
+t=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://www.firstpost.com/politics/nirmala-sitharaman=
+-slams-congress-for-playing-religion-card-says-rahul-gandhi-engaging-in-com=
+munal-politics-4736161.html&amp;ss=3Dfb&amp;rt=3DNirmala+Sitharaman+slams+C=
+ongress+for+playing+%27religion+card%27,+says+Rahul+Gandhi+engaging+in+...&=
+amp;cd=3DKhM4NjkxNjAxNTA1MjY5MjEwNDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw=
+&amp;ssp=3DAMJHsmXLZRIR6L4vwggV7Zn2WyNtxH1FHg" style=3D"text-decoration:non=
+e"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-2=
+4.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" =
+style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share=
+?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.firstpost.com/politics/nirmala-si=
+tharaman-slams-congress-for-playing-religion-card-says-rahul-gandhi-engagin=
+g-in-communal-politics-4736161.html&amp;ss=3Dtw&amp;rt=3DNirmala+Sitharaman=
++slams+Congress+for+playing+%27religion+card%27,+says+Rahul+Gandhi+engaging=
++in+...&amp;cd=3DKhM4NjkxNjAxNTA1MjY5MjEwNDM1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbT=
+plbjpVUw&amp;ssp=3DAMJHsmXLZRIR6L4vwggV7Zn2WyNtxH1FHg" style=3D"text-decora=
+tion:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/imag=
+es/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=
+=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts/feedback?ffu=3Dhttps://www.firstpost.com/politics/nirmala-si=
+tharaman-slams-congress-for-playing-religion-card-says-rahul-gandhi-engagin=
+g-in-communal-politics-4736161.html&amp;source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DODY5MTYwMTUwNTI2OTIxMDQzNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;c=
+olor:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </=
+div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td =
+colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size=
+:14px;vertical-align:middle;text-align:center;padding:10px 10px 10px 10px;l=
+ine-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"htt=
+ps://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+start=3D1531431169&amp;end=3D1531517030&amp;source=3Dalertsmail&amp;hl=3Den=
+&amp;gl=3DUS&amp;msgid=3DODY5MTYwMTUwNTI2OTIxMDQzNQ#history" style=3D"text-=
+decoration:none;vertical-align:middle;color:#427fed">  See more results  </=
+a> <span style=3D"font-size:12px;padding-left:15px;padding-right:15px;color=
+:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODY5MTYwMTUwNTI2OTIxMDQzNQ&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partit=
+ionarchive.org" style=3D"text-decoration:none;vertical-align:middle;color:#=
+427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding-=
+top:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <t=
+d style=3D"font-family:Arial">  You have received this email because you ha=
+ve subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.=
+com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DO=
+DY5MTYwMTUwNTI2OTIxMDQzNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" =
+style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D=
+"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.goo=
+gle.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODY5=
+MTYwMTUwNTI2OTIxMDQzNQ" style=3D"text-decoration:none;color:#427fed">  View=
+ all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feed=
+s/11904403995941195721/13269326071362937275" style=3D"text-decoration:none;=
+color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gi=
+f" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align=
+:middle"> <span style=3D"display:inline;line-height:16px;vertical-align:mid=
+dle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td styl=
+e=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODY5=
+MTYwMTUwNTI2OTIxMDQzNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display=
+:inline;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> =
+</td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--0000000000008e8b730570e818e4--

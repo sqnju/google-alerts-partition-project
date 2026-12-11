@@ -1,0 +1,335 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5d:9acf:0:0:0:0:0 with SMTP id x15csp3885505ion;
+        Sun, 2 Jun 2019 18:19:40 -0700 (PDT)
+X-Received: by 2002:a25:e90e:: with SMTP id n14mr10109002ybd.443.1559524780678;
+        Sun, 02 Jun 2019 18:19:40 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1559524780; cv=none;
+        d=google.com; s=arc-20160816;
+        b=r5/RpisHUSO1LX3lsfwwlDl9aJX+Ycss9VUBmL9VZ3ODRQ/s+fjCnDR7d+xRPfL1b+
+         rwf65zMkpZZcI7Ego8SpWZmWM1cac7SRsospcNJEQP1veKZ2x6uqQ31kjzURH7HagsmR
+         GjctF2rTSAG5SxxjgzWIcnZdNqwxJ7HtL9iKYndrfxBL9sGyIqlf1Vf/02eFIy3Ar40T
+         FcQiB2rbYoObMFSxui/E5RUL6sThu5NsFTFkd4cIxtmgvYOg8k2ljvwzNxU+EXRNajCf
+         mc9TWT6y+RRWkKKxh1eOIf8SN/kMW4hPtuErSN1S8vsCFjLn0+tGevoci7DDyUWCg/b0
+         epZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=dRx7qxPmhlCopMYs2O/Qpq/uB8NE/uR3woJjLesmhq8=;
+        b=vm32SkapJgsB+NpGTTWYaxlJHOeSIDXLdwTOe6hIjKn3dljMaaHpwkRbgrFFeKob+b
+         vo/DbYwLjUTTNfesPv6sKI3nfgza/0dN2UWb5l4ZHwPCUVXRdv+dpMEQKg7/gIk2gtVt
+         cWGmtPyaFW8BSUOzLCQJrb8HZaH/Bj/yOQGcLKsPuH6kUby5Xv/7KDljaoFfVi6Y3IbF
+         AaTGWts5+qeOjL81OcdzxA7ZzIkWXP8tqbWwFUghXbfH+Ldq7iIEWOY+K2mXwtAxxowv
+         xHnZ1bc/EmlhhsSpiKPLWJsrzzMvCmebmipFAoDRqb+P1OyN3/0o94+YseakXr5FYdid
+         5lyw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=Wz5pKJM+;
+       spf=pass (google.com: domain of 3q3x0xbqkafy4cc492y92fhg-bcf2d9m4cc492.0ca@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3q3X0XBQKAFY4CC492y92FHG-BCF2D9M4CC492.0CA@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3q3X0XBQKAFY4CC492y92FHG-BCF2D9M4CC492.0CA@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id 128sor815524ybh.145.2019.06.02.18.19.40
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 02 Jun 2019 18:19:40 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3q3x0xbqkafy4cc492y92fhg-bcf2d9m4cc492.0ca@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=Wz5pKJM+;
+       spf=pass (google.com: domain of 3q3x0xbqkafy4cc492y92fhg-bcf2d9m4cc492.0ca@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3q3X0XBQKAFY4CC492y92FHG-BCF2D9M4CC492.0CA@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=dRx7qxPmhlCopMYs2O/Qpq/uB8NE/uR3woJjLesmhq8=;
+        b=Wz5pKJM+2Q/YPhFFLG7S+YojgpiaFjYF/EprliCITJpO3HxwtjFBDGsm+VZvnS70ub
+         /P8HWLwHCNAx+8OqlD0J3hv7SniTaQrRmiig2/v303MnowxXfKi814SZ8yObOKt1PUDJ
+         keE/99oq7GTyUpaywtsWcrs5ARwHCzQgXX8GOy3SKG790etHiptPfH5mqPmraaBD2rGl
+         aZRVHsLKiOxlZgkGRfk+WOT+CgGeXOyiq9XS3GNchktNIpMENFCoUb9s+IbZ05yTScbO
+         prGEQHMvi8wHtQPaJcPC1T7+HudLPb8dNlMiEAadvXvsrSK1R1GHT/kdsxsGHq/9R+eO
+         j/YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=dRx7qxPmhlCopMYs2O/Qpq/uB8NE/uR3woJjLesmhq8=;
+        b=N0vKukVmyGDGQ1kHqEKln9/1btHQySLYGnbfymL+UJIqFY5N6ZGJKf3u4TV7W67bc6
+         0FyZAgQtYtCOtLHzFQykhbPQewAeVm9tJh224GOtHbiT9GCm7sEU0ggt3CghqxYZVc9Z
+         G+PFx633ZIsQlIKEsvbClrzNbKO1UQZjq+bUazCr7lwAZtYpfibFXI4SAE7K7CnWuKfl
+         qiDRijTzWiv63W2f114dhDqW6jWDRDYXMuiAuAIoQi7EMg9ZoN9YtRQ0rCbR+KorIQFM
+         wPdLtqf9Q3y6ctuoGnzlW8OWBV2uOSSqRluqSOKcjwZaKrsNw4wC/XHhNPzUYgzmnUll
+         EoJw==
+X-Gm-Message-State: APjAAAWf9FD9OjbyOa0dryVa0Xjs//ncb3GXiU/4xGPJzJ5rSnttLmD6
+	x1C63Lk0WEo=
+X-Google-Smtp-Source: APXvYqzfPzE7o+GunE1b74JFtVxL1w4fKirU/qROFpXZzqlD/BPSfX2705h/FSrrD/KQ02tu1uE=
+MIME-Version: 1.0
+X-Received: by 2002:a25:aa68:: with SMTP id s95mr7812448ybi.294.1559524779850;
+ Sun, 02 Jun 2019 18:19:39 -0700 (PDT)
+Date: Sun, 02 Jun 2019 18:19:39 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000857d13058a6128d9@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000857cea058a6128d6"
+
+--000000000000857cea058a6128d6
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpUaGUg
+ZGVjYXkgb2YgdGhlIFVyZHUgbGFuZ3VhZ2UgaW4gcG9zdC1QYXJ0aXRpb24gSW5kaWENCkRhaWx5
+IFRpbWVzDQpJbiBDdXN0b2R5IGJ5IEFuaXRhIERlc2FpIGhpZ2hsaWdodHMgdGhlIGltcG92ZXJp
+c2htZW50IG9mIHRoZSBjdWx0dXJhbCBhbmQNCmxpbmd1aXN0aWMgZm9ybXMgb2YgTXVzbGltIGlk
+ZW50aXR5IGluIHBvc3QtMTk0NyBJbmRpYSwgYXMgd2hlbiBvbmUgb2YgTnVyDQouLi4NCjxodHRw
+czovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL2RhaWx5dGltZXMu
+Y29tLnBrLzQwNTkxOC90aGUtZGVjYXktb2YtdGhlLXVyZHUtbGFuZ3VhZ2UtaW4tcG9zdC1wYXJ0
+aXRpb24taW5kaWEvJmN0PWdhJmNkPUNBRVlBQ29UTmpBMk1EZzROVE14TXpReE1qRXdOekl5TWpJ
+YU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05HMnRJczlQX2Rv
+SGhKT3Q0bUEyLWVxNWw1SWFnPg0KDQpBIHJlZnVnZWUgbWFya2V0LCBhbiBlbGl0aXN0IG91dHBv
+c3QNClRoZSBJbmRpYW4gRXhwcmVzcw0KQWZ0ZXIgMTk0NywgTHV0eWVucycgc21hbGwgY2FwaXRh
+bCBlbmNsYXZlIG9mIE5ldyBEZWxoaSB3YXMgc3Vycm91bmRlZCBieQ0KYW4gb3V0ZXIgcmluZyBv
+ZiByZXNldHRsZW1lbnQgLi4uIHRoZW4gb2YgU3VqYW4gU2luZ2ggUGFyayByZWNhbGxzOuKAnFRo
+ZQ0KY29uc3RydWN0aW9uIG9mIEtoYW4gTWFya2V0IHN0YXJ0ZWQgc29vbiBhZnRlciBQYXJ0aXRp
+b24gYW5kIHdhcyBjb21wbGV0ZWQNCmluIDE5NTEuDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91
+cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9pbmRpYW5leHByZXNzLmNvbS9hcnRpY2xlL29waW5p
+b24vY29sdW1ucy9hLXJlZnVnZWUtbWFya2V0LWFuLWVsaXRpc3Qtb3V0cG9zdC1raGFuLW1hcmtl
+dC1uZXctZGVsaGktNTc2MTU2Mi8mY3Q9Z2EmY2Q9Q0FFWUFTb1ROakEyTURnNE5UTXhNelF4TWpF
+d056SXlNaklhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkhE
+ZC1kaXlvYTRCUExfa250SDFhZ21wV3ZXVkE+DQoNCg0KLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUg
+ZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cy9y
+ZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TmpBMk1EZzROVE14TXpR
+eE1qRXdOekl5TWcmcz1BQjJYcTRqYm02aUtEeG1nN2x1NmFobnRzTG1pbWo5SmxDNUFhbGc+DQoN
+CkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2Fs
+ZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1OakEyTURnNE5UTXhNelF4
+TWpFd056SXlNZz4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93
+d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9
+TmpBMk1EZzROVE14TXpReE1qRXdOekl5TWc+DQo=
+--000000000000857cea058a6128d6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: June 3, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "The decay of the Urdu language in post-Partition India"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "A refugee market, an elitist outpost"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1559500731\u0026end=3D1559524779\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNjA2MDg4NTMxMzQxMjEwNzIyMg#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "The decay of the Urdu language in post-Partition India",
+      "description": "In Custody by Anita Desai highlights the impoverishme=
+nt of the cultural and linguistic forms of Muslim identity in post-1947 Ind=
+ia, as when one of Nur ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://dailytimes.com.pk/405918/the-decay-of-the-urdu-language-in-post-partit=
+ion-india/\u0026ct=3Dga\u0026cd=3DCAEYACoTNjA2MDg4NTMxMzQxMjEwNzIyMjIaNDQyO=
+GYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNG2tIs9P_doHhJOt4mA2-eq5l5Ia=
+g"
+    }, {
+      "type": "LINK",
+      "title": "A refugee market, an elitist outpost",
+      "description": "After 1947, Lutyens' small capital enclave of New Del=
+hi was surrounded by an outer ring of resettlement ... then of Sujan Singh =
+Park recalls:=E2=80=9CThe construction of Khan Market started soon after Pa=
+rtition and was completed in 1951.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://indianexpress.com/article/opinion/columns/a-refugee-market-an-elitist-=
+outpost-khan-market-new-delhi-5761562/\u0026ct=3Dga\u0026cd=3DCAEYASoTNjA2M=
+Dg4NTMxMzQxMjEwNzIyMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjC=
+NHDd-diyoa4BPL_kntH1agmpWvWVA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNjA2MDg4NTMxMzQxMjEwNzIyMg" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM2MDYwODg1MzEzNDEyMTA3MjIy" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">June 3, 2019</a> =
+</div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D=
+"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bot=
+tom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NEWS =
+</span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemscope=
+=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18p=
+x"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-fam=
+ily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://dailyti=
+mes.com.pk/405918/the-decay-of-the-urdu-language-in-post-partition-india/&a=
+mp;ct=3Dga&amp;cd=3DCAEYACoTNjA2MDg4NTMxMzQxMjEwNzIyMjIaNDQyOGYwZTliMGQ1NTZ=
+jMTpjb206ZW46VVM&amp;usg=3DAFQjCNG2tIs9P_doHhJOt4mA2-eq5l5Iag" itemprop=3D"=
+url" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:1=
+6px;line-height:20px"> <span itemprop=3D"name">The decay of the Urdu langua=
+ge in post-<b>Partition</b> India</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemty=
+pe=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px=
+"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name"=
+>Daily Times</span> </a> </div> <div itemprop=3D"description" style=3D"colo=
+r:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">In Custo=
+dy by Anita Desai highlights the impoverishment of the cultural and linguis=
+tic forms of Muslim identity in post-<b>1947</b> India, as when one of Nur&=
+nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-righ=
+t:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&=
+amp;ru=3Dhttps://dailytimes.com.pk/405918/the-decay-of-the-urdu-language-in=
+-post-partition-india/&amp;ss=3Dgp&amp;rt=3DThe+decay+of+the+Urdu+language+=
+in+post-Partition+India&amp;cd=3DKhM2MDYwODg1MzEzNDEyMTA3MjIyMho0NDI4ZjBlOW=
+IwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWzep4toiU4kmgYYrlJm_MDa2mYlw" styl=
+e=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gst=
+atic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"><=
+/a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://dailytimes=
+.com.pk/405918/the-decay-of-the-urdu-language-in-post-partition-india/&amp;=
+ss=3Dfb&amp;rt=3DThe+decay+of+the+Urdu+language+in+post-Partition+India&amp=
+;cd=3DKhM2MDYwODg1MzEzNDEyMTA3MjIyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&am=
+p;ssp=3DAMJHsmWzep4toiU4kmgYYrlJm_MDa2mYlw" style=3D"text-decoration:none">=
+ <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.p=
+ng" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" sty=
+le=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://dailytimes.com.pk/405918/the-decay-of-th=
+e-urdu-language-in-post-partition-india/&amp;ss=3Dtw&amp;rt=3DThe+decay+of+=
+the+Urdu+language+in+post-Partition+India&amp;cd=3DKhM2MDYwODg1MzEzNDEyMTA3=
+MjIyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWzep4toiU4kmgYYr=
+lJm_MDa2mYlw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"h=
+ttps://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" =
+width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:A=
+rial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://dail=
+ytimes.com.pk/405918/the-decay-of-the-urdu-language-in-post-partition-india=
+/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA2MDg4NTMxM=
+zQxMjEwNzIyMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"tex=
+t-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as=
+ irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"pad=
+ding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schem=
+a.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:=
+18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-fami=
+ly:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://indiane=
+xpress.com/article/opinion/columns/a-refugee-market-an-elitist-outpost-khan=
+-market-new-delhi-5761562/&amp;ct=3Dga&amp;cd=3DCAEYASoTNjA2MDg4NTMxMzQxMjE=
+wNzIyMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHDd-diyoa4BPL_=
+kntH1agmpWvWVA" itemprop=3D"url" style=3D"color:#427fed;display:inline;text=
+-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">=
+A refugee market, an elitist outpost</span> </a> </span>  <div> <div style=
+=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" it=
+emtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:=
+12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"n=
+ame">The Indian Express</span> </a> </div> <div itemprop=3D"description" st=
+yle=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18p=
+x">After <b>1947</b>, Lutyens&#39; small capital enclave of New Delhi was s=
+urrounded by an outer ring of resettlement ... then of Sujan Singh Park rec=
+alls:=E2=80=9CThe construction of Khan Market started soon after <b>Partiti=
+on</b> and was completed in 1951.</div> </div>   <table> <tr> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://indianexpress.com/article/opinion=
+/columns/a-refugee-market-an-elitist-outpost-khan-market-new-delhi-5761562/=
+&amp;ss=3Dgp&amp;rt=3DA+refugee+market,+an+elitist+outpost&amp;cd=3DKhM2MDY=
+wODg1MzEzNDEyMTA3MjIyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHs=
+mUe8KPHbMfCkekYAymhX_l1BepQtQ" style=3D"text-decoration:none"> <img alt=3D"=
+Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://indianexpress.com/article/opinion/columns/a-refuge=
+e-market-an-elitist-outpost-khan-market-new-delhi-5761562/&amp;ss=3Dfb&amp;=
+rt=3DA+refugee+market,+an+elitist+outpost&amp;cd=3DKhM2MDYwODg1MzEzNDEyMTA3=
+MjIyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUe8KPHbMfCkekYAy=
+mhX_l1BepQtQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"=
+https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16"=
+ width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a h=
+ref=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhtt=
+ps://indianexpress.com/article/opinion/columns/a-refugee-market-an-elitist-=
+outpost-khan-market-new-delhi-5761562/&amp;ss=3Dtw&amp;rt=3DA+refugee+marke=
+t,+an+elitist+outpost&amp;cd=3DKhM2MDYwODg1MzEzNDEyMTA3MjIyMho0NDI4ZjBlOWIw=
+ZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUe8KPHbMfCkekYAymhX_l1BepQtQ" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttps://indianexpress.com/artic=
+le/opinion/columns/a-refugee-market-an-elitist-outpost-khan-market-new-delh=
+i-5761562/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA2=
+MDg4NTMxMzQxMjEwNzIyMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" sty=
+le=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"=
+> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td sty=
+le=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"m=
+iddle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:midd=
+le;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1p=
+x solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alert=
+s?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1559500731&amp;en=
+d=3D1559524779&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+NjA2MDg4NTMxMzQxMjEwNzIyMg#history" style=3D"text-decoration:none;vertical-=
+align:middle;color:#427fed">  See more results  </a> <span style=3D"font-si=
+ze:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=
+=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DNjA2MDg4NTMxMzQxMjEwNzIyMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6=
+ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA2MDg4NTMxMzQxMjEwNz=
+IyMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px =
+4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA2MDg4NTMxMzQxMjEwNzIyM=
+g" style=3D"text-decoration:none;color:#427fed">  View all your alerts  </a=
+> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1190440399594119572=
+1/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img =
+src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=
+=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=
+=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this al=
+ert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px =
+0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA2MDg4NTMxMzQxMjEwNzIyM=
+g&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text=
+-decoration:none;color:#427fed"> <div style=3D"display:inline;line-height:1=
+6px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> =
+</div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000857cea058a6128d6--

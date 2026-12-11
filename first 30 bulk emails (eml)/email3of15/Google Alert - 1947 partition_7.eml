@@ -1,0 +1,318 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a901:0:0:0:0:0 with SMTP id c1csp4339991iod;
+        Mon, 21 Dec 2020 01:08:24 -0800 (PST)
+X-Received: by 2002:a25:f06:: with SMTP id 6mr20487208ybp.222.1608541704522;
+        Mon, 21 Dec 2020 01:08:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1608541704; cv=none;
+        d=google.com; s=arc-20160816;
+        b=B8e9H9ISVia+xCfkuAuL+F0ySCHkYyM6KZ4bMvHVYKpai289GqnHyHWWEe1kH74j5K
+         z1mfnfgJMVeIjbNrjNgO2yN45ifpRUu9bRAQ72fNq46/6Ge9ixMVWAHhtRNtyMuUu8KR
+         QvXXZpQgPhPaUCt0njEVZU+aHmzZZs5vjZ6sLvfLS2sQero4gDynBc3JEn8E3RJwFUJn
+         S5sbQSIpElK0oRHaeoa9YRF0zyed8wbGywRsq4rj1AN1+fCGbVKXbpLwOo35uMkoD5le
+         dl/79o5LBbj+kluOTcyl8O6J+vcrnRZ4euy/fw6Y2+A4LLEkUvkY8OaLi0jNEk1NTxRe
+         r/UQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=7mHgnB4NlxHy6jdugtzOsubuh57vyhzIbXOSR65aM5k=;
+        b=qtMuREbR1Qf59aB7vVadg9fXO8QgwDSdXGKe2hVPYuerYpHWuusAh3qL2KFtNd5ggv
+         PGvkrJKcm+2++D3+V6FnM9nRs5XKxIE2Js4i2J7EhKZ2ZK8iSxZa4JLss+g3xCr5SsFL
+         NbxCpqv7N2TOy5vJ1aPR3aq312J+9mFKwUgjhGAvprGfJUmSlbK6vNb8BMTQ0CHerlvX
+         wmH0xf1o8NzfqyzG2nVS8yiwWBztpxBM8Ky0HM/+DA9Sgg5aIPpCJ8f1CIDNQBMDh3qw
+         3+fonPk/R0MRJx8vERomczZO8iqkMJjxNzYL6Noo/l9ykb289Op0v8RdGFo6xCXl0C8e
+         kC5A==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=GGDDYGEk;
+       spf=pass (google.com: domain of 3cgbgxxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3CGbgXxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3CGbgXxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id e14sor4768678ybp.13.2020.12.21.01.08.24
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 21 Dec 2020 01:08:24 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3cgbgxxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=GGDDYGEk;
+       spf=pass (google.com: domain of 3cgbgxxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3CGbgXxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=7mHgnB4NlxHy6jdugtzOsubuh57vyhzIbXOSR65aM5k=;
+        b=GGDDYGEkxWhENaqLNoW/tlYhhmjwQQB0DuTBHGSYUdbnJXv2UaXVSVwcX7Bl8cXDYq
+         LKakTBiYzT0IjKlWqwXAD4XsfKc/Ib97HM83kQ/KkcwxCpP/SINagk48kGSOMf8bqdsp
+         Km/lj/YTBG/Eago1ZjiZGD/rxfrbe27k+R7pmYbkT0OaBg7tq2bzuOJXBLuYLdv0MHUU
+         Ia3sf4XAIsRwOlOMkCp2TV8kEifLnT5oxmaln+gbv7KO3G/r4fWqVWQ5XTL1mEFsVJwW
+         V0QqPo6LcAljqvb5EjfQaC0BnUlsFdmDbMUDISvQzBSI4D48hTfeqd9q6gpNXjuTRyGA
+         6YTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=7mHgnB4NlxHy6jdugtzOsubuh57vyhzIbXOSR65aM5k=;
+        b=M6QvEL9T9qomidUQLIGfT4ZnQyLXU/JSKBlrO6agOnIDPUGjoxiT8GPiBYG++p0XJX
+         NlFYchzrsZ3L7YPLjKXRwtr+O3YFNI9Hg1YjsUkSEvAIJ3hDiuqX/lIOQM3Xl+USR6q4
+         nIZWvnSMbrku/qhsdlNdwtedtVWBtuWfG7eaP4JahhVhSogGTYxiFtb7Ovz5bZd7iAY1
+         59pqgjnddaOaAhpL8cESSrsbGqb8i1xggShAJIn2pFXcOMltJSk3eWwIoaZXIi1sVOh3
+         KLrHRdDV9kPyIhluyG4Nms99GcPNCNR5yUkgp9Je1M6Ek/J2NRkvsUSXrZ0iKSc9feWE
+         RXdg==
+X-Gm-Message-State: AOAM532yw+MNYFVGvUBWlf9te6i76yHZjj89ywQdGgOVKZf0BRmuqXd5
+	HfOvREE83nA=
+X-Google-Smtp-Source: ABdhPJy0Xg5yKzModO3g9Mta/l1f6XYOkN//6IkprbB1RZEG8IpSfCFZjN457/N2cCc2DZzMMjQ=
+MIME-Version: 1.0
+X-Received: by 2002:a25:e484:: with SMTP id b126mr21867191ybh.227.1608541704036;
+ Mon, 21 Dec 2020 01:08:24 -0800 (PST)
+Date: Mon, 21 Dec 2020 01:08:23 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000e021c505b6f5cc9b@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000e021a505b6f5cc98"
+
+--000000000000e021a505b6f5cc98
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpSZW1l
+bWJlcmluZyBCYW5nbGFkZXNoJ3MgTGliZXJhdGlvbiBXYXIg4oCTIEFuYWx5c2lzDQpFdXJhc2lh
+IFJldmlldw0KLi4uIG1ha2luZyBlZmZvcnRzIHRvIHJlLWVzdGFibGlzaCB0aGUgY29ubmVjdGl2
+aXR5IHRoYXQgZXhpc3RlZCBiZXR3ZWVuDQp0aGVtIHByaW9yIHRvIHRoZSAxOTQ3IHBhcnRpdGlv
+biwgZWFzZSB0cmFkZSBiYXJyaWVycyBhbmQgZW5zdXJlIG5vIGxvc3Mgb2YNCmxpdmVzIGF0IC4u
+Lg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3
+LmV1cmFzaWFyZXZpZXcuY29tLzIxMTIyMDIwLXJlbWVtYmVyaW5nLWJhbmdsYWRlc2hzLWxpYmVy
+YXRpb24td2FyLWFuYWx5c2lzLyZjdD1nYSZjZD1DQUVZQUNvVU1UZ3hORE0zTmpnM05UWXpOVFl3
+T1RrNU5Ea3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkdM
+TEdXWDRtY2pNQ3MyQlJNdHpkUzU5am4xV0E+DQoNCkNhbGwgdG8gaG9ub3VyICdmb3Jnb3R0ZW4n
+IHNvbGRpZXJzIG9mIHR3byB3b3JsZCB3YXJzDQpzaHJvcHNoaXJlc3Rhci5jb20NCk1yIEh1c3Nh
+aW4gcmVtYWluZWQgd2l0aCB0aGUgQnJpdGlzaCBBcm15IHVudGlsIHRoZSBwYXJ0aXRpb24gb2Yg
+SW5kaWEgaW4NCjE5NDcsIGF0IHdoaWNoIHBvaW50IGhlIGpvaW5lZCB0aGUgbmV3bHkgZm9ybWVk
+IFBha2lzdGFuaSBBcm15LCByaXNpbmcgdG8NCnRoZSAuLi4NCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5zaHJvcHNoaXJlc3Rhci5jb20vbmV3
+cy9mZWF0dXJlcy8yMDIwLzEyLzIxL2NhbGwtdG8taG9ub3VyLWZvcmdvdHRlbi1zb2xkaWVycy1v
+Zi10d28td29ybGQtd2Fycy8mY3Q9Z2EmY2Q9Q0FFWUFTb1VNVGd4TkRNM05qZzNOVFl6TlRZd09U
+azVORGt5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05GaVVN
+clBjQjd4VkNtTTF0b3FIZnlQdThJVl9RPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZy
+b20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVt
+b3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UZ3hORE0zTmpnM05UWXpO
+VFl3T1RrNU5EayZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0K
+Q3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxl
+cnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UZ3hORE0zTmpnM05UWXpO
+VFl3T1RrNU5Eaz4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93
+d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9
+TVRneE5ETTNOamczTlRZek5UWXdPVGs1TkRrPg0K
+--000000000000e021a505b6f5cc98
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 21, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Remembering Bangladesh's Liberation War =E2=80=93 Analysi=
+s"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Call to honour 'forgotten' soldiers of two world wars"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1608515662\u0026end=3D1608541703\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Remembering Bangladesh's Liberation War =E2=80=93 Analysis"=
+,
+      "description": "... making efforts to re-establish the connectivity t=
+hat existed between them prior to the 1947 partition, ease trade barriers a=
+nd ensure no loss of lives at ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.eurasiareview.com/21122020-remembering-bangladeshs-liberation-war-=
+analysis/\u0026ct=3Dga\u0026cd=3DCAEYACoUMTgxNDM3Njg3NTYzNTYwOTk5NDkyGjQ0Mj=
+hmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNGLLGWX4mcjMCs2BRMtzdS59jn1W=
+A"
+    }, {
+      "type": "LINK",
+      "title": "Call to honour 'forgotten' soldiers of two world wars",
+      "description": "Mr Hussain remained with the British Army until the p=
+artition of India in 1947, at which point he joined the newly formed Pakist=
+ani Army, rising to the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.shropshirestar.com/news/features/2020/12/21/call-to-honour-forgott=
+en-soldiers-of-two-world-wars/\u0026ct=3Dga\u0026cd=3DCAEYASoUMTgxNDM3Njg3N=
+TYzNTYwOTk5NDkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFiUMrP=
+cB7xVCmM1toqHfyPu8IV_Q"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxODE0Mzc2ODc1NjM1NjA5OTk0OQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 21, 20=
+20</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://w=
+ww.eurasiareview.com/21122020-remembering-bangladeshs-liberation-war-analys=
+is/&amp;ct=3Dga&amp;cd=3DCAEYACoUMTgxNDM3Njg3NTYzNTYwOTk5NDkyGjQ0MjhmMGU5Yj=
+BkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNGLLGWX4mcjMCs2BRMtzdS59jn1WA" itempr=
+op=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-=
+size:16px;line-height:20px"> <span itemprop=3D"name">Remembering Bangladesh=
+&#39;s Liberation War =E2=80=93 Analysis</span> </a> </span>  <div> <div st=
+yle=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D""=
+ itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-si=
+ze:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">Eurasia Review</span> </a> </div> <div itemprop=3D"description" s=
+tyle=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18=
+px">... making efforts to re-establish the connectivity that existed betwee=
+n them prior to the <b>1947 partition</b>, ease trade barriers and ensure n=
+o loss of lives at&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.eurasiareview.com/21122020-remember=
+ing-bangladeshs-liberation-war-analysis/&amp;ss=3Dfb&amp;rt=3DRemembering+B=
+angladesh%27s+Liberation+War+%E2%80%93+Analysis&amp;cd=3DKhQxODE0Mzc2ODc1Nj=
+M1NjA5OTk0OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVB5VQCn6T=
+ruaOlOgt3dzFdbBJQug" style=3D"text-decoration:none"> <img alt=3D"Facebook" =
+src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttps://www.eurasiareview.com/21122020-remembering-bangladeshs-liberati=
+on-war-analysis/&amp;ss=3Dtw&amp;rt=3DRemembering+Bangladesh%27s+Liberation=
++War+%E2%80%93+Analysis&amp;cd=3DKhQxODE0Mzc2ODc1NjM1NjA5OTk0OTIaNDQyOGYwZT=
+liMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVB5VQCn6TruaOlOgt3dzFdbBJQug" sty=
+le=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstati=
+c.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.eurasiareview.com=
+/21122020-remembering-bangladeshs-liberation-war-analysis/&amp;source=3Dale=
+rtsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk&amp=
+;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none=
+;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> =
+</td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px">=
+</td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <=
+td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px=
+;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a=
+> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.go=
+ogle.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.shropshirestar.com/ne=
+ws/features/2020/12/21/call-to-honour-forgotten-soldiers-of-two-world-wars/=
+&amp;ct=3Dga&amp;cd=3DCAEYASoUMTgxNDM3Njg3NTYzNTYwOTk5NDkyGjQ0MjhmMGU5YjBkN=
+TU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFiUMrPcB7xVCmM1toqHfyPu8IV_Q" itemprop=
+=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-si=
+ze:16px;line-height:20px"> <span itemprop=3D"name">Call to honour &#39;forg=
+otten&#39; soldiers of two world wars</span> </a> </span>  <div> <div style=
+=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" it=
+emtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:=
+12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"n=
+ame">shropshirestar.com</span> </a> </div> <div itemprop=3D"description" st=
+yle=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18p=
+x">Mr Hussain remained with the British Army until the <b>partition</b> of =
+<b>India</b> in <b>1947</b>, at which point he joined the newly formed Paki=
+stani Army, rising to the&nbsp;...</div> </div>   <table> <tr> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.shropshirestar.com/news/feat=
+ures/2020/12/21/call-to-honour-forgotten-soldiers-of-two-world-wars/&amp;ss=
+=3Dfb&amp;rt=3DCall+to+honour+%27forgotten%27+soldiers+of+two+world+wars&am=
+p;cd=3DKhQxODE0Mzc2ODc1NjM1NjA5OTk0OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&=
+amp;ssp=3DAMJHsmWQ1UV8NyLZPU2kLh4XHi7YNyqlSA" style=3D"text-decoration:none=
+"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24=
+.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" s=
+tyle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?=
+hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.shropshirestar.com/news/features/2=
+020/12/21/call-to-honour-forgotten-soldiers-of-two-world-wars/&amp;ss=3Dtw&=
+amp;rt=3DCall+to+honour+%27forgotten%27+soldiers+of+two+world+wars&amp;cd=
+=3DKhQxODE0Mzc2ODc1NjM1NjA5OTk0OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+ssp=3DAMJHsmWQ1UV8NyLZPU2kLh4XHi7YNyqlSA" style=3D"text-decoration:none"> <=
+img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0p=
+x 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts=
+/feedback?ffu=3Dhttps://www.shropshirestar.com/news/features/2020/12/21/cal=
+l-to-honour-forgotten-soldiers-of-two-world-wars/&amp;source=3Dalertsmail&a=
+mp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk&amp;s=3DAB2X=
+q4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical=
+-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </t=
+r> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </t=
+r>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f=
+8f8f8;font-size:14px;vertical-align:middle;text-align:center;padding:10px 1=
+0px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial">=
+ <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg&amp;start=3D1608515662&amp;end=3D1608541703&amp;source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk#history=
+" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See =
+more results  </a> <span style=3D"font-size:12px;padding-left:15px;padding-=
+right:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/ed=
+it?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYz=
+NTYwOTk5NDk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dgun=
+eeta%401947partitionarchive.org" style=3D"text-decoration:none;vertical-ali=
+gn:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table =
+style=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;wid=
+th:100%"> <tr> <td style=3D"font-family:Arial">  You have received this ema=
+il because you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"ht=
+tps://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6a=
+hntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscrib=
+e</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a hre=
+f=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk" style=3D"text-decoration:non=
+e;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td s=
+tyle=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www=
+.google.com/alerts/feeds/11904403995941195721/13269326071362937275" style=
+=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gstatic.co=
+m/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8=
+px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Receive this alert as RSS feed </span> </a> =
+</td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <=
+a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DMTgxNDM3Njg3NTYzNTYwOTk5NDk&amp;s=3DAB2Xq4jbm6iKDxmg7l=
+u6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427f=
+ed"> <div style=3D"display:inline;line-height:16px;vertical-align:middle"> =
+Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000e021a505b6f5cc98--

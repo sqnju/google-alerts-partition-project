@@ -1,0 +1,355 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a19:e14f:0:0:0:0:0 with SMTP id y76-v6csp212545lfg;
+        Tue, 27 Mar 2018 10:39:48 -0700 (PDT)
+X-Received: by 2002:a17:902:5205:: with SMTP id z5-v6mr246229plh.268.1522172388754;
+        Tue, 27 Mar 2018 10:39:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1522172388; cv=none;
+        d=google.com; s=arc-20160816;
+        b=WCg4CDfgBipirjRBXGd3G9Rp7AlqV849oYNpErR/GI9dlgbUA1bb4n8eGjyzaXGHzY
+         2mntSVqrmI5cTYOqCEGAZknd7Gev3Jg5KITv4t7a2hAlNb+wlxvHUtT1Y7q8m8lzBM4l
+         7tBnqdjc+7zScTIQQaW0rxqgGwL4BXv87VCffUZsaSQBwUQ8YGN59RvITcEhJkaCY2+h
+         o7vjQ5oAG7UunXVwhPLGPyG5lHvfSTtlyKlJGtXuFBlPcO1Md0l1y0hjFLqHJM42cJkv
+         z9g47kf75PsCbtLsFIaMTlviXrQRqltZ/Pz076OnGOxLErDo8Aq1McF9yf8rv/jb3P75
+         x41A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=MnL6rg5vUK8uMz6lRzBa/yUGwqOflRlwz5A1zMfLNJs=;
+        b=S36r1jnTEAVhBGkQZ0QQc+JWdrqR6hmuK/b5W3GE3ugxDqBkLJeR7dqbjYwCG8ZEzu
+         daaMtxsPWhlWWt9M9ksIkuINjjo87UG7XlWHT9R3TI2mw3Ei5Rg6TdRyZZqwV0yihYHR
+         npkDmlpiIbiPztCtsdFSeOQSM8mNb09VoQUiS/nKTv8RKU0H+3S94vtzJC/ZgKK8rE+s
+         +53kz2Oz2P01hxcbQkwIzuD06Fxjuj6o1ZnwMNgqgfJnCCSuC6K1F6AzSh2vrb9wvsHH
+         qWjUhJwCpkuW6ow2+PpBDNlhNrwQNkDNzd9o7P6uvEJiAdccKZo/lasCyVSSMLV+8XQi
+         G3Ug==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=RTfykle1;
+       spf=pass (google.com: domain of 344g6whqkakwsaasxqmxqdfe-zadqbxksaasxq.oay@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=344G6WhQKAKwSaaSXQMXQdfe-ZadQbXkSaaSXQ.OaY@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <344G6WhQKAKwSaaSXQMXQdfe-ZadQbXkSaaSXQ.OaY@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id 188sor408763pgd.215.2018.03.27.10.39.48
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 27 Mar 2018 10:39:48 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 344g6whqkakwsaasxqmxqdfe-zadqbxksaasxq.oay@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=RTfykle1;
+       spf=pass (google.com: domain of 344g6whqkakwsaasxqmxqdfe-zadqbxksaasxq.oay@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=344G6WhQKAKwSaaSXQMXQdfe-ZadQbXkSaaSXQ.OaY@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=MnL6rg5vUK8uMz6lRzBa/yUGwqOflRlwz5A1zMfLNJs=;
+        b=RTfykle1uVTNi+N45ipaN8nMyp5m0gnLt/RS/4NiwbJfcW/Q34O6bX5DrlwR1/8imO
+         hX9Y+YazN44n0Ng7lcEFh/AM3u/NVkukUNbPGIK4neCI4dnGr9Ou1CetBm0GYoNMZPX8
+         FQ95JfCIaKkdvkHPXtN7BP+2YQWWubDd7MafpHmS7c8LFxPnqjupGFmmPXCa6u3O48bR
+         /gReHf/hTXACbEMJcVDofZ6aA88cL9NyzSmjemzTBQFsg7ITcjG6wdTAiMaglbFuKWaC
+         XgLeSur233rkoRnu69wEDEUy/lJ8AT19Qkt1Zu58AQAE4XzIcLiybd60h8XX48vztDoa
+         C7wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=MnL6rg5vUK8uMz6lRzBa/yUGwqOflRlwz5A1zMfLNJs=;
+        b=dyukLa5DHpuxm60OuxjeGw2+vW6Numu1rDyQUXn39L9nl+6G5+gZ7oVQKCUFn2vnz4
+         R0PC+0bY+JNLPRtLZ4WlgI6Z0ZkZUcmwAzVqupCr60nv/kBGlcUGImnej7N5ApeymUuG
+         WfvD63E9x5IzZ+NPVmoqMwjDLtRTviTMcGiK+GWf1A/8jyUe4Bnwj+5SYIx6llb8Quau
+         1hS6SIdA87KXzLT923zHnGFpyjP50tfxk6gDru6+KNHwrGuKPRylC7TIwsuhmZ/2ASuh
+         mYAwA14YPGi6DZ4ngu1xHZVK/kVP+x78ewfh3h/2drIfGoG8S0LbgHgGbc9D50ws1eVo
+         Swng==
+X-Gm-Message-State: AElRT7H0/DC19JsGQ9271uGhjlXcp7OvQJ5PfBVn/GbQb7mISZoyzu1E
+	JbrbokFj3dY=
+X-Google-Smtp-Source: AG47ELtCRKR4i36Y3AQ8XdSG4hwgOSQ6gPWHzzt4nNPiZVay5jGiCoxqNBM86QfxGVWUyPxGDw0=
+MIME-Version: 1.0
+X-Received: by 10.99.180.72 with SMTP id n8mr4113264pgu.151.1522172387905;
+ Tue, 27 Mar 2018 10:39:47 -0700 (PDT)
+Date: Tue, 27 Mar 2018 10:39:47 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <f403043cc00077d2e505686860a0@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="f403043cc00077d2b6056868609d"
+
+--f403043cc00077d2b6056868609d
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpJbmRp
+YW4gU2lraCdzIGRyZWFtIHRvIHZpc2l0IFBha2lzdGFuIGNvbWVzIHRydWUgYWZ0ZXIgNzEgeWVh
+cnMNCmd1bGZuZXdzLmNvbQ0KU2hhcmluZyBmb25kIG1lbW9yaWVzIG9mIGhpcyAxNCB5ZWFycyBs
+aWZlIGluIE9rYXJhIGJlZm9yZSB0aGUgcGFydGl0aW9uLA0KSGFyYmhhamFuIFNpbmdoIHRvbGQg
+bG9jYWwgbWVkaWEgdGhhdCBoZSBmZWx0IGFzIGlmIGhlIGhhZCBjb21lIGJhY2sgdG8gaGlzDQpv
+d24gaG91c2UgYW5kIHBlb3BsZS4gT2thcmEgd2FzIFNpbmdoJ3MgaG9tZXRvd24gYmVmb3JlIGhl
+IGhhZCBtaWdyYXRlZCB0bw0KSW5kaWEgaW4gU2VwdGVtYmVyIDE5NDcgYW5kIHNldHRsZWQgaW4g
+Q2hhbmRpZ2FyaCBhZnRlciBCcml0aXNoIEluZGlhIHdhcw0KLi4uDQo8aHR0cHM6Ly93d3cuZ29v
+Z2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cDovL2d1bGZuZXdzLmNvbS9uZXdzL2FzaWEv
+cGFraXN0YW4vaW5kaWFuLXNpa2gtcy1kcmVhbS10by12aXNpdC1wYWtpc3Rhbi1jb21lcy10cnVl
+LWFmdGVyLTcxLXllYXJzLTEuMjE5NTI5MCZjdD1nYSZjZD1DQUVZQUNvVE5qY3dOamszTmpjek16
+VTRNREUwTWpFM01USWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZR
+akNORjF5dkozLVZaMHVlZUpORzJNeE1GdTNxLVA1UT4NCg0KV2lsbCBidWlsZCB0aHJlZSBkYW1z
+IGluIFV0dGFyYWtoYW5kLCBkaXZlcnQgd2F0ZXIgZmxvd2luZyB0byBQYWtpc3RhbiwNCnNheXMg
+Tml0aW4gR2Fka2FyaQ0KQnJpZ2h0ZXIgS2FzaG1pcg0KUmVmZXJyaW5nIHRvIHRoZSBJbmR1cyB3
+YXRlciB0cmVhdHkgKHNpZ25lZCBieSBJbmRpYSBhbmQgUGFraXN0YW4gaW4gMTk2MCksDQp0aGUg
+bWluaXN0ZXIgc2FpZCB0aGUgdHdvIGNvdW50cmllcyBlYWNoIGhhZCBnb3QgdGhyZWUgcml2ZXJz
+IGFmdGVyDQpQYXJ0aXRpb24gaW4gMTk0NywgY2xhaW1pbmcgdGhhdCBJbmRpYW4gc2hhcmUgb2Yg
+d2F0ZXIgd2FzIGFsc28gZ29pbmcgdG8NClBha2lzdGFuLiBTcGVha2luZyB0byBUaGUgSW5kaWFu
+IEV4cHJlc3MsIEhhcnlhbmEgQWdyaWN1bHR1cmUgTWluaXN0ZXIgT20NClByYWthc2ggLi4uDQo8
+aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cDovL2JyaWdodGVy
+a2FzaG1pci5jb20vd2lsbC1idWlsZC10aHJlZS1kYW1zLWluLXV0dGFyYWtoYW5kLWRpdmVydC13
+YXRlci1mbG93aW5nLXRvLXBha2lzdGFuLXNheXMtbml0aW4tZ2Fka2FyaS8mY3Q9Z2EmY2Q9Q0FF
+WUFTb1ROamN3TmprM05qY3pNelU0TURFME1qRTNNVElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBq
+YjIwNlpXNDZWVk0mdXNnPUFGUWpDTkdWSXRaRGVYdEtVR29pSnFvTVAwdnJiOXFsNmc+DQoNCg0K
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczov
+L3d3dy5nb29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9
+VVMmbXNnaWQ9Tmpjd05qazNOamN6TXpVNE1ERTBNakUzTVEmcz1BQjJYcTRqYm02aUtEeG1nN2x1
+NmFobnRzTG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxo
+dHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1V
+UyZtc2dpZD1OamN3TmprM05qY3pNelU0TURFME1qRTNNUT4NCg0KU2lnbiBpbiB0byBtYW5hZ2Ug
+eW91ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0
+c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9Tmpjd05qazNOamN6TXpVNE1ERTBNakUzTVE+DQo=
+--f403043cc00077d2b6056868609d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 27, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Indian Sikh's dream to visit Pakistan comes true after 71=
+ years"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Will build three dams in Uttarakhand, divert water flowin=
+g to Pakistan, says Nitin Gadkari"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1522150788\u0026end=3D1522172387\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNjcwNjk3NjczMzU4MDE0MjE3MQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Indian Sikh's dream to visit Pakistan comes true after 71 y=
+ears",
+      "description": "Sharing fond memories of his 14 years life in Okara b=
+efore the partition, Harbhajan Singh told local media that he felt as if he=
+ had come back to his own house and people. Okara was Singh's hometown befo=
+re he had migrated to India in September 1947 and settled in Chandigarh aft=
+er British India was ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://gulfnews.com/news/asia/pakistan/indian-sikh-s-dream-to-visit-pakistan-c=
+omes-true-after-71-years-1.2195290\u0026ct=3Dga\u0026cd=3DCAEYACoTNjcwNjk3N=
+jczMzU4MDE0MjE3MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNF1y=
+vJ3-VZ0ueeJNG2MxMFu3q-P5Q"
+    }, {
+      "type": "LINK",
+      "title": "Will build three dams in Uttarakhand, divert water flowing =
+to Pakistan, says Nitin Gadkari",
+      "description": "Referring to the Indus water treaty (signed by India =
+and Pakistan in 1960), the minister said the two countries each had got thr=
+ee rivers after Partition in 1947, claiming that Indian share of water was =
+also going to Pakistan. Speaking to The Indian Express, Haryana Agriculture=
+ Minister Om Prakash ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://brighterkashmir.com/will-build-three-dams-in-uttarakhand-divert-water-f=
+lowing-to-pakistan-says-nitin-gadkari/\u0026ct=3Dga\u0026cd=3DCAEYASoTNjcwN=
+jk3NjczMzU4MDE0MjE3MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjC=
+NGVItZDeXtKUGoiJqoMP0vrb9ql6g"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNjcwNjk3NjczMzU4MDE0MjE3MQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM2NzA2OTc2NzMzNTgwMTQyMTcx" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px =
+0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 27, 2018</a=
+> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://gulfn=
+ews.com/news/asia/pakistan/indian-sikh-s-dream-to-visit-pakistan-comes-true=
+-after-71-years-1.2195290&amp;ct=3Dga&amp;cd=3DCAEYACoTNjcwNjk3NjczMzU4MDE0=
+MjE3MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNF1yvJ3-VZ0ueeJN=
+G2MxMFu3q-P5Q" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-=
+decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">I=
+ndian Sikh&#39;s dream to visit Pakistan comes true after 71 years</span> <=
+/a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D=
+"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" styl=
+e=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:=
+#737373"> <span itemprop=3D"name">gulfnews.com</span> </a> </div> <div item=
+prop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-si=
+ze:12px;line-height:18px">Sharing fond memories of his 14 years life in Oka=
+ra before the <b>partition</b>, Harbhajan Singh told local media that he fe=
+lt as if he had come back to his own house and people. Okara was Singh&#39;=
+s hometown before he had migrated to India in September <b>1947</b> and set=
+tled in Chandigarh after British India was&nbsp;...</div> </div>   <table> =
+<tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.g=
+oogle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://gulfnews.com/new=
+s/asia/pakistan/indian-sikh-s-dream-to-visit-pakistan-comes-true-after-71-y=
+ears-1.2195290&amp;ss=3Dgp&amp;rt=3DIndian+Sikh%27s+dream+to+visit+Pakistan=
++comes+true+after+71+years&amp;cd=3DKhM2NzA2OTc2NzMzNTgwMTQyMTcxMho0NDI4ZjB=
+lOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXLTrbscDvGQ7pIHAx_VsAvJzg_5Q" s=
+tyle=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.=
+gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16=
+"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https=
+://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://gulfnews=
+.com/news/asia/pakistan/indian-sikh-s-dream-to-visit-pakistan-comes-true-af=
+ter-71-years-1.2195290&amp;ss=3Dfb&amp;rt=3DIndian+Sikh%27s+dream+to+visit+=
+Pakistan+comes+true+after+71+years&amp;cd=3DKhM2NzA2OTc2NzMzNTgwMTQyMTcxMho=
+0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXLTrbscDvGQ7pIHAx_VsAvJ=
+zg_5Q" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https:/=
+/www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://gu=
+lfnews.com/news/asia/pakistan/indian-sikh-s-dream-to-visit-pakistan-comes-t=
+rue-after-71-years-1.2195290&amp;ss=3Dtw&amp;rt=3DIndian+Sikh%27s+dream+to+=
+visit+Pakistan+comes+true+after+71+years&amp;cd=3DKhM2NzA2OTc2NzMzNTgwMTQyM=
+TcxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXLTrbscDvGQ7pIHAx=
+_VsAvJzg_5Q" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"ht=
+tps://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" w=
+idth=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Ar=
+ial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://gulfne=
+ws.com/news/asia/pakistan/indian-sikh-s-dream-to-visit-pakistan-comes-true-=
+after-71-years-1.2195290&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&am=
+p;msgid=3DNjcwNjk3NjczMzU4MDE0MjE3MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;f=
+ont-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div>=
+ </td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" i=
+temtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td=
+> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px =
+solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px=
+ 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp=
+;url=3Dhttp://brighterkashmir.com/will-build-three-dams-in-uttarakhand-dive=
+rt-water-flowing-to-pakistan-says-nitin-gadkari/&amp;ct=3Dga&amp;cd=3DCAEYA=
+SoTNjcwNjk3NjczMzU4MDE0MjE3MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=
+=3DAFQjCNGVItZDeXtKUGoiJqoMP0vrb9ql6g" itemprop=3D"url" style=3D"color:#427=
+fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> <=
+span itemprop=3D"name">Will build three dams in Uttarakhand, divert water f=
+lowing to Pakistan, says Nitin Gadkari</span> </a> </span>  <div> <div styl=
+e=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" i=
+temtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size=
+:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"=
+name">Brighter Kashmir</span> </a> </div> <div itemprop=3D"description" sty=
+le=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px=
+">Referring to the Indus water treaty (signed by India and Pakistan in 1960=
+), the minister said the two countries each had got three rivers after <b>P=
+artition</b> in <b>1947</b>, claiming that Indian share of water was also g=
+oing to Pakistan. Speaking to The Indian Express, Haryana Agriculture Minis=
+ter Om Prakash&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://brighterkashmir.com/will-build-three-dams=
+-in-uttarakhand-divert-water-flowing-to-pakistan-says-nitin-gadkari/&amp;ss=
+=3Dgp&amp;rt=3DWill+build+three+dams+in+Uttarakhand,+divert+water+flowing+t=
+o+Pakistan,+says+Nitin+Gadkari&amp;cd=3DKhM2NzA2OTc2NzMzNTgwMTQyMTcxMho0NDI=
+4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU6jU8tDfMMQ6UVIMjigEdzBdRNu=
+g" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://=
+www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://br=
+ighterkashmir.com/will-build-three-dams-in-uttarakhand-divert-water-flowing=
+-to-pakistan-says-nitin-gadkari/&amp;ss=3Dfb&amp;rt=3DWill+build+three+dams=
++in+Uttarakhand,+divert+water+flowing+to+Pakistan,+says+Nitin+Gadkari&amp;c=
+d=3DKhM2NzA2OTc2NzMzNTgwMTQyMTcxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;=
+ssp=3DAMJHsmU6jU8tDfMMQ6UVIMjigEdzBdRNug" style=3D"text-decoration:none"> <=
+img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://brighterkashmir.com/will-build-three-dams=
+-in-uttarakhand-divert-water-flowing-to-pakistan-says-nitin-gadkari/&amp;ss=
+=3Dtw&amp;rt=3DWill+build+three+dams+in+Uttarakhand,+divert+water+flowing+t=
+o+Pakistan,+says+Nitin+Gadkari&amp;cd=3DKhM2NzA2OTc2NzMzNTgwMTQyMTcxMho0NDI=
+4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU6jU8tDfMMQ6UVIMjigEdzBdRNu=
+g" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.=
+gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16=
+"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a h=
+ref=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://brighterkashmir.=
+com/will-build-three-dams-in-uttarakhand-divert-water-flowing-to-pakistan-s=
+ays-nitin-gadkari/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgi=
+d=3DNjcwNjk3NjczMzU4MDE0MjE3MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" val=
+ign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-al=
+ign:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;b=
+order:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D152215078=
+8&amp;end=3D1522172387&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DNjcwNjk3NjczMzU4MDE0MjE3MQ#history" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#427fed">  See more results  </a> <span style=3D=
+"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <=
+a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DNjcwNjk3NjczMzU4MDE0MjE3MQ&amp;s=3DAB2Xq4jbm6iKDx=
+mg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" s=
+tyle=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this=
+ alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size=
+:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-f=
+amily:Arial">  You have received this email because you have subscribed to =
+<b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove=
+?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjcwNjk3NjczMzU4MD=
+E0MjE3MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px =
+0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjcwNjk3NjczMzU4MDE0M=
+jE3MQ" style=3D"text-decoration:none;color:#427fed">  View all your alerts =
+ </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fa=
+mily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/119044039959411=
+95721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <=
+img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bo=
+rder=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span s=
+tyle=3D"display:inline;line-height:16px;vertical-align:middle"> Receive thi=
+s alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px =
+0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjcwNjk3NjczMzU4MDE0M=
+jE3MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"=
+text-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heig=
+ht:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tab=
+le> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--f403043cc00077d2b6056868609d--

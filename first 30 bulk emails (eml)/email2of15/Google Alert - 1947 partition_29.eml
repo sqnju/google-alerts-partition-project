@@ -1,0 +1,258 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:fd03:0:0:0:0:0 with SMTP id c3csp57706ioi;
+        Mon, 8 Feb 2021 21:28:01 -0800 (PST)
+X-Received: by 2002:a25:b9c6:: with SMTP id y6mr12600959ybj.245.1612848480998;
+        Mon, 08 Feb 2021 21:28:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1612848480; cv=none;
+        d=google.com; s=arc-20160816;
+        b=pzyRvNcIc0zsNR/z5xmOtu+P9DDa4IDAVw7DQYju0GCQ9cTJPrzJhXmbYiBON3Nfu7
+         +eW1vzc7Zw7bIF/nVU6G7EU2yREWfqiqCw3yeHZLbCH46o9wjaKhYryVcF0/9JiVGYsT
+         ijquFn7f918csIbo1JBPcxxNeTyeo8RrYGUNiHQHEoOIojyP+CR+zNNNSjVKiYXRSEp7
+         YLkKJ4ivZjtN4+zMiebr6PoU1UKHtLNO8fzqP+GW5kKMz5U9A1DtBdbt6i+VII7Dy+Cf
+         4Ii4GjGS7F91x5hPzj+zSlvzeLqu6/lB63YWQ13prnwOEv4Z+krFCdYnZ12H0PK3eKzh
+         wPJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=E9uWaMEafNvlxcAg+OZOcFcsDas7dUJLVIfchct6okc=;
+        b=JOFLV0gGohyJPQHg6IbsRCuXMj19HsclsxlFp9v9CMKsKuXFj5qjHBx6huFKNoJLrK
+         /lpAAwVkoqPTEPDZ4EafC++b4M4PQ0JkWtvLjgCCB+ztnWjibsNTrh9EWu6wJLrUnEWQ
+         V6TC1cqp6KyR1uwwYNssKLh2lWBZ5rZ9YJIzGZ4kZgDn7livoiZvqWnkm8EU7JcZlSRt
+         8758/tehvHo9+jfRM2jQTTHHxqVktdLyubATwTntRYDAyENh4BPnDcaG+6Q9XnwaXI+z
+         LRxX2ZGGmp5fDLaCQmzxqUC3GL1uhfEi6IRv1iWBCF+oe05QPZQ8mipDNOE7Lx//12UL
+         pwJA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=YyCHZM+u;
+       spf=pass (google.com: domain of 3yb0iybqkacsnvvnslhslyaz-uvylwsfnvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3YB0iYBQKACsNVVNSLHSLYaZ-UVYLWSfNVVNSL.JVT@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3YB0iYBQKACsNVVNSLHSLYaZ-UVYLWSfNVVNSL.JVT@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id k63sor6007775ybb.44.2021.02.08.21.28.00
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 08 Feb 2021 21:28:00 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3yb0iybqkacsnvvnslhslyaz-uvylwsfnvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=YyCHZM+u;
+       spf=pass (google.com: domain of 3yb0iybqkacsnvvnslhslyaz-uvylwsfnvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3YB0iYBQKACsNVVNSLHSLYaZ-UVYLWSfNVVNSL.JVT@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=E9uWaMEafNvlxcAg+OZOcFcsDas7dUJLVIfchct6okc=;
+        b=YyCHZM+uI2bhb6dvd3Bz9SZRt5+iITiPqI25sJnM7Dxym71+8GzUS/yVOuOt/V7M4L
+         GsUari13W+9oyUhGcGlu4u8Bx4wzvy1RFTAHiy+wZt10aFng0XcPjODy0fDt/i4d6lIV
+         w45oFQZwklSAuBYwrzXqlsvSzJedEVJa4A16uhWUCvXAfAvvNOj3R8ZzbHQeGY89FhdZ
+         FEXDi7WN5KzxCcowJlzaPIw1/m0oJVQxyis4B3jYq2x9WX4OqCJYZeMcW6fgoeiRK+U7
+         +4yW9Z3Wpa8F7TMQzRq2z4DMr4hyNwwTkk04a72Mtr8R7iAAniqBtCbytEjpr1WSYaFM
+         h5Tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=E9uWaMEafNvlxcAg+OZOcFcsDas7dUJLVIfchct6okc=;
+        b=XopJHKgaEBeP06ZRBfAe4o1Q7Tf23om+L85lTH5SW0L64DuOOpcD0n0VtuNisYkovv
+         gZfKDSBVqhDF/ZS+VD0CWTMiNIs3sH9AZLf7i+cUGatQShLOsmH1LeBTOX+xwiBpPK78
+         v3tPZTXLD6PdHkxX6GHdXPyArtEX/33Gdu5zbIXW/NFRCwNsocUTDKRWjzMrrYqLgV3t
+         BOzV4xOzMVRlieS7b9/vlkK36zzUj4Ss3za909v/ihhBf6KCaotYPSpideR34cJdTGRO
+         lPJpt9Bs66L20m0g7pdOsJOH8b8c775QXPJ4kv2jRWlT3WygSQPTMialIWjGKkkgfmad
+         diwg==
+X-Gm-Message-State: AOAM5338oRNtqotwoEly00D4XnAh+wppGI1u+vTkKGgGjJhaH7gK4xDJ
+	jTiVG2GthaU=
+X-Google-Smtp-Source: ABdhPJzd25Ym9hJHy8iZ3d52/IN1Icwcvu4YTLho8w+i3t6SZ9+q49GXIN9TBe9uk7XnAM4fC28=
+MIME-Version: 1.0
+X-Received: by 2002:a5b:108:: with SMTP id 8mr31335086ybx.398.1612848480835;
+ Mon, 08 Feb 2021 21:28:00 -0800 (PST)
+Date: Mon, 08 Feb 2021 21:28:00 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000c6d7dc05bae08c34@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000c6d7c705bae08c31"
+
+--000000000000c6d7c705bae08c31
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkhDIGp1
+bmtzIERlbGhpIHNpc3RlcnMnIHBsZWEgY2xhaW1pbmcgb3duZXJzaGlwIG9mIEF5b2RoeWEgbW9z
+cXVlIGxhbmQNClRpbWVzIG9mIEluZGlhDQpFYXJsaWVyLCB0aGUgcGV0aXRpb25lcnMgaGFkIGFs
+bGVnZWQgdGhhdCB0aGVpciBmYXRoZXIgR3lhbiBDaGFuZHJhIFB1bmphYmkNCmhhZCBjb21lIHRv
+IEluZGlhIGR1cmluZyBQYXJ0aXRpb24gaW4gMTk0NyBmcm9tIFB1bmphYiBhbmQgc2V0dGxlZCBp
+biAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczov
+L3RpbWVzb2ZpbmRpYS5pbmRpYXRpbWVzLmNvbS9jaXR5L2x1Y2tub3cvaGMtanVua3MtZGVsaGkt
+c2lzdGVycy1wbGVhLWNsYWltaW5nLW93bmVyc2hpcC1vZi1heW9kaHlhLW1vc3F1ZS1sYW5kL2Fy
+dGljbGVzaG93LzgwNzU5NDQzLmNtcyZjdD1nYSZjZD1DQUVZQUNvVE1URTNPRFEzTnpVME1qWTFO
+akF3TURnNE16SWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNO
+Ri12M3hfWnFsWERodzcwX0M2UEFyR1dpRHhYZz4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmli
+ZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRz
+L3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVEUzT0RRM056VTBN
+alkxTmpBd01EZzRNdyZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4N
+Cg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20v
+YWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1URTNPRFEzTnpVME1q
+WTFOakF3TURnNE13Pg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczov
+L3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dp
+ZD1NVEUzT0RRM056VTBNalkxTmpBd01EZzRNdz4NCg==
+--000000000000c6d7c705bae08c31
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: February 9, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "HC junks Delhi sisters' plea claiming ownership of Ayodhy=
+a mosque land"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1612844889\u0026end=3D1612848480\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTE3ODQ3NzU0MjY1NjAwMDg4Mw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "HC junks Delhi sisters' plea claiming ownership of Ayodhya =
+mosque land",
+      "description": "Earlier, the petitioners had alleged that their fathe=
+r Gyan Chandra Punjabi had come to India during Partition in 1947 from Punj=
+ab and settled in ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://timesofindia.indiatimes.com/city/lucknow/hc-junks-delhi-sisters-plea-c=
+laiming-ownership-of-ayodhya-mosque-land/articleshow/80759443.cms\u0026ct=
+=3Dga\u0026cd=3DCAEYACoTMTE3ODQ3NzU0MjY1NjAwMDg4MzIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM\u0026usg=3DAFQjCNF-v3x_ZqlXDhw70_C6PArGWiDxXg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTE3ODQ3NzU0MjY1NjAwMDg4Mw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMxMTc4NDc3NTQyNjU2MDAwODgz" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">February 9, 2021<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://time=
+sofindia.indiatimes.com/city/lucknow/hc-junks-delhi-sisters-plea-claiming-o=
+wnership-of-ayodhya-mosque-land/articleshow/80759443.cms&amp;ct=3Dga&amp;cd=
+=3DCAEYACoTMTE3ODQ3NzU0MjY1NjAwMDg4MzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&=
+amp;usg=3DAFQjCNF-v3x_ZqlXDhw70_C6PArGWiDxXg" itemprop=3D"url" style=3D"col=
+or:#427fed;display:inline;text-decoration:none;font-size:16px;line-height:2=
+0px"> <span itemprop=3D"name">HC junks Delhi sisters&#39; plea claiming own=
+ership of Ayodhya mosque land</span> </a> </span>  <div> <div style=3D"padd=
+ing:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=
+=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px">=
+ <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">T=
+imes of India</span> </a> </div> <div itemprop=3D"description" style=3D"col=
+or:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Earlier=
+, the petitioners had alleged that their father Gyan Chandra Punjabi had co=
+me to <b>India</b> during <b>Partition</b> in <b>1947</b> from Punjab and s=
+ettled in&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"pa=
+dding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&am=
+p;gl=3DUS&amp;ru=3Dhttps://timesofindia.indiatimes.com/city/lucknow/hc-junk=
+s-delhi-sisters-plea-claiming-ownership-of-ayodhya-mosque-land/articleshow/=
+80759443.cms&amp;ss=3Dfb&amp;rt=3DHC+junks+Delhi+sisters%27+plea+claiming+o=
+wnership+of+Ayodhya+mosque+land&amp;cd=3DKhMxMTc4NDc3NTQyNjU2MDAwODgzMho0ND=
+I4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmX47Wc-4nVHwDdzwuYF1nHEzB8r=
+zQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://ww=
+w.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"=
+16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"htt=
+ps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://times=
+ofindia.indiatimes.com/city/lucknow/hc-junks-delhi-sisters-plea-claiming-ow=
+nership-of-ayodhya-mosque-land/articleshow/80759443.cms&amp;ss=3Dtw&amp;rt=
+=3DHC+junks+Delhi+sisters%27+plea+claiming+ownership+of+Ayodhya+mosque+land=
+&amp;cd=3DKhMxMTc4NDc3NTQyNjU2MDAwODgzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVU=
+w&amp;ssp=3DAMJHsmX47Wc-4nVHwDdzwuYF1nHEzB8rzQ" style=3D"text-decoration:no=
+ne"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-2=
+4.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padd=
+ing:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/=
+alerts/feedback?ffu=3Dhttps://timesofindia.indiatimes.com/city/lucknow/hc-j=
+unks-delhi-sisters-plea-claiming-ownership-of-ayodhya-mosque-land/articlesh=
+ow/80759443.cms&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTE3ODQ3NzU0MjY1NjAwMDg4Mw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-siz=
+e:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> =
+<td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" vali=
+gn=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-ali=
+gn:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bo=
+rder:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.co=
+m/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1612844889=
+&amp;end=3D1612848480&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DMTE3ODQ3NzU0MjY1NjAwMDg4Mw#history" style=3D"text-decoration:none;ve=
+rtical-align:middle;color:#427fed">  See more results  </a> <span style=3D"=
+font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a=
+ href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den=
+&amp;gl=3DUS&amp;msgid=3DMTE3ODQ3NzU0MjY1NjAwMDg4Mw&amp;s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" st=
+yle=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this =
+alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:=
+12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fa=
+mily:Arial">  You have received this email because you have subscribed to <=
+b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?=
+source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE3ODQ3NzU0MjY1NjA=
+wMDg4Mw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-deco=
+ration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0=
+px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE3ODQ3NzU0MjY1NjAwMD=
+g4Mw" style=3D"text-decoration:none;color:#427fed">  View all your alerts  =
+</a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1190440399594119=
+5721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <i=
+mg src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bor=
+der=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span st=
+yle=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this=
+ alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0=
+px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE3ODQ3NzU0MjY1NjAwMD=
+g4Mw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000c6d7c705bae08c31--

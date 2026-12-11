@@ -1,0 +1,261 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:da0b:0:0:0:0:0 with SMTP id x11csp4165724ioj;
+        Sat, 24 Nov 2018 17:15:48 -0800 (PST)
+X-Received: by 2002:a81:b723:: with SMTP id v35mr22022330ywh.193.1543108548542;
+        Sat, 24 Nov 2018 17:15:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1543108548; cv=none;
+        d=google.com; s=arc-20160816;
+        b=zTVCblX9logwkH16746hT/QabkNPhkAE8g1/a7vEM3iGXK2hsLYux5WSUtgNTkEKIt
+         7KpTo3FDOOFj7h3oM9/KQKw7uDSkNQrF4t5GSAXy4hVZJWdg1s/sKl7Czf3IsRPbHGxK
+         dimATdcCw9Mfak91zlVTe+ImF+Se5mXAxWVmmRyQhBgbXssM6m0i3MHycrEyOMJeo3tL
+         GCP8gje/PPvLdX6urDHY4PycX6GPuePNzmG/2qvYfLGhEB9g28ABpn8PJ3SgLNNgwn4Y
+         3TFTZ7dXJ6wRmfSx2EAY2uPT21iXNrF6RQZkdup/pGpzPS/L4jZ977UCZVDHzlfv5Z8/
+         JaJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=oYq30iI+s1Vw2js0qFm4bVPKNU1j5/8/vv3hN+NdQUE=;
+        b=XElhXhRghjbhKRHGNqPjasCGdBSVbpEuuMgewYWcnZwv4ZhEfBzq3KKoZAZgogYPEN
+         0hcwGR5pgba5Wj/RjJbMF6eELeeL2eAGUZJS16EEe6lLHONTm5cdp5ksIY0DiVYBvsGt
+         GoOtvhOgX8FVYddBBrQO858XT5Z0yBG4/ZyZOytKCOafoX1mSETj6/XcKFZp3sV5OcFS
+         fnn1hDMzL2QuCEJVAKeVNLTj40Q2nwG3nIyuIi6kB/B1983Plu7DQ/HpwyDP8QYsU8aR
+         v6Fl11LwyFiWSyCjR2xuA6zJ+8rOukNRb6o3xNdn/xQgugkS9LVQAPb6lYT7WHcmgnGE
+         sWbg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=e6f9kR0K;
+       spf=pass (google.com: domain of 3w_f5wxqkaiaksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3w_f5WxQKAIAksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3w_f5WxQKAIAksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id i127-v6sor13434302ybb.169.2018.11.24.17.15.48
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 24 Nov 2018 17:15:48 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3w_f5wxqkaiaksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=e6f9kR0K;
+       spf=pass (google.com: domain of 3w_f5wxqkaiaksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3w_f5WxQKAIAksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=oYq30iI+s1Vw2js0qFm4bVPKNU1j5/8/vv3hN+NdQUE=;
+        b=e6f9kR0KjQ4VKApbFpMqELm0SV9xrmvtYemsKR4Lxqrkw24UyWGs76XTvA4RYLs2Ke
+         4nzuChfyPGTiQapxbilb8K9A2vPFIaTUIscBRtTvryqbg8bSP8BcNBre+msKrwhculF8
+         pmNKgcz41hcVkqkFe4LQa9uYK5s9D3pyi02YrcBq/4L7n/mPR5nyxC0qfaeQyhB942Vq
+         DNWAvwbhieBcvFYpxynLpHRTD0ubvzCEbmMPp6sCnLW25i95q0Sh/EihsV3YsqOGfMn/
+         a1f0OBHKmc/r69xnR1cX4xqqrYOl1eUxeMpTw3Du7q4XbylMLLozdUmdfdHnQWAzI7gU
+         /LMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=oYq30iI+s1Vw2js0qFm4bVPKNU1j5/8/vv3hN+NdQUE=;
+        b=jvUgTo6ZdlumsSBeXPjGbtlgoWsBCHZiwDngD+ZmSvy2iIIvnTIRC537ijV8+iEEwO
+         hLWi692uosIGxTOhIQE+4O1/8UzzkK/6+lh7FOnLjDb2m4AuuQTPVd2DyTS5gADc92BB
+         e2YORtg9OGmoWxHkafJip5lsxarqTn/O4caRiArosOkAEAXjolxRh7jWgcQkUEgEwb+Z
+         tpjIhGNJuPAxziq2poFWJk0kQ2KX/myhv8uTx4MpRq6oaB2cFv+9oLaSIlKdxLp+US+J
+         kuEmd/SU2CLHDKy32w3W09BfKVedsyat8YDe9JzlIJ57sElo2zFJmGEpA+uY5ZsIT+OD
+         r2rg==
+X-Gm-Message-State: AA+aEWaSVIaRqlHAkibKQsDyFi78ASGGyH46zk/uLb2ThldbfYsbjeEE
+	ijRvckdbk58=
+X-Google-Smtp-Source: AJdET5f2VGDL2ShFWyCdq70rnw2wdQ26Bd0nosMEAJyZ2f79Xf6TISFC1DtjoISt0GjCCu23c3Y=
+MIME-Version: 1.0
+X-Received: by 2002:a25:4292:: with SMTP id p140-v6mr8721644yba.98.1543108547922;
+ Sat, 24 Nov 2018 17:15:47 -0800 (PST)
+Date: Sat, 24 Nov 2018 17:15:47 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000d94a2f057b72f4a2@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000d949fc057b72f49f"
+
+--000000000000d949fc057b72f49f
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 1 new result for [1947 partition] ===
+
+Thousands arrive in Pakistan to mark anniversary of Sikhism's founder
+CGTN (press release)
+The ETPB administers shrines left behind by Hindus and Sikhs who migrated
+to India after 1947 partition of the Indian subcontinent that saw one of the
+...
+<https://www.google.com/url?rct=j&sa=t&url=https://news.cgtn.com/news/3d3d514f77677a4e30457a6333566d54/share.html&ct=ga&cd=CAEYACoUMTMxMzA5NTI2MDc4MDQzMDg5MjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNHlfezz5S7pD7PmjC7FWfe2VNrThQ>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTMxMzA5NTI2MDc4MDQzMDg5MjE&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTMxMzA5NTI2MDc4MDQzMDg5MjE>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTMxMzA5NTI2MDc4MDQzMDg5MjE>
+
+--000000000000d949fc057b72f49f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: November 25, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Thousands arrive in Pakistan to mark anniversary of Sikhi=
+sm's founder"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1543087066\u0026end=3D1543108547\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTMxMzA5NTI2MDc4MDQzMDg5MjE=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Thousands arrive in Pakistan to mark anniversary of Sikhism=
+'s founder",
+      "description": "The ETPB administers shrines left behind by Hindus an=
+d Sikhs who migrated to India after 1947 partition of the Indian subcontine=
+nt that saw one of the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://news.cgtn.com/news/3d3d514f77677a4e30457a6333566d54/share.html\u0026ct=
+=3Dga\u0026cd=3DCAEYACoUMTMxMzA5NTI2MDc4MDQzMDg5MjEyGjQ0MjhmMGU5YjBkNTU2YzE=
+6Y29tOmVuOlVT\u0026usg=3DAFQjCNHlfezz5S7pD7PmjC7FWfe2VNrThQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTMxMzA5NTI2MDc4MDQzMDg5MjE" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMzEzMDk1MjYwNzgwNDMwODkyMQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">November 25, 20=
+18</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://n=
+ews.cgtn.com/news/3d3d514f77677a4e30457a6333566d54/share.html&amp;ct=3Dga&a=
+mp;cd=3DCAEYACoUMTMxMzA5NTI2MDc4MDQzMDg5MjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmV=
+uOlVT&amp;usg=3DAFQjCNHlfezz5S7pD7PmjC7FWfe2VNrThQ" itemprop=3D"url" style=
+=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-h=
+eight:20px"> <span itemprop=3D"name">Thousands arrive in Pakistan to mark a=
+nniversary of Sikhism&#39;s founder</span> </a> </span>  <div> <div style=
+=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" it=
+emtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:=
+12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"n=
+ame">CGTN (press release)</span> </a> </div> <div itemprop=3D"description" =
+style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:1=
+8px">The ETPB administers shrines left behind by Hindus and Sikhs who migra=
+ted to India after <b>1947 partition</b> of the Indian subcontinent that sa=
+w one of the&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://news.cgtn.com/news/3d3d514f77677a4e30457a6333=
+566d54/share.html&amp;ss=3Dgp&amp;rt=3DThousands+arrive+in+Pakistan+to+mark=
++anniversary+of+Sikhism%27s+founder&amp;cd=3DKhQxMzEzMDk1MjYwNzgwNDMwODkyMT=
+IaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVn1U1nX6gusgLH1feID0c=
+PREwVeA" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"ht=
+tps://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" w=
+idth=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a hre=
+f=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps=
+://news.cgtn.com/news/3d3d514f77677a4e30457a6333566d54/share.html&amp;ss=3D=
+fb&amp;rt=3DThousands+arrive+in+Pakistan+to+mark+anniversary+of+Sikhism%27s=
++founder&amp;cd=3DKhQxMzEzMDk1MjYwNzgwNDMwODkyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb=
+206ZW46VVM&amp;ssp=3DAMJHsmVn1U1nX6gusgLH1feID0cPREwVeA" style=3D"text-deco=
+ration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/i=
+mages/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td wid=
+th=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/al=
+erts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://news.cgtn.com/news/3d3d514f=
+77677a4e30457a6333566d54/share.html&amp;ss=3Dtw&amp;rt=3DThousands+arrive+i=
+n+Pakistan+to+mark+anniversary+of+Sikhism%27s+founder&amp;cd=3DKhQxMzEzMDk1=
+MjYwNzgwNDMwODkyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVn1=
+U1nX6gusgLH1feID0cPREwVeA" style=3D"text-decoration:none"> <img alt=3D"Twit=
+ter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" h=
+eight=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=
+=3Dhttps://news.cgtn.com/news/3d3d514f77677a4e30457a6333566d54/share.html&a=
+mp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMxMzA5NTI2MDc4=
+MDQzMDg5MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-=
+decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as i=
+rrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"paddi=
+ng-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" styl=
+e=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-ali=
+gn:center;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4=
+e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq=
+4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1543087066&amp;end=3D1543108=
+547&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMxMzA5NTI=
+2MDc4MDQzMDg5MjE#history" style=3D"text-decoration:none;vertical-align:midd=
+le;color:#427fed">  See more results  </a> <span style=3D"font-size:12px;pa=
+dding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://=
+www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DMTMxMzA5NTI2MDc4MDQzMDg5MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9=
+JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-deco=
+ration:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td>=
+ </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#2525=
+25;text-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  Yo=
+u have received this email because you have subscribed to <b>Google Alerts<=
+/b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMxMzA5NTI2MDc4MDQzMDg5MjE&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;c=
+olor:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:=
+#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMxMzA5NTI2MDc4MDQzMDg5MjE" style=
+=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> </div>=
+ </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial">=
+ <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/132693=
+26071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"h=
+ttps://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" s=
+tyle=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"disp=
+lay:inline;line-height:16px;vertical-align:middle"> Receive this alert as R=
+SS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMxMzA5NTI2MDc4MDQzMDg5MjE&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decora=
+tion:none;color:#427fed"> <div style=3D"display:inline;line-height:16px;ver=
+tical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> =
+</div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000d949fc057b72f49f--

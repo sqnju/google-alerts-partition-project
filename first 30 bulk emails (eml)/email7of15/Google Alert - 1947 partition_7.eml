@@ -1,0 +1,496 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp1651646ioa;
+        Sat, 26 Jan 2019 06:28:48 -0800 (PST)
+X-Received: by 2002:a25:bcc8:: with SMTP id l8mr14091922ybm.58.1548512928492;
+        Sat, 26 Jan 2019 06:28:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1548512928; cv=none;
+        d=google.com; s=arc-20160816;
+        b=sly+jr+LEbjVDG/WFkhT10iqMs3z2mWJmZiaSqlOhD4wDdEEvMQ7F12hIpxGY2iH7U
+         96qbJnoB2ht6vyja18JTRxpoCkvSTlXDdng1yIDZbkUDH4MAMoxlMSAln0BHM3WnKgtd
+         IAGDpkKOO2ZnZkSM8Kj28UpcnN+TeD6Ov3vBToLE68lA7WlVVbyLmBQq0jW32EpMqGvy
+         i4RLdoaLqTRJwXFSVNtUpSzAO6B3n4zno8FQLEIrBVctuhQdBqzdlppJ7JzERV+2m7DE
+         0kaxlYZXR1SGyFQu0kO9csB+/rxXr4kOcUtDmy3HSiNvMHu6MpKQoYyfk5Yya1yJHzzY
+         KF7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=hjCaukj/DgyFhLbRSnnsUxGu7Trt5B+xk5qtL2Ea440=;
+        b=W/93ZooZYP+l057PX20ktCQXNGnCt5Tt8zfKuxhgF3ZyvjPeIHp+68WHtBtg9g/A1R
+         BX2ld6zbovIDVMRAtKSSMRi3zNNafWfBJwaDlowxLvCDeSkKsgsrYwFcg4wCrZHyuNkv
+         N6GPsGraAoZJkoYln1XWFjTHiXWPwwEtJdby8uKS+HbpWgmeFaF/SaJiNflqMRE9jnDD
+         hsBdobKWvYI2zA/bxm8CBsmjTM0elSNfrexd5Fvb97G0mj4SG5Iy3uK97V8EZ9qxzsRL
+         sf5CrIAIdLuzPPKIm/0oS0ZVjxVdWvjSUJtFykkFHL/7ZBOULK/cf/Cfq0YjDBo93kRH
+         NDGQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=vdShwdf6;
+       spf=pass (google.com: domain of 3og5mxbqkajc7ff7c51c5ikj-efi5gcp7ff7c5.3fd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3oG5MXBQKAJc7FF7C51C5IKJ-EFI5GCP7FF7C5.3FD@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3oG5MXBQKAJc7FF7C51C5IKJ-EFI5GCP7FF7C5.3FD@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id i196sor12322825yba.44.2019.01.26.06.28.48
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 26 Jan 2019 06:28:48 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3og5mxbqkajc7ff7c51c5ikj-efi5gcp7ff7c5.3fd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=vdShwdf6;
+       spf=pass (google.com: domain of 3og5mxbqkajc7ff7c51c5ikj-efi5gcp7ff7c5.3fd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3oG5MXBQKAJc7FF7C51C5IKJ-EFI5GCP7FF7C5.3FD@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=hjCaukj/DgyFhLbRSnnsUxGu7Trt5B+xk5qtL2Ea440=;
+        b=vdShwdf61MMABlAcE7Mf83b3O2cQFEzq0beoQDbvGL+2aN9n4AdMsyvoTt1qfeP4ej
+         ZFIyxcmA0WZJT1olw5OYxhOyTEF6ct4tNFzojRFD7m/tWx55rSA9Ccxw8SfQgYPLleNO
+         vFTs6CjPPAempvLi+Hg20NEEAsSpdkQkQ8lTv0U1wzQNs2WRL2wpPLac4O/lqefoZVhV
+         PMX2AWhWT4BPYGN4+4deTi36q8YqFonX2lwusu4w3PpLgS971qqiDj/mwSIiwzJkfjSH
+         lUfIIO6/xRCNeLgVIsR0cte9bVNp+EgJm7l4MsHhbvwc+Ddey6f/I9PFB9QD6WtNoxdl
+         L/cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=hjCaukj/DgyFhLbRSnnsUxGu7Trt5B+xk5qtL2Ea440=;
+        b=CaFNNf+lZTiOTYEQDm8Zt5jTskxCXRxqNGFVz7kP6+CCvehwDEmUi0WuJBTrgXIPrY
+         Z6m6Q4NIEAjQk0RTOVPf8cCodp8MAqUBKnlgjvs3kuNqrPqfbvgU69pZiDd1lJfzYEf9
+         Zox3NAnMEEGyBeQl355E6g/30WIvRSjlU0UhOmOecoqkGLi7mTS3RyqyxrSM7Gr6VUoT
+         b5vXSvQQQQwdtX8IGT5X5I74fZAiLmT2F3Ks91if9ZDojAWOuFodED9WdrZe9fPwZWtK
+         gQEbMatX7oQh7h9DN4TnEL1A1YA4M9Td1zCMgu6QZtxxmGOAk/2NJUujgvkOSvH8c20O
+         9pZg==
+X-Gm-Message-State: AJcUukfDdkd2kKcRRQtdmmiZ2Nw5frmGBsq8lOcefO6szkPTuEZ0GA1r
+	7a0HMsR5wac=
+X-Google-Smtp-Source: ALg8bN6ncuwY+mYUBEFTzEW3BJfrQH6l0n8VJUMEjjit6K14PtIA7b9BxhuXTjuJxEWQl0lFDs8=
+MIME-Version: 1.0
+X-Received: by 2002:a5b:e91:: with SMTP id z17mr6946703ybr.78.1548512928168;
+ Sat, 26 Jan 2019 06:28:48 -0800 (PST)
+Date: Sat, 26 Jan 2019 06:28:48 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000037a5b05805d4304@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000037a2105805d4301"
+
+--000000000000037a2105805d4301
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSA0IG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQonU0FB
+UkMgbmF0aW9ucyBtdXN0IGhhdmUgc3luZXJneScNClRoZSBIaW5kdQ0KVGhlIGNvbnVuZHJ1bSBv
+ZiBTb3V0aCBBc2lhbiBpZGVudGl0eSwgaW52b2x2aW5nIHRoZSBjaGFsbGVuZ2VzIHBvc2VkIGJ5
+DQp0aGUgMTk0NyBQYXJ0aXRpb24sIGludGVybmFsIHBvbGl0aWNzIG9mIGVhY2ggY291bnRyeSBh
+bmQgbWVkZGxpbmcgYnkgdGhlDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9
+aiZzYT10JnVybD1odHRwczovL3d3dy50aGVoaW5kdS5jb20vbmV3cy9uYXRpb25hbC9zYWFyYy1u
+YXRpb25zLW11c3QtaGF2ZS1zeW5lcmd5L2FydGljbGUyNjA5MzM2OS5lY2UmY3Q9Z2EmY2Q9Q0FF
+WUFDb1RPVFExTURNNE56UTFOakk1TmpnNU1qVXpOaklhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBq
+YjIwNlpXNDZWVk0mdXNnPUFGUWpDTkcwNDZCcHRzVlZkclZ5NFZLOVdrenNXcWhzWkE+DQoNCklu
+IFBpY3M6IE1hcnZlbCdzIFN1cGVyaGVyb2luZSBLYW1hbGEncyBTdG9yeSBJcyBTZXQgSW4gVGhl
+IEJhY2tncm91bmQgT2YNCkluZG8gUGFrIFBhcnRpdGlvbg0KRUQgVGltZXMgKGJsb2cpDQouLi4g
+S2hhbidzIHN0b3J5IGlzIHNldCBpbiB0aGUgdHVtdWx0dW91cyBiYWNrZHJvcCBvZiBJbmRvLSBQ
+YWsgcGFydGl0aW9uDQphbmQgc2hvd2Nhc2VzIHRoZSBob3Jyb3JzIG9mIHRoZSB3b3JsZCdzIGxh
+cmdlc3QgaHVtYW4gbWlncmF0aW9uIGNhc2UsIDE5NDcuDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNv
+bS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9lZHRpbWVzLmluL2luLXBpY3MtbWFydmVscy1z
+dXBlcmhlcm9pbmUta2FtYWxhcy1zdG9yeS1pcy1zZXQtaW4tdGhlLWJhY2tncm91bmQtb2YtaW5k
+by1wYWstcGFydGl0aW9uLyZjdD1nYSZjZD1DQUVZQVNvVE9UUTFNRE00TnpRMU5qSTVOamc1TWpV
+ek5qSWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNORnRnUjFh
+amlidnZuTEhma3k5TXRXRVVobXYydz4NCg0KSW4gUGljczogTWFydmVsJ3MgRmlyc3QgTXVzbGlt
+IFN1cGVyaGVyb2luZSdzIFN0b3J5IElzIFNldCBJbiBUaGUNCkJhY2tncm91bmQgT2YgSW5kby1Q
+YWsgUGFydGl0aW9uDQpFRCBUaW1lcyAoYmxvZykNCi4uLiBNYXJ2ZWwncyBzdXBlcmhlcm9pbmUs
+IEthbWFsYSBLaGFuIGhhcyBhIGRpZmZlcmVudCBhbmQgYSByZWxhdGFibGUNCnN0b3J5LiBLYW1h
+bGEgS2hhbidzIHN0b3J5IGlzIHNldCBpbiB0aGUgdHVtdWx0dW91cyBiYWNrZHJvcCBvZiBJbmRv
+LSBQYWsNCnBhcnRpdGlvbiBhbmQgc2hvd2Nhc2VzIHRoZSBob3Jyb3JzIG9mIHRoZSB3b3JsZCdz
+IGxhcmdlc3QgaHVtYW4gbWlncmF0aW9uDQpjYXNlLCAxOTQ3Lg0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vZWR0aW1lcy5pbi9pbi1waWNzLW1hcnZl
+bHMtZmlyc3QtbXVzbGltLXN1cGVyaGVyb2luZXMtc3RvcnktaXMtc2V0LWluLXRoZS1iYWNrZ3Jv
+dW5kLW9mLWluZG8tcGFrLXBhcnRpdGlvbi8mY3Q9Z2EmY2Q9Q0FFWUFpb1RPVFExTURNNE56UTFO
+akk1TmpnNU1qVXpOaklhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFG
+UWpDTkZuTDFqM0thdktkaU44VFltbTZab25iRU1zanc+DQoNCk5ldyBEZWxoaSdzIGNvdW50ZXIt
+aW52aXRhdGlvbiB0byBLYXJ0YXJwdXIgdGFsa3MgaXMgYSDigJxjaGlsZGlzaOKAnSByZXNwb25z
+ZQ0KdG8gSXNsYW1hYmFkJ3MgcGVhY2UgLi4uDQpHbG9iYWwgVmlsbGFnZSBzcGFjZQ0KTW9zdCBv
+ZiB0aGUgU2lraCBoZXJpdGFnZSBhbmQgc2lnbmlmaWNhbnQgc2hyaW5lcyBmZWxsIHByZWRvbWlu
+YW50bHkgaW4NClBha2lzdGFuIGFmdGVyIHRoZSBwYXJ0aXRpb24gaW4gMTk0NywgYW5kIHRoZSBw
+cm9wb3NhbCBvZiBmb3JtaW5nIHRoZQ0KS2FydGFycHVyIC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3Lmdsb2JhbHZpbGxhZ2VzcGFjZS5j
+b20vbmV3LWRlbGhpcy1jb3VudGVyLWludml0YXRpb24tdG8ta2FydGFycHVyLXRhbGtzLWlzLWEt
+Y2hpbGRpc2gtcmVzcG9uc2UtdG8taXNsYW1hYmFkcy1wZWFjZS1pbml0aWF0aXZlLWZvcmVpZ24t
+b2ZmaWNlLyZjdD1nYSZjZD1DQUVZQXlvVE9UUTFNRE00TnpRMU5qSTVOamc1TWpVek5qSWFORFF5
+T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNORTZGaklDRXp0S0FVdG5P
+NzZIdTZDZzUxRXZmUT4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMgR29v
+Z2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3VyY2U9
+YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1PVFExTURNNE56UTFOakk1TmpnNU1qVXpOZyZz
+PUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3Ro
+ZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1h
+bGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU9UUTFNRE00TnpRMU5qSTVOamc1TWpVek5nPg0K
+DQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUuY29t
+L2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1PVFExTURNNE56UTFO
+akk1TmpnNU1qVXpOZz4NCg==
+--000000000000037a2105805d4301
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 26, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "'SAARC nations must have synergy'"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "In Pics: Marvel's Superheroine Kamala's Story Is Set In T=
+he Background Of Indo Pak Partition"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "In Pics: Marvel's First Muslim Superheroine's Story Is Se=
+t In The Background Of Indo-Pak Partition"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1548405310\u0026end=3D1548512928\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "'SAARC nations must have synergy'",
+      "description": "The conundrum of South Asian identity, involving the =
+challenges posed by the 1947 Partition, internal politics of each country a=
+nd meddling by the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thehindu.com/news/national/saarc-nations-must-have-synergy/article=
+26093369.ece\u0026ct=3Dga\u0026cd=3DCAEYACoTOTQ1MDM4NzQ1NjI5Njg5MjUzNjIaNDQ=
+yOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNG046BptsVVdrVy4VK9WkzsWqh=
+sZA"
+    }, {
+      "type": "LINK",
+      "title": "In Pics: Marvel's Superheroine Kamala's Story Is Set In The=
+ Background Of Indo Pak Partition",
+      "description": "... Khan's story is set in the tumultuous backdrop of=
+ Indo- Pak partition and showcases the horrors of the world's largest human=
+ migration case, 1947.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://edtimes.in/in-pics-marvels-superheroine-kamalas-story-is-set-in-the-ba=
+ckground-of-indo-pak-partition/\u0026ct=3Dga\u0026cd=3DCAEYASoTOTQ1MDM4NzQ1=
+NjI5Njg5MjUzNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNFtgR1a=
+jibvvnLHfky9MtWEUhmv2w"
+    }, {
+      "type": "LINK",
+      "title": "In Pics: Marvel's First Muslim Superheroine's Story Is Set =
+In The Background Of Indo-Pak Partition",
+      "description": "... Marvel's superheroine, Kamala Khan has a differen=
+t and a relatable story. Kamala Khan's story is set in the tumultuous backd=
+rop of Indo- Pak partition and showcases the horrors of the world's largest=
+ human migration case, 1947.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://edtimes.in/in-pics-marvels-first-muslim-superheroines-story-is-set-in-=
+the-background-of-indo-pak-partition/\u0026ct=3Dga\u0026cd=3DCAEYAioTOTQ1MD=
+M4NzQ1NjI5Njg5MjUzNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCN=
+FnL1j3KavKdiN8TYmm6ZonbEMsjw"
+    }, {
+      "type": "LINK",
+      "title": "New Delhi's counter-invitation to Kartarpur talks is a =E2=
+=80=9Cchildish=E2=80=9D response to Islamabad's peace ...",
+      "description": "Most of the Sikh heritage and significant shrines fel=
+l predominantly in Pakistan after the partition in 1947, and the proposal o=
+f forming the Kartarpur ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.globalvillagespace.com/new-delhis-counter-invitation-to-kartarpur-=
+talks-is-a-childish-response-to-islamabads-peace-initiative-foreign-office/=
+\u0026ct=3Dga\u0026cd=3DCAEYAyoTOTQ1MDM4NzQ1NjI5Njg5MjUzNjIaNDQyOGYwZTliMGQ=
+1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNE6FjICEztKAUtnO76Hu6Cg51EvfQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 26, 2019<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.=
+thehindu.com/news/national/saarc-nations-must-have-synergy/article26093369.=
+ece&amp;ct=3Dga&amp;cd=3DCAEYACoTOTQ1MDM4NzQ1NjI5Njg5MjUzNjIaNDQyOGYwZTliMG=
+Q1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNG046BptsVVdrVy4VK9WkzsWqhsZA" itempro=
+p=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-s=
+ize:16px;line-height:20px"> <span itemprop=3D"name">&#39;SAARC nations must=
+ have synergy&#39;</span> </a> </span>  <div> <div style=3D"padding:2px 0px=
+ 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://sc=
+hema.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"=
+text-decoration:none;color:#737373"> <span itemprop=3D"name">The Hindu</spa=
+n> </a> </div> <div itemprop=3D"description" style=3D"color:#252525;padding=
+:2px 0px 0px 0px;font-size:12px;line-height:18px">The conundrum of South As=
+ian identity, involving the challenges posed by the <b>1947 Partition</b>, =
+internal politics of each country and meddling by the&nbsp;...</div> </div>=
+   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"ht=
+tps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.=
+thehindu.com/news/national/saarc-nations-must-have-synergy/article26093369.=
+ece&amp;ss=3Dgp&amp;rt=3D%27SAARC+nations+must+have+synergy%27&amp;cd=3DKhM=
+5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DA=
+MJHsmVfTXAvVnWIbrNL5UwCIpEBcx8k0Q" style=3D"text-decoration:none"> <img alt=
+=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttps://www.thehindu.com/news/national/saarc-nations-m=
+ust-have-synergy/article26093369.ece&amp;ss=3Dfb&amp;rt=3D%27SAARC+nations+=
+must+have+synergy%27&amp;cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZ=
+DU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVfTXAvVnWIbrNL5UwCIpEBcx8k0Q" style=
+=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic=
+.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> =
+</td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.=
+google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thehindu.c=
+om/news/national/saarc-nations-must-have-synergy/article26093369.ece&amp;ss=
+=3Dtw&amp;rt=3D%27SAARC+nations+must+have+synergy%27&amp;cd=3DKhM5NDUwMzg3N=
+DU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVfTXA=
+vVnWIbrNL5UwCIpEBcx8k0Q" style=3D"text-decoration:none"> <img alt=3D"Twitte=
+r" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" hei=
+ght=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;fo=
+nt-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dh=
+ttps://www.thehindu.com/news/national/saarc-nations-must-have-synergy/artic=
+le26093369.ece&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+OTQ1MDM4NzQ1NjI5Njg5MjUzNg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg"=
+ style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:1=
+0px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td=
+ style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D=
+"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td styl=
+e=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e=
+4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0=
+px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhtt=
+ps://edtimes.in/in-pics-marvels-superheroine-kamalas-story-is-set-in-the-ba=
+ckground-of-indo-pak-partition/&amp;ct=3Dga&amp;cd=3DCAEYASoTOTQ1MDM4NzQ1Nj=
+I5Njg5MjUzNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNFtgR1ajib=
+vvnLHfky9MtWEUhmv2w" itemprop=3D"url" style=3D"color:#427fed;display:inline=
+;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"n=
+ame">In Pics: Marvel&#39;s Superheroine Kamala&#39;s Story Is Set In The Ba=
+ckground Of Indo Pak <b>Partition</b></span> </a> </span>  <div> <div style=
+=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" it=
+emtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:=
+12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"n=
+ame">ED Times (blog)</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+... Khan&#39;s story is set in the tumultuous backdrop of Indo- Pak <b>part=
+ition</b> and showcases the horrors of the world&#39;s largest human migrat=
+ion case, <b>1947</b>.</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://edtimes.in/in-pics-marvels-superheroine-=
+kamalas-story-is-set-in-the-background-of-indo-pak-partition/&amp;ss=3Dgp&a=
+mp;rt=3DIn+Pics:+Marvel%27s+Superheroine+Kamala%27s+Story+Is+Set+In+The+Bac=
+kground+Of+Indo+Pak+Partition&amp;cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4=
+ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWoN5oacaGRwTn4JPMhgNrPeZMOYw=
+" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://w=
+ww.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D=
+"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"ht=
+tps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://edti=
+mes.in/in-pics-marvels-superheroine-kamalas-story-is-set-in-the-background-=
+of-indo-pak-partition/&amp;ss=3Dfb&amp;rt=3DIn+Pics:+Marvel%27s+Superheroin=
+e+Kamala%27s+Story+Is+Set+In+The+Background+Of+Indo+Pak+Partition&amp;cd=3D=
+KhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=
+=3DAMJHsmWoN5oacaGRwTn4JPMhgNrPeZMOYw" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://edtimes.in/in-pics-marvels-superheroine-kamal=
+as-story-is-set-in-the-background-of-indo-pak-partition/&amp;ss=3Dtw&amp;rt=
+=3DIn+Pics:+Marvel%27s+Superheroine+Kamala%27s+Story+Is+Set+In+The+Backgrou=
+nd+Of+Indo+Pak+Partition&amp;cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4ZjBlO=
+WIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWoN5oacaGRwTn4JPMhgNrPeZMOYw" sty=
+le=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstati=
+c.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feedback?ffu=3Dhttps://edtimes.in/in-pics-ma=
+rvels-superheroine-kamalas-story-is-set-in-the-background-of-indo-pak-parti=
+tion/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTQ1MDM4N=
+zQ1NjI5Njg5MjUzNg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D=
+"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Fla=
+g as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D=
+"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://s=
+chema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padd=
+ing:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://edti=
+mes.in/in-pics-marvels-first-muslim-superheroines-story-is-set-in-the-backg=
+round-of-indo-pak-partition/&amp;ct=3Dga&amp;cd=3DCAEYAioTOTQ1MDM4NzQ1NjI5N=
+jg5MjUzNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNFnL1j3KavKdi=
+N8TYmm6ZonbEMsjw" itemprop=3D"url" style=3D"color:#427fed;display:inline;te=
+xt-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name=
+">In Pics: Marvel&#39;s First Muslim Superheroine&#39;s Story Is Set In The=
+ Background Of Indo-Pak <b>Partition</b></span> </a> </span>  <div> <div st=
+yle=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D""=
+ itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-si=
+ze:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">ED Times (blog)</span> </a> </div> <div itemprop=3D"description" =
+style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:1=
+8px">... Marvel&#39;s superheroine, Kamala Khan has a different and a relat=
+able story. Kamala Khan&#39;s story is set in the tumultuous backdrop of In=
+do- Pak <b>partition</b> and showcases the horrors of the world&#39;s large=
+st human migration case, <b>1947</b>.</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://edtimes.in/in-pics-marvels-fi=
+rst-muslim-superheroines-story-is-set-in-the-background-of-indo-pak-partiti=
+on/&amp;ss=3Dgp&amp;rt=3DIn+Pics:+Marvel%27s+First+Muslim+Superheroine%27s+=
+Story+Is+Set+In+The+Background+Of+Indo-Pak+Partition&amp;cd=3DKhM5NDUwMzg3N=
+DU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWSgND=
+7qSPcZ2TAQx4VxS49wcN0zg" style=3D"text-decoration:none"> <img alt=3D"Google=
+ Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://edtimes.in/in-pics-marvels-first-muslim-superheroines-st=
+ory-is-set-in-the-background-of-indo-pak-partition/&amp;ss=3Dfb&amp;rt=3DIn=
++Pics:+Marvel%27s+First+Muslim+Superheroine%27s+Story+Is+Set+In+The+Backgro=
+und+Of+Indo-Pak+Partition&amp;cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4ZjBl=
+OWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWSgND7qSPcZ2TAQx4VxS49wcN0zg" st=
+yle=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gsta=
+tic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></=
+a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://w=
+ww.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://edtimes.in/=
+in-pics-marvels-first-muslim-superheroines-story-is-set-in-the-background-o=
+f-indo-pak-partition/&amp;ss=3Dtw&amp;rt=3DIn+Pics:+Marvel%27s+First+Muslim=
++Superheroine%27s+Story+Is+Set+In+The+Background+Of+Indo-Pak+Partition&amp;=
+cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp=
+;ssp=3DAMJHsmWSgND7qSPcZ2TAQx4VxS49wcN0zg" style=3D"text-decoration:none"> =
+<img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0=
+px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alert=
+s/feedback?ffu=3Dhttps://edtimes.in/in-pics-marvels-first-muslim-superheroi=
+nes-story-is-set-in-the-background-of-indo-pak-partition/&amp;source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td=
+ style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;v=
+ertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> =
+<div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.goog=
+le.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.globalvillagespace.com/=
+new-delhis-counter-invitation-to-kartarpur-talks-is-a-childish-response-to-=
+islamabads-peace-initiative-foreign-office/&amp;ct=3Dga&amp;cd=3DCAEYAyoTOT=
+Q1MDM4NzQ1NjI5Njg5MjUzNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQ=
+jCNE6FjICEztKAUtnO76Hu6Cg51EvfQ" itemprop=3D"url" style=3D"color:#427fed;di=
+splay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span i=
+temprop=3D"name">New Delhi&#39;s counter-invitation to Kartarpur talks is a=
+ =E2=80=9Cchildish=E2=80=9D response to Islamabad&#39;s peace ...</span> </=
+a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"=
+publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=
+=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#=
+737373"> <span itemprop=3D"name">Global Village space</span> </a> </div> <d=
+iv itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;=
+font-size:12px;line-height:18px">Most of the Sikh heritage and significant =
+shrines fell predominantly in Pakistan after the <b>partition</b> in <b>194=
+7</b>, and the proposal of forming the Kartarpur&nbsp;...</div> </div>   <t=
+able> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https:/=
+/www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.globa=
+lvillagespace.com/new-delhis-counter-invitation-to-kartarpur-talks-is-a-chi=
+ldish-response-to-islamabads-peace-initiative-foreign-office/&amp;ss=3Dgp&a=
+mp;rt=3DNew+Delhi%27s+counter-invitation+to+Kartarpur+talks+is+a+%E2%80%9Cc=
+hildish%E2%80%9D+response+to+Islamabad%27s+peace+...&amp;cd=3DKhM5NDUwMzg3N=
+DU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUKnv4=
+NkWvcD4DfwXV-A3cT5uAQbA" style=3D"text-decoration:none"> <img alt=3D"Google=
+ Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://www.globalvillagespace.com/new-delhis-counter-invitation=
+-to-kartarpur-talks-is-a-childish-response-to-islamabads-peace-initiative-f=
+oreign-office/&amp;ss=3Dfb&amp;rt=3DNew+Delhi%27s+counter-invitation+to+Kar=
+tarpur+talks+is+a+%E2%80%9Cchildish%E2%80%9D+response+to+Islamabad%27s+peac=
+e+...&amp;cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTpl=
+bjpVUw&amp;ssp=3DAMJHsmUKnv4NkWvcD4DfwXV-A3cT5uAQbA" style=3D"text-decorati=
+on:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/image=
+s/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.globalvillagespace.com/ne=
+w-delhis-counter-invitation-to-kartarpur-talks-is-a-childish-response-to-is=
+lamabads-peace-initiative-foreign-office/&amp;ss=3Dtw&amp;rt=3DNew+Delhi%27=
+s+counter-invitation+to+Kartarpur+talks+is+a+%E2%80%9Cchildish%E2%80%9D+res=
+ponse+to+Islamabad%27s+peace+...&amp;cd=3DKhM5NDUwMzg3NDU2Mjk2ODkyNTM2Mho0N=
+DI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUKnv4NkWvcD4DfwXV-A3cT5uA=
+QbA" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://ww=
+w.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"=
+16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a=
+ href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.globalvil=
+lagespace.com/new-delhis-counter-invitation-to-kartarpur-talks-is-a-childis=
+h-response-to-islamabads-peace-initiative-foreign-office/&amp;source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-c=
+olor:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;padding=
+:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:=
+Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg&amp;start=3D1548405310&amp;end=3D1548512928&amp;source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg#h=
+istory" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">=
+  See more results  </a> <span style=3D"font-size:12px;padding-left:15px;pa=
+dding-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/ale=
+rts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTQ1MDM4Nz=
+Q1NjI5Njg5MjUzNg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=
+=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:none;vertic=
+al-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <=
+table style=3D"padding-top:6px;font-size:12px;color:#252525;text-align:cent=
+er;width:100%"> <tr> <td style=3D"font-family:Arial">  You have received th=
+is email because you have subscribed to <b>Google Alerts</b>. <div> <a href=
+=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&am=
+p;gl=3DUS&amp;msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg&amp;s=3DAB2Xq4jbm6iKDxmg7l=
+u6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubsc=
+ribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a =
+href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;g=
+l=3DUS&amp;msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg" style=3D"text-decoration:non=
+e;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td s=
+tyle=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www=
+.google.com/alerts/feeds/11904403995941195721/13269326071362937275" style=
+=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gstatic.co=
+m/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8=
+px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Receive this alert as RSS feed </span> </a> =
+</td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <=
+a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DOTQ1MDM4NzQ1NjI5Njg5MjUzNg&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fe=
+d"> <div style=3D"display:inline;line-height:16px;vertical-align:middle"> S=
+end Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000037a2105805d4301--

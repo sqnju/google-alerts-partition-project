@@ -1,0 +1,440 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6838:90c7:0:0:0:0 with SMTP id z7csp2517297nke;
+        Tue, 3 Aug 2021 02:08:45 -0700 (PDT)
+X-Received: by 2002:a25:b782:: with SMTP id n2mr27121035ybh.159.1627981725141;
+        Tue, 03 Aug 2021 02:08:45 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1627981725; cv=none;
+        d=google.com; s=arc-20160816;
+        b=sDBHZJ8kvqiHVRV7HL45l/pO9B1roUnHaFn7QYe1yB9SQKrLvSQHQyDedvU839vtQ2
+         SY3Pbzogk/cIDVmANCKwTyQ22HJY5UpYqblBhNPMupByp5hkwUC/ObyvDgV/V4LiCvWr
+         PhXOWFVyA70ZvyARh3FRLZG81UAwBERhcOF7zeacBn2L+7ordpWq3qesjgJAkLqZjaD1
+         EECf54odlX4iUSH7gRUabQu0zQHNDmHxXA6tmp3A3AOWu/UoE62GCWfVsIamvnZ9o9LP
+         4SSVAt3TMWTZspqz4dWfQrz2GHkZhEBiyQSC2qYBxHfDvxNhUhdZZTe/jkSgp17uqNVw
+         Q02Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=UpC2RYpP5T9c7fgsGTAjB6oeh0FNSrfxOsqfRJ4UJxk=;
+        b=r/Etx0+J+3bm5mA5UQX/8aQ1Qqnv0YGQGeZdraZnQdSFTzHduAIsv6OVmswotZv8gX
+         HcUuLBxzBj2fx6Va/xwL3u1wv0IlWuh9TUY872T9qxETkS8wvEohIUSb3Be9v/FZECSa
+         3wefYboaQ4iNW0MvMHJryCd0f/1KbNpIBcGMM17anKEmocdd9ihlaLuoOogLPrQpkKwT
+         BlOW/+Ybv7uIimyxFeGEc11pdzfB5/Ai6Nc7XsC14hGsv9t1L/j/3z4PZiPqmrF5vuny
+         L2YLdHsN3g/MU2XM/TwJ69FgQ1Wmjzic3ZFpDE7u7Pv+rypP9t7Gm0D25Focb/o6yaEJ
+         Sx2w==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=C4opNmr9;
+       spf=pass (google.com: domain of 3nacjyrqkan0fnnfkd9kdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nAcJYRQKAN0FNNFKD9KDQSR-MNQDOKXFNNFKD.BNL@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3nAcJYRQKAN0FNNFKD9KDQSR-MNQDOKXFNNFKD.BNL@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id r13sor3750733ybb.33.2021.08.03.02.08.44
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 03 Aug 2021 02:08:45 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3nacjyrqkan0fnnfkd9kdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=C4opNmr9;
+       spf=pass (google.com: domain of 3nacjyrqkan0fnnfkd9kdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nAcJYRQKAN0FNNFKD9KDQSR-MNQDOKXFNNFKD.BNL@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=UpC2RYpP5T9c7fgsGTAjB6oeh0FNSrfxOsqfRJ4UJxk=;
+        b=C4opNmr9cX3vJr3/+0xe97tXSOZ9avJ0bXZKpgfoQXEsljX7yZ7D1pOv6NVp98hFKN
+         thAI274AnT6fVloWZ38E02YG8GQghj+KcAXAE+3LfCOtM8k03UZjLBPb6WneGGGGxaZp
+         nI0chmaeaxUsKC5TjzxFVawCKNjyQoYBfW1/O+zppswp+fnMUxUp+kextpaxOi6MDK/n
+         zaUPAJ3Gv4URaDnxvuDyBqQuX+C3MukB+cGkLbXhjuW+3w2VxMH623H1DsW0x7z+qKPx
+         O4/39T6qGhqjkIIh2WceRdzCWuOKqrlunN8/x2jIQRuBSzpeyuj6FKq4vV2+ifCS3Ocr
+         ZHpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=UpC2RYpP5T9c7fgsGTAjB6oeh0FNSrfxOsqfRJ4UJxk=;
+        b=L9G8Y5AIe5AevL4WH1BYLdZ8YNtRQ7HqNzp/765idaESgYrF+5hbC0FtKKE2z4blvO
+         08s8q7w5Cl87+O6LW2H0nJU9tH66SmR4G8UlT//FV/VTlVxjcEfATBu7tbj4y0HNTU7D
+         /ucYTLe5jB/P9vpoDsr9kmnwKaYBN4JDP12DGonG2oOIMb8UB4LtAsKuN2INg9dS6ua3
+         WbH2+xrR6MJQNeBU3iAbN8N6WA4yVCAocG6I7TdUoGqdjDfGL7HPYjg1WSHP5VwjhZQc
+         fWYIr2oJJh/y1Kkhz9fIzQtHNoo+SO4cGGDHe46lYCWx5YU4RlDKyiqomSIGqaya3+fH
+         +pPA==
+X-Gm-Message-State: AOAM530/fyiVEpzjGYoLhVSqM1R2HmACgiAGSn9mZvJSFXcZFE6VSree
+	e/wGXyhEqyM=
+X-Google-Smtp-Source: ABdhPJx6kojOEuTkb26pA5yOyolN9933cfmte30JJ0I6jqo+OrcpTEWtcShydBEVvEMRTMW51II=
+MIME-Version: 1.0
+X-Received: by 2002:a25:cf08:: with SMTP id f8mr27624121ybg.188.1627981724761;
+ Tue, 03 Aug 2021 02:08:44 -0700 (PDT)
+Date: Tue, 03 Aug 2021 02:08:44 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000067bf5705c8a4081c@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000067bf3005c8a40819"
+
+--00000000000067bf3005c8a40819
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSA0IG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpQdW5q
+YWJpIG91dGZpdHMgYXNrIFVLIHRvIGFwb2xvZ2lzZSBmb3IgUGFydGl0aW9uDQpUaW1lcyBvZiBJ
+bmRpYQ0K4oCcUGFzc2luZyBvZiB0aGUgSW5kaWFuIEluZGVwZW5kZW5jZSBBY3QgMTk0NyB3YXMg
+bm8gZG91YnQgYW4gYWRtaXJhYmxlDQptZWFzdXJlIGZvciB0aGUgaW5kZXBlbmRlbmNlIG9mIElu
+ZGlhIGJ1dCB0aGUgZGl2aXNpb24gb2YgUHVuamFiIGJ5IHRoZSAuLi4NCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3RpbWVzb2ZpbmRpYS5pbmRpYXRp
+bWVzLmNvbS9jaXR5L2Ftcml0c2FyL3B1bmphYmktb3V0Zml0cy1hc2stdWstdG8tYXBvbG9naXNl
+LWZvci1wYXJ0aXRpb24vYXJ0aWNsZXNob3cvODQ5OTk1NjcuY21zJmN0PWdhJmNkPUNBRVlBQ29V
+TVRBeU9ESTJOakkyTXpVME56TTRNVGMyTmpFeUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlkyOXRP
+bVZ1T2xWVCZ1c2c9QUZRakNOR1FkVVpKWW44MVZsc1JPd0RhZHdWTTRlMWdRZz4NCg0KT1AtRUQ6
+IE5hdGlvbnMgZGl2aWRlZCBieSBoaXN0b3J5DQpEaGFrYSBUcmlidW5lDQpJbiBTb3V0aCBBc2lh
+LCBob3dldmVyLCBzZXZlcmFsIGV0aG5pYywgbGluZ3Vpc3RpYywgcmVsaWdpb3VzLCBhbmQgY3Vs
+dHVyYWwNCmNvbW11bml0aWVzIGhhdmUgYmVlbiBkaXZpZGVkIGJ5IGEgdGhpY2sgbGluZSBzaW5j
+ZSB0aGUgcGFydGl0aW9uIG9mIDE5NDcuDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0
+PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cuZGhha2F0cmlidW5lLmNvbS9vcGluaW9uL29wLWVkLzIw
+MjEvMDgvMDMvb3AtZWQtbmF0aW9ucy1kaXZpZGVkLWJ5LWhpc3RvcnkmY3Q9Z2EmY2Q9Q0FFWUFT
+b1VNVEF5T0RJMk5qSTJNelUwTnpNNE1UYzJOakV5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5
+dE9tVnVPbFZUJnVzZz1BRlFqQ05GcldrcXNqYks1NUttVWY2OEpQdmgyQ2pIWHN3Pg0KDQpBIFJh
+aWwgTGluayBCZXR3ZWVuIEluZGlhIEFuZCBCYW5nbGFkZXNoIFJlc3VtZXMgQWZ0ZXIgNTYgWWVh
+cnMNCkd1d2FoYXRpIFBsdXMNCkFmdGVyIHBhcnRpdGlvbiBpbiAxOTQ3IHNldmVuIHJhaWwgbGlu
+a3Mgd2VyZSBvcGVyYXRpb25hbCBiZXR3ZWVuIEluZGlhIGFuZA0KdGhlIHRoZW4gRWFzdCBQYWtp
+c3RhbiB0aWxsIDE5NjUsIGluY2x1ZGluZyB0aGUgSGFsZGliYXJpIOKAkyBDaGlsYWhhdGkgcmFp
+bA0KbGluay4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRw
+czovL3d3dy5ndXdhaGF0aXBsdXMuY29tL2ludGVybmF0aW9uYWwvYS1yYWlsLWxpbmstYmV0d2Vl
+bi1pbmRpYS1hbmQtYmFuZ2xhZGVzaC1yZXN1bWVzLWFmdGVyLTU2LXllYXJzJmN0PWdhJmNkPUNB
+RVlBaW9VTVRBeU9ESTJOakkyTXpVME56TTRNVGMyTmpFeUdqUTBNamhtTUdVNVlqQmtOVFUyWXpF
+NlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNORnZIZldUSFBCZWRNUTFVN21XcVh0bm95bUdiQT4NCg0K
+V2FzIE1hbmlwdXIgb25seSA3MDAgc3F1YXJlIG1pbGVzIGluIDE5NDk/DQpLYW5nbGFPbmxpbmUN
+Ci4uLiBvZiB0aGUgUGFydGl0aW9uIG9mIEJlbmdhbCwgc2hvd2luZyB0aGUgdGVycml0b3J5IGRl
+bWFyY2F0ZWQgYXMgTWFuaXB1cg0KYW1vbmcgb3RoZXJzIC4uLiBGaXJzdCwgZm9sbG93aW5nIHRo
+ZSAnbWVyZ2VyJyBNYW5pcHVyIGJlY2FtZSBhIHBhcnQgb2YNCkluZGlhLg0KPGh0dHBzOi8vd3d3
+Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHA6Ly9rYW5nbGFvbmxpbmUuY29tLzIw
+MjEvMDgvd2FzLW1hbmlwdXItb25seS03MDAtc3F1YXJlLW1pbGVzLWluLTE5NDkvJmN0PWdhJmNk
+PUNBRVlBeW9VTVRBeU9ESTJOakkyTXpVME56TTRNVGMyTmpFeUdqUTBNamhtTUdVNVlqQmtOVFUy
+WXpFNlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNOR2s5ZmdKQk9sVGxkS0pITXhlZ1hnZUtSTFRGUT4N
+Cg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0
+dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1l
+biZnbD1VUyZtc2dpZD1NVEF5T0RJMk5qSTJNelUwTnpNNE1UYzJOakUmcz1BQjJYcTRqYm02aUtE
+eG1nN2x1NmFobnRzTG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVy
+dDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1l
+biZnbD1VUyZtc2dpZD1NVEF5T0RJMk5qSTJNelUwTnpNNE1UYzJOakU+DQoNClNpZ24gaW4gdG8g
+bWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UQXlPREkyTmpJMk16VTBOek00TVRjMk5q
+RT4NCg==
+--00000000000067bf3005c8a40819
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: August 3, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Punjabi outfits ask UK to apologise for Partition"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "OP-ED: Nations divided by history"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "A Rail Link Between India And Bangladesh Resumes After 56=
+ Years"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1627963524\u0026end=3D1627981724\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTAyODI2NjI2MzU0NzM4MTc2NjE=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Punjabi outfits ask UK to apologise for Partition",
+      "description": "=E2=80=9CPassing of the Indian Independence Act 1947 =
+was no doubt an admirable measure for the independence of India but the div=
+ision of Punjab by the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://timesofindia.indiatimes.com/city/amritsar/punjabi-outfits-ask-uk-to-ap=
+ologise-for-partition/articleshow/84999567.cms\u0026ct=3Dga\u0026cd=3DCAEYA=
+CoUMTAyODI2NjI2MzU0NzM4MTc2NjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026us=
+g=3DAFQjCNGQdUZJYn81VlsROwDadwVM4e1gQg"
+    }, {
+      "type": "LINK",
+      "title": "OP-ED: Nations divided by history",
+      "description": "In South Asia, however, several ethnic, linguistic, r=
+eligious, and cultural communities have been divided by a thick line since =
+the partition of 1947.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.dhakatribune.com/opinion/op-ed/2021/08/03/op-ed-nations-divided-by=
+-history\u0026ct=3Dga\u0026cd=3DCAEYASoUMTAyODI2NjI2MzU0NzM4MTc2NjEyGjQ0Mjh=
+mMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFrWkqsjbK55KmUf68JPvh2CjHXsw=
+"
+    }, {
+      "type": "LINK",
+      "title": "A Rail Link Between India And Bangladesh Resumes After 56 Y=
+ears",
+      "description": "After partition in 1947 seven rail links were operati=
+onal between India and the then East Pakistan till 1965, including the Hald=
+ibari =E2=80=93 Chilahati rail link.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.guwahatiplus.com/international/a-rail-link-between-india-and-bangl=
+adesh-resumes-after-56-years\u0026ct=3Dga\u0026cd=3DCAEYAioUMTAyODI2NjI2MzU=
+0NzM4MTc2NjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFvHfWTHP=
+BedMQ1U7mWqXtnoymGbA"
+    }, {
+      "type": "LINK",
+      "title": "Was Manipur only 700 square miles in 1949?",
+      "description": "... of the Partition of Bengal, showing the territory=
+ demarcated as Manipur among others ... First, following the 'merger' Manip=
+ur became a part of India.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://kanglaonline.com/2021/08/was-manipur-only-700-square-miles-in-1949/\u00=
+26ct=3Dga\u0026cd=3DCAEYAyoUMTAyODI2NjI2MzU0NzM4MTc2NjEyGjQ0MjhmMGU5YjBkNTU=
+2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNGk9fgJBOlTldKJHMxegXgeKRLTFQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTAyODI2NjI2MzU0NzM4MTc2NjE" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">August 3, 2021<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://time=
+sofindia.indiatimes.com/city/amritsar/punjabi-outfits-ask-uk-to-apologise-f=
+or-partition/articleshow/84999567.cms&amp;ct=3Dga&amp;cd=3DCAEYACoUMTAyODI2=
+NjI2MzU0NzM4MTc2NjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNGQ=
+dUZJYn81VlsROwDadwVM4e1gQg" itemprop=3D"url" style=3D"color:#427fed;display=
+:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itempr=
+op=3D"name">Punjabi outfits ask UK to apologise for <b>Partition</b></span>=
+ </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=
+=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" s=
+tyle=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;col=
+or:#737373"> <span itemprop=3D"name">Times of India</span> </a> </div> <div=
+ itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;fo=
+nt-size:12px;line-height:18px">=E2=80=9CPassing of the Indian Independence =
+Act <b>1947</b> was no doubt an admirable measure for the independence of <=
+b>India</b> but the division of Punjab by the&nbsp;...</div> </div>   <tabl=
+e> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://ww=
+w.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://timesofindia=
+.indiatimes.com/city/amritsar/punjabi-outfits-ask-uk-to-apologise-for-parti=
+tion/articleshow/84999567.cms&amp;ss=3Dfb&amp;rt=3DPunjabi+outfits+ask+UK+t=
+o+apologise+for+Partition&amp;cd=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MTIaNDQyOGYw=
+ZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmW_VLBiFN2NwIabbJnfIvL1l-jmow" s=
+tyle=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gst=
+atic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"><=
+/a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://timesofind=
+ia.indiatimes.com/city/amritsar/punjabi-outfits-ask-uk-to-apologise-for-par=
+tition/articleshow/84999567.cms&amp;ss=3Dtw&amp;rt=3DPunjabi+outfits+ask+UK=
++to+apologise+for+Partition&amp;cd=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MTIaNDQyOG=
+YwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmW_VLBiFN2NwIabbJnfIvL1l-jmow"=
+ style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gs=
+tatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16">=
+</a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a hre=
+f=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://timesofindia.indi=
+atimes.com/city/amritsar/punjabi-outfits-ask-uk-to-apologise-for-partition/=
+articleshow/84999567.cms&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&am=
+p;msgid=3DMTAyODI2NjI2MzU0NzM4MTc2NjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;=
+font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div=
+> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" =
+itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></t=
+d> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px=
+ solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0p=
+x 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&am=
+p;url=3Dhttps://www.dhakatribune.com/opinion/op-ed/2021/08/03/op-ed-nations=
+-divided-by-history&amp;ct=3Dga&amp;cd=3DCAEYASoUMTAyODI2NjI2MzU0NzM4MTc2Nj=
+EyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFrWkqsjbK55KmUf68JPv=
+h2CjHXsw" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decor=
+ation:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">OP-ED:=
+ Nations divided by history</span> </a> </span>  <div> <div style=3D"paddin=
+g:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"=
+http://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a =
+style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">Dhaka=
+ Tribune</span> </a> </div> <div itemprop=3D"description" style=3D"color:#2=
+52525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">In South Asi=
+a, however, several ethnic, linguistic, religious, and cultural communities=
+ have been divided by a thick line since the <b>partition</b> of <b>1947</b=
+>.</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"=
+> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://www.dhakatribune.com/opinion/op-ed/2021/08/03/op-ed-nations-divi=
+ded-by-history&amp;ss=3Dfb&amp;rt=3DOP-ED:+Nations+divided+by+history&amp;c=
+d=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp=
+;ssp=3DAMJHsmV7_vr727FY5ENNn2ALksn8MTBeeQ" style=3D"text-decoration:none"> =
+<img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.pn=
+g" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" styl=
+e=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dhakatribune.com/opinion/op-ed/2021/=
+08/03/op-ed-nations-divided-by-history&amp;ss=3Dtw&amp;rt=3DOP-ED:+Nations+=
+divided+by+history&amp;cd=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MTIaNDQyOGYwZTliMGQ=
+1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmV7_vr727FY5ENNn2ALksn8MTBeeQ" style=3D=
+"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com=
+/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td=
+> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"http=
+s://www.google.com/alerts/feedback?ffu=3Dhttps://www.dhakatribune.com/opini=
+on/op-ed/2021/08/03/op-ed-nations-divided-by-history&amp;source=3Dalertsmai=
+l&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTAyODI2NjI2MzU0NzM4MTc2NjE&amp;s=3DA=
+B2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;verti=
+cal-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> =
+</tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> =
+</tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;verti=
+cal-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div=
+>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.c=
+om/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.guwahatiplus.com/internatio=
+nal/a-rail-link-between-india-and-bangladesh-resumes-after-56-years&amp;ct=
+=3Dga&amp;cd=3DCAEYAioUMTAyODI2NjI2MzU0NzM4MTc2NjEyGjQ0MjhmMGU5YjBkNTU2YzE6=
+Y29tOmVuOlVT&amp;usg=3DAFQjCNFvHfWTHPBedMQ1U7mWqXtnoymGbA" itemprop=3D"url"=
+ style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;=
+line-height:20px"> <span itemprop=3D"name">A Rail Link Between <b>India</b>=
+ And Bangladesh Resumes After 56 Years</span> </a> </span>  <div> <div styl=
+e=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" i=
+temtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size=
+:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"=
+name">Guwahati Plus</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+After <b>partition</b> in <b>1947</b> seven rail links were operational bet=
+ween <b>India</b> and the then East Pakistan till 1965, including the Haldi=
+bari =E2=80=93 Chilahati rail link.</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.guwahatiplus.com/internat=
+ional/a-rail-link-between-india-and-bangladesh-resumes-after-56-years&amp;s=
+s=3Dfb&amp;rt=3DA+Rail+Link+Between+India+And+Bangladesh+Resumes+After+56+Y=
+ears&amp;cd=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206Z=
+W46VVM&amp;ssp=3DAMJHsmXObaYVAJbHWr84EXhyr4yQQ3bInQ" style=3D"text-decorati=
+on:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/image=
+s/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.guwahatiplus.com/internat=
+ional/a-rail-link-between-india-and-bangladesh-resumes-after-56-years&amp;s=
+s=3Dtw&amp;rt=3DA+Rail+Link+Between+India+And+Bangladesh+Resumes+After+56+Y=
+ears&amp;cd=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206Z=
+W46VVM&amp;ssp=3DAMJHsmXObaYVAJbHWr84EXhyr4yQQ3bInQ" style=3D"text-decorati=
+on:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images=
+/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D=
+"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google=
+.com/alerts/feedback?ffu=3Dhttps://www.guwahatiplus.com/international/a-rai=
+l-link-between-india-and-bangladesh-resumes-after-56-years&amp;source=3Dale=
+rtsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTAyODI2NjI2MzU0NzM4MTc2NjE&amp=
+;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none=
+;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> =
+</td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px">=
+</td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <=
+td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px=
+;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a=
+> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.go=
+ogle.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://kanglaonline.com/2021/08/w=
+as-manipur-only-700-square-miles-in-1949/&amp;ct=3Dga&amp;cd=3DCAEYAyoUMTAy=
+ODI2NjI2MzU0NzM4MTc2NjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQj=
+CNGk9fgJBOlTldKJHMxegXgeKRLTFQ" itemprop=3D"url" style=3D"color:#427fed;dis=
+play:inline;text-decoration:none;font-size:16px;line-height:20px"> <span it=
+emprop=3D"name">Was Manipur only 700 square miles in 1949?</span> </a> </sp=
+an>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publish=
+er" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"col=
+or:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"=
+> <span itemprop=3D"name">KanglaOnline</span> </a> </div> <div itemprop=3D"=
+description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;=
+line-height:18px">... of the <b>Partition</b> of Bengal, showing the territ=
+ory demarcated as Manipur among others ... First, following the &#39;merger=
+&#39; Manipur became a part of <b>India</b>.</div> </div>   <table> <tr> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://kanglaonline.com/2021/0=
+8/was-manipur-only-700-square-miles-in-1949/&amp;ss=3Dfb&amp;rt=3DWas+Manip=
+ur+only+700+square+miles+in+1949%3F&amp;cd=3DKhQxMDI4MjY2MjYzNTQ3MzgxNzY2MT=
+IaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXnhBeJZxScw11_DIR9vKC=
+Vs1cQrA" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https=
+://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" widt=
+h=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp:/=
+/kanglaonline.com/2021/08/was-manipur-only-700-square-miles-in-1949/&amp;ss=
+=3Dtw&amp;rt=3DWas+Manipur+only+700+square+miles+in+1949%3F&amp;cd=3DKhQxMD=
+I4MjY2MjYzNTQ3MzgxNzY2MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJ=
+HsmXnhBeJZxScw11_DIR9vKCVs1cQrA" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttp://kanglaonline.com/2021/08/was-manipur-only-700-square-miles-=
+in-1949/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTAyOD=
+I2NjI2MzU0NzM4MTc2NjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" styl=
+e=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px">=
+ Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td styl=
+e=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mi=
+ddle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middl=
+e;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px=
+ solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts=
+?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1627963524&amp;end=
+=3D1627981724&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TAyODI2NjI2MzU0NzM4MTc2NjE#history" style=3D"text-decoration:none;vertical-=
+align:middle;color:#427fed">  See more results  </a> <span style=3D"font-si=
+ze:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=
+=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTAyODI2NjI2MzU0NzM4MTc2NjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTAyODI2NjI2MzU0NzM4MT=
+c2NjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decora=
+tion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px=
+ 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTAyODI2NjI2MzU0NzM4MTc2=
+NjE" style=3D"text-decoration:none;color:#427fed">  View all your alerts  <=
+/a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fami=
+ly:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195=
+721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <im=
+g src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bord=
+er=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span sty=
+le=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this =
+alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTAyODI2NjI2MzU0NzM4MTc=
+2NjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000067bf3005c8a40819--

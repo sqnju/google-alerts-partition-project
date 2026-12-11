@@ -1,0 +1,300 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6839:1949:0:0:0:0 with SMTP id vc9csp205788nkb;
+        Wed, 22 Sep 2021 23:27:54 -0700 (PDT)
+X-Received: by 2002:a25:5604:: with SMTP id k4mr3958017ybb.359.1632378474543;
+        Wed, 22 Sep 2021 23:27:54 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1632378474; cv=none;
+        d=google.com; s=arc-20160816;
+        b=cJXIeQ7Xj7BJwk14g2DxMbtDNFrdh7XVNP50RVP7+5p2/0AHJRsCUyqABWwBdtofV9
+         a81ld4gMxcgR9GjleqYPAZH5zC0Mo2h8Bc1ls3STlvtmpc8dKFdDHcJYxhColce8hLg0
+         NifpFxS+Wfql5qkxh6CHAZVQQgIpN4FoZ/TX+LiVR4mvLU+yP7c11MCqHyWcuOI88xG7
+         zD0U82s8Pe/yNcYq1o9Ko0t/p9uZqm3CWRdXmi4Qa175npfDiLHNf4vRBKEh2oBxnHtJ
+         BvF0WMave3Dz+F1hqnqymPIpU1Iu0p/yeHsKY4YnvCAorpuc7ogZHvj8g9zllYX95MTD
+         rk1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=h1MoiN1bc/FVhd+Ec/QDMlx8os9ewpkJ9aIiJOHRST8=;
+        b=fSzNshPDDC5XVhYivskzcoqxj/PMM5+U5WRqAl09oNbVbOPTMbXu6unr9AxqW22Iyo
+         ny5ZdckAOwx84WXrXz0u5aaHya6E/w9Lf4Dd7PRSyL0hUCVdwq9oLeMiFq7LTc4AV0p4
+         +zqeFCGm3uFqWHbCr1oLt+B26YsvpJmRyX/Ez5MWKHKPwxe4ci/HwC2gDHF7DBwC/WO4
+         qHF/NZYwoNxCmKsOYxiiTm233jl/blIJpLQLadGpB2MiGVuVD2nKBhSvfctJv7I1Z/eY
+         yHB+5CiR4GllibU2WbtfXNK2m+LcoeTlmFn7ZQDhlDchtF3rILq1QqNzEHND3trVOrFn
+         JLaQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20210112 header.b=nYjiVgJB;
+       spf=pass (google.com: domain of 3ah5myrqkaocpxxpunjunacb-wxanyuhpxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ah5MYRQKAOcPXXPUNJUNacb-WXaNYUhPXXPUN.LXV@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3ah5MYRQKAOcPXXPUNJUNacb-WXaNYUhPXXPUN.LXV@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id 4sor1577927ybk.133.2021.09.22.23.27.54
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 22 Sep 2021 23:27:54 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3ah5myrqkaocpxxpunjunacb-wxanyuhpxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20210112 header.b=nYjiVgJB;
+       spf=pass (google.com: domain of 3ah5myrqkaocpxxpunjunacb-wxanyuhpxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ah5MYRQKAOcPXXPUNJUNacb-WXaNYUhPXXPUN.LXV@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20210112;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=h1MoiN1bc/FVhd+Ec/QDMlx8os9ewpkJ9aIiJOHRST8=;
+        b=nYjiVgJBCV3hVROiL6DwP+GCC9Mlh2uvg1/kCiDwpSNnRky9mmRL1dxVP1UvmroPPa
+         dVUehXgZdu9LFud5r5BfZeM4Q24vFp2jMUJpGSzmMcKJ3Q9Ikb+758sUiaPX9PkPH3Hy
+         0kTBkA7YQS6nRLKElwG9aWCwucca4V8R0pHhOQSzegyDFEzoebGEWPkHF9ST9m1Dsjy2
+         cBcgDMM7sschTYKKILBET+hYCZcW3PtTqVUraHzIgGDy8OoLgMhynH/vVkZt07ai++Jr
+         8EZ0t6CIzQvUP6H6xcW6BonVbZa2zd1yVgl2nA4nb74ZrUStPZ7zc1I6f4RWUEiBTqXn
+         Qq1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20210112;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=h1MoiN1bc/FVhd+Ec/QDMlx8os9ewpkJ9aIiJOHRST8=;
+        b=drZjOYHPYGzxihVFRiyXUBkgRYvmfAhm6b56rp2eK5xHTuAq1RL5lkPeKd2leVr2O1
+         hHCTMBjp8ktw3xcAp0qSFteNJezKpX03xbZKV5RJhDHBdAy/HlntxWFEJQRk7+IQy36m
+         6NUANTyLgxuWUtntZ6DB+p3E42qOLNfOGVxllO5PKrMVYolNufJyUGSKW7NT5fMew3ps
+         TQMh1DYyySercijyTLBWQivNaxwtXJ5hc14XLbojmKAKPnlm7C9umbd1irCQESl3mcf7
+         Nq45DtfIDSu2cDo4cwGmoQxpcrZhBoE8JRpXXX86C8hAxPFWnC8Oylgzgs2F5v+lyFdU
+         VGsQ==
+X-Gm-Message-State: AOAM530YZ2o/aAtTedTpLAiOuAabl2xEFCPwIFIaqi3tIWFN1IJEuYvj
+	fUUgM7Hpybc=
+X-Google-Smtp-Source: ABdhPJwKN2NGZS2A8mWifmholRvFbyZ/BKk/plHORGKbHbe45bC3NvLzhzRCRUpFhNmv6uzo7W4=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6902:1005:: with SMTP id w5mr3738966ybt.17.1632378474337;
+ Wed, 22 Sep 2021 23:27:54 -0700 (PDT)
+Date: Wed, 22 Sep 2021 23:27:54 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000001a166205cca3bbd9@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000001a164705cca3bbd6"
+
+--0000000000001a164705cca3bbd6
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkRpZ3Zp
+amF5YSBTaW5naCBzbGFtcyBQTSBNb2RpICYgT3dhaXNpIGZvciAnbWlzbGVhZGluZyBwdWJsaWMn
+IG92ZXIgTXVzbGltDQpwb3B1bGF0aW9uIHJpc2UNClJlcHVibGljIFdvcmxkDQpQZXcgUmVzZWFy
+Y2ggcmVsZWFzZWQgaXRzIHJlcG9ydCBvZiBJbmRpYSdzIHJlbGlnaW91cyBjb21wb3NpdGlvbiwN
+CmNvbmNsdWRpbmcgdGhhdCBpdCBoYXMgYmVlbiBmYWlybHkgc3RhYmxlIHNpbmNlIHRoZSAxOTQ3
+IHBhcnRpdGlvbi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1o
+dHRwczovL3d3dy5yZXB1YmxpY3dvcmxkLmNvbS9pbmRpYS1uZXdzL2dlbmVyYWwtbmV3cy9kaWd2
+aWpheWEtc2luZ2gtc2xhbXMtcG0tbW9kaS1hbmQtb3dhaXNpLWZvci1taXNsZWFkaW5nLXB1Ymxp
+Yy1vdmVyLW11c2xpbS1wb3B1bGF0aW9uLXJpc2UuaHRtbCZjdD1nYSZjZD1DQUVZQUNvVU1USTRN
+amM1TlRreE5qUTBOalkxTkRJeU1qTXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9s
+VlQmdXNnPUFGUWpDTkdmYTBrREtJSHhVTkdKd2o0M1paYmdMb1dtOHc+DQoNCg0KLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29n
+bGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9
+TVRJNE1qYzVOVGt4TmpRME5qWTFOREl5TWpNJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xt
+aW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93
+d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9
+TVRJNE1qYzVOVGt4TmpRME5qWTFOREl5TWpNPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFs
+ZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZo
+bD1lbiZnbD1VUyZtc2dpZD1NVEk0TWpjNU5Ua3hOalEwTmpZMU5ESXlNak0+DQo=
+--0000000000001a164705cca3bbd6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: September 23, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Digvijaya Singh slams PM Modi \u0026 Owaisi for 'misleadi=
+ng public' over Muslim population rise"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1632371237\u0026end=3D1632378474\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTI4Mjc5NTkxNjQ0NjY1NDIyMjM=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Digvijaya Singh slams PM Modi \u0026 Owaisi for 'misleading=
+ public' over Muslim population rise",
+      "description": "Pew Research released its report of India's religious=
+ composition, concluding that it has been fairly stable since the 1947 part=
+ition.",
+      "image_url": "https://img.republicworld.com/republic-prod/stories/pro=
+molarge/xhdpi/wlrfgluutl1j3bcr_1632377671.jpeg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.republicworld.com/india-news/general-news/digvijaya-singh-slams-pm=
+-modi-and-owaisi-for-misleading-public-over-muslim-population-rise.html\u00=
+26ct=3Dga\u0026cd=3DCAEYACoUMTI4Mjc5NTkxNjQ0NjY1NDIyMjMyGjQ0MjhmMGU5YjBkNTU=
+2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNGfa0kDKIHxUNGJwj43ZZbgLoWm8w"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTI4Mjc5NTkxNjQ0NjY1NDIyMjM" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMjgyNzk1OTE2NDQ2NjU0MjIyMw" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">September 23, 2=
+021</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td =
+style=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bo=
+rder-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373=
+"> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr it=
+emscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-l=
+eft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;f=
+ont-family:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.republicworld.com/india-news/general-news/digvijaya-=
+singh-slams-pm-modi-and-owaisi-for-misleading-public-over-muslim-population=
+-rise.html&amp;ct=3Dga&amp;cd=3DCAEYACoUMTI4Mjc5NTkxNjQ0NjY1NDIyMjMyGjQ0Mjh=
+mMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNGfa0kDKIHxUNGJwj43ZZbgLoWm8w"=
+ style=3D"text-decoration:none"> <table align=3D"right" style=3D"display:in=
+line;border-collapse:collapse"> <tr> <td style=3D"padding-left:18px"></td> =
+<td height=3D"100" width=3D"100" valign=3D"bottom" style=3D"padding:0px 0px=
+ 0px 0px;background-repeat:no-repeat;text-align:center;background-image:url=
+(https://encrypted-tbn0.gstatic.com/images?q=3Dtbn:ANd9GcQkh8ZBFzVwQD7v6s1x=
+oPsBcmCkUKYr16xz3iktWDg6Hj6hMZQQX6ZTykY);border:1px solid #e4e4e4"> <link h=
+ref=3D"https://encrypted-tbn0.gstatic.com/images?q=3Dtbn:ANd9GcSSrqOFRCj4YN=
+ncGE9N5LnEcvKSQX9_a9xtO7lWWxrH1xc-Ff0ovpB7-9CY2A" itemprop=3D"image"> <!--[=
+if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn0.gstatic.com/images%3Fq%3Dtbn:ANd9GcQkh8ZBFzVwQD7v6s1xoPsBcmC=
+kUKYr16xz3iktWDg6Hj6hMZQQX6ZTykY"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.republicworld.com/india-news/general-news/digvijaya-=
+singh-slams-pm-modi-and-owaisi-for-misleading-public-over-muslim-population=
+-rise.html&amp;ct=3Dga&amp;cd=3DCAEYACoUMTI4Mjc5NTkxNjQ0NjY1NDIyMjMyGjQ0Mjh=
+mMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNGfa0kDKIHxUNGJwj43ZZbgLoWm8w"=
+ itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:non=
+e;font-size:16px;line-height:20px"> <span itemprop=3D"name">Digvijaya Singh=
+ slams PM Modi &amp; Owaisi for &#39;misleading public&#39; over Muslim pop=
+ulation rise</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0=
+px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.o=
+rg/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-d=
+ecoration:none;color:#737373"> <span itemprop=3D"name">Republic World</span=
+> </a> </div> <div itemprop=3D"description" style=3D"color:#252525;padding:=
+2px 0px 0px 0px;font-size:12px;line-height:18px">Pew Research released its =
+report of India&#39;s religious composition, concluding that it has been fa=
+irly stable since the <b>1947 partition</b>.</div> </div>   <table> <tr> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.republicworld.com/=
+india-news/general-news/digvijaya-singh-slams-pm-modi-and-owaisi-for-mislea=
+ding-public-over-muslim-population-rise.html&amp;ss=3Dfb&amp;rt=3DDigvijaya=
++Singh+slams+PM+Modi+%26+Owaisi+for+%27misleading+public%27+over+Muslim+pop=
+ulation+rise&amp;cd=3DKhQxMjgyNzk1OTE2NDQ2NjU0MjIyMzIaNDQyOGYwZTliMGQ1NTZjM=
+Tpjb206ZW46VVM&amp;ssp=3DAMJHsmXqxDjzuWcBunmQAkGqpJ6hGfubUg" style=3D"text-=
+decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/aler=
+ts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td=
+ width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.co=
+m/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.republicworld.com/i=
+ndia-news/general-news/digvijaya-singh-slams-pm-modi-and-owaisi-for-mislead=
+ing-public-over-muslim-population-rise.html&amp;ss=3Dtw&amp;rt=3DDigvijaya+=
+Singh+slams+PM+Modi+%26+Owaisi+for+%27misleading+public%27+over+Muslim+popu=
+lation+rise&amp;cd=3DKhQxMjgyNzk1OTE2NDQ2NjU0MjIyMzIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM&amp;ssp=3DAMJHsmXqxDjzuWcBunmQAkGqpJ6hGfubUg" style=3D"text-d=
+ecoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts=
+/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td s=
+tyle=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www=
+.google.com/alerts/feedback?ffu=3Dhttps://www.republicworld.com/india-news/=
+general-news/digvijaya-singh-slams-pm-modi-and-owaisi-for-misleading-public=
+-over-muslim-population-rise.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;g=
+l=3DUS&amp;msgid=3DMTI4Mjc5NTkxNjQ0NjY1NDIyMjM&amp;s=3DAB2Xq4jbm6iKDxmg7lu6=
+ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;co=
+lor:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </d=
+iv> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td c=
+olspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:=
+14px;vertical-align:middle;text-align:center;padding:10px 10px 10px 10px;li=
+ne-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"http=
+s://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;s=
+tart=3D1632371237&amp;end=3D1632378474&amp;source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DMTI4Mjc5NTkxNjQ0NjY1NDIyMjM#history" style=3D"text-=
+decoration:none;vertical-align:middle;color:#427fed">  See more results  </=
+a> <span style=3D"font-size:12px;padding-left:15px;padding-right:15px;color=
+:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTI4Mjc5NTkxNjQ0NjY1NDIyMjM&amp;=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947parti=
+tionarchive.org" style=3D"text-decoration:none;vertical-align:middle;color:=
+#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding=
+-top:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <=
+td style=3D"font-family:Arial">  You have received this email because you h=
+ave subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google=
+.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+MTI4Mjc5NTkxNjQ0NjY1NDIyMjM&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg=
+" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=
+=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.=
+google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TI4Mjc5NTkxNjQ0NjY1NDIyMjM" style=3D"text-decoration:none;color:#427fed">  =
+View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px=
+ 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/=
+feeds/11904403995941195721/13269326071362937275" style=3D"text-decoration:n=
+one;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-1=
+6.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-a=
+lign:middle"> <span style=3D"display:inline;line-height:16px;vertical-align=
+:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td =
+style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www=
+.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+MTI4Mjc5NTkxNjQ0NjY1NDIyMjM&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg=
+&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"di=
+splay:inline;line-height:16px;vertical-align:middle"> Send Feedback </div> =
+</a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000001a164705cca3bbd6--

@@ -1,0 +1,446 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3ec2:0:0:0:0:0 with SMTP id l185csp8761673ioa;
+        Sat, 7 Mar 2020 21:46:48 -0800 (PST)
+X-Received: by 2002:a0d:f501:: with SMTP id e1mr11782838ywf.208.1583646408727;
+        Sat, 07 Mar 2020 21:46:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1583646408; cv=none;
+        d=google.com; s=arc-20160816;
+        b=kJXiNT5Uohz1Nrzbg3/nz2Vm+ylzg0MJ32Nt8b7Mzzao19LLdm+FrbhDPB0B+XUWc9
+         ZujmxFHguZu+xg90CWR0pGI6OqH84oFF8+MMlQN5X9jNVo22eYvGpr5dxoYX+eTikr8F
+         CoSAMq5i0j8gkGBLD2SmH2bGBjWPbzvbMnZ1rf7IyAT+RN2xr1z21QL7Yn9gLeIKiEib
+         YrL3LYzVXfa/GO3Bq6OFlLVG462SnLVFTkYbQ8ZlYJbwX9l6J8WY9qKQkygG+OREMCDg
+         rF6qK6PSdZOYXTa9snlUaRu2bWF3J0n1FM/1ZgH7nlJ1eTr/IU6jrh2w1+YXTbdEHp7r
+         DCTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=nm8nKTdc3GmZBZf4GcuP+6A77+ltJ9EA0zSao5PISw8=;
+        b=gCASREUYz4kKsWJc+mnOgPJiG900b2Vi697T6r3+J6bKnMB1xmz5J2LKZQgBSjhuRw
+         IMftFhxXge6nRU36OpmDEhscvWIdErGhb9PYau/qHfzbA9K2V0Yy1ZSHs0zIdMinA09P
+         DHtk4HPiNpsPRBdIYrgBGyUrbcj0noaxnGPSMakziSqzHY5yu1kah3hxc5TmDUC93yOy
+         AhHMS+BmfQY8yGaKRFkC1HzOkXvXDg3Koydkb1iyVK2c8W+WgJb+Zuj+AENQd6ii/VsW
+         2fTHKHCELBjx9/ULKNxuQi80dGShsnsmx5pTZDLocJZuoTob7jrBxYfuPlywp8PIalM5
+         IGfg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=DsxNes30;
+       spf=pass (google.com: domain of 3x4zkxhqkagaemmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3x4ZkXhQKAGAEMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3x4ZkXhQKAGAEMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id b189sor5456126ywh.17.2020.03.07.21.46.48
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 07 Mar 2020 21:46:48 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3x4zkxhqkagaemmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=DsxNes30;
+       spf=pass (google.com: domain of 3x4zkxhqkagaemmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3x4ZkXhQKAGAEMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=nm8nKTdc3GmZBZf4GcuP+6A77+ltJ9EA0zSao5PISw8=;
+        b=DsxNes30voZIA4ASm3O+dePcCrPEOZ3NSFAOMCVgz1iomsSE6MGhrGYwECfEbvN3gK
+         ArNjwzqQGbmTXWT+MPSiE2xTeyyCCcWG5X9nCckvydOWla0mWO9DDTD5C0S4S8BxfM2m
+         NO9iRpIj6VyNLPVRWsy2SIkW2oteUfoxZbHm92TshQHV45bCqcfdUELhNajRn4sVAd2t
+         OOvoGk7AXSid1sqz7n8ca9Sqhsv+clvpZWed7XLHMDC02krBi6asxxxogpu7G0dyxgPn
+         zixn1SwcuOjAkgtRgsTRoowHFKHfNiOham/UpEGulcp0AdoJ7ux9RIomrH4fd7VKWHmj
+         6/+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=nm8nKTdc3GmZBZf4GcuP+6A77+ltJ9EA0zSao5PISw8=;
+        b=r7RG58nV25+EcHMiRil6xKODmD5D+6Y7XtkLexp7Ue0Wj2cfyRPmltf2kP2XiWXKZK
+         5vths7xtcsPm2fBde9+sNVkE2FjLLemaOipCwH7AaNvOsU4AcO3NgSvW/dTMCs0xesK+
+         zyvx9bcFUaSqUFOFglgG7FzWhSFqr04UrEi1CmE4K74B4FhV64Sq8Mcbl+dtjSqOZZMo
+         +KBia1C1pwDtVRRnUKdJ2MbHx+AoVp8r6lDpHSR/xQnJ6xlyryqjDn7o1/DYv7nU8c5a
+         8GcSEykARaDfTDARSVa4M9lAqF7ipCGMVRBL/I+afG1LYdrFNEeWtd8zEqXWYqAktRVQ
+         HQfA==
+X-Gm-Message-State: ANhLgQ12elTqjGFk3gQZfuQHHLt+1+JHT7eyGQqpa5G0C0+f0yUxmyTB
+	DNK9JCcOB+M=
+X-Google-Smtp-Source: ADFU+vsIrXq3Uq9umiUGd8l+oFfvQYPaaVYymWdTenA9moF5fXkncJg5AldM1FaQbgf7/2VP4+s=
+MIME-Version: 1.0
+X-Received: by 2002:a0d:cfc4:: with SMTP id r187mr12227113ywd.94.1583646407900;
+ Sat, 07 Mar 2020 21:46:47 -0800 (PST)
+Date: Sat, 07 Mar 2020 21:46:47 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000097bf5505a0516942@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000097bf3c05a051693f"
+
+--00000000000097bf3c05a051693f
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 5 new results for [1947 partition] ===
+
+Partition 1947 (2017) DVDRip 350MB Full Hindi Movie Download 480p
+Film Story: Partition: 1947 tells the true story of the final months of
+British rule in India. Partition 1947 (2017) DVDRip 350MB Full Hindi Movie
+...
+<https://www.google.com/url?rct=j&sa=t&url=https://bolly4u.tube/partition-1947-2017-dvdrip-350mb-full-hindi-movie-download-480p/&ct=ga&cd=CAEYACoTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNH2isnuFO2EGyZERA6U_pkA1Lrzew>
+
+Partition of India in 1947 lead to a new challenges explain
+Partition of India in 1947 lead to a new challenges explain. Ask for
+details; Follow; Report. by Academyamitl6301 1 minute ago. Log in to add a
+...
+<https://www.google.com/url?rct=j&sa=t&url=https://brainly.in/question/15834983&ct=ga&cd=CAEYASoTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNEjDAs_Jqg5s9VQTHycpGS0CqDv-Q>
+
+1947 Movies
+Partition: 1947 Movie Review & Showtimes: Find details of Partition: 1947
+along with its showtimes, movie review, trailer, teaser, full video songs,
+...
+<https://www.google.com/url?rct=j&sa=t&url=http://ixml.caselonato.it/1947-movies.html&ct=ga&cd=CAEYAioTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNGdPLFTrHkLHDxtyjZE-lxK7fwLVQ>
+
+1947 Movies
+Partition: 1947 (2017), biography drama historical released in Hindi
+language in theatre near you in. com: Boomerang (Fox Film Noir): Dana
+Andrews, ...
+<https://www.google.com/url?rct=j&sa=t&url=http://frrt.riavendo.it/1947-movies.html&ct=ga&cd=CAEYAyoTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNHUjXxSs5AiMXefRbmBqIoRmQtXIw>
+
+Movies 1947
+Framed is a 1947 American film noir directed by Richard Wallace and
+starring Glenn Ford. Directed by Gurinder Chadha, PARTITION: 1947 tells us
+...
+<https://www.google.com/url?rct=j&sa=t&url=http://vzvx.suggestionidisicilia.it/movies-1947.html&ct=ga&cd=CAEYBCoTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNG6FsJoXaLIvh7bWd44VfCGvIjhcg>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=NzkzNjc2ODcwMDg2OTM3NDMxNw&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NzkzNjc2ODcwMDg2OTM3NDMxNw>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NzkzNjc2ODcwMDg2OTM3NDMxNw>
+
+--00000000000097bf3c05a051693f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 8, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Partition 1947 (2017) DVDRip 350MB Full Hindi Movie Downl=
+oad 480p"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Partition of India in 1947 lead to a new challenges expla=
+in"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "1947 Movies"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1583622290\u0026end=3D1583646407\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Partition 1947 (2017) DVDRip 350MB Full Hindi Movie Downloa=
+d 480p",
+      "description": "Film Story: Partition: 1947 tells the true story of t=
+he final months of British rule in India. Partition 1947 (2017) DVDRip 350M=
+B Full Hindi Movie ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://bolly4u.tube/partition-1947-2017-dvdrip-350mb-full-hindi-movie-downloa=
+d-480p/\u0026ct=3Dga\u0026cd=3DCAEYACoTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGYw=
+ZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNH2isnuFO2EGyZERA6U_pkA1Lrzew"
+    }, {
+      "type": "LINK",
+      "title": "Partition of India in 1947 lead to a new challenges explain=
+",
+      "description": "Partition of India in 1947 lead to a new challenges e=
+xplain. Ask for details; Follow; Report. by Academyamitl6301 1 minute ago. =
+Log in to add a ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://brainly.in/question/15834983\u0026ct=3Dga\u0026cd=3DCAEYASoTNzkzNjc2OD=
+cwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEjDA=
+s_Jqg5s9VQTHycpGS0CqDv-Q"
+    }, {
+      "type": "LINK",
+      "title": "1947 Movies",
+      "description": "Partition: 1947 Movie Review \u0026 Showtimes: Find d=
+etails of Partition: 1947 along with its showtimes, movie review, trailer, =
+teaser, full video songs, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://ixml.caselonato.it/1947-movies.html\u0026ct=3Dga\u0026cd=3DCAEYAioTNzkz=
+Njc2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQj=
+CNGdPLFTrHkLHDxtyjZE-lxK7fwLVQ"
+    }, {
+      "type": "LINK",
+      "title": "1947 Movies",
+      "description": "Partition: 1947 (2017), biography drama historical re=
+leased in Hindi language in theatre near you in. com: Boomerang (Fox Film N=
+oir): Dana Andrews, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://frrt.riavendo.it/1947-movies.html\u0026ct=3Dga\u0026cd=3DCAEYAyoTNzkzNj=
+c2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCN=
+HUjXxSs5AiMXefRbmBqIoRmQtXIw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 8, 2020</a>=
+ </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WE=
+B </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;verti=
+cal-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+https://bolly4u.tube/partition-1947-2017-dvdrip-350mb-full-hindi-movie-down=
+load-480p/&amp;ct=3Dga&amp;cd=3DCAEYACoTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGY=
+wZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNH2isnuFO2EGyZERA6U_pkA1Lrzew" =
+style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;l=
+ine-height:20px"> <span><b>Partition 1947</b> (2017) DVDRip 350MB Full Hind=
+i Movie Download 480p</span> </a> </span>  <div> <div style=3D"padding:2px =
+0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=3D"text=
+-decoration:none;color:#737373"> <span>bolly4u</span> </a> </div> <div styl=
+e=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px"=
+>Film Story: <b>Partition</b>: <b>1947</b> tells the true story of the fina=
+l months of British rule in India. <b>Partition 1947</b> (2017) DVDRip 350M=
+B Full Hindi Movie&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://bolly4u.tube/partition-1947-2017-dvdrip=
+-350mb-full-hindi-movie-download-480p/&amp;ss=3Dfb&amp;rt=3DPartition+1947+=
+(2017)+DVDRip+350MB+Full+Hindi+Movie+Download+480p&amp;cd=3DKhM3OTM2NzY4NzA=
+wODY5Mzc0MzE3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmViHSVXW=
+YhNHD13odsjiZbz1Z8rFg" style=3D"text-decoration:none"> <img alt=3D"Facebook=
+" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6=
+px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp=
+;ru=3Dhttps://bolly4u.tube/partition-1947-2017-dvdrip-350mb-full-hindi-movi=
+e-download-480p/&amp;ss=3Dtw&amp;rt=3DPartition+1947+(2017)+DVDRip+350MB+Fu=
+ll+Hindi+Movie+Download+480p&amp;cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3Mho0NDI4Z=
+jBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmViHSVXWYhNHD13odsjiZbz1Z8rFg"=
+ style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gs=
+tatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16">=
+</a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a hre=
+f=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://bolly4u.tube/part=
+ition-1947-2017-dvdrip-350mb-full-hindi-movie-download-480p/&amp;source=3Da=
+lertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw&am=
+p;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:non=
+e;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a>=
+ </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"=
+></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=3D"pad=
+ding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font=
+-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D=
+"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://brainly.in=
+/question/15834983&amp;ct=3Dga&amp;cd=3DCAEYASoTNzkzNjc2ODcwMDg2OTM3NDMxNzI=
+aNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNEjDAs_Jqg5s9VQTHycpGS0=
+CqDv-Q" style=3D"color:#427fed;display:inline;text-decoration:none;font-siz=
+e:16px;line-height:20px"> <span><b>Partition</b> of India in <b>1947</b> le=
+ad to a new challenges explain</span> </a> </span>  <div> <div style=3D"pad=
+ding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a styl=
+e=3D"text-decoration:none;color:#737373"> <span>Brainly.in</span> </a> </di=
+v> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-=
+height:18px"><b>Partition</b> of India in <b>1947</b> lead to a new challen=
+ges explain. Ask for details; Follow; Report. by Academyamitl6301 1 minute =
+ago. Log in to add a&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" =
+style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share=
+?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brainly.in/question/15834983&amp;ss=
+=3Dfb&amp;rt=3DPartition+of+India+in+1947+lead+to+a+new+challenges+explain&=
+amp;cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw=
+&amp;ssp=3DAMJHsmUQybOXDJso6xJxn5Cixlw-gGD7lw" style=3D"text-decoration:non=
+e"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-2=
+4.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" =
+style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share=
+?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brainly.in/question/15834983&amp;ss=
+=3Dtw&amp;rt=3DPartition+of+India+in+1947+lead+to+a+new+challenges+explain&=
+amp;cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw=
+&amp;ssp=3DAMJHsmUQybOXDJso6xJxn5Cixlw-gGD7lw" style=3D"text-decoration:non=
+e"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24=
+.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"paddi=
+ng:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/a=
+lerts/feedback?ffu=3Dhttps://brainly.in/question/15834983&amp;source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=3D"paddin=
+g:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-fa=
+mily:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"ht=
+tps://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://ixml.caselonat=
+o.it/1947-movies.html&amp;ct=3Dga&amp;cd=3DCAEYAioTNzkzNjc2ODcwMDg2OTM3NDMx=
+NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGdPLFTrHkLHDxtyjZE-=
+lxK7fwLVQ" style=3D"color:#427fed;display:inline;text-decoration:none;font-=
+size:16px;line-height:20px"> <span><b>1947</b> Movies</span> </a> </span>  =
+<div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;f=
+ont-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>case=
+lonato.it</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0p=
+x 0px;font-size:12px;line-height:18px"><b>Partition</b>: <b>1947</b> Movie =
+Review &amp; Showtimes: Find details of <b>Partition</b>: <b>1947</b> along=
+ with its showtimes, movie review, trailer, teaser, full video songs,&nbsp;=
+...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttp://ixml.caselonato.it/1947-movies.html&amp;ss=3Dfb&amp;rt=3D1947+Mo=
+vies&amp;cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplb=
+jpVUw&amp;ssp=3DAMJHsmV6X7cmoIIE25MNGunq_yAXHhYUTg" style=3D"text-decoratio=
+n:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images=
+/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://ixml.caselonato.it/1947-movies.ht=
+ml&amp;ss=3Dtw&amp;rt=3D1947+Movies&amp;cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3Mh=
+o0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmV6X7cmoIIE25MNGunq_yAX=
+HhYUTg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https:/=
+/www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://ixml.casel=
+onato.it/1947-movies.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;=
+font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div=
+> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"p=
+adding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-ali=
+gn:top;border-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=
+=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj=
+&amp;sa=3Dt&amp;url=3Dhttp://frrt.riavendo.it/1947-movies.html&amp;ct=3Dga&=
+amp;cd=3DCAEYAyoTNzkzNjc2ODcwMDg2OTM3NDMxNzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;usg=3DAFQjCNHUjXxSs5AiMXefRbmBqIoRmQtXIw" style=3D"color:#427fed;=
+display:inline;text-decoration:none;font-size:16px;line-height:20px"> <span=
+><b>1947</b> Movies</span> </a> </span>  <div> <div style=3D"padding:2px 0p=
+x 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-d=
+ecoration:none;color:#737373"> <span>Riavendo.it</span> </a> </div> <div st=
+yle=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18p=
+x"><b>Partition</b>: <b>1947</b> (2017), biography drama historical release=
+d in Hindi language in theatre near you in. com: Boomerang (Fox Film Noir):=
+ Dana Andrews,&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://frrt.riavendo.it/1947-movies.html&amp;ss=
+=3Dfb&amp;rt=3D1947+Movies&amp;cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3Mho0NDI4ZjB=
+lOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU8hh_c5lO5paJkx4eAdyubqtR-Cg" s=
+tyle=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gst=
+atic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"><=
+/a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://frrt.riaven=
+do.it/1947-movies.html&amp;ss=3Dtw&amp;rt=3D1947+Movies&amp;cd=3DKhM3OTM2Nz=
+Y4NzAwODY5Mzc0MzE3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU8=
+hh_c5lO5paJkx4eAdyubqtR-Cg" style=3D"text-decoration:none"> <img alt=3D"Twi=
+tter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px=
+;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=
+=3Dhttp://frrt.riavendo.it/1947-movies.html&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align=
+:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </t=
+able>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    =
+<tr> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12=
+px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> =
+ <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.goo=
+gle.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://vzvx.suggestionidisicilia.i=
+t/movies-1947.html&amp;ct=3Dga&amp;cd=3DCAEYBCoTNzkzNjc2ODcwMDg2OTM3NDMxNzI=
+aNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNG6FsJoXaLIvh7bWd44VfCG=
+vIjhcg" style=3D"color:#427fed;display:inline;text-decoration:none;font-siz=
+e:16px;line-height:20px"> <span>Movies <b>1947</b></span> </a> </span>  <di=
+v> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font=
+-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>suggest=
+ionidisicilia.it</span> </a> </div> <div style=3D"color:#252525;padding:2px=
+ 0px 0px 0px;font-size:12px;line-height:18px">Framed is a <b>1947</b> Ameri=
+can film noir directed by Richard Wallace and starring Glenn Ford. Directed=
+ by Gurinder Chadha, <b>PARTITION</b>: <b>1947</b> tells us&nbsp;...</div> =
+</div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp:/=
+/vzvx.suggestionidisicilia.it/movies-1947.html&amp;ss=3Dfb&amp;rt=3DMovies+=
+1947&amp;cd=3DKhM3OTM2NzY4NzAwODY5Mzc0MzE3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplb=
+jpVUw&amp;ssp=3DAMJHsmWUNwWA7f2mgBtYyB8G2TYL8uRYyQ" style=3D"text-decoratio=
+n:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images=
+/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://vzvx.suggestionidisicilia.it/movi=
+es-1947.html&amp;ss=3Dtw&amp;rt=3DMovies+1947&amp;cd=3DKhM3OTM2NzY4NzAwODY5=
+Mzc0MzE3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWUNwWA7f2mgB=
+tYyB8G2TYL8uRYyQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://=
+vzvx.suggestionidisicilia.it/movies-1947.html&amp;source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-alig=
+n:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </=
+table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>   =
+ <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8=
+;font-size:14px;vertical-align:middle;text-align:center;padding:10px 10px 1=
+0px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a h=
+ref=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC=
+5Aalg&amp;start=3D1583622290&amp;end=3D1583646407&amp;source=3Dalertsmail&a=
+mp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw#history" styl=
+e=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See more r=
+esults  </a> <span style=3D"font-size:12px;padding-left:15px;padding-right:=
+15px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzkzNjc2ODcwMDg2OTM3ND=
+MxNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%40=
+1947partitionarchive.org" style=3D"text-decoration:none;vertical-align:midd=
+le;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=
+=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;width:10=
+0%"> <tr> <td style=3D"font-family:Arial">  You have received this email be=
+cause you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https:/=
+/www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <s=
+pan style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"htt=
+ps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw" style=3D"text-decoration:none;color:#42=
+7fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"pad=
+ding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com=
+/alerts/feeds/11904403995941195721/13269326071362937275" style=3D"text-deco=
+ration:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/imag=
+es/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;ve=
+rtical-align:middle"> <span style=3D"display:inline;line-height:16px;vertic=
+al-align:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> <=
+tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"htt=
+ps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DNzkzNjc2ODcwMDg2OTM3NDMxNw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9J=
+lC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div styl=
+e=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedback =
+</div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000097bf3c05a051693f--

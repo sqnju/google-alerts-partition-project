@@ -1,0 +1,314 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a901:0:0:0:0:0 with SMTP id c1csp2198590iod;
+        Sun, 10 Jan 2021 19:45:23 -0800 (PST)
+X-Received: by 2002:a25:5:: with SMTP id 5mr21905223yba.478.1610336722906;
+        Sun, 10 Jan 2021 19:45:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1610336722; cv=none;
+        d=google.com; s=arc-20160816;
+        b=qBkO2QJutxpPqVkwolRnONpLYfAXPb6BIyXv4HIjCJZcxGjJtfkAjsolFGL0BrfI0X
+         FV2BfI4TFkFg1fLdveSFVVKkPq/LDGGrrTV5XVnaLCZbMoE5Bu5w8AbC4QNfvO90XMfN
+         Sec35H9cvYutb8QFiFiK0bbL2cQcHDwpTSqXgdrwMFP+xsk+vFFNBNBxgTbKJTps1rB5
+         CShDRfXbriRmmPWKqyYk548OQzGpC91S+PFGIu24lTFteELVmr1OQNOBDaqMJlrncrTF
+         1kl2qQHldIxRZMrqqxUdT8nMZoxEVHjh3y1KgrziPcLBsrpaHD3cp895dh/JCamhA0UL
+         iqbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=HIDZ2xubjRq5uNBCz3sNKgdJ4DjbZjEUfEKq3O5yKCM=;
+        b=MVeygSyDYCtkpVWEixvUKk1STNQFuyEBSRHNoL67ebPv79O+IZT/CDZrpQ/ColOtzC
+         q9O864XbN70dbtRMz4/auhT/C+K0Ix9rkYUGKah8aV37VTT7DVBfmIihmNJt16VXFgax
+         2eW1VNJfgWdYLE/SqOnekatRbYSxan3zeRC2+0SWIAD/IQoxK+Hytsu4Qhy5jH95wpHa
+         6DtoE9iyluz85zHkydtHhMJkLb+T9KGdKvFblr6zYf4IDycB8AXPtPx/HyU1m0PKadRz
+         QE+GAIRqb0ZHby8hIZH8uuBciEZyjCSNvwAqOMVohyNPnIKIjRzmPwtvkyZa4OHbUBLQ
+         doAQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=TkXm+PPC;
+       spf=pass (google.com: domain of 30sn7xxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30sn7XxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <30sn7XxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id t17sor4357466ybg.84.2021.01.10.19.45.22
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 10 Jan 2021 19:45:22 -0800 (PST)
+Received-SPF: pass (google.com: domain of 30sn7xxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=TkXm+PPC;
+       spf=pass (google.com: domain of 30sn7xxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30sn7XxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=HIDZ2xubjRq5uNBCz3sNKgdJ4DjbZjEUfEKq3O5yKCM=;
+        b=TkXm+PPCvAYC5GHjzZPfLOc0iq4XPZh2RqCYoaRm98W+iMFYZOdn5EOxc+8MYrJwcf
+         ptB9O/kUGGBuSydIfWDhVZgS+mBCA2+XB35VHVSvZ5IR+TgWg4G2Wk5cOYFEujXJ7VCQ
+         0v6sXNPFAqr9rtHcSw/oXh2QMO182vHoyAbykdD026ANBP2ZrrIqy6An/NY8Jp8i3LtV
+         Q3ZOfjNtXJKFpx1dKHhDi4dMHRZoVzoEBmvgnr9NeXrcnUT1Q0lB8SwpAS5Erpc7Xvtd
+         X1JcMoDZ0u7oFexlx+T74Hv1ElMjAenGLd2hVeUm7fX9TDR8vBg/uhwXHrkxUfB/1aPz
+         62ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=HIDZ2xubjRq5uNBCz3sNKgdJ4DjbZjEUfEKq3O5yKCM=;
+        b=JS3jjapFaQiM3+SET/OHlSf20P7FloPE1Fsh949Vpvmq61+2najkHU7/uptyKDGlhW
+         XwMDs4tJbgbZARmkAvVeEFJBPoJhGBXwzgL4z8dZX6z845YeiNE+42D5DfqzFfvn6yWH
+         ttuRv3js7V7Qpq46OaLtLB3vuh9zzsAQc+RVP81vZ7+f7GGYHoTZQGl1zbY0zFiH1VTC
+         5wXoTFQWO6nylX5Yu6FLtb4ABjI3BxWq7Vj2XoHpjUo8Nd8/YQtqwCEqv/ksAAsdE/AX
+         +C8l21fei9TQ56esgAILwWX0ClaRAMDIkm2+rOmZk+lhMKIsBNRI7JMio81+3oHCRBxZ
+         ueGg==
+X-Gm-Message-State: AOAM532JiMY/r7Qwes4QenwQbGJKLQjmvuY9G5AnPfk/RH8FUOD+0AY2
+	1ddVZ8ylgRU=
+X-Google-Smtp-Source: ABdhPJyd5WbZaIcwtQCk8DJ/rrXOpeO5BcxJDQ4KckzfkbNDLRRr6ViLi1w082Tf7kilcLW8XY8=
+MIME-Version: 1.0
+X-Received: by 2002:a25:abd0:: with SMTP id v74mr22404257ybi.193.1610336722693;
+ Sun, 10 Jan 2021 19:45:22 -0800 (PST)
+Date: Sun, 10 Jan 2021 19:45:22 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000532eef05b897bcda@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000532ecc05b897bcd7"
+
+--000000000000532ecc05b897bcd7
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpScyAz
+LjIgY3IgZHVlcyB1bnBhaWQsIHN1cHBseSBmcm9tIEhhcmlrZSBiYXJyYWdlIHRvIEJpa2FuZXIg
+Y3V0DQpUaGUgVHJpYnVuZQ0KQWZ0ZXIgdGhlIHBhcnRpdGlvbiBvZiBQdW5qYWIgaW4gQXVndXN0
+IDE5NDcsIEJhaGF3YWxwdXIgbWVyZ2VkIGluIFdlc3QNClB1bmphYiBwcm92aW5jZSBvZiBQYWtp
+c3RhbiBhbmQgQmlrYW5lciBiZWNhbWUgYSBwYXJ0IG9mIFJhamFzdGhhbi4NCjxodHRwczovL3d3
+dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy50cmlidW5laW5kaWEu
+Y29tL25ld3MvcHVuamFiL3JzLTMtMi1jci1kdWVzLXVucGFpZC1zdXBwbHktZnJvbS1oYXJpa2Ut
+YmFycmFnZS10by1iaWthbmVyLWN1dC0xOTY2ODAmY3Q9Z2EmY2Q9Q0FFWUFDb1VNVFl5T0Rjek16
+WTNPRE0yTVRRNU16VXhOVFF5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVz
+Zz1BRlFqQ05IbjIteWlGR295Vk92UG1HMmhhMGRhWS1GcWRRPg0KDQpJcyBPcHBvc2l0aW9uIGxv
+b2tpbmcgYmV5b25kIENvbmdyZXNzPw0KV2VGb3JOZXdzDQpIaW5kdSBNYWhhc2FiaGEgc3RhdGVk
+IHRoZSBwdXJwb3NlIG9mIHRoZSBpbml0aWF0aXZlIGlzIHRvICdlZHVjYXRlJw0KeW91bmdzdGVy
+cyBvbiB0aGUgUGFydGl0aW9uIG9mIEluZGlhLiBQdWJsaXNoZWQuIDMgaG91cnMgYWdvLiBvbi4g
+SmFudWFyeQ0KMTEsIDIwMjEuDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9
+dCZ1cmw9aHR0cHM6Ly93d3cud2Vmb3JuZXdzLmNvbS9pcy1vcHBvc2l0aW9uLWxvb2tpbmctYmV5
+b25kLWNvbmdyZXNzLyZjdD1nYSZjZD1DQUVZQVNvVU1UWXlPRGN6TXpZM09ETTJNVFE1TXpVeE5U
+UXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkVrSDBnMVB5
+Z2xfaVdpQ2s4SWs2RlBrZVBETGc+DQoNCg0KLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0
+aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/
+c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRZeU9EY3pNelkzT0RNMk1UUTVN
+elV4TlRRJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVh
+dGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/
+c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRZeU9EY3pNelkzT0RNMk1UUTVN
+elV4TlRRPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVFl5
+T0Rjek16WTNPRE0yTVRRNU16VXhOVFE+DQo=
+--000000000000532ecc05b897bcd7
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 11, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Rs 3.2 cr dues unpaid, supply from Harike barrage to Bika=
+ner cut"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Is Opposition looking beyond Congress?"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1610325896\u0026end=3D1610336722\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTYyODczMzY3ODM2MTQ5MzUxNTQ=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Rs 3.2 cr dues unpaid, supply from Harike barrage to Bikane=
+r cut",
+      "description": "After the partition of Punjab in August 1947, Bahawal=
+pur merged in West Punjab province of Pakistan and Bikaner became a part of=
+ Rajasthan.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.tribuneindia.com/news/punjab/rs-3-2-cr-dues-unpaid-supply-from-har=
+ike-barrage-to-bikaner-cut-196680\u0026ct=3Dga\u0026cd=3DCAEYACoUMTYyODczMz=
+Y3ODM2MTQ5MzUxNTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNHn2=
+-yiFGoyVOvPmG2ha0daY-FqdQ"
+    }, {
+      "type": "LINK",
+      "title": "Is Opposition looking beyond Congress?",
+      "description": "Hindu Mahasabha stated the purpose of the initiative =
+is to 'educate' youngsters on the Partition of India. Published. 3 hours ag=
+o. on. January 11, 2021.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.wefornews.com/is-opposition-looking-beyond-congress/\u0026ct=3Dga\=
+u0026cd=3DCAEYASoUMTYyODczMzY3ODM2MTQ5MzUxNTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tO=
+mVuOlVT\u0026usg=3DAFQjCNEkH0g1Pygl_iWiCk8Ik6FPkePDLg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTYyODczMzY3ODM2MTQ5MzUxNTQ" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNjI4NzMzNjc4MzYxNDkzNTE1NA" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 11, 202=
+1</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a=
+ href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://ww=
+w.tribuneindia.com/news/punjab/rs-3-2-cr-dues-unpaid-supply-from-harike-bar=
+rage-to-bikaner-cut-196680&amp;ct=3Dga&amp;cd=3DCAEYACoUMTYyODczMzY3ODM2MTQ=
+5MzUxNTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNHn2-yiFGoyVOv=
+PmG2ha0daY-FqdQ" itemprop=3D"url" style=3D"color:#427fed;display:inline;tex=
+t-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name"=
+>Rs 3.2 cr dues unpaid, supply from Harike barrage to Bikaner cut</span> </=
+a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"=
+publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=
+=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#=
+737373"> <span itemprop=3D"name">The Tribune</span> </a> </div> <div itempr=
+op=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size=
+:12px;line-height:18px">After the <b>partition</b> of Punjab in August <b>1=
+947</b>, Bahawalpur merged in West Punjab province of Pakistan and Bikaner =
+became a part of Rajasthan.</div> </div>   <table> <tr> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.tribuneindia.com/news/punjab/rs-3-2=
+-cr-dues-unpaid-supply-from-harike-barrage-to-bikaner-cut-196680&amp;ss=3Df=
+b&amp;rt=3DRs+3.2+cr+dues+unpaid,+supply+from+Harike+barrage+to+Bikaner+cut=
+&amp;cd=3DKhQxNjI4NzMzNjc4MzYxNDkzNTE1NDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46V=
+VM&amp;ssp=3DAMJHsmVSdz3DwzE1ARNcgqNVIoxZW6rw6A" style=3D"text-decoration:n=
+one"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb=
+-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16=
+" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sha=
+re?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.tribuneindia.com/news/punjab/rs=
+-3-2-cr-dues-unpaid-supply-from-harike-barrage-to-bikaner-cut-196680&amp;ss=
+=3Dtw&amp;rt=3DRs+3.2+cr+dues+unpaid,+supply+from+Harike+barrage+to+Bikaner=
++cut&amp;cd=3DKhQxNjI4NzMzNjc4MzYxNDkzNTE1NDIaNDQyOGYwZTliMGQ1NTZjMTpjb206Z=
+W46VVM&amp;ssp=3DAMJHsmVSdz3DwzE1ARNcgqNVIoxZW6rw6A" style=3D"text-decorati=
+on:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images=
+/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D=
+"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google=
+.com/alerts/feedback?ffu=3Dhttps://www.tribuneindia.com/news/punjab/rs-3-2-=
+cr-dues-unpaid-supply-from-harike-barrage-to-bikaner-cut-196680&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYyODczMzY3ODM2MTQ5MzUxN=
+TQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoratio=
+n:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant=
+ </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:=
+18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Artic=
+le"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12=
+px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> =
+<a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://=
+www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.wefornews.com/i=
+s-opposition-looking-beyond-congress/&amp;ct=3Dga&amp;cd=3DCAEYASoUMTYyODcz=
+MzY3ODM2MTQ5MzUxNTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEk=
+H0g1Pygl_iWiCk8Ik6FPkePDLg" itemprop=3D"url" style=3D"color:#427fed;display=
+:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itempr=
+op=3D"name">Is Opposition looking beyond Congress?</span> </a> </span>  <di=
+v> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" item=
+scope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#7373=
+73;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span =
+itemprop=3D"name">WeForNews</span> </a> </div> <div itemprop=3D"description=
+" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height=
+:18px">Hindu Mahasabha stated the purpose of the initiative is to &#39;educ=
+ate&#39; youngsters on the <b>Partition</b> of <b>India</b>. Published. 3 h=
+ours ago. on. January 11, 2021.</div> </div>   <table> <tr> <td width=3D"16=
+" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sha=
+re?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.wefornews.com/is-opposition-loo=
+king-beyond-congress/&amp;ss=3Dfb&amp;rt=3DIs+Opposition+looking+beyond+Con=
+gress%3F&amp;cd=3DKhQxNjI4NzMzNjc4MzYxNDkzNTE1NDIaNDQyOGYwZTliMGQ1NTZjMTpjb=
+206ZW46VVM&amp;ssp=3DAMJHsmUPKkhQIAWw0E3GvrLBuEzLbJHBPA" style=3D"text-deco=
+ration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/i=
+mages/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td wid=
+th=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/al=
+erts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.wefornews.com/is-opposi=
+tion-looking-beyond-congress/&amp;ss=3Dtw&amp;rt=3DIs+Opposition+looking+be=
+yond+Congress%3F&amp;cd=3DKhQxNjI4NzMzNjc4MzYxNDkzNTE1NDIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUPKkhQIAWw0E3GvrLBuEzLbJHBPA" style=3D"t=
+ext-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/a=
+lerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:=
+//www.google.com/alerts/feedback?ffu=3Dhttps://www.wefornews.com/is-opposit=
+ion-looking-beyond-congress/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DU=
+S&amp;msgid=3DMTYyODczMzY3ODM2MTQ5MzUxNTQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahnts=
+Lmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#=
+aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> <=
+/div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspa=
+n=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;=
+vertical-align:middle;text-align:center;padding:10px 10px 10px 10px;line-he=
+ight:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://w=
+ww.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=
+=3D1610325896&amp;end=3D1610336722&amp;source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTYyODczMzY3ODM2MTQ5MzUxNTQ#history" style=3D"text-deco=
+ration:none;vertical-align:middle;color:#427fed">  See more results  </a> <=
+span style=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aa=
+a">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsma=
+il&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYyODczMzY3ODM2MTQ5MzUxNTQ&amp;s=3D=
+AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partition=
+archive.org" style=3D"text-decoration:none;vertical-align:middle;color:#427=
+fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding-top=
+:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td s=
+tyle=3D"font-family:Arial">  You have received this email because you have =
+subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com=
+/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYy=
+ODczMzY3ODM2MTQ5MzUxNTQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" st=
+yle=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"p=
+adding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.googl=
+e.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYyOD=
+czMzY3ODM2MTQ5MzUxNTQ" style=3D"text-decoration:none;color:#427fed">  View =
+all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px=
+ 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds=
+/11904403995941195721/13269326071362937275" style=3D"text-decoration:none;c=
+olor:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif=
+" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:=
+middle"> <span style=3D"display:inline;line-height:16px;vertical-align:midd=
+le"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=
+=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.goog=
+le.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYyO=
+DczMzY3ODM2MTQ5MzUxNTQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display=
+:inline;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> =
+</td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000532ecc05b897bcd7--

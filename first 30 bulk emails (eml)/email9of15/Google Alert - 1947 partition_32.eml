@@ -1,0 +1,332 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:7711:0:0:0:0:0 with SMTP id n17-v6csp250743iom;
+        Tue, 28 Aug 2018 20:31:25 -0700 (PDT)
+X-Received: by 2002:a0d:e942:: with SMTP id s63-v6mr2373324ywe.504.1535513485824;
+        Tue, 28 Aug 2018 20:31:25 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1535513485; cv=none;
+        d=google.com; s=arc-20160816;
+        b=EuFiS8htoguqlxk4ST1x7EsSNMk8MCLbyMOLs0lR67Fxu/XU73mjg941lgP40JOOqw
+         cRZiJcngm7WgvQUb86fv1cMKeQmXqnzhJbaxzyAOg4BSw6w5sbBAK2A5+l9js4trs8hw
+         v1PqbTtZoVOdfaT+u10s6r6iO7dZdZwMWxKmiaqQEvvTaGR4BPMwMH86Xl5D3/9PGKWj
+         mzS10GH5yQKyakJkEuZdc1NN1CPY0hkpm/727uixJYYSLzVJrXvFy8NHIMuVZf+FO9y0
+         LamvUY8bo513GIHrsLK6iPjIdUGrzxbx/JNsTT8Uep9aMupDFZAurSKBPWDPvJO4+ns+
+         3S1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=3iIXCWtt8vrfRd6lIKfLGSmXLFsyZy0UtUcI4EPQ6w0=;
+        b=ypYJhZX7DhYZFfiU7mlf7vuzFVjk7bhtlT0s2K1LZYb/MeRBnmaBucVa/+tljS7t8/
+         eJytppnKzJfhLwjeuZ1Y07WHPujk24Ird44qdOmQr07HEygbAqvyOP9JQklOtlU/43Rn
+         mmJrPA05JuYC5JzaOldimdEv02vmHfg3ifMMZv35Q6K2LZsipB3nExSu2YfKB8xKvPGc
+         phKpjLZ8C9O8wAJcF/0ppXOQDRzCjqNzzn0PnAwKs8J71REmdrlWXGPMsBpaTnOOADwl
+         8N82lRu3/kSsFykaX5OZ9Y/aVbGprsEuT2b04asJOpdeQjw+2jhIe9/4OC5v9bvd3YcW
+         hbMA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="NsEbD/U0";
+       spf=pass (google.com: domain of 3jrogwxqkak4uccuzsozsfhg-bcfsdzmuccuzs.qca@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3jROGWxQKAK4UccUZSOZSfhg-bcfSdZmUccUZS.Qca@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3jROGWxQKAK4UccUZSOZSfhg-bcfSdZmUccUZS.Qca@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id b62-v6sor709774ybb.121.2018.08.28.20.31.25
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 28 Aug 2018 20:31:25 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3jrogwxqkak4uccuzsozsfhg-bcfsdzmuccuzs.qca@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="NsEbD/U0";
+       spf=pass (google.com: domain of 3jrogwxqkak4uccuzsozsfhg-bcfsdzmuccuzs.qca@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3jROGWxQKAK4UccUZSOZSfhg-bcfSdZmUccUZS.Qca@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=3iIXCWtt8vrfRd6lIKfLGSmXLFsyZy0UtUcI4EPQ6w0=;
+        b=NsEbD/U0SV6gbVEgotSFZ/DMbxRKpIfbKbOidLd9TKtiOnUNjLgooBgVkBtR3iGMaR
+         Z/pL+PDprQrSWkmyA33odchA7xPVT+MheIyLki942QotxtkznEuCJAKiNfXMdn/DxGwY
+         4whube6NOYlpPLo+YXdToYXkNoxux+4kSv1gIGX8qHhCTxUjdoas76xU/0H/eISfsO+/
+         kyUcBxYYzCkmz1PNbrvk4qxwRuEUHzXIsYyw/+samy7HJeHNEgLMAIvJ5CihlNSn0KgC
+         PKEWxOV8g5r1hmfGprhYIhtOu+3mavNMVupNfipJ+lOrroBnCPh4UUaA0OLBucXh+yJm
+         01nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=3iIXCWtt8vrfRd6lIKfLGSmXLFsyZy0UtUcI4EPQ6w0=;
+        b=QnzfRO0bozE6VlsyImg48qiRDn+5M4yPkmN1a9M5PqMEJiLX9lPYq1T8NDSmrZ93OA
+         GbzsN7ytIRKMaTaaYCn1sHfeszL0GCJkAFHqSsv3GwwBkxTNequKaPU1Ojf4zYkkDOa7
+         6P1XyC274vvBOKR7N/FPUVMkK6cknD4pcMWZCZt0JBm8GFGGPcbeiN74ZhSBbtF/avXv
+         /plt9erMF8uoWNw8ZEwRjhWc5RDt0Uk0tBBwsijcDyY2iwk47++sT0quZTK2Ev0WgqKV
+         9bYzdyCQEJtK19EuwCgGrECmg8gJqESorgf7LtRPmp6+b6nb0617Z5MbKbnE6sa+N16e
+         HQpw==
+X-Gm-Message-State: APzg51Accs8t6PjtpwY8SoBRkV08DIKlolOeUrUPaEKCzpFaW9O35DeU
+	MsV+0Nf0fPs=
+X-Google-Smtp-Source: ANB0Vdb2dUnHxn3zYE6sIFXGUAKN3ddaFYck56k2AHqjzjJgnvAw4Twj0MSIFE72a7kkc8beQhQ=
+MIME-Version: 1.0
+X-Received: by 2002:a5b:5c6:: with SMTP id w6-v6mr1255678ybp.38.1535513485382;
+ Tue, 28 Aug 2018 20:31:25 -0700 (PDT)
+Date: Tue, 28 Aug 2018 20:31:25 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000d815a405748a9707@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000d8158305748a9704"
+
+--000000000000d8158305748a9704
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDIgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCmd1aWx0
+eSBtZW4gb2YgaW5kaWEgcyBwYXJ0aXRpb24gcGRmDQpOTywgUEFSVElUSU9OIE9GIGlORElBIElT
+IFZFUlkgVkVSWSBVU0VMRVNTIFdoZW4gd2FzIHRoZSBwYXJ0aXRpb24gb2YgSW5kaWENCmluc3Rh
+dGVkPyBUaGUgSW5kaWFuIEluZGVwZW5kZW5jZSBBY3QgMTk0NyBoYWQgZGVjaWRlZCAxNSAuLi4N
+CjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8va3dhZHdv
+ZW1lcnNlbi5kZG5zLm5ldC9ndWlsdHktbWVuLW9mLWluZGlhLXMtcGFydGl0aW9uLXBkZi5odG1s
+JmN0PWdhJmNkPUNBRVlBQ29VTVRZMU56TXdNalExTVRjNU5Ua3lNakE0TVRZeUdqUTBNamhtTUdV
+NVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNORXBPUVprSEFaTW1mNWt3TklzNDBp
+Uk4yaEp3UT4NCg0KUGFydGl0aW9uIDE5NDcgdGltZSBIYXJ5YW52aSBtdXNsaW0gaW4gcGFraXN0
+YW4gSGFyeWFudmkgYm9saQ0KU2hlciBTaW5naCBSYW5hIHwg4KSq4KWD4KSl4KWN4KS14KWA4KSw
+4KS+4KScIOCkmuCljOCkueCkvuCkqCDgpJXgpYAg4KSF4KS44KWN4KSl4KS/4KSv4KS+4KSBIOCk
+reCkvuCksOCkpCDgpLLgpL7gpKjgpYcg4KS14KS+4KSy4KWHIOCktuCkluCljeCkuCDgpLbgpYfg
+pLAg4KS44KS/4KSC4KS5DQrgpLDgpL7gpKPgpL4g4KSV4KWAIOCkleCkueCkvuCkqOClgCAuLi4N
+CjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5z
+b2NpYWx6b24ubWUvdmlkZW9zL3dhdGNoLzVJaV8tcm90d0EwJmN0PWdhJmNkPUNBRVlBU29VTVRZ
+MU56TXdNalExTVRjNU5Ua3lNakE0TVRZeUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1
+T2xWVCZ1c2c9QUZRakNORzY4c01lcnBXY3BVNk1vV0FhVE1UUU1JN242dz4NCg0KDQotIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdv
+b2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dp
+ZD1NVFkxTnpNd01qUTFNVGM1TlRreU1qQTRNVFkmcz1BQjJYcTRqYm02aUtEeG1nN2x1NmFobnRz
+TG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxodHRwczov
+L3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dp
+ZD1NVFkxTnpNd01qUTFNVGM1TlRreU1qQTRNVFk+DQoNClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIg
+YWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWls
+JmhsPWVuJmdsPVVTJm1zZ2lkPU1UWTFOek13TWpRMU1UYzVOVGt5TWpBNE1UWT4NCg==
+--000000000000d8158305748a9704
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: August 29, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "guilty men of india s partition pdf"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Partition 1947 time Haryanvi muslim in pakistan Haryanvi =
+boli"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1535505338\u0026end=3D1535513485\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTY1NzMwMjQ1MTc5NTkyMjA4MTY=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "guilty men of india s partition pdf",
+      "description": "NO, PARTITION OF iNDIA IS VERY VERY USELESS When was =
+the partition of India instated? The Indian Independence Act 1947 had decid=
+ed 15 ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://kwadwoemersen.ddns.net/guilty-men-of-india-s-partition-pdf.html\u0026ct=
+=3Dga\u0026cd=3DCAEYACoUMTY1NzMwMjQ1MTc5NTkyMjA4MTYyGjQ0MjhmMGU5YjBkNTU2YzE=
+6Y29tOmVuOlVT\u0026usg=3DAFQjCNEpOQZkHAZMmf5kwNIs40iRN2hJwQ"
+    }, {
+      "type": "LINK",
+      "title": "Partition 1947 time Haryanvi muslim in pakistan Haryanvi bo=
+li",
+      "description": "Sher Singh Rana | =E0=A4=AA=E0=A5=83=E0=A4=A5=E0=A5=
+=8D=E0=A4=B5=E0=A5=80=E0=A4=B0=E0=A4=BE=E0=A4=9C =E0=A4=9A=E0=A5=8C=E0=A4=
+=B9=E0=A4=BE=E0=A4=A8 =E0=A4=95=E0=A5=80 =E0=A4=85=E0=A4=B8=E0=A5=8D=E0=A4=
+=A5=E0=A4=BF=E0=A4=AF=E0=A4=BE=E0=A4=81 =E0=A4=AD=E0=A4=BE=E0=A4=B0=E0=A4=
+=A4 =E0=A4=B2=E0=A4=BE=E0=A4=A8=E0=A5=87 =E0=A4=B5=E0=A4=BE=E0=A4=B2=E0=A5=
+=87 =E0=A4=B6=E0=A4=96=E0=A5=8D=E0=A4=B8 =E0=A4=B6=E0=A5=87=E0=A4=B0 =E0=A4=
+=B8=E0=A4=BF=E0=A4=82=E0=A4=B9 =E0=A4=B0=E0=A4=BE=E0=A4=A3=E0=A4=BE =E0=A4=
+=95=E0=A5=80 =E0=A4=95=E0=A4=B9=E0=A4=BE=E0=A4=A8=E0=A5=80 ...",
+      "image_url": "https://images1-focus-opensocial.googleusercontent.com/=
+gadgets/proxy?container=3Dfocus\u0026url=3Dhttps://i.ytimg.com/vi/5Ii_-rotw=
+A0/hqdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.socialzon.me/videos/watch/5Ii_-rotwA0\u0026ct=3Dga\u0026cd=3DCAEYA=
+SoUMTY1NzMwMjQ1MTc5NTkyMjA4MTYyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026us=
+g=3DAFQjCNG68sMerpWcpU6MoWAaTMTQMI7n6w"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTY1NzMwMjQ1MTc5NTkyMjA4MTY" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNjU3MzAyNDUxNzk1OTIyMDgxNg" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">August 29, 2018=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+WEB </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;ver=
+tical-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px =
+0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttp://kwadwoemersen.ddns.net/guilty-men-of-india-s-partition-pdf.html&a=
+mp;ct=3Dga&amp;cd=3DCAEYACoUMTY1NzMwMjQ1MTc5NTkyMjA4MTYyGjQ0MjhmMGU5YjBkNTU=
+2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEpOQZkHAZMmf5kwNIs40iRN2hJwQ" style=3D"co=
+lor:#427fed;display:inline;text-decoration:none;font-size:16px;line-height:=
+20px"> <span>guilty men of india s <b>partition</b> pdf</span> </a> </span>=
+  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373=
+;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>Dd=
+ns.net</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0=
+px;font-size:12px;line-height:18px">NO, <b>PARTITION</b> OF iNDIA IS VERY V=
+ERY USELESS When was the <b>partition</b> of India instated? The Indian Ind=
+ependence Act <b>1947</b> had decided 15&nbsp;...</div> </div>   <table> <t=
+r> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://kwadwoemersen.ddns=
+.net/guilty-men-of-india-s-partition-pdf.html&amp;ss=3Dgp&amp;rt=3Dguilty+m=
+en+of+india+s+partition+pdf&amp;cd=3DKhQxNjU3MzAyNDUxNzk1OTIyMDgxNjIaNDQyOG=
+YwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWo4Z7xwcvvTbBUY7jLje4Outq98w"=
+ style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://ww=
+w.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"=
+16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"htt=
+ps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://kwadwo=
+emersen.ddns.net/guilty-men-of-india-s-partition-pdf.html&amp;ss=3Dfb&amp;r=
+t=3Dguilty+men+of+india+s+partition+pdf&amp;cd=3DKhQxNjU3MzAyNDUxNzk1OTIyMD=
+gxNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWo4Z7xwcvvTbBUY7j=
+Lje4Outq98w" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"h=
+ttps://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" =
+width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a hr=
+ef=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp=
+://kwadwoemersen.ddns.net/guilty-men-of-india-s-partition-pdf.html&amp;ss=
+=3Dtw&amp;rt=3Dguilty+men+of+india+s+partition+pdf&amp;cd=3DKhQxNjU3MzAyNDU=
+xNzk1OTIyMDgxNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWo4Z7x=
+wcvvTbBUY7jLje4Outq98w" style=3D"text-decoration:none"> <img alt=3D"Twitter=
+" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;fon=
+t-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dht=
+tp://kwadwoemersen.ddns.net/guilty-men-of-india-s-partition-pdf.html&amp;so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY1NzMwMjQ1MTc5NTkyM=
+jA4MTY&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decor=
+ation:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrele=
+vant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-ri=
+ght:18px"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td sty=
+le=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4=
+e4e4;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://w=
+ww.socialzon.me/videos/watch/5Ii_-rotwA0&amp;ct=3Dga&amp;cd=3DCAEYASoUMTY1N=
+zMwMjQ1MTc5NTkyMjA4MTYyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjC=
+NG68sMerpWcpU6MoWAaTMTQMI7n6w" style=3D"color:#427fed;display:inline;text-d=
+ecoration:none;font-size:16px;line-height:20px"> <span><b>Partition 1947</b=
+> time Haryanvi muslim in pakistan Haryanvi boli</span> </a> </span>  <div>=
+ <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-s=
+ize:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>SocialZon=
+</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;fon=
+t-size:12px;line-height:18px">Sher Singh Rana | =E0=A4=AA=E0=A5=83=E0=A4=A5=
+=E0=A5=8D=E0=A4=B5=E0=A5=80=E0=A4=B0=E0=A4=BE=E0=A4=9C =E0=A4=9A=E0=A5=8C=
+=E0=A4=B9=E0=A4=BE=E0=A4=A8 =E0=A4=95=E0=A5=80 =E0=A4=85=E0=A4=B8=E0=A5=8D=
+=E0=A4=A5=E0=A4=BF=E0=A4=AF=E0=A4=BE=E0=A4=81 =E0=A4=AD=E0=A4=BE=E0=A4=B0=
+=E0=A4=A4 =E0=A4=B2=E0=A4=BE=E0=A4=A8=E0=A5=87 =E0=A4=B5=E0=A4=BE=E0=A4=B2=
+=E0=A5=87 =E0=A4=B6=E0=A4=96=E0=A5=8D=E0=A4=B8 =E0=A4=B6=E0=A5=87=E0=A4=B0 =
+=E0=A4=B8=E0=A4=BF=E0=A4=82=E0=A4=B9 =E0=A4=B0=E0=A4=BE=E0=A4=A3=E0=A4=BE =
+=E0=A4=95=E0=A5=80 =E0=A4=95=E0=A4=B9=E0=A4=BE=E0=A4=A8=E0=A5=80&nbsp;...</=
+div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a=
+ href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dh=
+ttps://www.socialzon.me/videos/watch/5Ii_-rotwA0&amp;ss=3Dgp&amp;rt=3DParti=
+tion+1947+time+Haryanvi+muslim+in+pakistan+Haryanvi+boli&amp;cd=3DKhQxNjU3M=
+zAyNDUxNzk1OTIyMDgxNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsm=
+WDVjC7vJglKD1a1oXsrlzJGmAvFA" style=3D"text-decoration:none"> <img alt=3D"G=
+oogle Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://www.socialzon.me/videos/watch/5Ii_-rotwA0&amp;ss=
+=3Dfb&amp;rt=3DPartition+1947+time+Haryanvi+muslim+in+pakistan+Haryanvi+bol=
+i&amp;cd=3DKhQxNjU3MzAyNDUxNzk1OTIyMDgxNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46=
+VVM&amp;ssp=3DAMJHsmWDVjC7vJglKD1a1oXsrlzJGmAvFA" style=3D"text-decoration:=
+none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/f=
+b-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"1=
+6" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sh=
+are?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.socialzon.me/videos/watch/5Ii_=
+-rotwA0&amp;ss=3Dtw&amp;rt=3DPartition+1947+time+Haryanvi+muslim+in+pakista=
+n+Haryanvi+boli&amp;cd=3DKhQxNjU3MzAyNDUxNzk1OTIyMDgxNjIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWDVjC7vJglKD1a1oXsrlzJGmAvFA" style=3D"te=
+xt-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/al=
+erts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:/=
+/www.google.com/alerts/feedback?ffu=3Dhttps://www.socialzon.me/videos/watch=
+/5Ii_-rotwA0&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMT=
+Y1NzMwMjQ1MTc5NTkyMjA4MTY&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" =
+style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10=
+px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td =
+style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=
+=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align=
+:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bord=
+er:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/=
+alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1535505338&a=
+mp;end=3D1535513485&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DMTY1NzMwMjQ1MTc5NTkyMjA4MTY#history" style=3D"text-decoration:none;ver=
+tical-align:middle;color:#427fed">  See more results  </a> <span style=3D"f=
+ont-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a =
+href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DMTY1NzMwMjQ1MTc5NTkyMjA4MTY&amp;s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" st=
+yle=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this =
+alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:=
+12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fa=
+mily:Arial">  You have received this email because you have subscribed to <=
+b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?=
+source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY1NzMwMjQ1MTc5NTk=
+yMjA4MTY&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px =
+0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY1NzMwMjQ1MTc5NTkyM=
+jA4MTY" style=3D"text-decoration:none;color:#427fed">  View all your alerts=
+  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-f=
+amily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941=
+195721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> =
+<img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" b=
+order=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span =
+style=3D"display:inline;line-height:16px;vertical-align:middle"> Receive th=
+is alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px=
+ 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=
+ource=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTY1NzMwMjQ1MTc5NTky=
+MjA4MTY&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=
+=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;line-=
+height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> <=
+/table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000d8158305748a9704--

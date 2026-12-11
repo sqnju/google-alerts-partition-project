@@ -1,0 +1,246 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6602:2ad5:0:0:0:0 with SMTP id m21csp4146132iov;
+        Mon, 6 Jul 2020 00:15:41 -0700 (PDT)
+X-Received: by 2002:a25:84d0:: with SMTP id x16mr40380805ybm.238.1594019741034;
+        Mon, 06 Jul 2020 00:15:41 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1594019741; cv=none;
+        d=google.com; s=arc-20160816;
+        b=MuF+7d0meLblveArfEA5YgrWin7CZGCk00HKuUhT/f/kwKcSCkRWHBxRXpL8N1CBsy
+         sdf5wvpum9WMsMLysHiZxeIfKVzoNCvd38eEgSw/iGgxVsznNNEX7Rn1XF/HAUXfqpE3
+         /46YS4EMak4lZOWES78hkuNBRkj3xKHEvBzLSTpI7w+7SOYLTyW4dSFNr/TLtSduQx+x
+         jRWuXvXdRa3vLmlk0L4ddFQhhSAUS79sVMSgFvfihgpNJ+xjddByAdQurgCtA05d9a1V
+         TKrnC7JCkRrrpUOPz8czsjKp3caJ0c49cyfEFq+nEG793Joc0EFWQi+iL1URfx2pryBb
+         mfUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=Z0i5ga3S1Z3Fq7jgdOg4FReL/3sXgzriWh93NCesfeQ=;
+        b=QzoL+taQQXS/DOPJV1BsmWSANIQuQc9W/5B08xj4MjrQVfd1ACWWTlCUFxt6BxA1Cc
+         3stuCjTl6rLKjFt7yPxtNu66VcEE4GZozLVaivaXC2YVBw6x2og0GycS18nmCkpkOvRc
+         WXQJxhmK/NeF5Wq7wOJWpMY2JVTbvOaZr7ZURT/xreD6y71onwulRo2YKGm80rjvEwIf
+         iZ33DPhAiTjzGmJ8+Qd/jaiBiiGBJPcXhEZwWQgXeyu8BS3KJZHumX9Gy3+b0pPO/KuX
+         TA5zCYXVRG3ibAnXWgg3cKgAypfCu5eyRwoL2qkk+9gwScIs1kx/7YaKxLx7lhxEMHRD
+         Ycgg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="Vosf/Ula";
+       spf=pass (google.com: domain of 3nm8cxxqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nM8CXxQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3nM8CXxQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id i9sor13803043ybl.171.2020.07.06.00.15.40
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 06 Jul 2020 00:15:41 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3nm8cxxqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="Vosf/Ula";
+       spf=pass (google.com: domain of 3nm8cxxqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nM8CXxQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=Z0i5ga3S1Z3Fq7jgdOg4FReL/3sXgzriWh93NCesfeQ=;
+        b=Vosf/UlafzY1zXrC6rXVpGlyH4Gwi+JScIPFp5izdeQrCPARk9cH1n3mkN1kQEPA2n
+         k772YWNILvluZTChEbXQkq2joPmrd6uPcX41euQmcmXwVhcrIEjH+WUJvPugzq49FxcZ
+         BliNmFAx+SFgixOj1X/niZno+HPAfod7RkRwK4s+vfGsZZmvA1pyAcOO5inysq0HDwEO
+         H8DDpqwd1wJe6ac8BWENQwsSVMwMPUrPmWmrzzZ0HMj/AKJYl2LlUGbPvnloI+uWBngm
+         NTiMjigKaPI6q0dkaof6F0RlouG3ppkAdxsRAYRlBY2k9qXLOCrKK1ajATJu7Iu0g1aU
+         IpHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=Z0i5ga3S1Z3Fq7jgdOg4FReL/3sXgzriWh93NCesfeQ=;
+        b=K8tCfxjyI7/G95KM2h4CgFIbO97eUNBMVdZx3t+VCTrReuT43KSOT+QGDgCvk1nnf3
+         aCIX0wV1RuzHd8EZBQae96nXyw+kwWZb90kACmlJVWSliH47EpzPti3tHT75Ba0K6SoM
+         85qcfD82qhZ5tyH7YYK2v0ZFTnPnr7Z4Qkx8axI3+8wpt39jRFglulrSuApV+Kx7Zw/X
+         Hi0kD6gb+3BcswZ4MrFlIbEBzzUd0wG85C2B5efMTPhMf0ZXgsLgIxiBopmgLAlj7z0W
+         /nd8tkdwE88sk6rc1bn0ZYjQMvPaabEST8Cg+a8ifgwoqCfF4do2IKxup9BYqWNov4Xl
+         9Biw==
+X-Gm-Message-State: AOAM533zcwEv7M59ZOlKb2r3M3kRYYfmGfXbs2S7EPAJc6BIFvwBx34I
+	4KPG6eBvSGA=
+X-Google-Smtp-Source: ABdhPJzYgXllyAREihQu/MGmHdKQ61MvnJepdkHCg/XpA0WJ4V55+E8Xa9wz6Hi3ZaUPJI6FIh0=
+MIME-Version: 1.0
+X-Received: by 2002:a25:dc54:: with SMTP id y81mr1419886ybe.193.1594019740556;
+ Mon, 06 Jul 2020 00:15:40 -0700 (PDT)
+Date: Mon, 06 Jul 2020 00:15:40 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000669fc805a9c0a471@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000669faa05a9c0a46e"
+
+--000000000000669faa05a9c0a46e
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 1 new result for [1947 partition] ===
+
+Explain any five consequences of partition of india in 1947
+They had failed to administer the violence affected regions and people had
+lost their faith in such a government long ago. The partition had adverse
+...
+<https://www.google.com/url?rct=j&sa=t&url=https://brainly.in/question/19178756&ct=ga&cd=CAEYACoTNzYzMTc0NDQyNzAzMzIzMjg1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNGe2iuohn0h1j37VYTJ-hnbzATFhA>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=NzYzMTc0NDQyNzAzMzIzMjg1OA&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NzYzMTc0NDQyNzAzMzIzMjg1OA>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NzYzMTc0NDQyNzAzMzIzMjg1OA>
+
+--000000000000669faa05a9c0a46e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: July 6, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Explain any five consequences of partition of india in 19=
+47"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1594017470\u0026end=3D1594019740\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzYzMTc0NDQyNzAzMzIzMjg1OA#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Explain any five consequences of partition of india in 1947=
+",
+      "description": "They had failed to administer the violence affected r=
+egions and people had lost their faith in such a government long ago. The p=
+artition had adverse ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://brainly.in/question/19178756\u0026ct=3Dga\u0026cd=3DCAEYACoTNzYzMTc0ND=
+QyNzAzMzIzMjg1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNGe2i=
+uohn0h1j37VYTJ-hnbzATFhA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzYzMTc0NDQyNzAzMzIzMjg1OA" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3NjMxNzQ0NDI3MDMzMjMyODU4" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">July 6, 2020</a> =
+</div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D=
+"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bot=
+tom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WEB <=
+/span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertica=
+l-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px =
+0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dht=
+tps://brainly.in/question/19178756&amp;ct=3Dga&amp;cd=3DCAEYACoTNzYzMTc0NDQ=
+yNzAzMzIzMjg1ODIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGe2iuo=
+hn0h1j37VYTJ-hnbzATFhA" style=3D"color:#427fed;display:inline;text-decorati=
+on:none;font-size:16px;line-height:20px"> <span>Explain any five consequenc=
+es of <b>partition</b> of india in <b>1947</b></span> </a> </span>  <div> <=
+div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-siz=
+e:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>Brainly.in<=
+/span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font=
+-size:12px;line-height:18px">They had failed to administer the violence aff=
+ected regions and people had lost their faith in such a government long ago=
+. The <b>partition</b> had adverse&nbsp;...</div> </div>   <table> <tr> <td=
+ width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.co=
+m/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brainly.in/question/191=
+78756&amp;ss=3Dfb&amp;rt=3DExplain+any+five+consequences+of+partition+of+in=
+dia+in+1947&amp;cd=3DKhM3NjMxNzQ0NDI3MDMzMjMyODU4Mho0NDI4ZjBlOWIwZDU1NmMxOm=
+NvbTplbjpVUw&amp;ssp=3DAMJHsmVIA9aq2HvdwXSR-TRmUc70ZAu2XA" style=3D"text-de=
+coration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts=
+/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td w=
+idth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/=
+alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brainly.in/question/19178=
+756&amp;ss=3Dtw&amp;rt=3DExplain+any+five+consequences+of+partition+of+indi=
+a+in+1947&amp;cd=3DKhM3NjMxNzQ0NDI3MDMzMjMyODU4Mho0NDI4ZjBlOWIwZDU1NmMxOmNv=
+bTplbjpVUw&amp;ssp=3DAMJHsmVIA9aq2HvdwXSR-TRmUc70ZAu2XA" style=3D"text-deco=
+ration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/im=
+ages/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td styl=
+e=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.go=
+ogle.com/alerts/feedback?ffu=3Dhttps://brainly.in/question/19178756&amp;sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzYzMTc0NDQyNzAzMzIzMj=
+g1OA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irreleva=
+nt </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-righ=
+t:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"ba=
+ckground-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:cent=
+er;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;fo=
+nt-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iK=
+Dxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1594017470&amp;end=3D1594019740&amp=
+;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzYzMTc0NDQyNzAzMz=
+IzMjg1OA#history" style=3D"text-decoration:none;vertical-align:middle;color=
+:#427fed">  See more results  </a> <span style=3D"font-size:12px;padding-le=
+ft:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.goog=
+le.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+NzYzMTc0NDQyNzAzMzIzMjg1OA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&=
+amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:no=
+ne;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  <=
+/table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-a=
+lign:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have re=
+ceived this email because you have subscribed to <b>Google Alerts</b>. <div=
+> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DNzYzMTc0NDQyNzAzMzIzMjg1OA&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed=
+">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</=
+span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzYzMTc0NDQyNzAzMzIzMjg1OA" style=3D"text-dec=
+oration:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr>=
+ <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"=
+https://www.google.com/alerts/feeds/11904403995941195721/132693260713629372=
+75" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.g=
+static.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padd=
+ing:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;l=
+ine-height:16px;vertical-align:middle"> Receive this alert as RSS feed </sp=
+an> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:=
+Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzYzMTc0NDQyNzAzMzIzMjg1OA&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;col=
+or:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:m=
+iddle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[i=
+f mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000669faa05a9c0a46e--

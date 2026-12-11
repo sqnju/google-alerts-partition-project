@@ -1,0 +1,259 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a901:0:0:0:0:0 with SMTP id c1csp3513257iod;
+        Sat, 19 Dec 2020 18:06:27 -0800 (PST)
+X-Received: by 2002:a25:7108:: with SMTP id m8mr3620386ybc.209.1608429986949;
+        Sat, 19 Dec 2020 18:06:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1608429986; cv=none;
+        d=google.com; s=arc-20160816;
+        b=XBcJrqeAnMupSKVYM1aSDB9r8ZGzKUH0sVKoEGUDoH5eiLFhqYwmEh/xUgjM1CH9qL
+         079ohwfcsTUqN2iw54KGaZmmLqpqD5yWaT3VoZwv+5r7OQ3aai6hjmajLxmHqtBphDtN
+         5hC2qR1Rcm60FDXPpsP+JDPe/NUc3b/DajW+s2akRkZv4EMV+UAehRb5dr3oBOIb3e8/
+         7xCVHvciTwJx7+de8qrgL0q14mhgC4GhTC6BZnEt5nFNKJfoGydrU5P6Ea51KEE9KZt8
+         7+AGM7DF/L/rjGPKx9QEsLeoMTjq7kWc67ht8GO7gtIPLoZU9xckaviTaLVY3ys3WJeV
+         rZsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=porz7Cmnw4zuVOPeh+q9WFP39DOYTJfUtlUo9NsIr2A=;
+        b=i0tH1dpxLB0U7m0FzcEiiCMnB2J9ezZ/IHRVlKUiB7UD8TMABUmAoEzAxh8QzWFA21
+         OMHeJR1Qg5ZOZJSRGCAUSP0fK605SLiELBzObBdT9A/2GWi6M41w+0yo7C1Jt+No1h+E
+         ha706tGWGFHrypyqS8tLGbxETfHGA6BSznAJmnjWpNebit8bQiRz2OeIDOAYYLu1+DVp
+         +W3oeW15jbEHRBuAIXZPYWeVqX8u4Tt0RqfT/6c0SqsXpLo55Uk7ZbVhJKhM8PLQB880
+         u5491ZGcKnyYK0hPvP8LFcm6lU/5J+rQHZb/OPMhJ4gRr5wN+mQQ1DuHVhFT3IEEov6w
+         iCOg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=kmqyyymT;
+       spf=pass (google.com: domain of 3orhexxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3orHeXxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3orHeXxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id a192sor3678173ybg.5.2020.12.19.18.06.26
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 19 Dec 2020 18:06:26 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3orhexxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=kmqyyymT;
+       spf=pass (google.com: domain of 3orhexxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3orHeXxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=porz7Cmnw4zuVOPeh+q9WFP39DOYTJfUtlUo9NsIr2A=;
+        b=kmqyyymTsayReDJTyqGHGRK3mwv361sQRl0fQkz77/zKRsAHd8muCRUzUKMJn/rUim
+         E1y9CVYN5kYa1vgj7apt280hv2Xe/rhji75wPoo1rxMlq6wGjp/df43FYr1nvBQmQlA4
+         3Q2wxNrW82AgrkIkzsHR5XoxJ8d2pdvGpd24bbaINTujnSqd0q93FRc4+JqoDi+Y0onP
+         3rFVgPPEhPV0b94HpNMF+/kcu0Yg7aQAbW9iHSwqsaQ9TcsZxgN0DGIyero3N4lMGQO4
+         TZQHG1yHZXQoLNne1qRPRdv4m9OT3TiWxVNdIK71dq1nlmwCUyHYsV4CcU7ewFV70KlM
+         nJ4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=porz7Cmnw4zuVOPeh+q9WFP39DOYTJfUtlUo9NsIr2A=;
+        b=WnUBOfLAg4MHWuC7iZbKzKW8VkxGOXiXQHO8rNKonZI54DYCQ8zI7qDPv1VCi2U/8A
+         /XMtplVOPzR1Qx+KIZ4yZpMH7/NO+LiNS4KZG1ML0VqSRY9RkGddvHbal6x8Gt2sxFRA
+         XdhvA/kce8nTvMQgUoIrKvjMmlukrpEYvb9TlXkV4MvS0uL8bMvyLbQ6Feaq1cBf33D7
+         SmEKLVoF1Z381efr+ByAokHtobxhj3V95Lfh9JkALGVIjpNbxZAFQY0/YEEDe6jhbroi
+         kgwEMrIJYo/PuIwAMnb3X5aYGZSfA42cak+nbH8rSPI3km8u1bFk+cWZ02SFIVE7dvDT
+         6xyw==
+X-Gm-Message-State: AOAM5323U2DMsEyZBd+8ayTN9nxO+Idj5Jw19mmdMSTrmKpuwFNNeThF
+	TV2wfGsI84U=
+X-Google-Smtp-Source: ABdhPJyME7E7QsSTQUf8BWPBBYERNW3bb7bJd57vPw8NwhjZeT5UAaNYKakFTTE2NSQETGov0l8=
+MIME-Version: 1.0
+X-Received: by 2002:a25:b195:: with SMTP id h21mr15536256ybj.406.1608429986237;
+ Sat, 19 Dec 2020 18:06:26 -0800 (PST)
+Date: Sat, 19 Dec 2020 18:06:25 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000f9ce8205b6dbc98d@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000f9ce6205b6dbc98a"
+
+--000000000000f9ce6205b6dbc98a
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClJhbWFj
+aGFuZHJhIEd1aGE6IEdhbmRoaSBzYWlkIFJTUyB3YXMgJ2NvbW11bmFsIHdpdGggYSB0b3RhbGl0
+YXJpYW4NCm91dGxvb2snIOKAkyBhbmQgdGhhdCdzIHN0aWxsIHRydWUNClNjcm9sbC5pbg0KSW4g
+aGlzIGJvb2ssIE1haGF0bWEgR2FuZGhpOiBUaGUgTGFzdCBQaGFzZSwgR2FuZGhpJ3Mgc2VjcmV0
+YXJ5LCBQeWFyZWxhbCwNCndyaXRlcyB0aGF0IHRoZSBwYXJ0aXRpb24gb2YgSW5kaWEgaW4gMTk0
+NyBhbmQgdGhlIGhvcnJpZmljIHZpb2xlbmNlIHRoYXQNCi4uLg0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vc2Nyb2xsLmluL2FydGljbGUvOTgxNzgx
+L3JhbWFjaGFuZHJhLWd1aGEtZ2FuZGhpLXNhaWQtcnNzLXdhcy1jb21tdW5hbC13aXRoLWEtdG90
+YWxpdGFyaWFuLW91dGxvb2stYW5kLXRoYXRzLXN0aWxsLXRydWUmY3Q9Z2EmY2Q9Q0FFWUFDb1RP
+RE15TVRFek5qQTNNVE14TXpRM01qQXlOVElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpX
+NDZWVk0mdXNnPUFGUWpDTkd2YzdXYUV4QWx2Q3NhamdLandxc2oyMUY0Mmc+DQoNCg0KLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNn
+aWQ9T0RNeU1URXpOakEzTVRNeE16UTNNakF5TlEmcz1BQjJYcTRqYm02aUtEeG1nN2x1NmFobnRz
+TG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxodHRwczov
+L3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dp
+ZD1PRE15TVRFek5qQTNNVE14TXpRM01qQXlOUT4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBh
+bGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwm
+aGw9ZW4mZ2w9VVMmbXNnaWQ9T0RNeU1URXpOakEzTVRNeE16UTNNakF5TlE+DQo=
+--000000000000f9ce6205b6dbc98a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 20, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Ramachandra Guha: Gandhi said RSS was 'communal with a to=
+talitarian outlook' =E2=80=93 and that's still true"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1608408475\u0026end=3D1608429985\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DODMyMTEzNjA3MTMxMzQ3MjAyNQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Ramachandra Guha: Gandhi said RSS was 'communal with a tota=
+litarian outlook' =E2=80=93 and that's still true",
+      "description": "In his book, Mahatma Gandhi: The Last Phase, Gandhi's=
+ secretary, Pyarelal, writes that the partition of India in 1947 and the ho=
+rrific violence that ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://scroll.in/article/981781/ramachandra-guha-gandhi-said-rss-was-communal=
+-with-a-totalitarian-outlook-and-thats-still-true\u0026ct=3Dga\u0026cd=3DCA=
+EYACoTODMyMTEzNjA3MTMxMzQ3MjAyNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026=
+usg=3DAFQjCNGvc7WaExAlvCsajgKjwqsj21F42g"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODMyMTEzNjA3MTMxMzQ3MjAyNQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM4MzIxMTM2MDcxMzEzNDcyMDI1" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 20, 2020=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://scr=
+oll.in/article/981781/ramachandra-guha-gandhi-said-rss-was-communal-with-a-=
+totalitarian-outlook-and-thats-still-true&amp;ct=3Dga&amp;cd=3DCAEYACoTODMy=
+MTEzNjA3MTMxMzQ3MjAyNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjC=
+NGvc7WaExAlvCsajgKjwqsj21F42g" itemprop=3D"url" style=3D"color:#427fed;disp=
+lay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span ite=
+mprop=3D"name">Ramachandra Guha: Gandhi said RSS was &#39;communal with a t=
+otalitarian outlook&#39; =E2=80=93 and that&#39;s still true</span> </a> </=
+span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publi=
+sher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"c=
+olor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#73737=
+3"> <span itemprop=3D"name">Scroll.in</span> </a> </div> <div itemprop=3D"d=
+escription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;l=
+ine-height:18px">In his book, Mahatma Gandhi: The Last Phase, Gandhi&#39;s =
+secretary, Pyarelal, writes that the <b>partition</b> of <b>India</b> in <b=
+>1947</b> and the horrific violence that&nbsp;...</div> </div>   <table> <t=
+r> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://scroll.in/article=
+/981781/ramachandra-guha-gandhi-said-rss-was-communal-with-a-totalitarian-o=
+utlook-and-thats-still-true&amp;ss=3Dfb&amp;rt=3DRamachandra+Guha:+Gandhi+s=
+aid+RSS+was+%27communal+with+a+totalitarian+outlook%27+%E2%80%93+and+that%2=
+7s+still+true&amp;cd=3DKhM4MzIxMTM2MDcxMzEzNDcyMDI1Mho0NDI4ZjBlOWIwZDU1NmMx=
+OmNvbTplbjpVUw&amp;ssp=3DAMJHsmW7CUn_zttvrdP8OV9khgOqxXO_NQ" style=3D"text-=
+decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/aler=
+ts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td=
+ width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.co=
+m/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://scroll.in/article/98178=
+1/ramachandra-guha-gandhi-said-rss-was-communal-with-a-totalitarian-outlook=
+-and-thats-still-true&amp;ss=3Dtw&amp;rt=3DRamachandra+Guha:+Gandhi+said+RS=
+S+was+%27communal+with+a+totalitarian+outlook%27+%E2%80%93+and+that%27s+sti=
+ll+true&amp;cd=3DKhM4MzIxMTM2MDcxMzEzNDcyMDI1Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbT=
+plbjpVUw&amp;ssp=3DAMJHsmW7CUn_zttvrdP8OV9khgOqxXO_NQ" style=3D"text-decora=
+tion:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/imag=
+es/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=
+=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts/feedback?ffu=3Dhttps://scroll.in/article/981781/ramachandra-=
+guha-gandhi-said-rss-was-communal-with-a-totalitarian-outlook-and-thats-sti=
+ll-true&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODMyMTE=
+zNjA3MTMxMzQ3MjAyNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mid=
+dle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle=
+;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px =
+solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1608408475&amp;end=
+=3D1608429985&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DO=
+DMyMTEzNjA3MTMxMzQ3MjAyNQ#history" style=3D"text-decoration:none;vertical-a=
+lign:middle;color:#427fed">  See more results  </a> <span style=3D"font-siz=
+e:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D=
+"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DODMyMTEzNjA3MTMxMzQ3MjAyNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"=
+text-decoration:none;vertical-align:middle;color:#427fed">Edit this alert</=
+a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;co=
+lor:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Ar=
+ial">  You have received this email because you have subscribed to <b>Googl=
+e Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODMyMTEzNjA3MTMxMzQ3MjAyN=
+Q&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration=
+:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px=
+;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODMyMTEzNjA3MTMxMzQ3MjAyNQ" =
+style=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> <=
+/div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Ar=
+ial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/1=
+3269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=
+=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D=
+"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D=
+"display:inline;line-height:16px;vertical-align:middle"> Receive this alert=
+ as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px=
+ 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODMyMTEzNjA3MTMxMzQ3MjAyNQ&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-de=
+coration:none;color:#427fed"> <div style=3D"display:inline;line-height:16px=
+;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </d=
+iv> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000f9ce6205b6dbc98a--

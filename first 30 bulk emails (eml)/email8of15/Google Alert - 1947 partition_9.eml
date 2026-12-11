@@ -1,0 +1,328 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:da0b:0:0:0:0:0 with SMTP id x11csp2604062ioj;
+        Fri, 23 Nov 2018 10:16:44 -0800 (PST)
+X-Received: by 2002:a81:c14c:: with SMTP id e12mr16589468ywl.203.1542997004791;
+        Fri, 23 Nov 2018 10:16:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1542997004; cv=none;
+        d=google.com; s=arc-20160816;
+        b=RrTwNexayM7ov5sQoLHt5ztqR+HjI4iiNkzu79jUwGiM/GpT1Us12ckV10GdkWe5A0
+         6E9Su+lSFcTOmcz/PnoTB9jxvm2lwTQDciNJKKzhdrwn2dUDhhuvWu2/UWKjCjOGkkLs
+         Wu776qIMAP8u60mGa2upkEkDRu3jm22omFI8GSlu/hcPbY08s2Q2Cilhj5xZSM3bRqib
+         5sIEO6TTdf76qdNUhpxZQeOVroR8sj9KXlu9KCGGdSsol5mx3Tdhto+tOvKgrvRWN2Fb
+         9s0vATKe2sL4rp1BWO/bEQMwrtzogLfOC5yDfbLPqSDzTZ1yr9NKur9TdgTRBaPnkmW6
+         YQ9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=VAVdNkve3vAKObWICG6X/6c3DeGBN3kJQ3cBKOkzdaY=;
+        b=ohvoU2mLleaQuMBXLMnE3Opd/4fGw64n05NqphPUfeVCJwcqail0vHxOXt54nKyCtE
+         K+xIuZY7KyBHUlTldNf5b9NLnHlLL/htLAiz55W5BryL6g8c56jkWgxSfZ5bmLGnLg43
+         fk4j4iCoDR+NancEyQpSjpy6ZwL+Ii6SdAEr8N5yuKpcZMtQ7NEvIFkcuBV2pWWOB0Xf
+         i7rClZ+rELmQTA4EbVJImbl7yGm7Uf3rPK+NcdU9gosYxLmXhaIqaEAGFGzrlUhwCesd
+         IbggItnAOlnDaQ/IgM3WllUYjarSWGNt7Izw1TCPVYxGU7RdhaclySAHDcKQTmRG9gMo
+         ZSeA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=HvPOSIw6;
+       spf=pass (google.com: domain of 3det4wxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3DET4WxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3DET4WxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id c190-v6sor13276651ybh.57.2018.11.23.10.16.44
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 23 Nov 2018 10:16:44 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3det4wxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=HvPOSIw6;
+       spf=pass (google.com: domain of 3det4wxqkafs9hh9e73e7kml-ghk7ier9hh9e7.5hf@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3DET4WxQKAFs9HH9E73E7KML-GHK7IER9HH9E7.5HF@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=VAVdNkve3vAKObWICG6X/6c3DeGBN3kJQ3cBKOkzdaY=;
+        b=HvPOSIw6XdTg+8l/MRfXytk6K0GV9Lv/QHLRk59hidTMQXxTzMe53uVe5VC2LK/+G/
+         7NmA5AojgFxnSjcd8T9KvTlDS+H1naQwXlWPDYjD+vEkHHSixx4ENXlULNn+wKK5qcow
+         moXlFG4TmMfpqCOYRzttJhFh6JRHI0C8HZsuegcsdTfZRRj6vVs94L0ZXJKxE91du6W1
+         KyAEbFqETW8cP/8S/0baiHDkFN65d2bFuN26jxCAHj8hYLq7MM2teEyQh2XUAD83hN/B
+         s3mZFlzhxFu+U/fLwRlmPaMuv0jUBAxfnaKAhrHbGLCLJyFRdRLCteCz6qy18FAyQATS
+         2xRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=VAVdNkve3vAKObWICG6X/6c3DeGBN3kJQ3cBKOkzdaY=;
+        b=WjIfdFpD0ja5E8B+1ji20USUX9AZaAlLmRzqSUtgMg7lJ+HDEme/BCaOwsl67rGDfs
+         yjZJxNoOXQj1wrPrUG14ys/+IaKdohxS9OWDUE6WQ3ZcjqmZfU3WVk3q5eRkGqAhROPQ
+         WWYhdLQzqeDW2lIqY2GkDC47w6i4srjCriZA0OfOKkBuJc1aYY268EZeb5jfvz3dHbwB
+         sylbRR4qeEUU+yzORhaOUuVwjyjar7BkiKpvYIs8P00MTnqRbsBqRRvmtvz1cCP4J+y8
+         r74coA6c0e22Zn6PquvwYJGP00nccN0WHMUFh4pZXB9w3+7v9LLazmWfP6dkZwE7oG2C
+         0nOw==
+X-Gm-Message-State: AA+aEWbpDRTbgosO21LcyjfXf1haeYREjb19FYTxFdpFMMSnFlF47d0H
+	3jB6AuGBhmo=
+X-Google-Smtp-Source: AFSGD/XX4/9JiDtCot3Pd2g50kU12UZdXpvnEbkH4wkIlLp0qGVL772/Ms/qD/3E9RCnCuCVQpA=
+MIME-Version: 1.0
+X-Received: by 2002:a5b:702:: with SMTP id g2-v6mr7885975ybq.9.1542997004144;
+ Fri, 23 Nov 2018 10:16:44 -0800 (PST)
+Date: Fri, 23 Nov 2018 10:16:44 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000524fa9057b58fc50@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000524f7e057b58fc4d"
+
+--000000000000524f7e057b58fc4d
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpQYWtp
+c3RhbiB0byBvcGVuIG5ldyBib3JkZXIgZW50cnkgZm9yIEluZGlhbiBTaWtoIHBpbGdyaW1zDQpX
+U0ZBDQpQYWtpc3RhbiB1c2VkIHRvIGJlIGhvbWUgdG8gYSBsYXJnZSBTaWtoIHBvcHVsYXRpb24g
+YnV0IG1vc3QgcmV0dXJuZWQgdG8NCkluZGlhIGR1cmluZyB0aGUgMTk0NyBwYXJ0aXRpb247IE9u
+bHkgYSBmZXcgdGhvdXNhbmQgcmVtYWluIGluIFBha2lzdGFuLg0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3LndzZmEuY29tLzIwMTgvMTEvMjIv
+cGFraXN0YW4tb3Blbi1uZXctYm9yZGVyLWVudHJ5LWluZGlhbi1zaWtoLXBpbGdyaW1zLyZjdD1n
+YSZjZD1DQUVZQUNvVU1URTJNVGcyTXpBd05qRTVOVFEzTlRRM01qRXlHalEwTWpobU1HVTVZakJr
+TlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkdFdkZrMnpYU2JZWl90YUxnaGpsQmlCZlpr
+Znc+DQoNCkdhbmRoaSBvcHBvc2VkIFBhcnRpdGlvbg0KVGhlIEhpbmR1DQpPbiB0aGUgbW9ybmlu
+ZyBvZiBKdW5lIDMsIDE5NDcsIHRoZSBkYXkgdGhlIFBhcnRpdGlvbiBwbGFuIHdhcyBhbm5vdW5j
+ZWQsDQpHYW5kaGkgdG9sZCBSYWplbmRyYSBQcmFzYWQsIOKAnEkgY2FuIHNlZSBvbmx5IGV2aWwg
+aW4gdGhlIHBsYW4u4oCdIFJlYWN0aW5nIHRvDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29t
+L3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy50aGVoaW5kdS5jb20vb3Bpbmlvbi9vcC1l
+ZC9nYW5kaGktb3Bwb3NlZC1wYXJ0aXRpb24vYXJ0aWNsZTI1NTcwNDk1LmVjZSZjdD1nYSZjZD1D
+QUVZQVNvVU1URTJNVGcyTXpBd05qRTVOVFEzTlRRM01qRXlHalEwTWpobU1HVTVZakJrTlRVMll6
+RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkZScC1DNGl6d2dOYjBBdm1raGVTbEhONHFyX1E+DQoN
+Cg0KLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRw
+czovL3d3dy5nb29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4m
+Z2w9VVMmbXNnaWQ9TVRFMk1UZzJNekF3TmpFNU5UUTNOVFEzTWpFJnM9QUIyWHE0amJtNmlLRHht
+ZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6
+DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4m
+Z2w9VVMmbXNnaWQ9TVRFMk1UZzJNekF3TmpFNU5UUTNOVFEzTWpFPg0KDQpTaWduIGluIHRvIG1h
+bmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9
+YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVEUyTVRnMk16QXdOakU1TlRRM05UUTNNakU+
+DQo=
+--000000000000524f7e057b58fc4d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: November 23, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Pakistan to open new border entry for Indian Sikh pilgrim=
+s"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Gandhi opposed Partition"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1542994174\u0026end=3D1542997004\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTE2MTg2MzAwNjE5NTQ3NTQ3MjE=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Pakistan to open new border entry for Indian Sikh pilgrims"=
+,
+      "description": "Pakistan used to be home to a large Sikh population b=
+ut most returned to India during the 1947 partition; Only a few thousand re=
+main in Pakistan.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.wsfa.com/2018/11/22/pakistan-open-new-border-entry-indian-sikh-pil=
+grims/\u0026ct=3Dga\u0026cd=3DCAEYACoUMTE2MTg2MzAwNjE5NTQ3NTQ3MjEyGjQ0MjhmM=
+GU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNGEvFk2zXSbYZ_taLghjlBiBfZkfw"
+    }, {
+      "type": "LINK",
+      "title": "Gandhi opposed Partition",
+      "description": "On the morning of June 3, 1947, the day the Partition=
+ plan was announced, Gandhi told Rajendra Prasad, =E2=80=9CI can see only e=
+vil in the plan.=E2=80=9D Reacting to ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thehindu.com/opinion/op-ed/gandhi-opposed-partition/article2557049=
+5.ece\u0026ct=3Dga\u0026cd=3DCAEYASoUMTE2MTg2MzAwNjE5NTQ3NTQ3MjEyGjQ0MjhmMG=
+U5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFRp-C4izwgNb0AvmkheSlHN4qr_Q"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTE2MTg2MzAwNjE5NTQ3NTQ3MjE" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMTYxODYzMDA2MTk1NDc1NDcyMQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">November 23, 20=
+18</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://w=
+ww.wsfa.com/2018/11/22/pakistan-open-new-border-entry-indian-sikh-pilgrims/=
+&amp;ct=3Dga&amp;cd=3DCAEYACoUMTE2MTg2MzAwNjE5NTQ3NTQ3MjEyGjQ0MjhmMGU5YjBkN=
+TU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNGEvFk2zXSbYZ_taLghjlBiBfZkfw" itemprop=
+=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-si=
+ze:16px;line-height:20px"> <span itemprop=3D"name">Pakistan to open new bor=
+der entry for Indian Sikh pilgrims</span> </a> </span>  <div> <div style=3D=
+"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemt=
+ype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12p=
+x"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name=
+">WSFA</span> </a> </div> <div itemprop=3D"description" style=3D"color:#252=
+525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Pakistan used =
+to be home to a large Sikh population but most returned to India during the=
+ <b>1947 partition</b>; Only a few thousand remain in Pakistan.</div> </div=
+>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"h=
+ttps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www=
+.wsfa.com/2018/11/22/pakistan-open-new-border-entry-indian-sikh-pilgrims/&a=
+mp;ss=3Dgp&amp;rt=3DPakistan+to+open+new+border+entry+for+Indian+Sikh+pilgr=
+ims&amp;cd=3DKhQxMTYxODYzMDA2MTk1NDc1NDcyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;ssp=3DAMJHsmWNxHMtKUAW3Acj0LUJ8GOlrnIgvg" style=3D"text-decoratio=
+n:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/ima=
+ges/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.wsfa.com/2018/11/22/pakis=
+tan-open-new-border-entry-indian-sikh-pilgrims/&amp;ss=3Dfb&amp;rt=3DPakist=
+an+to+open+new+border+entry+for+Indian+Sikh+pilgrims&amp;cd=3DKhQxMTYxODYzM=
+DA2MTk1NDc1NDcyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWNxH=
+MtKUAW3Acj0LUJ8GOlrnIgvg" style=3D"text-decoration:none"> <img alt=3D"Faceb=
+ook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" h=
+eight=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-righ=
+t:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&=
+amp;ru=3Dhttps://www.wsfa.com/2018/11/22/pakistan-open-new-border-entry-ind=
+ian-sikh-pilgrims/&amp;ss=3Dtw&amp;rt=3DPakistan+to+open+new+border+entry+f=
+or+Indian+Sikh+pilgrims&amp;cd=3DKhQxMTYxODYzMDA2MTk1NDc1NDcyMTIaNDQyOGYwZT=
+liMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWNxHMtKUAW3Acj0LUJ8GOlrnIgvg" sty=
+le=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstati=
+c.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.wsfa.com/2018/11/=
+22/pakistan-open-new-border-entry-indian-sikh-pilgrims/&amp;source=3Dalerts=
+mail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE2MTg2MzAwNjE5NTQ3NTQ3MjE&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td=
+ style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;v=
+ertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> =
+<div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.goog=
+le.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.thehindu.com/opinion/op=
+-ed/gandhi-opposed-partition/article25570495.ece&amp;ct=3Dga&amp;cd=3DCAEYA=
+SoUMTE2MTg2MzAwNjE5NTQ3NTQ3MjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=
+=3DAFQjCNFRp-C4izwgNb0AvmkheSlHN4qr_Q" itemprop=3D"url" style=3D"color:#427=
+fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> <=
+span itemprop=3D"name">Gandhi opposed <b>Partition</b></span> </a> </span> =
+ <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" =
+itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#=
+737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <s=
+pan itemprop=3D"name">The Hindu</span> </a> </div> <div itemprop=3D"descrip=
+tion" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-he=
+ight:18px">On the morning of June 3, <b>1947</b>, the day the <b>Partition<=
+/b> plan was announced, Gandhi told Rajendra Prasad, =E2=80=9CI can see onl=
+y evil in the plan.=E2=80=9D Reacting to&nbsp;...</div> </div>   <table> <t=
+r> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thehindu.com/=
+opinion/op-ed/gandhi-opposed-partition/article25570495.ece&amp;ss=3Dgp&amp;=
+rt=3DGandhi+opposed+Partition&amp;cd=3DKhQxMTYxODYzMDA2MTk1NDc1NDcyMTIaNDQy=
+OGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWJtVRxP6i_r5ix-tpHiAffo4jwE=
+Q" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://=
+www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://w=
+ww.thehindu.com/opinion/op-ed/gandhi-opposed-partition/article25570495.ece&=
+amp;ss=3Dfb&amp;rt=3DGandhi+opposed+Partition&amp;cd=3DKhQxMTYxODYzMDA2MTk1=
+NDc1NDcyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWJtVRxP6i_r=
+5ix-tpHiAffo4jwEQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" sr=
+c=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttps://www.thehindu.com/opinion/op-ed/gandhi-opposed-partition/article=
+25570495.ece&amp;ss=3Dtw&amp;rt=3DGandhi+opposed+Partition&amp;cd=3DKhQxMTY=
+xODYzMDA2MTk1NDc1NDcyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJH=
+smWJtVRxP6i_r5ix-tpHiAffo4jwEQ" style=3D"text-decoration:none"> <img alt=3D=
+"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px =
+15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?=
+ffu=3Dhttps://www.thehindu.com/opinion/op-ed/gandhi-opposed-partition/artic=
+le25570495.ece&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+MTE2MTg2MzAwNjE5NTQ3NTQ3MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg=
+" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:=
+10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <t=
+d style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=
+=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align=
+:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bord=
+er:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/=
+alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1542994174&a=
+mp;end=3D1542997004&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DMTE2MTg2MzAwNjE5NTQ3NTQ3MjE#history" style=3D"text-decoration:none;ver=
+tical-align:middle;color:#427fed">  See more results  </a> <span style=3D"f=
+ont-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a =
+href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DMTE2MTg2MzAwNjE5NTQ3NTQ3MjE&amp;s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" st=
+yle=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this =
+alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:=
+12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fa=
+mily:Arial">  You have received this email because you have subscribed to <=
+b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?=
+source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE2MTg2MzAwNjE5NTQ=
+3NTQ3MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px =
+0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE2MTg2MzAwNjE5NTQ3N=
+TQ3MjE" style=3D"text-decoration:none;color:#427fed">  View all your alerts=
+  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-f=
+amily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941=
+195721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> =
+<img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" b=
+order=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span =
+style=3D"display:inline;line-height:16px;vertical-align:middle"> Receive th=
+is alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px=
+ 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=
+ource=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE2MTg2MzAwNjE5NTQ3=
+NTQ3MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=
+=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;line-=
+height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> <=
+/table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000524f7e057b58fc4d--

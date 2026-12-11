@@ -1,0 +1,255 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 10.25.15.210 with SMTP id 79csp1672679lfp;
+        Wed, 25 Oct 2017 05:34:30 -0700 (PDT)
+X-Received: by 10.129.0.86 with SMTP id 83mr12748932ywa.315.1508934870837;
+        Wed, 25 Oct 2017 05:34:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1508934870; cv=none;
+        d=google.com; s=arc-20160816;
+        b=qBn4rlGtsu20VW7PIh7dasJcV/pqrn8VSmoTS1WjupAlRGn6/CTzjQtH9+KjtoWZ3m
+         VH54AQ5ajsxj5FRPTG3Sz+VFW/UCAi01Orw4lJL5EE6dd0llgT3AqjqsWEFv1B8oODst
+         RuY9ZEsPG/TJ4UBGyMRHc1WAiDiVWcL+L82v5dDkOK+49g134MmAJJPfKq06oWeIueLW
+         MGgWBJTVVdAfkIEmo7QWMviDII7tBmM4tWbTzdpFd/jRiYth5EdO1HrmClIvBhQoY98g
+         ZE1WdRotjFucrDy6HpS682h57CXEpixcapnEcKYbZE1h1PLrl3POG8WeJm3aAoDU6WTS
+         BWkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=HlOkWjVJCaPH4/jlDEtDdtAr5CfWn1vyaLKjoiGoUXQ=;
+        b=o8dAMiWUsDG3Ss7izyfWoRUZ9SqW3qtIXFg3h5zTZIERGpcL7nc1iJKrRDMAgMFyrb
+         zJjRZjUU4uY8OqQhZHGCoU45gTV3c9uOuwj/RbC9NXRyFM1XvOurBpqOmWDnxxkJy8w8
+         cnPH4rsPofZdP1xjL205qJZ3NInxR+QW62rYtqDUQrrXaGfnnn02CIgRyKnFS5NgTrtw
+         wEvJ3cefATIixjvp5+ConlKHLXZpITv0EjrTE88ioMeVQSl0xHkfxypZ+cuWfmK3EFy6
+         yn9SZ0R6afj1ZMgCmqxMRt8KSKYROEt1n7vq/+4iju2vj+L/SPm+zJyNEJ9BXMOsxRA8
+         SRmQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=NZeeKMcb;
+       spf=pass (google.com: domain of 31otwwrqkahcbjjbgzvgzmon-ijmzkgtbjjbgz.xjh@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=31oTwWRQKAHcbjjbgZVgZmon-ijmZkgtbjjbgZ.Xjh@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <31oTwWRQKAHcbjjbgZVgZmon-ijmZkgtbjjbgZ.Xjh@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id p84sor966076ywb.159.2017.10.25.05.34.30
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 25 Oct 2017 05:34:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 31otwwrqkahcbjjbgzvgzmon-ijmzkgtbjjbgz.xjh@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=NZeeKMcb;
+       spf=pass (google.com: domain of 31otwwrqkahcbjjbgzvgzmon-ijmzkgtbjjbgz.xjh@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=31oTwWRQKAHcbjjbgZVgZmon-ijmZkgtbjjbgZ.Xjh@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=HlOkWjVJCaPH4/jlDEtDdtAr5CfWn1vyaLKjoiGoUXQ=;
+        b=NZeeKMcbqrKvwCM5PNx22M/0i8TuEKPGvgctzYJbktVBlUxCSylVsYLhD7MxzgmtYl
+         GnqtQpcbg5/5cHUPa6R3m9k7ioD2R3Yb3Y1oHQg08r+o21UGA5UcL3jrySd61XV8RTXv
+         /7iwmsXTDz4ZOq+pcktK8bna4rFKHJs+gvT2CwLhH3d3wptJkxc5qV0VRi8pVUkX36O0
+         zEwkvmfdoQSYwJnK91jj1PM8/tm8jtdLh61gZtX+M2YCD8zPt+71syHJREIyZORsUU+X
+         KrJqX4ncbUEQeYTkIpiCzCxJkc6ZK/xjnMus9ZRShh0mDPGNl+MQ4lD7Hw/gRPZ9B5JZ
+         pOLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=HlOkWjVJCaPH4/jlDEtDdtAr5CfWn1vyaLKjoiGoUXQ=;
+        b=dT2ftFVBuTVfSeZExKUmd8WDfsdMJ5yrBDeixic6g940nGRePMi/a8Inf+BxogJwga
+         moeEyHP5AZmR0Kkbq9nenAjsVL6aO6nZyuWCG/KudEd4/pwnjB6kzbJYOp0qwKcWOrRn
+         JWCITC3kXz27MiCAZOR2WN/VLa6thHAkSKtDHt20zXsa5d8qCwxvkklxSXn658WJnyt8
+         R78lvscPPuAbO7OsfpvVRhFmS6D49zPyUxgRmtswAefxAhzhxcHDPBG5d6SrGyid5jd/
+         sOwdF+xqclmg/FL60/Tb0sQm2lRaD32l8oQuRIlbU1Ig66rY9TyLMArnjqZbnam7gKrs
+         SzIA==
+X-Gm-Message-State: AMCzsaX+9acRsXVE4BxWwZsrN5LSYocgoG37NAutxCo3gw6WmqIDkJer
+	+maiLzUBong=
+X-Google-Smtp-Source: ABhQp+SROIHohkoNAAdzjbjaX+lQ5KTgXlHY5vhyxvBDTQQ7RSapRI/PvCYBDRnZ6Ea8625Ul2M=
+MIME-Version: 1.0
+X-Received: by 10.129.71.3 with SMTP id u3mr11522876ywa.101.1508934870032;
+ Wed, 25 Oct 2017 05:34:30 -0700 (PDT)
+Date: Wed, 25 Oct 2017 05:34:30 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <001a114d729aeae0c6055c5e46e6@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="001a114d729aeae09c055c5e46e3"
+
+--001a114d729aeae09c055c5e46e3
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkFuIGVu
+dm95IGV4dHJhb3JkaW5hcnkNCkZyb250bGluZQ0K4oCcV2hpbGUgc2Vla2luZyBpbmZvcm1hdGlv
+biBvbiBNYWlza3kncyBpbnZvbHZlbWVudCBpbiB0aGUgU292aWV0IGRlY2lzaW9uDQp0byBzdXBw
+b3J0IHRoZSBwYXJ0aXRpb24gcGxhbiBmb3IgUGFsZXN0aW5lIGluIDE5NDcsIHRoZSBhcmNoaXZp
+c3QgYXQgdGhlDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVy
+bD1odHRwOi8vd3d3LmZyb250bGluZS5pbi9ib29rcy9hbi1lbnZveS1leHRyYW9yZGluYXJ5L2Fy
+dGljbGU5OTIxNTgxLmVjZSZjdD1nYSZjZD1DQUVZQUNvVE1UTTROVFkwTnpjMk56UXlPVFV4TXpB
+eE5USWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOR1ZGX1hQ
+RzdaOVE5Uy1EekFwNUdBOUhIMGJvdz4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9t
+IHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92
+ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVE00TlRZME56YzJOelF5T1RV
+eE16QXhOUSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3Jl
+YXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRz
+P3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UTTROVFkwTnpjMk56UXlPVFV4
+TXpBeE5RPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVE00
+TlRZME56YzJOelF5T1RVeE16QXhOUT4NCg==
+--001a114d729aeae09c055c5e46e3
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: October 25, 2017",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "An envoy extraordinary"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1508919417\u0026end=3D1508934870\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTM4NTY0Nzc2NzQyOTUxMzAxNQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "An envoy extraordinary",
+      "description": "=E2=80=9CWhile seeking information on Maisky's involv=
+ement in the Soviet decision to support the partition plan for Palestine in=
+ 1947, the archivist at the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.frontline.in/books/an-envoy-extraordinary/article9921581.ece\u0026c=
+t=3Dga\u0026cd=3DCAEYACoTMTM4NTY0Nzc2NzQyOTUxMzAxNTIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM\u0026usg=3DAFQjCNGVF_XPG7Z9Q9S-DzAp5GA9HH0bow"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTM4NTY0Nzc2NzQyOTUxMzAxNQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMxMzg1NjQ3NzY3NDI5NTEzMDE1" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px =
+0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">October 25, 2017<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a=
+ href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www=
+.frontline.in/books/an-envoy-extraordinary/article9921581.ece&amp;ct=3Dga&a=
+mp;cd=3DCAEYACoTMTM4NTY0Nzc2NzQyOTUxMzAxNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW4=
+6VVM&amp;usg=3DAFQjCNGVF_XPG7Z9Q9S-DzAp5GA9HH0bow" itemprop=3D"url" style=
+=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-h=
+eight:20px"> <span itemprop=3D"name">An envoy extraordinary</span> </a> </s=
+pan>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publis=
+her" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"co=
+lor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373=
+"> <span itemprop=3D"name">Frontline</span> </a> </div> <div itemprop=3D"de=
+scription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;li=
+ne-height:18px">=E2=80=9CWhile seeking information on Maisky&#39;s involvem=
+ent in the Soviet decision to support the <b>partition</b> plan for Palesti=
+ne in <b>1947</b>, the archivist at the&nbsp;...</div> </div>   <table> <tr=
+> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goog=
+le.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.frontline.in/bo=
+oks/an-envoy-extraordinary/article9921581.ece&amp;ss=3Dgp&amp;rt=3DAn+envoy=
++extraordinary&amp;cd=3DKhMxMzg1NjQ3NzY3NDI5NTEzMDE1Mho0NDI4ZjBlOWIwZDU1NmM=
+xOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUkVSb52eERSgpHnBHqvTFHl_dkvg" style=3D"text=
+-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/=
+alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.frontline.in/boo=
+ks/an-envoy-extraordinary/article9921581.ece&amp;ss=3Dfb&amp;rt=3DAn+envoy+=
+extraordinary&amp;cd=3DKhMxMzg1NjQ3NzY3NDI5NTEzMDE1Mho0NDI4ZjBlOWIwZDU1NmMx=
+OmNvbTplbjpVUw&amp;ssp=3DAMJHsmUkVSb52eERSgpHnBHqvTFHl_dkvg" style=3D"text-=
+decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/aler=
+ts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td=
+ width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.co=
+m/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.frontline.in/books/a=
+n-envoy-extraordinary/article9921581.ece&amp;ss=3Dtw&amp;rt=3DAn+envoy+extr=
+aordinary&amp;cd=3DKhMxMzg1NjQ3NzY3NDI5NTEzMDE1Mho0NDI4ZjBlOWIwZDU1NmMxOmNv=
+bTplbjpVUw&amp;ssp=3DAMJHsmUkVSb52eERSgpHnBHqvTFHl_dkvg" style=3D"text-deco=
+ration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/im=
+ages/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td styl=
+e=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.go=
+ogle.com/alerts/feedback?ffu=3Dhttp://www.frontline.in/books/an-envoy-extra=
+ordinary/article9921581.ece&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS=
+&amp;msgid=3DMTM4NTY0Nzc2NzQyOTUxMzAxNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aa=
+a;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </d=
+iv> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=
+=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;v=
+ertical-align:middle;text-align:center;padding:10px 10px 10px 10px;line-hei=
+ght:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://ww=
+w.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=
+=3D1508919417&amp;end=3D1508934870&amp;source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTM4NTY0Nzc2NzQyOTUxMzAxNQ#history" style=3D"text-decor=
+ation:none;vertical-align:middle;color:#427fed">  See more results  </a> <s=
+pan style=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa=
+">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmai=
+l&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM4NTY0Nzc2NzQyOTUxMzAxNQ&amp;s=3DAB=
+2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionar=
+chive.org" style=3D"text-decoration:none;vertical-align:middle;color:#427fe=
+d">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6=
+px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td sty=
+le=3D"font-family:Arial">  You have received this email because you have su=
+bscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/a=
+lerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM4NT=
+Y0Nzc2NzQyOTUxMzAxNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padd=
+ing:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.c=
+om/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM4NTY0N=
+zc2NzQyOTUxMzAxNQ" style=3D"text-decoration:none;color:#427fed">  View all =
+your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px=
+ 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/119=
+04403995941195721/13269326071362937275" style=3D"text-decoration:none;color=
+:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" al=
+t=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:midd=
+le"> <span style=3D"display:inline;line-height:16px;vertical-align:middle">=
+ Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"=
+padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM4NTY0N=
+zc2NzQyOTUxMzAxNQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=
+=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display:in=
+line;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> </t=
+d> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--001a114d729aeae09c055c5e46e3--

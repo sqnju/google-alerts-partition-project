@@ -1,0 +1,345 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a19:6b08:0:0:0:0:0 with SMTP id d8-v6csp1148471lfa;
+        Sat, 14 Apr 2018 13:40:17 -0700 (PDT)
+X-Received: by 10.129.242.17 with SMTP id i17mr7672911ywm.117.1523738417190;
+        Sat, 14 Apr 2018 13:40:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1523738417; cv=none;
+        d=google.com; s=arc-20160816;
+        b=sP4+IvbzaWxXeQrXRsh+yh+zShICLqPGdNlHeZRZEmS/VuJUWuuApg5ABkZmKhSw01
+         cUHiV3eK2rthkNiV3K3SNjDfEEsineZZ5qM38e+rGNeLPredGCCFVsZS9n8K+5ZPw4ZB
+         D9VsCGK2lDKW3x8D+qx9lc4rG30AA9ivKFC0Z2uKYz4r5TJCvbDQ5Yd0Gl/ccg0N2QTj
+         jUx2vlArAAa9gC447QYN8TzIYg9B+9iml6/T0Rz0LIdIaF7LJCwwLcFPx5Wxv7w0Wex9
+         nP5Q+0zQTl2B1cBZiV6V5mKmhhIHWbkMsXHGMNmtT9ddnkWUg8v1fVplcOldnE7FCh+d
+         38Gw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=oiQVgksslNajUjUx1DPBjljxVDWos/av331NNommq7E=;
+        b=AdsWVjx0LrXqA8nSkREXG5dgAQnrGZrvatvlglevJ6+2wHQ2pY9zeJJLBuOtLtRzSj
+         aV/s01WU/kjGLIkMZM87z5DYWG3eMRErfK9lE6NGzGdoLDKOaSTgp/l+4wwP33AfW5Lt
+         USeYkInWmg+AYTEKQc+nbb6zo0FxOLnxA02oWD2ZAN/wiRnqlmrXCOyO49XngYDoPU0r
+         r/5bJVXCt/4xQX8RustXUp0pMev6ScHmqtGxbf2KxWAwCcLr1qqrpcMGTb4Xw89qZjWp
+         l1MvsRiuBeIdbi893bPzYQVyBoQ4MqBXCL9SXeB5VPa1XIE21CdEsGV7/pXBX5Zxa/db
+         1Kaw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=IouQStg/;
+       spf=pass (google.com: domain of 3mgfswhqkacuhpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3MGfSWhQKACUHPPHMFBMFSUT-OPSFQMZHPPHMF.DPN@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3MGfSWhQKACUHPPHMFBMFSUT-OPSFQMZHPPHMF.DPN@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id x62sor2520150ywg.159.2018.04.14.13.40.16
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 14 Apr 2018 13:40:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3mgfswhqkacuhpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=IouQStg/;
+       spf=pass (google.com: domain of 3mgfswhqkacuhpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3MGfSWhQKACUHPPHMFBMFSUT-OPSFQMZHPPHMF.DPN@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=oiQVgksslNajUjUx1DPBjljxVDWos/av331NNommq7E=;
+        b=IouQStg/b9IMkZ87oq1jptOBA94HnqClKf8SsURYpmG0VGob/kV+OsRt5D1dg9l03i
+         yRdwvMLKtU+MNYCKPD9nT0uojK+wpFOK/cJoJrhUHqWcRozy2923seb+G2lZOeXcNhrZ
+         SbQb11fZnBhBYJOg/CIMEXJ+WK7HE9RBI/DfEnEpwoL0TBnn5753enqNL8RS5HLq1Tjy
+         6mIVHYqXlztp+vd4K/fhue8syP5Hy0/J40jJAyFV/Ikj8seD60XOZqy0FdBpcKWkq3IE
+         slqVVCxYD+HyQdN2u/y07oijZE2RJscBaEPwIYjLaPpuYciejCRDiWWln3S49Ye8cdvT
+         WBsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=oiQVgksslNajUjUx1DPBjljxVDWos/av331NNommq7E=;
+        b=D1slYRwGmljTCMI2XXBqldMSP5Ji/gUAY6+v19b+4ttiude+3+rl887y0+88crJyhq
+         ENTSzJXpb4wu+o/hR9nswCcOBvtiuVTocKe74nKKuI+be/K5s9CFL0yyJQWK3wQPgwRM
+         QmPZ/1bEC0JRTUiDCBB487Smx6RAMPAUd4X6iaVT0HUWcWNwX8KAFK41yCjQEBn/O/Di
+         577YcOVWoIzuJCC/Fsz6cNmuSH+eNv1KJR8ujc/2x+ZmnqnnBULDHUoR7dV2XEUqhThp
+         IyPlrfqi7X4Bdf1FUk8ED/gvEOIJ1yB0upSBUMNRSFf8yVYLnEmTDWtSCjBtiZYdh7ZJ
+         n6Yg==
+X-Gm-Message-State: ALQs6tCgfEtGY3xx4raOcNNQSUyvvm5uEG5c2nrp4WGBgXbAld35lcJx
+	k0ahr/BYslQ=
+X-Google-Smtp-Source: AIpwx4+HKy/STK26qVQ3pb2Q2jPNAeNEbAkkA0nD8VlLDDGPmwr+tqZgpgtyaMnVfW15o4frG5Y=
+MIME-Version: 1.0
+X-Received: by 10.13.233.195 with SMTP id s186mr1235004ywe.162.1523738416755;
+ Sat, 14 Apr 2018 13:40:16 -0700 (PDT)
+Date: Sat, 14 Apr 2018 13:40:16 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <94eb2c072bc60fb67b0569d4ff47@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="94eb2c072bc60fb64f0569d4ff44"
+
+--94eb2c072bc60fb64f0569d4ff44
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpKaGFu
+Z2VyLCB0aGUgaGlzdG9yaWNhbCB0b3duDQpEYWlseSBFeGNlbHNpb3INClRoZSB0ZW1wbGUgb2Yg
+TWF0YSBNYW5nbGEgRGV2aSBvZiBNaXJwdXIgd2FzIHZlcnkgcG9wdWxhciBhbW9uZyB0aGUgSGlu
+ZHUNCnBvcHVsYXRpb24gb2YgTWlycHVyIGFuZCBOb3dzaGVyYSBhcmVhIGJlZm9yZSBwYXJ0aXRp
+b24uIEFmdGVyIDE5NDctNDggd2hlbg0KbGluZSBvZiBDb250cm9sIHdhcyBlc3RhYmxpc2hlZCBi
+ZXR3ZWVuIEpoYW5nZXIgYW5kIE1pcnB1ciwgdGhlIGRldm90ZWVzDQp3ZXJlIGRlcHJpdmVkIG9m
+IGhhdmluZyBEYXJzaGFuIG9mIE1hbmdsYSBEZXZpLiBPbmUgZGF5IGEgQnJhaG1hbiAuLi4NCjxo
+dHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vd3d3LmRhaWx5
+ZXhjZWxzaW9yLmNvbS9qaGFuZ2VyLXRoZS1oaXN0b3JpY2FsLXRvd24vJmN0PWdhJmNkPUNBRVlB
+Q29VTVRNeU9EQXhPVFV3TVRBMU9EWTBOREF3TWpVeUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlky
+OXRPbVZ1T2xWVCZ1c2c9QUZRakNOR1lZdGNza1NXOWt0UlY2UW5Wb2t5dnBWdC1lZz4NCg0KRVhD
+TFVTSVZFIHwgTWFudG8gaXMgYXMgcmVsZXZhbnQgdG9kYXkgYXMgaGUgd2FzIGR1cmluZyBoaXMg
+dGltZToNCk5hd2F6dWRkaW4gU2lkZGlxdWkNClRoZSBJbmRpYW4gRXhwcmVzcw0KTWFudG8sIGJl
+c3Qga25vd24gZm9yIGhpcyBzdG9yaWVzIG9uIFBhcnRpdGlvbiwgd2FzIGJvcm4gb24gTWF5IDEx
+LCAxOTEyIGluDQpCcml0aXNoIEluZGlhLCBtaWdyYXRlZCB0byBQYWtpc3RhbiBhZnRlciAxOTQ3
+LCBhbmQgZGllZCBhdCB0aGUgYWdlIG9mIDU1IG9uDQpKYW51YXJ5IDE4LCAxOTU1LiBUaGUgYmlv
+cGljIHRpdGxlZCBNYW50byBoYXMgYmVlbiBkaXJlY3RlZCBieSBOYW5kaXRhIERhcywNCmFuZCBj
+aHJvbmljbGVzIGZvdXIgdHVyYnVsZW50IHllYXJzIG9mIHRoZSB3cml0ZXIncyBsaWZlICgxOTQ2
+LTE5NTApIOKAlA0KYmVmb3JlIC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1q
+JnNhPXQmdXJsPWh0dHA6Ly9pbmRpYW5leHByZXNzLmNvbS9hcnRpY2xlL2VudGVydGFpbm1lbnQv
+Ym9sbHl3b29kL25hd2F6dWRkaW4tc2lkZGlxdWktbWFudG8tbmFuZGl0YS1kYXMtNTEzNzQ4Ni8m
+Y3Q9Z2EmY2Q9Q0FFWUFTb1VNVE15T0RBeE9UVXdNVEExT0RZME5EQXdNalV5R2pRME1qaG1NR1U1
+WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05FNXRrbjR5NGJLdWpJZ3l5bjRPSTZN
+bHNnMTFRPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxl
+cnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNt
+YWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UTXlPREF4T1RVd01UQTFPRFkwTkRBd01qVSZzPUFCMlhx
+NGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29v
+Z2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNt
+YWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UTXlPREF4T1RVd01UQTFPRFkwTkRBd01qVT4NCg0KU2ln
+biBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVy
+dHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRNeU9EQXhPVFV3TVRBMU9E
+WTBOREF3TWpVPg0K
+--94eb2c072bc60fb64f0569d4ff44
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: April 14, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Jhanger, the historical town"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "EXCLUSIVE | Manto is as relevant today as he was during h=
+is time: Nawazuddin Siddiqui"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1523706018\u0026end=3D1523738416\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTMyODAxOTUwMTA1ODY0NDAwMjU=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Jhanger, the historical town",
+      "description": "The temple of Mata Mangla Devi of Mirpur was very pop=
+ular among the Hindu population of Mirpur and Nowshera area before partitio=
+n. After 1947-48 when line of Control was established between Jhanger and M=
+irpur, the devotees were deprived of having Darshan of Mangla Devi. One day=
+ a Brahman ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.dailyexcelsior.com/jhanger-the-historical-town/\u0026ct=3Dga\u0026c=
+d=3DCAEYACoUMTMyODAxOTUwMTA1ODY0NDAwMjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlV=
+T\u0026usg=3DAFQjCNGYYtcskSW9ktRV6QnVokyvpVt-eg"
+    }, {
+      "type": "LINK",
+      "title": "EXCLUSIVE | Manto is as relevant today as he was during his=
+ time: Nawazuddin Siddiqui",
+      "description": "Manto, best known for his stories on Partition, was b=
+orn on May 11, 1912 in British India, migrated to Pakistan after 1947, and =
+died at the age of 55 on January 18, 1955. The biopic titled Manto has been=
+ directed by Nandita Das, and chronicles four turbulent years of the writer=
+'s life (1946-1950) =E2=80=94 before ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://indianexpress.com/article/entertainment/bollywood/nawazuddin-siddiqui-m=
+anto-nandita-das-5137486/\u0026ct=3Dga\u0026cd=3DCAEYASoUMTMyODAxOTUwMTA1OD=
+Y0NDAwMjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNE5tkn4y4bKu=
+jIgyyn4OI6Mlsg11Q"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTMyODAxOTUwMTA1ODY0NDAwMjU" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMzI4MDE5NTAxMDU4NjQ0MDAyNQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px =
+0px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span st=
+yle=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ve=
+rtical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px=
+"> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px=
+">&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">April 14, 2018=
+</a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://ww=
+w.dailyexcelsior.com/jhanger-the-historical-town/&amp;ct=3Dga&amp;cd=3DCAEY=
+ACoUMTMyODAxOTUwMTA1ODY0NDAwMjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;us=
+g=3DAFQjCNGYYtcskSW9ktRV6QnVokyvpVt-eg" itemprop=3D"url" style=3D"color:#42=
+7fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> =
+<span itemprop=3D"name">Jhanger, the historical town</span> </a> </span>  <=
+div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" it=
+emscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#73=
+7373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <spa=
+n itemprop=3D"name">Daily Excelsior</span> </a> </div> <div itemprop=3D"des=
+cription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;lin=
+e-height:18px">The temple of Mata Mangla Devi of Mirpur was very popular am=
+ong the Hindu population of Mirpur and Nowshera area before <b>partition</b=
+>. After <b>1947</b>-48 when line of Control was established between Jhange=
+r and Mirpur, the devotees were deprived of having Darshan of Mangla Devi. =
+One day a Brahman&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" sty=
+le=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.dailyexcelsior.com/jhanger-the-histor=
+ical-town/&amp;ss=3Dgp&amp;rt=3DJhanger,+the+historical+town&amp;cd=3DKhQxM=
+zI4MDE5NTAxMDU4NjQ0MDAyNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAM=
+JHsmVhquosZtnlKeAPAniMhVmosIlbTQ" style=3D"text-decoration:none"> <img alt=
+=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttp://www.dailyexcelsior.com/jhanger-the-historical-t=
+own/&amp;ss=3Dfb&amp;rt=3DJhanger,+the+historical+town&amp;cd=3DKhQxMzI4MDE=
+5NTAxMDU4NjQ0MDAyNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVh=
+quosZtnlKeAPAniMhVmosIlbTQ" style=3D"text-decoration:none"> <img alt=3D"Fac=
+ebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttp://www.dailyexcelsior.com/jhanger-the-historical-town/&amp;s=
+s=3Dtw&amp;rt=3DJhanger,+the+historical+town&amp;cd=3DKhQxMzI4MDE5NTAxMDU4N=
+jQ0MDAyNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVhquosZtnlKe=
+APAniMhVmosIlbTQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://=
+www.dailyexcelsior.com/jhanger-the-historical-town/&amp;source=3Dalertsmail=
+&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMyODAxOTUwMTA1ODY0NDAwMjU&amp;s=3DAB=
+2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertic=
+al-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> <=
+/tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> <=
+/tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertic=
+al-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>=
+  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.co=
+m/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://indianexpress.com/article/enterta=
+inment/bollywood/nawazuddin-siddiqui-manto-nandita-das-5137486/&amp;ct=3Dga=
+&amp;cd=3DCAEYASoUMTMyODAxOTUwMTA1ODY0NDAwMjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tO=
+mVuOlVT&amp;usg=3DAFQjCNE5tkn4y4bKujIgyyn4OI6Mlsg11Q" itemprop=3D"url" styl=
+e=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-=
+height:20px"> <span itemprop=3D"name">EXCLUSIVE | Manto is as relevant toda=
+y as he was during his time: Nawazuddin Siddiqui</span> </a> </span>  <div>=
+ <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373=
+;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span it=
+emprop=3D"name">The Indian Express</span> </a> </div> <div itemprop=3D"desc=
+ription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line=
+-height:18px">Manto, best known for his stories on <b>Partition</b>, was bo=
+rn on May 11, 1912 in British India, migrated to Pakistan after <b>1947</b>=
+, and died at the age of 55 on January 18, 1955. The biopic titled Manto ha=
+s been directed by Nandita Das, and chronicles four turbulent years of the =
+writer&#39;s life (1946-1950) =E2=80=94 before&nbsp;...</div> </div>   <tab=
+le> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://w=
+ww.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://indianexpres=
+s.com/article/entertainment/bollywood/nawazuddin-siddiqui-manto-nandita-das=
+-5137486/&amp;ss=3Dgp&amp;rt=3DEXCLUSIVE+%7C+Manto+is+as+relevant+today+as+=
+he+was+during+his+time:+Nawazuddin+Siddiqui&amp;cd=3DKhQxMzI4MDE5NTAxMDU4Nj=
+Q0MDAyNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmW1fV3oqrWyonJ=
+nAHm9D0-UtC94qg" style=3D"text-decoration:none"> <img alt=3D"Google Plus" s=
+rc=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttp://indianexpress.com/article/entertainment/bollywood/nawazuddin-sid=
+diqui-manto-nandita-das-5137486/&amp;ss=3Dfb&amp;rt=3DEXCLUSIVE+%7C+Manto+i=
+s+as+relevant+today+as+he+was+during+his+time:+Nawazuddin+Siddiqui&amp;cd=
+=3DKhQxMzI4MDE5NTAxMDU4NjQ0MDAyNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+ssp=3DAMJHsmW1fV3oqrWyonJnAHm9D0-UtC94qg" style=3D"text-decoration:none"> <=
+img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://indianexpress.com/article/entertainment/b=
+ollywood/nawazuddin-siddiqui-manto-nandita-das-5137486/&amp;ss=3Dtw&amp;rt=
+=3DEXCLUSIVE+%7C+Manto+is+as+relevant+today+as+he+was+during+his+time:+Nawa=
+zuddin+Siddiqui&amp;cd=3DKhQxMzI4MDE5NTAxMDU4NjQ0MDAyNTIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmW1fV3oqrWyonJnAHm9D0-UtC94qg" style=3D"te=
+xt-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/al=
+erts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:/=
+/www.google.com/alerts/feedback?ffu=3Dhttp://indianexpress.com/article/ente=
+rtainment/bollywood/nawazuddin-siddiqui-manto-nandita-das-5137486/&amp;sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMyODAxOTUwMTA1ODY0NDA=
+wMjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irreleva=
+nt </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-righ=
+t:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"ba=
+ckground-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:cent=
+er;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;fo=
+nt-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iK=
+Dxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1523706018&amp;end=3D1523738416&amp=
+;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMyODAxOTUwMTA1OD=
+Y0NDAwMjU#history" style=3D"text-decoration:none;vertical-align:middle;colo=
+r:#427fed">  See more results  </a> <span style=3D"font-size:12px;padding-l=
+eft:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.goo=
+gle.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTMyODAxOTUwMTA1ODY0NDAwMjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoratio=
+n:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr=
+>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;te=
+xt-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You hav=
+e received this email because you have subscribed to <b>Google Alerts</b>. =
+<div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&a=
+mp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMyODAxOTUwMTA1ODY0NDAwMjU&amp;s=3DAB2X=
+q4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#4=
+27fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525=
+">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMyODAxOTUwMTA1ODY0NDAwMjU" style=3D"text=
+-decoration:none;color:#427fed">  View all your alerts  </a> </div> </td> <=
+/tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feeds/11904403995941195721/13269326071362=
+937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://w=
+ww.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"=
+padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inli=
+ne;line-height:16px;vertical-align:middle"> Receive this alert as RSS feed =
+</span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&am=
+p;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTMyODAxOTUwMTA1ODY0NDAwMjU&amp;s=3DAB2Xq=
+4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:non=
+e;color:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-al=
+ign:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <=
+!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--94eb2c072bc60fb64f0569d4ff44--

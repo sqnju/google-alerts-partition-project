@@ -1,0 +1,711 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:7610:0:0:0:0:0 with SMTP id g16-v6csp1287178iom;
+        Sat, 13 Oct 2018 00:40:01 -0700 (PDT)
+X-Received: by 2002:a25:bccf:: with SMTP id l15-v6mr5029341ybm.182.1539416401843;
+        Sat, 13 Oct 2018 00:40:01 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1539416401; cv=none;
+        d=google.com; s=arc-20160816;
+        b=JoEhrZfnLaMGuHhSkAz5UxTzOw220yX/Q1ML0bh0Ufx8woDbzK/WPIvmi7+Vfk95Gf
+         4moXuqkxCYmbLGN6B1huPI3QWdqRtzHOlXfSHeNrAZVSy4CWKTlzCaiS6Dd9CceJHcfx
+         68KcrcuuR649RjAOnm3vFcL87H3BFJZaWnPS4Q4fMNX8w2pzOwsVHK/0zVMKYRpISL1a
+         8josIPuDUqYBeQ588HFF3L7fSlEK3YC1awaqEHy+sFk908J8TyVksFVtd03VuCNiKZO7
+         J9gfuyXgmwwjOROg+mmQw+w0qV3weafu6h7/VN4Zf4GHOu+vh4zcmvonGF5WxAOht/at
+         tf6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=oK9EHxEzTdzL3PBjnvXs2aEI7Cu0q3jfdaNWKoKVItY=;
+        b=Szk7cIjFmSDP20+xQg/g826mHxx0QAV/cIOjNk6rCCg2s16PCvxjQxy7u29EKQIWna
+         fQiuWqM4HR624+9sFKiYDW9uzR2+KxJGnsd5HaassAWkaJQ881QjnshrmwMYTaKXljg5
+         SkmdHZj6pkH9axQ3Ln/xuYqfOANld0jEF2pJlMzzl4uik7I2ow9JPD2BZBu4S5U9cRW3
+         BpHFr+rQZiSeZ9XapgVyUQiskY36v8oWtxaXPJ80aDtNnlC6QgRHg8UCuwxXshyiyHkV
+         GqHfyGLQj9uY2Z3thSEGR6U9POYb0htCnN3YiYtjZALOThNljkbNJ/GxSiA73BtMs8aQ
+         VAgw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=GSkOomj9;
+       spf=pass (google.com: domain of 3uahbwxqkah4iqqingcngtvu-pqtgrn0iqqing.eqo@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3UaHBWxQKAH4iqqingcngtvu-pqtgrn0iqqing.eqo@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3UaHBWxQKAH4iqqingcngtvu-pqtgrn0iqqing.eqo@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id f6-v6sor1386546ybp.45.2018.10.13.00.40.01
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 13 Oct 2018 00:40:01 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3uahbwxqkah4iqqingcngtvu-pqtgrn0iqqing.eqo@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=GSkOomj9;
+       spf=pass (google.com: domain of 3uahbwxqkah4iqqingcngtvu-pqtgrn0iqqing.eqo@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3UaHBWxQKAH4iqqingcngtvu-pqtgrn0iqqing.eqo@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=oK9EHxEzTdzL3PBjnvXs2aEI7Cu0q3jfdaNWKoKVItY=;
+        b=GSkOomj9xpPFlCdnhxEHYGHkHqU30hOs6lkg4fXQM2ytSS93Jfg/xj6g8FRZLGPYuL
+         kg5b7zIq0LVoZ2LTMmf9NR2RYSG2h5X0nxRC4IkT3UXGiSjnbLAMyWpNRB0MaYnRvI6D
+         GJxk4t6LQGbEnU1ACnJ6ed4DSBuLI/Lz2Sxao2zoUP7HkgEuKFVb+RvcUQTPVqXnDUnM
+         pQF+iBGrnlJU7FAFGoZ+BgdMqsplnIwzCkbGRS0371083joPmpDt+ctCkAr1hXtLHTE8
+         +4WL8Jw0eClAZr3GMQiaXec5TIhcIwprpxHT8+OJzezCvYZDUYbDm8V3lAtJmHeBs5Ta
+         Np7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=oK9EHxEzTdzL3PBjnvXs2aEI7Cu0q3jfdaNWKoKVItY=;
+        b=WsDikjb98er/3MxQ9T2qorBdDb5IPfEFGQYHv4c6JWfHpcbjHdwe1MFGDGw8YhKiIy
+         kbcEkNV9F9oRkaIoFrysX9INDuZIrO8vGxY0pnUpOU8qjLtwB2jtN1qlMlsLKL2OsJBD
+         ubdBHIKHZUjazGdPos7aEcqVYkuxyhemPMq8tgFV0TdJgNQUrk5cfWco5WVFQCoGZqLz
+         m69HpzkyB0NWFMr3PMthpBbMuiUeSd5abUERT85WPB1Je/8a/PDzYv+DsRXfk5iIEtMG
+         g9XU2nR4RWI8zB/+c5liVgnSVYage0WEOdMTnL8AyEw+3VSmpyGa7EklV8uN7G48LoBd
+         kyaA==
+X-Gm-Message-State: ABuFfojzG6qd/SHBX9aRokU8rbE0fL22TPT8vt9L4jnyo/QZxbsrxcDM
+	/xWKHvbtt1o=
+X-Google-Smtp-Source: ACcGV63a/6C4G0kUXd+LfC35DGFNltQv3eugQgvMxOPM15JEeglRdZQIB1lUSIMfNm8vGGejwgA=
+MIME-Version: 1.0
+X-Received: by 2002:a25:3457:: with SMTP id b84-v6mr5333796yba.7.1539416401509;
+ Sat, 13 Oct 2018 00:40:01 -0700 (PDT)
+Date: Sat, 13 Oct 2018 00:40:01 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000c601400578174f87@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000c601110578174f84"
+
+--000000000000c601110578174f84
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSA4IG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpSZWNy
+ZWF0aW5nICdQcmlkZSBhbmQgUHJlanVkaWNlJyBpbiBQYWtpc3Rhbg0KRm9yYmVzDQpJIGxpdmUg
+aW4gdGhlIEFtZXJpY2FuIFNvdXRoIC0gc2hvdWxkIFNvdXRoZXJuIHdyaXRlcnMgbm90IHVzZSBz
+bGF2ZXJ5LA0KbWFnbm9saWFzLCBhbmQgc3dlZXQgdGVhIGFueSBtb3JlIHRoYW4gSSBzaG91bGQg
+Zm9yZ28gdGhlIDE5NDcgcGFydGl0aW9uLA0KLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91
+cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cuZm9yYmVzLmNvbS9zaXRlcy9zb255YXJlaG1h
+bi8yMDE4LzEwLzEyL3JlY3JlYXRpbmctcHJpZGUtYW5kLXByZWp1ZGljZS1pbi1wYWtpc3Rhbi8m
+Y3Q9Z2EmY2Q9Q0FFWUFDb1RNak00T1RnNU5qQTJNRFUzTVRBek9URTBNVElhTkRReU9HWXdaVGxp
+TUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkhtNkw3aDgtMnVvT3NMRXJISHdPWWZ5
+bzg0V2c+DQoNClBha2lzdGFuIFZvaWNlcyBPcHBvc2l0aW9uIHRvIFJ1c3NpYSdzIFMtNDAwIFNh
+bGUgdG8gSW5kaWENClNwdXRuaWsgSW50ZXJuYXRpb25hbA0KU2luY2UgdGhlaXIgcGFydGl0aW9u
+IGluIDE5NDcsIEluZGlhIGFuZCBQYWtpc3RhbiBoYXZlIGZvdWdodCB0aHJlZSB3YXJzIOKAlA0K
+aW4gMTk0OCwgMTk2NSBhbmQgMTk3MSDigJQgdHdvIG92ZXIgdGhlIEhpbWFsYXlhbiByZWdpb24g
+b2YgS2FzaG1pciwgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1
+cmw9aHR0cHM6Ly9zcHV0bmlrbmV3cy5jb20vYXNpYS8yMDE4MTAxMjEwNjg4Mjk3OTktcGFraXN0
+YW4taW5kaWEtbWlzc2lsZXMtb3Bwb3NpdGlvbi8mY3Q9Z2EmY2Q9Q0FFWUFTb1RNak00T1RnNU5q
+QTJNRFUzTVRBek9URTBNVElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNn
+PUFGUWpDTkY1SXN0MTVOUmc3OUVPVzkxUVJwM3d0T1hlZHc+DQoNCkhpbmR1IGhhcmRsaW5lcnMg
+Zm9yY2UgbWVhdCBzZWxsZXJzIHRvIHNodXQgc2hvcA0KVGhlIE5ld3MgSW50ZXJuYXRpb25hbA0K
+T25lIG1lYXQgc2hvcGtlZXBlciByZWZlcnJlZCB0byB0aGUgMTk0NyBwYXJ0aXRpb24gb2YgQnJp
+dGlzaCBJbmRpYSAuIOKAnFRoaXMNCmlzIHRoZSBmaXJzdCB0aW1lIHNpbmNlIHBhcnRpdGlvbiB0
+aGF0IHdlIGhhdmUgYmVlbiBhc2tlZCB0byBjbG9zZSBzaG9wcyBmb3INCnRoaXMgLi4uDQo8aHR0
+cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cudGhlbmV3
+cy5jb20ucGsvbGF0ZXN0LzM4MDA0OC1oaW5kdS1oYXJkbGluZXJzLWZvcmNlLW1lYXQtc2VsbGVy
+cy10by1zaHV0LXNob3AmY3Q9Z2EmY2Q9Q0FFWUFpb1RNak00T1RnNU5qQTJNRFUzTVRBek9URTBN
+VElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkV2TDJIVW9S
+ZEJ2SjlscGx5ZzZsMktLWl9DOGc+DQoNClRoZSBkeW5hbWljcyBvZiBJbmRpYS1QYWtpc3RhbiB0
+cmFkZQ0KR3JlYXRlciBLYXNobWlyDQpUaGUgSW5kaWFuIHN1Yi1jb250aW5lbnQgd2FzIG9uZSBp
+bnRlZ3JhdGVkIGVjb25vbXkgcHJpb3IgdG8gcGFydGl0aW9uIGluDQoxOTQ3LiBHcmVhdGVyIFB1
+bmphYiB3YXMgb25lIGVjb25vbWljIGVudGl0eSBmb3IgY2VudHVyaWVzLiBLYXJhY2hpIGFuZCAu
+Li4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3
+dy5ncmVhdGVya2FzaG1pci5jb20vbmV3cy9vcGluaW9uL3RoZS1keW5hbWljcy1vZi1pbmRpYS1w
+YWtpc3Rhbi10cmFkZS8yOTk1NjkuaHRtbCZjdD1nYSZjZD1DQUVZQXlvVE1qTTRPVGc1TmpBMk1E
+VTNNVEF6T1RFME1USWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZR
+akNOSGpTUDl1RmU0c2N1TU9qVG5uaDNvZkVEVVhFQT4NCg0KT2xkLXRpbWVycyBzaGFyZSBpdHMg
+cmV2aXZhbCBzdG9yeSBhcyBQYW5qYWIgVW5pdmVyc2l0eSB0dXJucyAxMzUNCkhpbmR1c3RhbiBU
+aW1lcw0KRXN0YWJsaXNoZWQgb24gT2N0b2JlciAxNCwgMTg4MiBpbiBMYWhvcmUgKG5vdyBQYWtp
+c3RhbiksIFBVIHdhcyByZWxvY2F0ZWQNCnRvIFB1bmphYiBpbiBJbmRpYSBhZnRlciBwYXJ0aXRp
+b24gaW4gMTk0Ny4gT3ZlciB0aGUgeWVhcnMsIFBVIGhhcyAuLi4NCjxodHRwczovL3d3dy5nb29n
+bGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5oaW5kdXN0YW50aW1lcy5jb20v
+cHVuamFiL29sZC10aW1lcnMtc2hhcmUtaXRzLXJldml2YWwtc3RvcnktYXMtcGFuamFiLXVuaXZl
+cnNpdHktdHVybnMtMTM1L3N0b3J5LUpBeEkwazVTTnlNeENla3QyejJJOE4uaHRtbCZjdD1nYSZj
+ZD1DQUVZQkNvVE1qTTRPVGc1TmpBMk1EVTNNVEF6T1RFME1USWFORFF5T0dZd1pUbGlNR1ExTlRa
+ak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOR253dDVqeEtSX25Uczh4Q0o0azRhMl9EUllqUT4N
+Cg0KQWJvdXQgYSBnaXJsDQpXYWtlZmllbGQgRXhwcmVzcw0KSW5zcGlyZWQgYnkgdGhlIFBhcnRp
+dGlvbiBvZiBJbmRpYSBpbiAxOTQ3LCB0aGUgcGxheSBmb2xsb3dzIG9uZSB5b3VuZw0KZ2lybCdz
+IGpvdXJuZXkgdG8gc2FmZXR5IGFzIHNoZSBleHBlcmllbmNlcyB0aGUgY29uc2VxdWVuY2VzIG9m
+IGEgbGFuZA0KZGl2aWRlZC4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10
+JnVybD1odHRwczovL3d3dy53YWtlZmllbGRleHByZXNzLmNvLnVrL3doYXRzLW9uL3RoZWF0cmUt
+YW5kLWNvbWVkeS9hYm91dC1hLWdpcmwtMS05MzkzNzk2JmN0PWdhJmNkPUNBRVlCU29UTWpNNE9U
+ZzVOakEyTURVM01UQXpPVEUwTVRJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZN
+JnVzZz1BRlFqQ05IR3pONkdHTTB3aVBhMTFMMWNlVjlUTXRXZFZRPg0KDQpDb25ncmVzcyBzdGF0
+ZSB1bml0cyBjb21wYXJlIEd1amFyYXQgbWlncmFudCBleG9kdXMgd2l0aCBQYXJ0aXRpb24gdXNp
+bmcNCjIwMTAgcGhvdG8NClRoZVByaW50DQouLi4gQ29uZ3Jlc3Mgc2hhcmVkIHRoZSBpbWFnZSBv
+biBUd2l0dGVyIGFuZCBjb21wYXJlZCB0aGUgZXhvZHVzIHRvIHRoZQ0KbW92ZW1lbnQgb2YgcGVv
+cGxlIGluIDE5NDcgYmV0d2VlbiBJbmRpYSBhbmQgUGFraXN0YW4gYWZ0ZXIgUGFydGl0aW9uLg0K
+PGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vdGhlcHJp
+bnQuaW4vaG9heHBvc2VkL2NvbmdyZXNzLXN0YXRlLXVuaXRzLWNvbXBhcmUtZ3VqYXJhdC1taWdy
+YW50LWV4b2R1cy13aXRoLXBhcnRpdGlvbi11c2luZy0yMDEwLXBob3RvLzEzMzQwNi8mY3Q9Z2Em
+Y2Q9Q0FFWUJpb1RNak00T1RnNU5qQTJNRFUzTVRBek9URTBNVElhTkRReU9HWXdaVGxpTUdRMU5U
+WmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkdfT1o2ajNjMndoSzN5Q2ZYZzc3WDNyVWFtQUE+
+DQoNClBha2lzdGFuIG9wcG9zZXMgSW5kaWEtUnVzc2lhIFMtNDAwIGRlYWwNCkJyaW5rd2lyZSAo
+cHJlc3MgcmVsZWFzZSkNClJlbGF0aW9ucyBiZXR3ZWVuIEluZGlhLCBQYWtpc3RhbiBoYXZlIG5v
+c2VkaXZlZCBhcyBvZiBsYXRlIC4uLiBTaW5jZSB0aGVpcg0KcGFydGl0aW9uIGluIDE5NDcsIHRo
+ZSB0d28gY291bnRyaWVzIGhhdmUgZm91Z2h0IHRocmVlIHdhcnMg4oCUIGluIDE5NDgsIDE5NjUN
+Ci4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8v
+ZW4uYnJpbmt3aXJlLmNvbS9uZXdzL3Bha2lzdGFuLW9wcG9zZXMtaW5kaWEtcnVzc2lhLXMtNDAw
+LWRlYWwvJmN0PWdhJmNkPUNBRVlCeW9UTWpNNE9UZzVOakEyTURVM01UQXpPVEUwTVRJYU5EUXlP
+R1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05HQ3dmMk5pY2FxcHdWNWQ3
+bTZzdGVPaUs3aEhnPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29n
+bGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1h
+bGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1qTTRPVGc1TmpBMk1EVTNNVEF6T1RFME1RJnM9
+QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhl
+ciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFs
+ZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TWpNNE9UZzVOakEyTURVM01UQXpPVEUwTVE+DQoN
+ClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20v
+YWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1qTTRPVGc1TmpBMk1E
+VTNNVEF6T1RFME1RPg0K
+--000000000000c601110578174f84
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: October 13, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Recreating 'Pride and Prejudice' in Pakistan"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Pakistan Voices Opposition to Russia's S-400 Sale to Indi=
+a"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Hindu hardliners force meat sellers to shut shop"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1539330869\u0026end=3D1539416401\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Recreating 'Pride and Prejudice' in Pakistan",
+      "description": "I live in the American South - should Southern writer=
+s not use slavery, magnolias, and sweet tea any more than I should forgo th=
+e 1947 partition, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.forbes.com/sites/sonyarehman/2018/10/12/recreating-pride-and-preju=
+dice-in-pakistan/\u0026ct=3Dga\u0026cd=3DCAEYACoTMjM4OTg5NjA2MDU3MTAzOTE0MT=
+IaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHm6L7h8-2uoOsLErHHwO=
+Yfyo84Wg"
+    }, {
+      "type": "LINK",
+      "title": "Pakistan Voices Opposition to Russia's S-400 Sale to India"=
+,
+      "description": "Since their partition in 1947, India and Pakistan hav=
+e fought three wars =E2=80=94 in 1948, 1965 and 1971 =E2=80=94 two over the=
+ Himalayan region of Kashmir, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://sputniknews.com/asia/201810121068829799-pakistan-india-missiles-opposi=
+tion/\u0026ct=3Dga\u0026cd=3DCAEYASoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZT=
+liMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNF5Ist15NRg79EOW91QRp3wtOXedw"
+    }, {
+      "type": "LINK",
+      "title": "Hindu hardliners force meat sellers to shut shop",
+      "description": "One meat shopkeeper referred to the 1947 partition of=
+ British India . =E2=80=9CThis is the first time since partition that we ha=
+ve been asked to close shops for this ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thenews.com.pk/latest/380048-hindu-hardliners-force-meat-sellers-t=
+o-shut-shop\u0026ct=3Dga\u0026cd=3DCAEYAioTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQy=
+OGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEvL2HUoRdBvJ9lplyg6l2KKZ_C=
+8g"
+    }, {
+      "type": "LINK",
+      "title": "The dynamics of India-Pakistan trade",
+      "description": "The Indian sub-continent was one integrated economy p=
+rior to partition in 1947. Greater Punjab was one economic entity for centu=
+ries. Karachi and ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.greaterkashmir.com/news/opinion/the-dynamics-of-india-pakistan-tra=
+de/299569.html\u0026ct=3Dga\u0026cd=3DCAEYBCoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaN=
+DQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNHjSP9uFe4scuMOjTnnh3ofE=
+DUXEA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQx" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">October 13, 2018<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.=
+forbes.com/sites/sonyarehman/2018/10/12/recreating-pride-and-prejudice-in-p=
+akistan/&amp;ct=3Dga&amp;cd=3DCAEYACoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZ=
+TliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHm6L7h8-2uoOsLErHHwOYfyo84Wg" it=
+emprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;f=
+ont-size:16px;line-height:20px"> <span itemprop=3D"name">Recreating &#39;Pr=
+ide and Prejudice&#39; in Pakistan</span> </a> </span>  <div> <div style=3D=
+"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemt=
+ype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12p=
+x"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name=
+">Forbes</span> </a> </div> <div itemprop=3D"description" style=3D"color:#2=
+52525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">I live in th=
+e American South - should Southern writers not use slavery, magnolias, and =
+sweet tea any more than I should forgo the <b>1947 partition</b>,&nbsp;...<=
+/div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <=
+a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3D=
+https://www.forbes.com/sites/sonyarehman/2018/10/12/recreating-pride-and-pr=
+ejudice-in-pakistan/&amp;ss=3Dgp&amp;rt=3DRecreating+%27Pride+and+Prejudice=
+%27+in+Pakistan&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1Nm=
+MxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWt5KM-yYxg0RCPA73ii_skqmg0Gw" style=3D"tex=
+t-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com=
+/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td=
+> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goog=
+le.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.forbes.com/sit=
+es/sonyarehman/2018/10/12/recreating-pride-and-prejudice-in-pakistan/&amp;s=
+s=3Dfb&amp;rt=3DRecreating+%27Pride+and+Prejudice%27+in+Pakistan&amp;cd=3DK=
+hMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=
+=3DAMJHsmWt5KM-yYxg0RCPA73ii_skqmg0Gw" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://www.forbes.com/sites/sonyarehman/2018/10/12/r=
+ecreating-pride-and-prejudice-in-pakistan/&amp;ss=3Dtw&amp;rt=3DRecreating+=
+%27Pride+and+Prejudice%27+in+Pakistan&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQx=
+Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWt5KM-yYxg0RCPA73ii_=
+skqmg0Gw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https=
+://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" widt=
+h=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial=
+"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.forb=
+es.com/sites/sonyarehman/2018/10/12/recreating-pride-and-prejudice-in-pakis=
+tan/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5Nj=
+A2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"=
+text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag=
+ as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"=
+padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://sc=
+hema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"paddi=
+ng:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://sputn=
+iknews.com/asia/201810121068829799-pakistan-india-missiles-opposition/&amp;=
+ct=3Dga&amp;cd=3DCAEYASoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM&amp;usg=3DAFQjCNF5Ist15NRg79EOW91QRp3wtOXedw" itemprop=3D"url=
+" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px=
+;line-height:20px"> <span itemprop=3D"name">Pakistan Voices Opposition to R=
+ussia&#39;s S-400 Sale to India</span> </a> </span>  <div> <div style=3D"pa=
+dding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=
+=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px">=
+ <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">S=
+putnik International</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+Since their <b>partition</b> in <b>1947</b>, India and Pakistan have fought=
+ three wars =E2=80=94 in 1948, 1965 and 1971 =E2=80=94 two over the Himalay=
+an region of Kashmir,&nbsp;...</div> </div>   <table> <tr> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://sputniknews.com/asia/201810121068829=
+799-pakistan-india-missiles-opposition/&amp;ss=3Dgp&amp;rt=3DPakistan+Voice=
+s+Opposition+to+Russia%27s+S-400+Sale+to+India&amp;cd=3DKhMyMzg5ODk2MDYwNTc=
+xMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXUndwYdEGVy=
+Rz_dXqR5h-nljH56w" style=3D"text-decoration:none"> <img alt=3D"Google Plus"=
+ src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" heigh=
+t=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6p=
+x"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;=
+ru=3Dhttps://sputniknews.com/asia/201810121068829799-pakistan-india-missile=
+s-opposition/&amp;ss=3Dfb&amp;rt=3DPakistan+Voices+Opposition+to+Russia%27s=
++S-400+Sale+to+India&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZ=
+DU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXUndwYdEGVyRz_dXqR5h-nljH56w" style=
+=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic=
+.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> =
+</td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.=
+google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://sputniknews.co=
+m/asia/201810121068829799-pakistan-india-missiles-opposition/&amp;ss=3Dtw&a=
+mp;rt=3DPakistan+Voices+Opposition+to+Russia%27s+S-400+Sale+to+India&amp;cd=
+=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmXUndwYdEGVyRz_dXqR5h-nljH56w" style=3D"text-decoration:none"> <i=
+mg alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" =
+border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px=
+ 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/=
+feedback?ffu=3Dhttps://sputniknews.com/asia/201810121068829799-pakistan-ind=
+ia-missiles-opposition/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9=
+JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;fo=
+nt-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> =
+</td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" it=
+emtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td>=
+ <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px s=
+olid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px =
+6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;=
+url=3Dhttps://www.thenews.com.pk/latest/380048-hindu-hardliners-force-meat-=
+sellers-to-shut-shop&amp;ct=3Dga&amp;cd=3DCAEYAioTMjM4OTg5NjA2MDU3MTAzOTE0M=
+TIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNEvL2HUoRdBvJ9lplyg6l=
+2KKZ_C8g" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decor=
+ation:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Hindu =
+hardliners force meat sellers to shut shop</span> </a> </span>  <div> <div =
+style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D=
+"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-=
+size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">The News International</span> </a> </div> <div itemprop=3D"descri=
+ption" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-h=
+eight:18px">One meat shopkeeper referred to the <b>1947 partition</b> of Br=
+itish India . =E2=80=9CThis is the first time since partition that we have =
+been asked to close shops for this&nbsp;...</div> </div>    <div style=3D"f=
+ont-size:12px;line-height:18px"> <a href=3D"https://www.google.com/url?rct=
+=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.asahi.com/ajw/articles/AJ201810130024.=
+html&amp;ct=3Dga&amp;cd=3DCAEYAioTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZTliM=
+GQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHbWcEHq5fGaS5yEs5zrIxb5E_XWA" style=
+=3D"color:#427FED;text-decoration:none">Hindu hardliners force meat sellers=
+ to shut shop in New Delhi suburb</a> <span style=3D"color:#737373"> - <a s=
+tyle=3D"text-decoration:none;color:#737373">Asahi Shimbun</a></span> </div>=
+   <div style=3D"padding:0px 0px 8px 0px"> <a href=3D"http://news.google.co=
+m/news/story?ncl=3Dhttps://www.thenews.com.pk/latest/380048-hindu-hardliner=
+s-force-meat-sellers-to-shut-shop&amp;hl=3Den&amp;geo=3DUS" target=3D"_blan=
+k" style=3D"font-size:10px;color:#427FED;text-decoration:none"> Full Covera=
+ge </a> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px">=
+ <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://www.thenews.com.pk/latest/380048-hindu-hardliners-force-meat-sel=
+lers-to-shut-shop&amp;ss=3Dgp&amp;rt=3DHindu+hardliners+force+meat+sellers+=
+to+shut+shop&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxO=
+mNvbTplbjpVUw&amp;ssp=3DAMJHsmW1Pb1SgbJUI-FqmN2bDEusLJ9wfQ" style=3D"text-d=
+ecoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/al=
+erts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.=
+com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thenews.com.pk/la=
+test/380048-hindu-hardliners-force-meat-sellers-to-shut-shop&amp;ss=3Dfb&am=
+p;rt=3DHindu+hardliners+force+meat+sellers+to+shut+shop&amp;cd=3DKhMyMzg5OD=
+k2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmW1=
+Pb1SgbJUI-FqmN2bDEusLJ9wfQ" style=3D"text-decoration:none"> <img alt=3D"Fac=
+ebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://www.thenews.com.pk/latest/380048-hindu-hardliners-force-=
+meat-sellers-to-shut-shop&amp;ss=3Dtw&amp;rt=3DHindu+hardliners+force+meat+=
+sellers+to+shut+shop&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZ=
+DU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmW1Pb1SgbJUI-FqmN2bDEusLJ9wfQ" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttps://www.thenews.com.pk/late=
+st/380048-hindu-hardliners-force-meat-sellers-to-shut-shop&amp;source=3Dale=
+rtsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ&amp;=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;=
+vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> <=
+/td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"><=
+/td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <t=
+d style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;=
+vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a>=
+ <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.goo=
+gle.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.greaterkashmir.com/new=
+s/opinion/the-dynamics-of-india-pakistan-trade/299569.html&amp;ct=3Dga&amp;=
+cd=3DCAEYBCoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VV=
+M&amp;usg=3DAFQjCNHjSP9uFe4scuMOjTnnh3ofEDUXEA" itemprop=3D"url" style=3D"c=
+olor:#427fed;display:inline;text-decoration:none;font-size:16px;line-height=
+:20px"> <span itemprop=3D"name">The dynamics of <b>India-Pakistan</b> trade=
+</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div it=
+emprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organizat=
+ion" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:no=
+ne;color:#737373"> <span itemprop=3D"name">Greater Kashmir</span> </a> </di=
+v> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px=
+ 0px;font-size:12px;line-height:18px">The Indian sub-continent was one inte=
+grated economy prior to <b>partition</b> in <b>1947</b>. Greater Punjab was=
+ one economic entity for centuries. Karachi and&nbsp;...</div> </div>   <ta=
+ble> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.greate=
+rkashmir.com/news/opinion/the-dynamics-of-india-pakistan-trade/299569.html&=
+amp;ss=3Dgp&amp;rt=3DThe+dynamics+of+India-Pakistan+trade&amp;cd=3DKhMyMzg5=
+ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsm=
+WnwfmLCFnRT_ikJB5m681j8ReokA" style=3D"text-decoration:none"> <img alt=3D"G=
+oogle Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://www.greaterkashmir.com/news/opinion/the-dynamics-o=
+f-india-pakistan-trade/299569.html&amp;ss=3Dfb&amp;rt=3DThe+dynamics+of+Ind=
+ia-Pakistan+trade&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1=
+NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWnwfmLCFnRT_ikJB5m681j8ReokA" style=3D"t=
+ext-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/=
+alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.greaterkashmir.=
+com/news/opinion/the-dynamics-of-india-pakistan-trade/299569.html&amp;ss=3D=
+tw&amp;rt=3DThe+dynamics+of+India-Pakistan+trade&amp;cd=3DKhMyMzg5ODk2MDYwN=
+TcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWnwfmLCFn=
+RT_ikJB5m681j8ReokA" style=3D"text-decoration:none"> <img alt=3D"Twitter" s=
+rc=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-=
+family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp=
+s://www.greaterkashmir.com/news/opinion/the-dynamics-of-india-pakistan-trad=
+e/299569.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+jM4OTg5NjA2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" =
+style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10=
+px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td =
+style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"=
+http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=
+=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4=
+e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0p=
+x"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp=
+s://www.hindustantimes.com/punjab/old-timers-share-its-revival-story-as-pan=
+jab-university-turns-135/story-JAxI0k5SNyMxCekt2z2I8N.html&amp;ct=3Dga&amp;=
+cd=3DCAEYBioTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VV=
+M&amp;usg=3DAFQjCNGnwt5jxKR_nTs8xCJ4k4a2_DRYjQ" itemprop=3D"url" style=3D"c=
+olor:#427fed;display:inline;text-decoration:none;font-size:16px;line-height=
+:20px"> <span itemprop=3D"name">Old-timers share its revival story as Panja=
+b University turns 135</span> </a> </span>  <div> <div style=3D"padding:2px=
+ 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http:=
+//schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=
+=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">Hindustan =
+Times</span> </a> </div> <div itemprop=3D"description" style=3D"color:#2525=
+25;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Established on =
+October 14, 1882 in Lahore (now Pakistan), PU was relocated to Punjab in In=
+dia after <b>partition</b> in <b>1947</b>. Over the years, PU has&nbsp;...<=
+/div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <=
+a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3D=
+https://www.hindustantimes.com/punjab/old-timers-share-its-revival-story-as=
+-panjab-university-turns-135/story-JAxI0k5SNyMxCekt2z2I8N.html&amp;ss=3Dgp&=
+amp;rt=3DOld-timers+share+its+revival+story+as+Panjab+University+turns+135&=
+amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw=
+&amp;ssp=3DAMJHsmWD-Tw3iFwalvz1Z7fqqXzYx0pWeQ" style=3D"text-decoration:non=
+e"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/g=
+p-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"1=
+6" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sh=
+are?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.hindustantimes.com/punjab/old-=
+timers-share-its-revival-story-as-panjab-university-turns-135/story-JAxI0k5=
+SNyMxCekt2z2I8N.html&amp;ss=3Dfb&amp;rt=3DOld-timers+share+its+revival+stor=
+y+as+Panjab+University+turns+135&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0N=
+DI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWD-Tw3iFwalvz1Z7fqqXzYx0p=
+WeQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://w=
+ww.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D=
+"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"ht=
+tps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.=
+hindustantimes.com/punjab/old-timers-share-its-revival-story-as-panjab-univ=
+ersity-turns-135/story-JAxI0k5SNyMxCekt2z2I8N.html&amp;ss=3Dtw&amp;rt=3DOld=
+-timers+share+its+revival+story+as+Panjab+University+turns+135&amp;cd=3DKhM=
+yMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DA=
+MJHsmWD-Tw3iFwalvz1Z7fqqXzYx0pWeQ" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttps://www.hindustantimes.com/punjab/old-timers-share-its-revival=
+-story-as-panjab-university-turns-135/story-JAxI0k5SNyMxCekt2z2I8N.html&amp=
+;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MT=
+AzOTE0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irre=
+levant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-=
+right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org=
+/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px =
+0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Ar=
+ial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"ht=
+tps://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.wakefield=
+express.co.uk/whats-on/theatre-and-comedy/about-a-girl-1-9393796&amp;ct=3Dg=
+a&amp;cd=3DCAEYByoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206=
+ZW46VVM&amp;usg=3DAFQjCNHGzN6GGM0wiPa11L1ceV9TMtWdVQ" itemprop=3D"url" styl=
+e=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-=
+height:20px"> <span itemprop=3D"name">About a girl</span> </a> </span>  <di=
+v> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" item=
+scope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#7373=
+73;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span =
+itemprop=3D"name">Wakefield Express</span> </a> </div> <div itemprop=3D"des=
+cription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;lin=
+e-height:18px">Inspired by the <b>Partition</b> of India in <b>1947</b>, th=
+e play follows one young girl&#39;s journey to safety as she experiences th=
+e consequences of a land <b>divided</b>.</div> </div>   <table> <tr> <td wi=
+dth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/a=
+lerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.wakefieldexpress.co.uk=
+/whats-on/theatre-and-comedy/about-a-girl-1-9393796&amp;ss=3Dgp&amp;rt=3DAb=
+out+a+girl&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmN=
+vbTplbjpVUw&amp;ssp=3DAMJHsmXx1QF1gsQvrcN8uGma91QelZhGgA" style=3D"text-dec=
+oration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/aler=
+ts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td=
+ width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.co=
+m/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.wakefieldexpress.co=
+.uk/whats-on/theatre-and-comedy/about-a-girl-1-9393796&amp;ss=3Dfb&amp;rt=
+=3DAbout+a+girl&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1Nm=
+MxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXx1QF1gsQvrcN8uGma91QelZhGgA" style=3D"tex=
+t-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/al=
+erts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.=
+com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.wakefieldexpress.=
+co.uk/whats-on/theatre-and-comedy/about-a-girl-1-9393796&amp;ss=3Dtw&amp;rt=
+=3DAbout+a+girl&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1Nm=
+MxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXx1QF1gsQvrcN8uGma91QelZhGgA" style=3D"tex=
+t-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/ale=
+rts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <t=
+d style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://=
+www.google.com/alerts/feedback?ffu=3Dhttps://www.wakefieldexpress.co.uk/wha=
+ts-on/theatre-and-comedy/about-a-girl-1-9393796&amp;source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4j=
+bm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-al=
+ign:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> =
+</table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr> =
+   <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"=
+padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-al=
+ign:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <sp=
+an style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url=
+?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://theprint.in/hoaxposed/congress-state-=
+units-compare-gujarat-migrant-exodus-with-partition-using-2010-photo/133406=
+/&amp;ct=3Dga&amp;cd=3DCAEYCCoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZTliMGQ1=
+NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNG_OZ6j3c2whK3yCfXg77X3rUamAA" itemprop=
+=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-si=
+ze:16px;line-height:20px"> <span itemprop=3D"name">Congress state units com=
+pare Gujarat migrant exodus with <b>Partition</b> using 2010 photo</span> <=
+/a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D=
+"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" styl=
+e=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:=
+#737373"> <span itemprop=3D"name">ThePrint</span> </a> </div> <div itemprop=
+=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:1=
+2px;line-height:18px">... Congress shared the image on Twitter and compared=
+ the exodus to the movement of people in <b>1947</b> between India and Paki=
+stan after <b>Partition</b>.</div> </div>   <table> <tr> <td width=3D"16" s=
+tyle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?=
+hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://theprint.in/hoaxposed/congress-state-u=
+nits-compare-gujarat-migrant-exodus-with-partition-using-2010-photo/133406/=
+&amp;ss=3Dgp&amp;rt=3DCongress+state+units+compare+Gujarat+migrant+exodus+w=
+ith+Partition+using+2010+photo&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI=
+4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVXE1zCQ_Q9SIwCtvF8Ignun26Pe=
+w" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://=
+www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://t=
+heprint.in/hoaxposed/congress-state-units-compare-gujarat-migrant-exodus-wi=
+th-partition-using-2010-photo/133406/&amp;ss=3Dfb&amp;rt=3DCongress+state+u=
+nits+compare+Gujarat+migrant+exodus+with+Partition+using+2010+photo&amp;cd=
+=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmVXE1zCQ_Q9SIwCtvF8Ignun26Pew" style=3D"text-decoration:none"> <i=
+mg alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://theprint.in/hoaxposed/congress-state-uni=
+ts-compare-gujarat-migrant-exodus-with-partition-using-2010-photo/133406/&a=
+mp;ss=3Dtw&amp;rt=3DCongress+state+units+compare+Gujarat+migrant+exodus+wit=
+h+Partition+using+2010+photo&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4Z=
+jBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVXE1zCQ_Q9SIwCtvF8Ignun26Pew"=
+ style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gs=
+tatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16">=
+</a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a hre=
+f=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://theprint.in/hoaxp=
+osed/congress-state-units-compare-gujarat-migrant-exodus-with-partition-usi=
+ng-2010-photo/133406/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9Jl=
+C5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font=
+-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </=
+td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" item=
+type=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <=
+td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px sol=
+id #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6p=
+x 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;ur=
+l=3Dhttps://en.brinkwire.com/news/pakistan-opposes-india-russia-s-400-deal/=
+&amp;ct=3Dga&amp;cd=3DCAEYCSoTMjM4OTg5NjA2MDU3MTAzOTE0MTIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGCwf2NicaqpwV5d7m6steOiK7hHg" itemprop=
+=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-si=
+ze:16px;line-height:20px"> <span itemprop=3D"name">Pakistan opposes India-R=
+ussia S-400 deal</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8=
+px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://sche=
+ma.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"te=
+xt-decoration:none;color:#737373"> <span itemprop=3D"name">Brinkwire (press=
+ release)</span> </a> </div> <div itemprop=3D"description" style=3D"color:#=
+252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Relations b=
+etween <b>India, Pakistan</b> have nosedived as of late ... Since their <b>=
+partition</b> in <b>1947</b>, the two countries have fought three wars =E2=
+=80=94 in 1948, 1965&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" =
+style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share=
+?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://en.brinkwire.com/news/pakistan-oppose=
+s-india-russia-s-400-deal/&amp;ss=3Dgp&amp;rt=3DPakistan+opposes+India-Russ=
+ia+S-400+deal&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI4ZjBlOWIwZDU1NmMx=
+OmNvbTplbjpVUw&amp;ssp=3DAMJHsmUOGtCT8WkjiQUKWNXQ2qUG_InA2w" style=3D"text-=
+decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/a=
+lerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google=
+.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://en.brinkwire.com/new=
+s/pakistan-opposes-india-russia-s-400-deal/&amp;ss=3Dfb&amp;rt=3DPakistan+o=
+pposes+India-Russia+S-400+deal&amp;cd=3DKhMyMzg5ODk2MDYwNTcxMDM5MTQxMho0NDI=
+4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUOGtCT8WkjiQUKWNXQ2qUG_InA2=
+w" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www=
+.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"1=
+6"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"http=
+s://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://en.bri=
+nkwire.com/news/pakistan-opposes-india-russia-s-400-deal/&amp;ss=3Dtw&amp;r=
+t=3DPakistan+opposes+India-Russia+S-400+deal&amp;cd=3DKhMyMzg5ODk2MDYwNTcxM=
+DM5MTQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUOGtCT8WkjiQU=
+KWNXQ2qUG_InA2w" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/en.brinkwire.com/news/pakistan-opposes-india-russia-s-400-deal/&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0M=
+Q&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration=
+:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant =
+</a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:1=
+8px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"backg=
+round-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;=
+padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-=
+family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1539330869&amp;end=3D1539416401&amp;so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzO=
+TE0MQ#history" style=3D"text-decoration:none;vertical-align:middle;color:#4=
+27fed">  See more results  </a> <span style=3D"font-size:12px;padding-left:=
+15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.=
+com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM=
+4OTg5NjA2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp=
+;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:none;=
+vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </ta=
+ble> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-alig=
+n:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have recei=
+ved this email because you have subscribed to <b>Google Alerts</b>. <div> <=
+a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed"=
+>Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</s=
+pan> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3D=
+en&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ" style=3D"text-decora=
+tion:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <t=
+r> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"htt=
+ps://www.google.com/alerts/feeds/11904403995941195721/13269326071362937275"=
+ style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gsta=
+tic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding=
+:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line=
+-height:16px;vertical-align:middle"> Receive this alert as RSS feed </span>=
+ </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Ari=
+al"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3D=
+en&amp;gl=3DUS&amp;msgid=3DMjM4OTg5NjA2MDU3MTAzOTE0MQ&amp;s=3DAB2Xq4jbm6iKD=
+xmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:=
+#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:midd=
+le"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if m=
+so]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000c601110578174f84--

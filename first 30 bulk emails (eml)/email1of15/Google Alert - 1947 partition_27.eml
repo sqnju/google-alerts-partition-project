@@ -1,0 +1,311 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6838:90c7:0:0:0:0 with SMTP id z7csp5649340nke;
+        Wed, 28 Jul 2021 11:56:13 -0700 (PDT)
+X-Received: by 2002:a25:b7c5:: with SMTP id u5mr1504853ybj.491.1627498573479;
+        Wed, 28 Jul 2021 11:56:13 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1627498573; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Qepi3YnYuNlRFOh09TuIXOQO/VwX5ceK4NFxTAWzZJ9H0uDN6Sch67CHIewziQhRT4
+         P7xOmm6rc2DW2r5bGRBh5HIx0j3zQvjKNgV4Kb6PoFG4y3xAIuFQdFjQcyNedBEguSLi
+         zUV2OhPyFYKJeRHhl4dg8wZDPbyIoXeLuGkjNFms0IZ7yXsTMYicOUr8JgpHBY3bieuE
+         uwVLry6TRlAZYGXuWm3IknVVr1wIVLO2KcHQg/HYBCZrF/UhRprAbWqIzhF0TEfKrzE3
+         V9XJi0DNHnj7pCIL70XUL5AZCOcrYjA959i3vgWvdXJACqE7/vdFvPUhY5+D+siPtxvf
+         er7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=q6vyPz9kPcP0qBXkti/D7rQHCjpKc9ismhdKwC0tzFQ=;
+        b=kttb6kxw1XaSDGc4ZkAn5WSthMA/aNpQZHRNWuatJm6jGpsNwGd48Z2pLr0GgJqdZy
+         xKaLwrobeSrftdoIVLAYLsGNJ+wYsV4D7e+scRzhcv739aDXvQMIEnzgu2TKoJGYsyvb
+         IRX2mU+EVj2eqs4tcmL1cPgvqRllQVIV8AF1m1sFCWARQrC6XaS8Cv+bzcvv2dYBLC7u
+         PJOORMe2v+pknXMj3PcNLMt1cuEVraV/NSna4FjZBgv3AXy6TsgKSgrkZNHNzO7tWFjT
+         25D6BkQaWrBt23KBJTVIqHsjNzEhnPtxK/SIjgMak94ANxD7GWV9cA0OFNrUNVET5eC+
+         pBTg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=a0C0YpwG;
+       spf=pass (google.com: domain of 3tagbyrqkaliyggydwsdwjlk-fgjwhdqyggydw.uge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3TagBYRQKALIYggYdWSdWjlk-fgjWhdqYggYdW.Uge@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3TagBYRQKALIYggYdWSdWjlk-fgjWhdqYggYdW.Uge@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id a125sor201888yba.168.2021.07.28.11.56.13
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 28 Jul 2021 11:56:13 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3tagbyrqkaliyggydwsdwjlk-fgjwhdqyggydw.uge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=a0C0YpwG;
+       spf=pass (google.com: domain of 3tagbyrqkaliyggydwsdwjlk-fgjwhdqyggydw.uge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3TagBYRQKALIYggYdWSdWjlk-fgjWhdqYggYdW.Uge@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=q6vyPz9kPcP0qBXkti/D7rQHCjpKc9ismhdKwC0tzFQ=;
+        b=a0C0YpwGxMFZbmokWOnpgsOngRivo7fsKAatBDTzHrTz8hSVIXg/ippQjGbhVigN4v
+         2nlnYTrxajtp0ulk4FZauCcv/4cusvm5dJ1VNmEg6ZwqwD+1SdZ2ZqbsN8ih5CGXYhHm
+         YokKu9QiRpHPZ64IqOCAuqWYPefZ6p22TBuBObigE99nV29IGFX7/p/z9CxdkItRVh4C
+         OjZtCjS0hpnxfjtOav0nFGkJhODpiCKv3kRjG2FBxFsC4xHGHVNChE0ZghTBHgiPWn4C
+         utnxUb0ttAsfhmk/1+9RR2yZjoRGcS/lE6wJA7u3wKRdbJTFcot3uzJs1y4T0aK5N561
+         vaXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=q6vyPz9kPcP0qBXkti/D7rQHCjpKc9ismhdKwC0tzFQ=;
+        b=ni9ltedKDbszkj/Ur9V9kjrb8pN+0jmNHhJVWFxsCC75i6d7VBJ7GaKQ/mr1H3T/Z3
+         YwxxOK/fXkvAGIW098FGWwaIsVkDOxIOOHtP8YH2uLRO9vDhc3IMST/cUc7F75TAziZo
+         m9A5/GF3Nqyy9YSG3iQVu2cNhsFI5eIZYZg0szxoqhp9tQwcJnEMw2ds13GFB7zxJCx6
+         Lgws09Kbqg/DPWrXwis7oPD5th06PPnB44Lu99aQe901D9EVHiLsJqUyPSNmJczGdpix
+         JCqWeuBeZw3xHS1O6nsgFxW5ql2e+Ev1zTUXfmzzNnjuqvrapc9UJOM6WMVRzS5/5zDV
+         qh5A==
+X-Gm-Message-State: AOAM5330kuxIheqQIT3tIAJu0YjSneqDecGzI3yAfx5JWbt72x2DV3fg
+	YyRN60MSmuM=
+X-Google-Smtp-Source: ABdhPJyVsR+rANgolT4ILbnQzWIWJheKtdhsEf+aDbuUnbihqu1pEjnFi1ssklr/oz4nIBzMla4=
+MIME-Version: 1.0
+X-Received: by 2002:a25:ac19:: with SMTP id w25mr1538080ybi.381.1627498573153;
+ Wed, 28 Jul 2021 11:56:13 -0700 (PDT)
+Date: Wed, 28 Jul 2021 11:56:13 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000053470905c8338a04@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000005346ec05c8338a01"
+
+--0000000000005346ec05c8338a01
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 2 new results for [1947 partition] ===
+
+Communal riot in Mamata Banerjee's West Bengal
+Weekly Blitz
+... of Mamata Banerjee's opposition has finally attracted the focus of
+India's ... is not very different from what Bengal endured during the 1947
+partition.
+<https://www.google.com/url?rct=j&sa=t&url=https://www.weeklyblitz.net/oped/communal-riot-in-mamata-banerjees-west-bengal/&ct=ga&cd=CAEYACoUMTQ1NTg2MDEwMDgwNDk2OTUwMzQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNEJ3h_mcv9s73fqDUJDW4_S_L6HZw>
+
+Turkey and India do not need a reset - Turkish ambassador
+Ahval
+The two regions are subject to a territorial dispute between India and
+Pakistan that dates back to the partition of the two countries following the
+end of ...
+<https://www.google.com/url?rct=j&sa=t&url=https://ahvalnews.com/kashmir/turkey-and-india-do-not-need-reset-turkish-ambassador&ct=ga&cd=CAEYASoUMTQ1NTg2MDEwMDgwNDk2OTUwMzQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNEkZx9eF4myZ8mrYJGH1kFS9V0yjg>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTQ1NTg2MDEwMDgwNDk2OTUwMzQ&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTQ1NTg2MDEwMDgwNDk2OTUwMzQ>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTQ1NTg2MDEwMDgwNDk2OTUwMzQ>
+
+--0000000000005346ec05c8338a01
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: July 28, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Communal riot in Mamata Banerjee's West Bengal"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Turkey and India do not need a reset - Turkish ambassador=
+"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1627491466\u0026end=3D1627498573\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTQ1NTg2MDEwMDgwNDk2OTUwMzQ=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Communal riot in Mamata Banerjee's West Bengal",
+      "description": "... of Mamata Banerjee's opposition has finally attra=
+cted the focus of India's ... is not very different from what Bengal endure=
+d during the 1947 partition.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.weeklyblitz.net/oped/communal-riot-in-mamata-banerjees-west-bengal=
+/\u0026ct=3Dga\u0026cd=3DCAEYACoUMTQ1NTg2MDEwMDgwNDk2OTUwMzQyGjQ0MjhmMGU5Yj=
+BkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEJ3h_mcv9s73fqDUJDW4_S_L6HZw"
+    }, {
+      "type": "LINK",
+      "title": "Turkey and India do not need a reset - Turkish ambassador",
+      "description": "The two regions are subject to a territorial dispute =
+between India and Pakistan that dates back to the partition of the two coun=
+tries following the end of ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://ahvalnews.com/kashmir/turkey-and-india-do-not-need-reset-turkish-ambas=
+sador\u0026ct=3Dga\u0026cd=3DCAEYASoUMTQ1NTg2MDEwMDgwNDk2OTUwMzQyGjQ0MjhmMG=
+U5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEkZx9eF4myZ8mrYJGH1kFS9V0yjg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTQ1NTg2MDEwMDgwNDk2OTUwMzQ" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNDU1ODYwMTAwODA0OTY5NTAzNA" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">July 28, 2021</=
+a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.w=
+eeklyblitz.net/oped/communal-riot-in-mamata-banerjees-west-bengal/&amp;ct=
+=3Dga&amp;cd=3DCAEYACoUMTQ1NTg2MDEwMDgwNDk2OTUwMzQyGjQ0MjhmMGU5YjBkNTU2YzE6=
+Y29tOmVuOlVT&amp;usg=3DAFQjCNEJ3h_mcv9s73fqDUJDW4_S_L6HZw" itemprop=3D"url"=
+ style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;=
+line-height:20px"> <span itemprop=3D"name">Communal riot in Mamata Banerjee=
+&#39;s West Bengal</span> </a> </span>  <div> <div style=3D"padding:2px 0px=
+ 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://sc=
+hema.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"=
+text-decoration:none;color:#737373"> <span itemprop=3D"name">Weekly Blitz</=
+span> </a> </div> <div itemprop=3D"description" style=3D"color:#252525;padd=
+ing:2px 0px 0px 0px;font-size:12px;line-height:18px">... of Mamata Banerjee=
+&#39;s opposition has finally attracted the focus of India&#39;s ... is not=
+ very different from what Bengal endured during the <b>1947 partition</b>.<=
+/div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <=
+a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3D=
+https://www.weeklyblitz.net/oped/communal-riot-in-mamata-banerjees-west-ben=
+gal/&amp;ss=3Dfb&amp;rt=3DCommunal+riot+in+Mamata+Banerjee%27s+West+Bengal&=
+amp;cd=3DKhQxNDU1ODYwMTAwODA0OTY5NTAzNDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VV=
+M&amp;ssp=3DAMJHsmUMUbHzb1bxAjl5gl7kKYxEsKLO1w" style=3D"text-decoration:no=
+ne"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-=
+24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.weeklyblitz.net/oped/communal-ri=
+ot-in-mamata-banerjees-west-bengal/&amp;ss=3Dtw&amp;rt=3DCommunal+riot+in+M=
+amata+Banerjee%27s+West+Bengal&amp;cd=3DKhQxNDU1ODYwMTAwODA0OTY5NTAzNDIaNDQ=
+yOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUMUbHzb1bxAjl5gl7kKYxEsKLO=
+1w" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www=
+.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"1=
+6"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a =
+href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.weeklyblit=
+z.net/oped/communal-riot-in-mamata-banerjees-west-bengal/&amp;source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ1NTg2MDEwMDgwNDk2OTUwMzQ&amp;=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;=
+vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> <=
+/td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"><=
+/td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <t=
+d style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;=
+vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a>=
+ <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.goo=
+gle.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://ahvalnews.com/kashmir/turk=
+ey-and-india-do-not-need-reset-turkish-ambassador&amp;ct=3Dga&amp;cd=3DCAEY=
+ASoUMTQ1NTg2MDEwMDgwNDk2OTUwMzQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;us=
+g=3DAFQjCNEkZx9eF4myZ8mrYJGH1kFS9V0yjg" itemprop=3D"url" style=3D"color:#42=
+7fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> =
+<span itemprop=3D"name">Turkey and <b>India</b> do not need a reset - Turki=
+sh ambassador</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px =
+0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.=
+org/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-=
+decoration:none;color:#737373"> <span itemprop=3D"name">Ahval</span> </a> <=
+/div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px =
+0px 0px;font-size:12px;line-height:18px">The two regions are subject to a t=
+erritorial dispute between <b>India</b> and Pakistan that dates back to the=
+ <b>partition</b> of the two countries following the end of&nbsp;...</div> =
+</div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//ahvalnews.com/kashmir/turkey-and-india-do-not-need-reset-turkish-ambassad=
+or&amp;ss=3Dfb&amp;rt=3DTurkey+and+India+do+not+need+a+reset+-+Turkish+amba=
+ssador&amp;cd=3DKhQxNDU1ODYwMTAwODA0OTY5NTAzNDIaNDQyOGYwZTliMGQ1NTZjMTpjb20=
+6ZW46VVM&amp;ssp=3DAMJHsmXRr9s_YQyDGmJEbGcpVm_yHW4vgA" style=3D"text-decora=
+tion:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/ima=
+ges/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://ahvalnews.com/kashmir/turkey-=
+and-india-do-not-need-reset-turkish-ambassador&amp;ss=3Dtw&amp;rt=3DTurkey+=
+and+India+do+not+need+a+reset+-+Turkish+ambassador&amp;cd=3DKhQxNDU1ODYwMTA=
+wODA0OTY5NTAzNDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXRr9s_=
+YQyDGmJEbGcpVm_yHW4vgA" style=3D"text-decoration:none"> <img alt=3D"Twitter=
+" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;fon=
+t-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dht=
+tps://ahvalnews.com/kashmir/turkey-and-india-do-not-need-reset-turkish-amba=
+ssador&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ1NTg2=
+MDEwMDgwNDk2OTUwMzQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mid=
+dle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle=
+;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px =
+solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1627491466&amp;end=
+=3D1627498573&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TQ1NTg2MDEwMDgwNDk2OTUwMzQ#history" style=3D"text-decoration:none;vertical-=
+align:middle;color:#427fed">  See more results  </a> <span style=3D"font-si=
+ze:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=
+=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTQ1NTg2MDEwMDgwNDk2OTUwMzQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ1NTg2MDEwMDgwNDk2OT=
+UwMzQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decora=
+tion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px=
+ 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ1NTg2MDEwMDgwNDk2OTUw=
+MzQ" style=3D"text-decoration:none;color:#427fed">  View all your alerts  <=
+/a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fami=
+ly:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195=
+721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <im=
+g src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bord=
+er=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span sty=
+le=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this =
+alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ1NTg2MDEwMDgwNDk2OTU=
+wMzQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000005346ec05c8338a01--

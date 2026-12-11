@@ -1,0 +1,266 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:fa11:0:0:0:0:0 with SMTP id p17-v6csp204731ioh;
+        Tue, 17 Jul 2018 16:32:05 -0700 (PDT)
+X-Received: by 2002:a25:b106:: with SMTP id g6-v6mr2098654ybj.162.1531870325468;
+        Tue, 17 Jul 2018 16:32:05 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1531870325; cv=none;
+        d=google.com; s=arc-20160816;
+        b=HEaxlZlGyBEFzcNRM8EDTUJwN8LwWty860tl1/wUduDKMzd1i+JGZciKhCoF226Ep4
+         51vPWWuzo6P9mG2vXd6jjE/SqWdANswVtKOqYTx48SDdXkGp02cFZAv3ImUcizrXBTWz
+         VHQ09m6yiJDdlYYgzP2aG8Te/kO7ps909eK24aIbkso7U+Vr2NjReCqufiCzZnxXJuYr
+         uxJN5A/vkvKHHzclF6Yf5HGP0dMPocoKvWgJMmUIJRTNsSFoGksTKZeZE0hciwzAYztS
+         4u1J5aOmUBoJBimsLLTdu89wTbiH5KFZkgvGFF8CDdsI7Oi8qcmLmnoKl2enSNY5wPty
+         A80g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=x53WXgq6vkhlLkxO5Pjn4TQg/hDEqMDeera+Ga3pNAA=;
+        b=D2LV/dj2Aa1Dev/Y39sJwXGr828Iv0Qmv+HJl0qCXPGJmAWJZI+WTTmJsaj6dw4HHT
+         c9di3DrBn2tIBdOb6C+eGIAxEhp3hxfDcnIFATnI1ZzkkCnxxgGJ4RHszUZ934sZlkum
+         AsPldDxL4nbwsxuLInocieOOzwACpd9gsuM56xiFm4AYT2RmMF5zKgTCv8u7WqGhQLzx
+         xdlDqPW1X4d+YT7A+kPg9v/P22Redo9dojCdrEmyYSihTVfuLXU+N2iBDZ4PXtZwJMtE
+         o1TctZQyHnWFqqBuSToNA8kG2Cc6e5Nr+e17iV2E1kcYKeGDcmwMxl1XcejboHHveJDD
+         XI5w==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=S2x9Plpp;
+       spf=pass (google.com: domain of 3dhxowxqkaicrzzrwplwp243-yz2p0w9rzzrwp.nzx@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3dHxOWxQKAIcrzzrwplwp243-yz2p0w9rzzrwp.nzx@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3dHxOWxQKAIcrzzrwplwp243-yz2p0w9rzzrwp.nzx@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id i193-v6sor554746ywc.81.2018.07.17.16.32.04
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 17 Jul 2018 16:32:05 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3dhxowxqkaicrzzrwplwp243-yz2p0w9rzzrwp.nzx@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=S2x9Plpp;
+       spf=pass (google.com: domain of 3dhxowxqkaicrzzrwplwp243-yz2p0w9rzzrwp.nzx@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3dHxOWxQKAIcrzzrwplwp243-yz2p0w9rzzrwp.nzx@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=x53WXgq6vkhlLkxO5Pjn4TQg/hDEqMDeera+Ga3pNAA=;
+        b=S2x9PlppBy46M7q+bACqnnNGkBK3ZU7xmLuZpP8NqkfsQg1HacZFUSQIxHLvwCY5t7
+         XGF2V0hxPbzPxD5RHxCfZQfJgb1ZvfqIzkuQdzbwiRdfhHJgXll1GIWRhRpdJvmB6b7R
+         XRHoekdEFz6upQ8QttYskx6+V/H/jMw2ht9wGsX8cYFb/tFlSmDovuhVS5IggqL5TVcO
+         02OwSqsckrwJocHRZWtz/XgKMCtb52Vcoyi7FikJbUvnxFJ1ew79S8RrsPK+tiY5ZBx7
+         1GlVEBVv7jsoMT1G4A6jQcJIZ6GiVMHgF7g9fJmmiSe2OqSIbfxn1n1ox9+vKI+BGk59
+         fOIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=x53WXgq6vkhlLkxO5Pjn4TQg/hDEqMDeera+Ga3pNAA=;
+        b=S4M0Xo1GLSOB3qeaEq8m1gZqiDUP6fFLJ4jmkXAmktUrn26s2casjhepamY0tEYmrC
+         JfHvx0TyllZCZACXF1DKmAkqIswOUeYO3GIEFRVEIYIeJPETtB5km5N+BeGMeyQCz2h/
+         cREknV8ne9ePVmVOH5tE9eeL3Vwkuzgx5zYh+xE94Kwhu2l5hkhWvcJm2pLpn9uAO797
+         LxD88s2SU/kFuk3PM3GiINPrlDbsa2mJDSGKdzQ48RBEl/+Od+76ZinY6ZkQILZqZVR9
+         JHWISW8X+nbIGVlOzIb66BiGo0x4XVThHbK/DUjpUJd5iSD0+g08u2sIEJ/TlP476KMi
+         wYFg==
+X-Gm-Message-State: AOUpUlGUgLlNXYX1DVyPQgayDCnXoBcMNfgPPfAffz7g1Ei2vtfdA27f
+	7mxxkklT430=
+X-Google-Smtp-Source: AAOMgpcDwnwXiIQH/fQ9Xk5/ohp89Dif78Adz2Y4RnwseCwdeUnwwdx3aboP+JsI0LlvNFnptaY=
+MIME-Version: 1.0
+X-Received: by 2002:a81:7383:: with SMTP id o125-v6mr1220333ywc.187.1531870324538;
+ Tue, 17 Jul 2018 16:32:04 -0700 (PDT)
+Date: Tue, 17 Jul 2018 16:32:04 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000893e6d05713a5ad3@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000893e4e05713a5ad0"
+
+--000000000000893e4e05713a5ad0
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 1 new result for [1947 partition] ===
+
+Melody lives on
+Gulf Today
+His family migrated from Rajasthan to Pakistan at the time of the Partition
+of India in 1947. He sang for over 300 films during his musical career.
+<https://www.google.com/url?rct=j&sa=t&url=http://gulftoday.ae/portal/07842cfc-9d24-4fc8-a260-f79a118173d9.aspx&ct=ga&cd=CAEYACoUMTE1NDIwMjczNDQyNDkzMTgzMjIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNFt861TR9nxfa2kcgcPJTsl7S0o6g>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTE1NDIwMjczNDQyNDkzMTgzMjI&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTE1NDIwMjczNDQyNDkzMTgzMjI>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTE1NDIwMjczNDQyNDkzMTgzMjI>
+
+--000000000000893e4e05713a5ad0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: July 17, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Melody lives on"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1531852322\u0026end=3D1531870324\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTE1NDIwMjczNDQyNDkzMTgzMjI=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Melody lives on",
+      "description": "His family migrated from Rajasthan to Pakistan at the=
+ time of the Partition of India in 1947. He sang for over 300 films during =
+his musical career.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://gulftoday.ae/portal/07842cfc-9d24-4fc8-a260-f79a118173d9.aspx\u0026ct=
+=3Dga\u0026cd=3DCAEYACoUMTE1NDIwMjczNDQyNDkzMTgzMjIyGjQ0MjhmMGU5YjBkNTU2YzE=
+6Y29tOmVuOlVT\u0026usg=3DAFQjCNFt861TR9nxfa2kcgcPJTsl7S0o6g"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTE1NDIwMjczNDQyNDkzMTgzMjI" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMTU0MjAyNzM0NDI0OTMxODMyMg" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px =
+0px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span st=
+yle=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ve=
+rtical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px=
+"> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px=
+">&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">July 17, 2018<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a=
+ href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://gul=
+ftoday.ae/portal/07842cfc-9d24-4fc8-a260-f79a118173d9.aspx&amp;ct=3Dga&amp;=
+cd=3DCAEYACoUMTE1NDIwMjczNDQyNDkzMTgzMjIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOl=
+VT&amp;usg=3DAFQjCNFt861TR9nxfa2kcgcPJTsl7S0o6g" itemprop=3D"url" style=3D"=
+color:#427fed;display:inline;text-decoration:none;font-size:16px;line-heigh=
+t:20px"> <span itemprop=3D"name">Melody lives on</span> </a> </span>  <div>=
+ <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373=
+;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span it=
+emprop=3D"name">Gulf Today</span> </a> </div> <div itemprop=3D"description"=
+ style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:=
+18px">His family migrated from Rajasthan to Pakistan at the time of the <b>=
+Partition</b> of India in <b>1947</b>. He sang for over 300 films during hi=
+s musical career.</div> </div>    <div style=3D"font-size:12px;line-height:=
+18px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dh=
+ttps://tribune.com.pk/story/1760634/1-google-marks-mehdi-hassans-91st-birth=
+day-doodle/&amp;ct=3Dga&amp;cd=3DCAEYACoUMTE1NDIwMjczNDQyNDkzMTgzMjIyGjQ0Mj=
+hmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEPQWb5A4WqgmUq9GGiTFKp89GM0Q=
+" style=3D"color:#427FED;text-decoration:none">Google marks Mehdi Hassan&#3=
+9;s 91st birthday with doodle</a> <span style=3D"color:#737373"> - <a style=
+=3D"text-decoration:none;color:#737373">The Express Tribune</a></span> </di=
+v>   <div style=3D"padding:0px 0px 8px 0px"> <a href=3D"http://news.google.=
+com/news/story?ncl=3Dhttp://gulftoday.ae/portal/07842cfc-9d24-4fc8-a260-f79=
+a118173d9.aspx&amp;hl=3Den&amp;geo=3DUS" target=3D"_blank" style=3D"font-si=
+ze:10px;color:#427FED;text-decoration:none"> Full Coverage </a> </div>   <t=
+able> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https:/=
+/www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://gulftoday.=
+ae/portal/07842cfc-9d24-4fc8-a260-f79a118173d9.aspx&amp;ss=3Dgp&amp;rt=3DMe=
+lody+lives+on&amp;cd=3DKhQxMTU0MjAyNzM0NDI0OTMxODMyMjIaNDQyOGYwZTliMGQ1NTZj=
+MTpjb206ZW46VVM&amp;ssp=3DAMJHsmWKp110hdwZzXwa0ovLu47aPJwj3g" style=3D"text=
+-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/=
+alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://gulftoday.ae/portal/=
+07842cfc-9d24-4fc8-a260-f79a118173d9.aspx&amp;ss=3Dfb&amp;rt=3DMelody+lives=
++on&amp;cd=3DKhQxMTU0MjAyNzM0NDI0OTMxODMyMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;ssp=3DAMJHsmWKp110hdwZzXwa0ovLu47aPJwj3g" style=3D"text-decoratio=
+n:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images=
+/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://gulftoday.ae/portal/07842cfc-9d24=
+-4fc8-a260-f79a118173d9.aspx&amp;ss=3Dtw&amp;rt=3DMelody+lives+on&amp;cd=3D=
+KhQxMTU0MjAyNzM0NDI0OTMxODMyMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=
+=3DAMJHsmWKp110hdwZzXwa0ovLu47aPJwj3g" style=3D"text-decoration:none"> <img=
+ alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0=
+px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/fe=
+edback?ffu=3Dhttp://gulftoday.ae/portal/07842cfc-9d24-4fc8-a260-f79a118173d=
+9.aspx&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE1NDIw=
+MjczNDQyNDkzMTgzMjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mid=
+dle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle=
+;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px =
+solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1531852322&amp;end=
+=3D1531870324&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TE1NDIwMjczNDQyNDkzMTgzMjI#history" style=3D"text-decoration:none;vertical-=
+align:middle;color:#427fed">  See more results  </a> <span style=3D"font-si=
+ze:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=
+=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTE1NDIwMjczNDQyNDkzMTgzMjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE1NDIwMjczNDQyNDkzMT=
+gzMjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decora=
+tion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px=
+ 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE1NDIwMjczNDQyNDkzMTgz=
+MjI" style=3D"text-decoration:none;color:#427fed">  View all your alerts  <=
+/a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fami=
+ly:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195=
+721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <im=
+g src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bord=
+er=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span sty=
+le=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this =
+alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE1NDIwMjczNDQyNDkzMTg=
+zMjI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--000000000000893e4e05713a5ad0--

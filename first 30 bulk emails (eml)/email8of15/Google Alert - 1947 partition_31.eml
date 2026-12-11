@@ -1,0 +1,563 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:9818:0:0:0:0:0 with SMTP id s24-v6csp1100304ioj;
+        Sat, 27 Oct 2018 23:40:17 -0700 (PDT)
+X-Received: by 2002:a25:cc04:: with SMTP id l4-v6mr9161387ybf.125.1540708817377;
+        Sat, 27 Oct 2018 23:40:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1540708817; cv=none;
+        d=google.com; s=arc-20160816;
+        b=PFUxetd1UAHDr/0H6kJHLZVhmJugiGZUdhYSPnL/3SOS/6aHDIq7RXTZwxZCXVnQyT
+         0etmNv/O5mMV76WftWaAgICjwl3bEMCkZKpP+aE5gFMd7/jQztpYWcMXQMKZmltwaBkD
+         1VDyZHGIjF/J9XxVWoW4i8xQgw5aIG7pSnbtJBMLmjvuT3bJCgQ/XD4MQYXMyuLGGl25
+         W0KdjWhrReKr8Ying2kFO10lqfoqldqg0/VomnfaTPKfLZgG/yi7P4sIRIs8g9vWuPzz
+         lUC2DWDJ4Hz5lSIeQ2rcaxGAltI5w9G2kLHRgKUOl6YWbIlgPRZnBgTeXD99tA+aiIJb
+         pHkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=k6AoTROQzGfHDc9PjqSM2an2jYexaRkchxGrgCJoO+A=;
+        b=Jp+CvlBPpsqQWQiqSEQXgn4n4YD09ixQ8ZdXGRMmZFq3/MH9uhOwYVTCX4nVMatUtX
+         VfQWC3HHgNmjgUxzDoGMOeapZKaW6/Xm3jHOiGjSmmUDoAsXy8EG3slZw6TKDyrRo0PB
+         6ot3s2jjBV+S2pdsUFIHjV18XIgW0IkpZ6C9BmLb8XSATW90/W7bpIE1aiFrw+VwDxPq
+         wvIThH6SA4LY2Gm4uOoRaK11AZfZuY86/juilCBLX/QmrDCg2tnR1yYb8QPBh5wTW12F
+         jBHfR5vxcBoIj1tIubsyWMZt84nNoE87+EzsasG7/3rASDhrOa4yr7JPrtT/Rm+Zib9i
+         ai2Q==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="p/cQcQAW";
+       spf=pass (google.com: domain of 30fnvwxqkal0jrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30FnVWxQKAL0jrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <30FnVWxQKAL0jrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id p65-v6sor7989452ybc.66.2018.10.27.23.40.16
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 27 Oct 2018 23:40:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 30fnvwxqkal0jrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="p/cQcQAW";
+       spf=pass (google.com: domain of 30fnvwxqkal0jrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30FnVWxQKAL0jrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=k6AoTROQzGfHDc9PjqSM2an2jYexaRkchxGrgCJoO+A=;
+        b=p/cQcQAWzQhXBfMI9hJQS1EisVIePwwMQ8qYUagOUwVqx+itKnVOp/ma4J78cjzAL5
+         e85IHKL2x91XtlpFRjrCR8cCMqBuQKLqKvxMno9by1QJgTVSd8moL/2ZXJpZmCcejjph
+         a0T0awUX1koJ+yVKE8+eNJJcoHqjnniKjP8s43/8a8ksojxGQDGmN+7MIVpFNfqNWEnL
+         EBO+MUEAKWJhyZ6oXhsxTI8AdrsQmSLF6exUL+jLLZGCWTpVN9+6PL5TW7buTKkYQE2x
+         Nl/FVNCw9YgJOYZFAJlLEZrkZ2v+lJRYV9Khqzv0rjh9VWIVCIM57oRV4g0D+9CIH4Mt
+         c8zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=k6AoTROQzGfHDc9PjqSM2an2jYexaRkchxGrgCJoO+A=;
+        b=Q3NX9rOTqDZNdDKWALz3n0jIVW6DI0F3AsG7a1cyFBFYMLsrPC2psTW8r9Kl4jCAg7
+         Q6GZYDY2yYA+/LO9WSvXdIYRWIKffgkJLSYhgY1VlwE8BHGVVFGotO90gh8Gm78uckcu
+         hY/XE/Bras+odbP/1Jc+qtaKfX9EyXeW0A2sDyjJyRZHx5w7bAHOO+rxCzKDXcNhJGEx
+         +oHWZGXEkzcU1I10LUlkteDiC6HwjUwL5FX+QDL9ROz5GQdoEH7dJHr1p4wYX5rNg204
+         D7tLIp527vQfe51ogdHyDF5UJoUGFH1YZRD3O1i8UkkaiL5GI5nlUH5hgexnsdRnFkYH
+         CzYA==
+X-Gm-Message-State: AGRZ1gIONIH6hgR+LR4cibOonjpF6qRUjHPp3jmbwNjeqY6xYYhH/Ve0
+	mVUlbi48A8Y=
+X-Google-Smtp-Source: AJdET5e1Vlu2d2GtVkex/Lru1eowzIM9y1S4mTWtKR00PRTgKvfJf21VNxTLHie7cYxKuNmgJhM=
+MIME-Version: 1.0
+X-Received: by 2002:a25:6f54:: with SMTP id k81-v6mr6430617ybc.26.1540708816608;
+ Sat, 27 Oct 2018 23:40:16 -0700 (PDT)
+Date: Sat, 27 Oct 2018 23:40:16 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000b75fa6057944391d@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000b75f81057944391a"
+
+--000000000000b75f81057944391a
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSA0IG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpFeWV3
+aXRuZXNzIHRvIHBlcmlscyBvZiBQYXJ0aXRpb24NClRoZSBOZXdzIG9uIFN1bmRheQ0KRHIgYW5k
+IE1ycyBCZW5hZGUgd2VyZSBvbiB0aGUgc3RhZmYgb2YgRkMgQ29sbGVnZSBpbiAxOTQ3LCBiYWNr
+IGZyb20gYSAuLi4NCk1ycyBCZW5hZGUgd3JvdGU6IOKAnE5vIG9uZSBpcyBleHViZXJhbnQgb3Zl
+ciBwYXJ0aXRpb24gZm9yIGluIGV2ZXJ5IHdheSBpdHMNCi4uLg0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHA6Ly90bnMudGhlbmV3cy5jb20ucGsvZXlld2l0
+bmVzcy1wZXJpbHMtcGFydGl0aW9uLyZjdD1nYSZjZD1DQUVZQUNvVU1UQTFORFU1T0RJd05qYzVO
+akl3TVRJd016VXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpD
+TkZCZjl5OTIwbDZEanktUWV1b0Z0Y2EwVUJmcGc+DQoNCkJKUCBBdHRhY2tzIEZvcm1lciBWUCBI
+YW1pZCBBbnNhcmkgRm9yICdDb250cm92ZXJzaWFsIFN0YXRlbWVudCcsIERlbWFuZHMNCkFwb2xv
+Z3kNCkluZGlhLmNvbSBOZXdzDQpIYW1pZCBBbnNhcmkgaGFkIG9uIFNhdHVyZGF5IHNhaWQgdGhh
+dCBQYWtpc3RhbiBhbG9uZSB3YXNuJ3QgcmVzcG9uc2libGUNCmZvciB0aGUgMTk0NyBwYXJ0aXRp
+b24gYW5kIHRoYXQgSW5kaWEgd2FzIGVxdWFsbHkgcmVzcG9uc2libGUgZm9yIGl0LiDigJxXZQ0K
+YXJlIC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBz
+Oi8vd3d3LmluZGlhLmNvbS9uZXdzL2luZGlhL2JqcC1hdHRhY2tzLWZvcm1lci12cC1oYW1pZC1h
+bnNhcmktZm9yLWNvbnRyb3ZlcnNpYWwtc3RhdGVtZW50LW9uLXBhcnRpdGlvbi1kZW1hbmRzLWFw
+b2xvZ3ktMzQwMjkxMy8mY3Q9Z2EmY2Q9Q0FFWUFTb1VNVEExTkRVNU9ESXdOamM1TmpJd01USXdN
+elV5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05Gb0JoVS1K
+Mm41aHZnZHpQNGowVm9WY29LLWh3Pg0KDQpIYW1pZCBBbnNhcmkgc2F5cyBJbmRpYSBqdXN0IGFz
+IHJlc3BvbnNpYmxlIGZvciBQYXJ0aXRpb24gYXMgUGFraXN0YW4sDQpjbGFpbXMgJ2l0IHdhcyBl
+YXNpZXIgdG8gYmxhbWUgLi4uDQpGaXJzdHBvc3QNCiJPbiAxMSBBdWd1c3QsIDE5NDcsIGZvdXIg
+ZGF5cyBiZWZvcmUgaW5kZXBlbmRlbmNlLCBTYXJkYXIgVmFsbGFiaGJoYWkNClBhdGVsIG1hZGUg
+YSBzdGF0ZW1lbnQgd2hlcmUgaGUgc2FpZDogJ1dlIHRvb2sgdGhlc2UgZXh0cmVtZSBzdGVwcyBh
+ZnRlciAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRw
+czovL3d3dy5maXJzdHBvc3QuY29tL2luZGlhL2hhbWlkLWFuc2FyaS1zYXlzLWluZGlhLWp1c3Qt
+YXMtcmVzcG9uc2libGUtZm9yLXBhcnRpdGlvbi1hcy1wYWtpc3Rhbi1jbGFpbXMtaXQtd2FzLWVh
+c2llci10by1ibGFtZS1tdXNsaW1zLTU0NTczMjEuaHRtbCZjdD1nYSZjZD1DQUVZQWlvVU1UQTFO
+RFU1T0RJd05qYzVOakl3TVRJd016VXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9s
+VlQmdXNnPUFGUWpDTkY3WGIxWnJaZHZNR2x6RU0yMjB4S3ZWNVplZUE+DQoNClRyaXB1cmEsIHdo
+ZXJlIGRlbWFuZCBmb3IgQXNzYW0tbGlrZSBOUkMgd2lkZW5zIGdhcCBiZXR3ZWVuIGluZGlnZW5v
+dXMNCnBlb3BsZSBhbmQgbm9uIC4uLg0KVGhlIEhpbmR1IChwcmVzcyByZWxlYXNlKQ0KQmVuZ2Fs
+aSBhY2FkZW1pY3MgYW5kIHBvbGl0aWNpYW5zIGFkbWl0IG1pZ3JhdGlvbiB3YXMgaGlnaCBhZnRl
+ciBQYXJ0aXRpb24NCmluIDE5NDcsIGJ1dCB0aGUgZm9yZWJlYXJzIG9mIHRoZSBCZW5nYWxpIG1p
+Z3JhbnRzIHdlcmUgZXNzZW50aWFsbHkgc3ViamVjdHMNCi4uLg0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3LnRoZWhpbmR1LmNvbS9uZXdzL25h
+dGlvbmFsL290aGVyLXN0YXRlcy90cmlwdXJhLXdoZXJlLWRlbWFuZC1mb3ItYXNzYW0tbGlrZS1u
+cmMtd2lkZW5zLWdhcC1iZXR3ZWVuLWluZGlnZW5vdXMtcGVvcGxlLWFuZC1ub24tdHJpYmFsLXNl
+dHRsZXJzL2FydGljbGUyNTM0ODI2OS5lY2UmY3Q9Z2EmY2Q9Q0FFWUF5b1VNVEExTkRVNU9ESXdO
+amM1TmpJd01USXdNelV5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1B
+RlFqQ05FQjEyTWRoR19HLXVwT3RzR2thTW04WTROdXNRPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vi
+c2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9h
+bGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UQTFORFU1
+T0RJd05qYzVOakl3TVRJd016VSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1
+QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UQTFORFU1
+T0RJd05qYzVOakl3TVRJd016VT4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6DQo8
+aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9
+VVMmbXNnaWQ9TVRBMU5EVTVPREl3TmpjNU5qSXdNVEl3TXpVPg0K
+--000000000000b75f81057944391a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: October 28, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Eyewitness to perils of Partition"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "BJP Attacks Former VP Hamid Ansari For 'Controversial Sta=
+tement', Demands Apology"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Hamid Ansari says India just as responsible for Partition=
+ as Pakistan, claims 'it was easier to blame ..."
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1540601346\u0026end=3D1540708816\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTA1NDU5ODIwNjc5NjIwMTIwMzU=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Eyewitness to perils of Partition",
+      "description": "Dr and Mrs Benade were on the staff of FC College in =
+1947, back from a ... Mrs Benade wrote: =E2=80=9CNo one is exuberant over p=
+artition for in every way its ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://tns.thenews.com.pk/eyewitness-perils-partition/\u0026ct=3Dga\u0026cd=3D=
+CAEYACoUMTA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0=
+026usg=3DAFQjCNFBf9y920l6Djy-QeuoFtca0UBfpg"
+    }, {
+      "type": "LINK",
+      "title": "BJP Attacks Former VP Hamid Ansari For 'Controversial State=
+ment', Demands Apology",
+      "description": "Hamid Ansari had on Saturday said that Pakistan alone=
+ wasn't responsible for the 1947 partition and that India was equally respo=
+nsible for it. =E2=80=9CWe are ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.india.com/news/india/bjp-attacks-former-vp-hamid-ansari-for-contro=
+versial-statement-on-partition-demands-apology-3402913/\u0026ct=3Dga\u0026c=
+d=3DCAEYASoUMTA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlV=
+T\u0026usg=3DAFQjCNFoBhU-J2n5hvgdzP4j0VoVcoK-hw"
+    }, {
+      "type": "LINK",
+      "title": "Hamid Ansari says India just as responsible for Partition a=
+s Pakistan, claims 'it was easier to blame ...",
+      "description": "\"On 11 August, 1947, four days before independence, =
+Sardar Vallabhbhai Patel made a statement where he said: 'We took these ext=
+reme steps after ...",
+      "image_url": "https://images.firstpost.com/wp-content/uploads/placeho=
+lder-thumb.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.firstpost.com/india/hamid-ansari-says-india-just-as-responsible-fo=
+r-partition-as-pakistan-claims-it-was-easier-to-blame-muslims-5457321.html\=
+u0026ct=3Dga\u0026cd=3DCAEYBCoUMTA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBk=
+NTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNF7Xb1ZrZdvMGlzEM220xKvV5ZeeA"
+    }, {
+      "type": "LINK",
+      "title": "Tripura, where demand for Assam-like NRC widens gap between=
+ indigenous people and non ...",
+      "description": "Bengali academics and politicians admit migration was=
+ high after Partition in 1947, but the forebears of the Bengali migrants we=
+re essentially subjects ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thehindu.com/news/national/other-states/tripura-where-demand-for-a=
+ssam-like-nrc-widens-gap-between-indigenous-people-and-non-tribal-settlers/=
+article25348269.ece\u0026ct=3Dga\u0026cd=3DCAEYBioUMTA1NDU5ODIwNjc5NjIwMTIw=
+MzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEB12MdhG_G-upOtsG=
+kaMm8Y4NusQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTA1NDU5ODIwNjc5NjIwMTIwMzU" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">October 28, 201=
+8</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a=
+ href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://tns=
+.thenews.com.pk/eyewitness-perils-partition/&amp;ct=3Dga&amp;cd=3DCAEYACoUM=
+TA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DA=
+FQjCNFBf9y920l6Djy-QeuoFtca0UBfpg" itemprop=3D"url" style=3D"color:#427fed;=
+display:inline;text-decoration:none;font-size:16px;line-height:20px"> <span=
+ itemprop=3D"name">Eyewitness to perils of <b>Partition</b></span> </a> </s=
+pan>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publis=
+her" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"co=
+lor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373=
+"> <span itemprop=3D"name">The News on Sunday</span> </a> </div> <div itemp=
+rop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-siz=
+e:12px;line-height:18px">Dr and Mrs Benade were on the staff of FC College =
+in <b>1947</b>, back from a ... Mrs Benade wrote: =E2=80=9CNo one is exuber=
+ant over <b>partition</b> for in every way its&nbsp;...</div> </div>   <tab=
+le> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://w=
+ww.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://tns.thenews.=
+com.pk/eyewitness-perils-partition/&amp;ss=3Dgp&amp;rt=3DEyewitness+to+peri=
+ls+of+Partition&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWhFODiTRCTSRyDag4RIZlsCRpJhA" style=3D"te=
+xt-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.co=
+m/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </t=
+d> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://tns.thenews.com.pk=
+/eyewitness-perils-partition/&amp;ss=3Dfb&amp;rt=3DEyewitness+to+perils+of+=
+Partition&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTpj=
+b206ZW46VVM&amp;ssp=3DAMJHsmWhFODiTRCTSRyDag4RIZlsCRpJhA" style=3D"text-dec=
+oration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/=
+images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td wi=
+dth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/a=
+lerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://tns.thenews.com.pk/eyewitne=
+ss-perils-partition/&amp;ss=3Dtw&amp;rt=3DEyewitness+to+perils+of+Partition=
+&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46V=
+VM&amp;ssp=3DAMJHsmWhFODiTRCTSRyDag4RIZlsCRpJhA" style=3D"text-decoration:n=
+one"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-=
+24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"pad=
+ding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com=
+/alerts/feedback?ffu=3Dhttp://tns.thenews.com.pk/eyewitness-perils-partitio=
+n/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTA1NDU5ODIw=
+Njc5NjIwMTIwMzU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"t=
+ext-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag =
+as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"p=
+adding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://sch=
+ema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"paddin=
+g:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-fa=
+mily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hre=
+f=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.in=
+dia.com/news/india/bjp-attacks-former-vp-hamid-ansari-for-controversial-sta=
+tement-on-partition-demands-apology-3402913/&amp;ct=3Dga&amp;cd=3DCAEYASoUM=
+TA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DA=
+FQjCNFoBhU-J2n5hvgdzP4j0VoVcoK-hw" itemprop=3D"url" style=3D"color:#427fed;=
+display:inline;text-decoration:none;font-size:16px;line-height:20px"> <span=
+ itemprop=3D"name">BJP Attacks Former VP Hamid Ansari For &#39;Controversia=
+l Statement&#39;, Demands Apology</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemty=
+pe=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px=
+"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name"=
+>India.com News</span> </a> </div> <div itemprop=3D"description" style=3D"c=
+olor:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Hamid=
+ Ansari had on Saturday said that Pakistan alone wasn&#39;t responsible for=
+ the <b>1947 partition</b> and that India was equally responsible for it. =
+=E2=80=9CWe are&nbsp;...</div> </div>    <div style=3D"font-size:12px;line-=
+height:18px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;=
+url=3Dhttps://www.indiatoday.in/india/story/indians-were-equally-responsibl=
+e-for-partition-not-just-pakistan-or-british-hamid-ansari-1377097-2018-10-2=
+8&amp;ct=3Dga&amp;cd=3DCAEYASoUMTA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBk=
+NTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFOMqBiwrf_R00PFsq7Z4AupQN-mg" style=3D=
+"color:#427FED;text-decoration:none">Indians were equally responsible for <=
+b>Partition</b>, not just Pakistan or British: Hamid Ansari</a> <span style=
+=3D"color:#737373"> - <a style=3D"text-decoration:none;color:#737373">India=
+ Today</a></span> </div>   <div style=3D"padding:0px 0px 8px 0px"> <a href=
+=3D"http://news.google.com/news/story?ncl=3Dhttps://www.india.com/news/indi=
+a/bjp-attacks-former-vp-hamid-ansari-for-controversial-statement-on-partiti=
+on-demands-apology-3402913/&amp;hl=3Den&amp;geo=3DUS" target=3D"_blank" sty=
+le=3D"font-size:10px;color:#427FED;text-decoration:none"> Full Coverage </a=
+> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a hr=
+ef=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp=
+s://www.india.com/news/india/bjp-attacks-former-vp-hamid-ansari-for-controv=
+ersial-statement-on-partition-demands-apology-3402913/&amp;ss=3Dgp&amp;rt=
+=3DBJP+Attacks+Former+VP+Hamid+Ansari+For+%27Controversial+Statement%27,+De=
+mands+Apology&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZj=
+MTpjb206ZW46VVM&amp;ssp=3DAMJHsmXgLuwZhB6gvPMaAtZPv9nXSoTexQ" style=3D"text=
+-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/=
+alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.india.com/news/=
+india/bjp-attacks-former-vp-hamid-ansari-for-controversial-statement-on-par=
+tition-demands-apology-3402913/&amp;ss=3Dfb&amp;rt=3DBJP+Attacks+Former+VP+=
+Hamid+Ansari+For+%27Controversial+Statement%27,+Demands+Apology&amp;cd=3DKh=
+QxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=
+=3DAMJHsmXgLuwZhB6gvPMaAtZPv9nXSoTexQ" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://www.india.com/news/india/bjp-attacks-former-v=
+p-hamid-ansari-for-controversial-statement-on-partition-demands-apology-340=
+2913/&amp;ss=3Dtw&amp;rt=3DBJP+Attacks+Former+VP+Hamid+Ansari+For+%27Contro=
+versial+Statement%27,+Demands+Apology&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAz=
+NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXgLuwZhB6gvPMaAtZPv=
+9nXSoTexQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"http=
+s://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" wid=
+th=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Aria=
+l"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.ind=
+ia.com/news/india/bjp-attacks-former-vp-hamid-ansari-for-controversial-stat=
+ement-on-partition-demands-apology-3402913/&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTA1NDU5ODIwNjc5NjIwMTIwMzU&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-alig=
+n:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </=
+table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>   =
+ <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"pa=
+dding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-alig=
+n:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://w=
+ww.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.firstpost.com/in=
+dia/hamid-ansari-says-india-just-as-responsible-for-partition-as-pakistan-c=
+laims-it-was-easier-to-blame-muslims-5457321.html&amp;ct=3Dga&amp;cd=3DCAEY=
+AioUMTA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;us=
+g=3DAFQjCNF7Xb1ZrZdvMGlzEM220xKvV5ZeeA" style=3D"text-decoration:none"> <ta=
+ble align=3D"right" style=3D"display:inline;border-collapse:collapse"> <tr>=
+ <td style=3D"padding-left:18px"></td> <td background=3D"https://encrypted-=
+tbn1.gstatic.com/images?q=3Dtbn:ANd9GcSBFRsgxroaDK587CkoSjQzjm4NwfBf8U-Y8Dd=
+7OISmjhH0gWS6VYyVzyGk" height=3D"100" width=3D"100" valign=3D"bottom" style=
+=3D"padding:0px 0px 0px 0px;background-repeat:no-repeat;text-align:center;b=
+order:1px solid #e4e4e4"> <link href=3D"https://encrypted-tbn1.gstatic.com/=
+images?q=3Dtbn:ANd9GcTO6cpd0761NVbQfaMMKIESCYj9ZDQxbfkWbMrO0mQa200knVTjYsQS=
+0C6HYy8" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcSBFRsgxroaDK587CkoSjQzjm4=
+NwfBf8U-Y8Dd7OISmjhH0gWS6VYyVzyGk"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.firstpost.com/india/hamid-ansari-says-india-just-as-=
+responsible-for-partition-as-pakistan-claims-it-was-easier-to-blame-muslims=
+-5457321.html&amp;ct=3Dga&amp;cd=3DCAEYBCoUMTA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0=
+MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNF7Xb1ZrZdvMGlzEM220xKvV5Ze=
+eA" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:=
+none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Hamid Ansari=
+ says India just as responsible for <b>Partition</b> as Pakistan, claims &#=
+39;it was easier to blame ...</span> </a> </span>  <div> <div style=3D"padd=
+ing:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=
+=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px">=
+ <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">F=
+irstpost</span> </a> </div> <div itemprop=3D"description" style=3D"color:#2=
+52525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">&quot;On 11 =
+August, <b>1947</b>, four days before independence, Sardar Vallabhbhai Pate=
+l made a statement where he said: &#39;We took these extreme steps after&nb=
+sp;...</div> </div>    <div style=3D"font-size:12px;line-height:18px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.=
+opindia.com/2018/10/controversial-former-vp-ansari-says-sardar-patel-was-as=
+-guilty-as-jinnah-in-the-conspiracy-to-partition-india/&amp;ct=3Dga&amp;cd=
+=3DCAEYAioUMTA1NDU5ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT=
+&amp;usg=3DAFQjCNG31bzcFKAml4X4bvK8fPtv1p0hJg" style=3D"color:#427FED;text-=
+decoration:none">Controversial former VP Ansari says Sardar Patel was as gu=
+ilty as Jinnah in the conspiracy to ...</a> <span style=3D"color:#737373"> =
+- <a style=3D"text-decoration:none;color:#737373">OpIndia</a></span> </div>=
+   <div style=3D"padding:0px 0px 8px 0px"> <a href=3D"http://news.google.co=
+m/news/story?ncl=3Dhttps://www.firstpost.com/india/hamid-ansari-says-india-=
+just-as-responsible-for-partition-as-pakistan-claims-it-was-easier-to-blame=
+-muslims-5457321.html&amp;hl=3Den&amp;geo=3DUS" target=3D"_blank" style=3D"=
+font-size:10px;color:#427FED;text-decoration:none"> Full Coverage </a> </di=
+v>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"=
+https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://ww=
+w.firstpost.com/india/hamid-ansari-says-india-just-as-responsible-for-parti=
+tion-as-pakistan-claims-it-was-easier-to-blame-muslims-5457321.html&amp;ss=
+=3Dgp&amp;rt=3DHamid+Ansari+says+India+just+as+responsible+for+Partition+as=
++Pakistan,+claims+%27it+was+easier+to+blame+...&amp;cd=3DKhQxMDU0NTk4MjA2Nz=
+k2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWZg9rcaNV=
+uP2TlzDKTWLVBJ_FH2w" style=3D"text-decoration:none"> <img alt=3D"Google Plu=
+s" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" hei=
+ght=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:=
+6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&am=
+p;ru=3Dhttps://www.firstpost.com/india/hamid-ansari-says-india-just-as-resp=
+onsible-for-partition-as-pakistan-claims-it-was-easier-to-blame-muslims-545=
+7321.html&amp;ss=3Dfb&amp;rt=3DHamid+Ansari+says+India+just+as+responsible+=
+for+Partition+as+Pakistan,+claims+%27it+was+easier+to+blame+...&amp;cd=3DKh=
+QxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=
+=3DAMJHsmWZg9rcaNVuP2TlzDKTWLVBJ_FH2w" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://www.firstpost.com/india/hamid-ansari-says-ind=
+ia-just-as-responsible-for-partition-as-pakistan-claims-it-was-easier-to-bl=
+ame-muslims-5457321.html&amp;ss=3Dtw&amp;rt=3DHamid+Ansari+says+India+just+=
+as+responsible+for+Partition+as+Pakistan,+claims+%27it+was+easier+to+blame+=
+...&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;ssp=3DAMJHsmWZg9rcaNVuP2TlzDKTWLVBJ_FH2w" style=3D"text-decoratio=
+n:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/=
+tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"=
+padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.=
+com/alerts/feedback?ffu=3Dhttps://www.firstpost.com/india/hamid-ansari-says=
+-india-just-as-responsible-for-partition-as-pakistan-claims-it-was-easier-t=
+o-blame-muslims-5457321.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DU=
+S&amp;msgid=3DMTA1NDU5ODIwNjc5NjIwMTIwMzU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahnts=
+Lmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#=
+aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> <=
+/div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=
+=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18p=
+x"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-t=
+op:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padd=
+ing:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=
+=3Dt&amp;url=3Dhttps://www.thehindu.com/news/national/other-states/tripura-=
+where-demand-for-assam-like-nrc-widens-gap-between-indigenous-people-and-no=
+n-tribal-settlers/article25348269.ece&amp;ct=3Dga&amp;cd=3DCAEYBioUMTA1NDU5=
+ODIwNjc5NjIwMTIwMzUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEB=
+12MdhG_G-upOtsGkaMm8Y4NusQ" itemprop=3D"url" style=3D"color:#427fed;display=
+:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itempr=
+op=3D"name">Tripura, where demand for Assam-like NRC widens gap between ind=
+igenous people and non ...</span> </a> </span>  <div> <div style=3D"padding=
+:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"h=
+ttp://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a s=
+tyle=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">The Hi=
+ndu (press release)</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+Bengali academics and politicians admit migration was high after <b>Partiti=
+on</b> in <b>1947</b>, but the forebears of the Bengali migrants were essen=
+tially subjects&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thehindu.com/news/national/other-sta=
+tes/tripura-where-demand-for-assam-like-nrc-widens-gap-between-indigenous-p=
+eople-and-non-tribal-settlers/article25348269.ece&amp;ss=3Dgp&amp;rt=3DTrip=
+ura,+where+demand+for+Assam-like+NRC+widens+gap+between+indigenous+people+a=
+nd+non+...&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM&amp;ssp=3DAMJHsmU5wSI8_12BoYpbGQWC_AYQG-GdMg" style=3D"text-de=
+coration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/ale=
+rts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thehindu.com/news/=
+national/other-states/tripura-where-demand-for-assam-like-nrc-widens-gap-be=
+tween-indigenous-people-and-non-tribal-settlers/article25348269.ece&amp;ss=
+=3Dfb&amp;rt=3DTripura,+where+demand+for+Assam-like+NRC+widens+gap+between+=
+indigenous+people+and+non+...&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2MjAxMjAzNTIaNDQy=
+OGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmU5wSI8_12BoYpbGQWC_AYQG-GdM=
+g" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www=
+.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"1=
+6"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"http=
+s://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.th=
+ehindu.com/news/national/other-states/tripura-where-demand-for-assam-like-n=
+rc-widens-gap-between-indigenous-people-and-non-tribal-settlers/article2534=
+8269.ece&amp;ss=3Dtw&amp;rt=3DTripura,+where+demand+for+Assam-like+NRC+wide=
+ns+gap+between+indigenous+people+and+non+...&amp;cd=3DKhQxMDU0NTk4MjA2Nzk2M=
+jAxMjAzNTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmU5wSI8_12BoY=
+pbGQWC_AYQG-GdMg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/www.thehindu.com/news/national/other-states/tripura-where-demand-for-assam=
+-like-nrc-widens-gap-between-indigenous-people-and-non-tribal-settlers/arti=
+cle25348269.ece&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTA1NDU5ODIwNjc5NjIwMTIwMzU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" val=
+ign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-al=
+ign:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;b=
+order:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D154060134=
+6&amp;end=3D1540708816&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DMTA1NDU5ODIwNjc5NjIwMTIwMzU#history" style=3D"text-decoration:none;=
+vertical-align:middle;color:#427fed">  See more results  </a> <span style=
+=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span=
+> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTA1NDU5ODIwNjc5NjIwMTIwMzU&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.o=
+rg" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit=
+ this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font=
+-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"f=
+ont-family:Arial">  You have received this email because you have subscribe=
+d to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/r=
+emove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTA1NDU5ODIwN=
+jc5NjIwMTIwMzU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"te=
+xt-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0p=
+x 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/ale=
+rts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTA1NDU5ODIwNjc=
+5NjIwMTIwMzU" style=3D"text-decoration:none;color:#427fed">  View all your =
+alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403=
+995941195721/13269326071362937275" style=3D"text-decoration:none;color:#427=
+fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"=
+RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> =
+<span style=3D"display:inline;line-height:16px;vertical-align:middle"> Rece=
+ive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"paddi=
+ng:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/al=
+erts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTA1NDU5ODIwNj=
+c5NjIwMTIwMzU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" s=
+tyle=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;l=
+ine-height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </t=
+r> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000b75f81057944391a--

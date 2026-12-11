@@ -1,0 +1,403 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:d512:0:0:0:0:0 with SMTP id e18csp5067408iom;
+        Mon, 12 Oct 2020 22:35:49 -0700 (PDT)
+X-Received: by 2002:a25:4002:: with SMTP id n2mr37677459yba.513.1602567348987;
+        Mon, 12 Oct 2020 22:35:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1602567348; cv=none;
+        d=google.com; s=arc-20160816;
+        b=0xSmgH53nuvYLGbgPGfgEC7Y/GUuP8WNdzkN9mHP724dMXBee3JpokOH0ikxzz72eB
+         6vMnq6TYHoIuuWJx60EO/anbAtLQWzVF/TRqiFaT2TNw+NvvxNTkfmlCjbMiwPgNEkXq
+         bYL8uumimkQ1J7lh6iN/zddXRHwBXSo9oa4uwRsoCu/p2b4TPR7fqUCPpKoB8bS/Dl1t
+         f7txDF/GYnyixJTX95yqx5uXv6dWBjb29BMXdQHEKvEQLBvlqb5ZDVFWHbH2nxiO1Xk1
+         PHyyUY/d6uWyAklTU9hpjMivIAbf8Y3FLnSpOzqOfNtlI40pTQe8D5GutLxQ38XKPXQU
+         05Tg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=CRyafIYwOp2c2Swk/l5KgWbducthEyd42x+AaFxbTsw=;
+        b=wkFDvqDJmwGdlAKdxWgvtKUsx0NX3eGhEhFAOPcoh0mKOazBeaGFnL5ZQ0Xhr2Ge+W
+         xeN0bo4Illk5cofSDKyLjYTZwH6iwB1g+bVaZHTz78XEyrs3YYVuzYn8En+czskZCa37
+         yWC/Xu1ja3F5R5ngiRrYHy0pSyGQNwKyjlpfU2yj4ypGfS6rSb0n17jjPUscKaGQnyu4
+         2ygzxpnheWwl5vc0VClca396Dt7yvn+/yKV9DM/HrSO9rC/kE7D/sjtu7/PFs5GYprIW
+         wRXCLEnAf5iL9uGNiIm8DTZwTPDI7PiLutzrk/h9naS8ZIVWlRDbVEzbmrfkdj6LwScH
+         Wojw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=RjTpNJF6;
+       spf=pass (google.com: domain of 3tdyfxxqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3tDyFXxQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3tDyFXxQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id e81sor1188632ybf.69.2020.10.12.22.35.48
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 12 Oct 2020 22:35:48 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3tdyfxxqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=RjTpNJF6;
+       spf=pass (google.com: domain of 3tdyfxxqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3tDyFXxQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=CRyafIYwOp2c2Swk/l5KgWbducthEyd42x+AaFxbTsw=;
+        b=RjTpNJF6f80fBKEEpO2CHFB38OYH4H1c6at1+ZeVu/uR2wbcZYb4Jv1JUq8YxAg/wB
+         zfQ37tY4NxojsX2GCa9+abA5Rte9aeJM1PplFcXOr59zeiudzkjRxPNt8E1q/6Z74nyS
+         HEUYU1uwPwE7sNC56n0YMLfyk7cMz4cKKK4hUpIwuitSMyfNl6SGFqfiYbKSkq2kO5Ln
+         /EDCPLYaS+HbjhCK9aSTr6tQabyYNrICLsMF/xtOpy7+5n/dVctlH8ngKwYXf+cn3Wnd
+         PF6yrrUQvrD/e0lFtkMIZJEa2sAPJAhb2CCWa8wsMSvsjV0yTEl+xrw83nzUkmzL/cix
+         aqjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=CRyafIYwOp2c2Swk/l5KgWbducthEyd42x+AaFxbTsw=;
+        b=gknjGd/4u3IC4YPHwEsXsdFFRxqWxz6OJ5mROiediJ29WOBMIu3e03RkJduN/osdUr
+         qBNbG4gkAcdxiwHxzZfam4Kb2jJnDs2KPc4jkdfSX1T+aPjYVyRFNcyt2Wkz0wutU+a3
+         sHUlTJ1jwqYNH4Uoimbc5huGRZNHgfzXf3QlKDo84e+r+hiIEStpPri/q9Zx0VeU8jsp
+         PrZUVEG2aMd7YJ9Unbb7EoAjwEXcDDRUwmkkA1Va+owRC1j9ovXQJgMM0g/HZRKeBhgw
+         COgEMsnWHiiUdZh+qRgeuTUDkzmui2okttDnJEnbrUUtrWtq6FzE645omcJ5x0bkW8lf
+         tEYw==
+X-Gm-Message-State: AOAM532yVNv+Xtmh2+EYba3BgkWwEFYWik+TOJgnzdQ4JVggTN+5TfTl
+	897pAcBmGwI=
+X-Google-Smtp-Source: ABdhPJwbGXGpcU5h26ByLZXw5A4WmjxlcDbEmMM6x3SLk3Z2orsLoP8jYAwG9x3Jw1zVsjqdVjc=
+MIME-Version: 1.0
+X-Received: by 2002:a25:61d6:: with SMTP id v205mr23626454ybb.294.1602567348738;
+ Mon, 12 Oct 2020 22:35:48 -0700 (PDT)
+Date: Mon, 12 Oct 2020 22:35:48 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000008cdd4505b186c91b@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000008cdd2005b186c918"
+
+--0000000000008cdd2005b186c918
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 3 new results for [1947 partition] ===
+
+Partition short-changed the poor
+DAWN.com
+... even if it is intensely discussed in academic circles, is the role that
+Indian tycoons of every religious stripe played in enforcing the Partition
+in 1947.
+<https://www.google.com/url?rct=j&sa=t&url=https://www.dawn.com/news/1584812&ct=ga&cd=CAEYACoSMzI1MzUwNDc2NTc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&usg=AFQjCNHMLnHAX2bF1BhjIsf5bRLt-umOsA>
+
+#LFF 2020: Mogul Mowgli review
+CineVue
+... of a veiled man named Toba Tek Singh (after a town that was moved into
+Pakistan from India after the 1947 Partition), haunt Zed's waking dreams.
+<https://www.google.com/url?rct=j&sa=t&url=https://cine-vue.com/2020/10/lff-2020-mogul-mowgli-review.html&ct=ga&cd=CAEYASoSMzI1MzUwNDc2NTc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&usg=AFQjCNFNW3tIJDhc8sia1JJ5_AfdwOgaxA>
+
+Khushwant Singh's Book Shows India's Police Brutality Since Partition
+Yahoo India News
+On the midnight before 15th August 1947, Jawaharlal Nehru made a speech
+that informally recognised India as a new and independent republic.
+<https://www.google.com/url?rct=j&sa=t&url=https://in.news.yahoo.com/khushwant-singh-book-shows-india-040021264.html&ct=ga&cd=CAEYAioSMzI1MzUwNDc2NTc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&usg=AFQjCNHZaDJhk8fEnch7ZaCg_oRFfcZqVg>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MzI1MzUwNDc2NTc5NzA1OTk0&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MzI1MzUwNDc2NTc5NzA1OTk0>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MzI1MzUwNDc2NTc5NzA1OTk0>
+
+--0000000000008cdd2005b186c918
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: October 13, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Partition short-changed the poor"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "#LFF 2020: Mogul Mowgli review"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Khushwant Singh's Book Shows India's Police Brutality Sin=
+ce Partition"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1602544222\u0026end=3D1602567348\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMzI1MzUwNDc2NTc5NzA1OTk0#hi=
+story"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Partition short-changed the poor",
+      "description": "... even if it is intensely discussed in academic cir=
+cles, is the role that Indian tycoons of every religious stripe played in e=
+nforcing the Partition in 1947.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.dawn.com/news/1584812\u0026ct=3Dga\u0026cd=3DCAEYACoSMzI1MzUwNDc2N=
+Tc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw\u0026usg=3DAFQjCNHMLnHAX2=
+bF1BhjIsf5bRLt-umOsA"
+    }, {
+      "type": "LINK",
+      "title": "#LFF 2020: Mogul Mowgli review",
+      "description": "... of a veiled man named Toba Tek Singh (after a tow=
+n that was moved into Pakistan from India after the 1947 Partition), haunt =
+Zed's waking dreams.",
+      "image_url": "https://i.ytimg.com/vi/2X_H0eYlhVM/maxresdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://cine-vue.com/2020/10/lff-2020-mogul-mowgli-review.html\u0026ct=3Dga\u0=
+026cd=3DCAEYASoSMzI1MzUwNDc2NTc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjp=
+VUw\u0026usg=3DAFQjCNFNW3tIJDhc8sia1JJ5_AfdwOgaxA"
+    }, {
+      "type": "LINK",
+      "title": "Khushwant Singh's Book Shows India's Police Brutality Since=
+ Partition",
+      "description": "On the midnight before 15th August 1947, Jawaharlal N=
+ehru made a speech that informally recognised India as a new and independen=
+t republic.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://in.news.yahoo.com/khushwant-singh-book-shows-india-040021264.html\u002=
+6ct=3Dga\u0026cd=3DCAEYAioSMzI1MzUwNDc2NTc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMx=
+OmNvbTplbjpVUw\u0026usg=3DAFQjCNHZaDJhk8fEnch7ZaCg_oRFfcZqVg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMzI1MzUwNDc2NTc5NzA1OTk0" style=3D"text-decor=
+ation:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.png?=
+cd=3DKhIzMjUzNTA0NzY1Nzk3MDU5OTQ" alt=3D"Google" border=3D"0" height=3D"25"=
+> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;border=
+-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr> <=
+td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0px;=
+vertical-align:middle;line-height:20px;font-family:Arial"> <span style=3D"c=
+olor:#262626;font-size:22px">1947 partition</span> <div style=3D"vertical-a=
+lign:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> <span=
+>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&sdot;=
+</span> <a style=3D"color:#aaa;text-decoration:none">October 13, 2020</a> <=
+/div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D"=
+padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bott=
+om:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NEWS <=
+/span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemscope=
+=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18p=
+x"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-fam=
+ily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.daw=
+n.com/news/1584812&amp;ct=3Dga&amp;cd=3DCAEYACoSMzI1MzUwNDc2NTc5NzA1OTk0Mho=
+0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;usg=3DAFQjCNHMLnHAX2bF1BhjIsf5bRLt-=
+umOsA" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decorati=
+on:none;font-size:16px;line-height:20px"> <span itemprop=3D"name"><b>Partit=
+ion</b> short-changed the poor</span> </a> </span>  <div> <div style=3D"pad=
+ding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=
+=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px">=
+ <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">D=
+AWN.com</span> </a> </div> <div itemprop=3D"description" style=3D"color:#25=
+2525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">... even if i=
+t is intensely discussed in academic circles, is the role that Indian tycoo=
+ns of every religious stripe played in enforcing the <b>Partition</b> in <b=
+>1947</b>.</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://www.dawn.com/news/1584812&amp;ss=3Dfb&amp;rt=3DPartition=
++short-changed+the+poor&amp;cd=3DKhIzMjUzNTA0NzY1Nzk3MDU5OTQyGjQ0MjhmMGU5Yj=
+BkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmUh2LIeUD3IwU9SD4nuzCMZI6BNNg" style=
+=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic=
+.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> =
+</td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.=
+google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dawn.com/n=
+ews/1584812&amp;ss=3Dtw&amp;rt=3DPartition+short-changed+the+poor&amp;cd=3D=
+KhIzMjUzNTA0NzY1Nzk3MDU5OTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3D=
+AMJHsmUh2LIeUD3IwU9SD4nuzCMZI6BNNg" style=3D"text-decoration:none"> <img al=
+t=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" borde=
+r=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px =
+6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedb=
+ack?ffu=3Dhttps://www.dawn.com/news/1584812&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMzI1MzUwNDc2NTc5NzA1OTk0&amp;s=3DAB2Xq4jbm6iK=
+Dxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:m=
+iddle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </tab=
+le>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <t=
+r itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"paddi=
+ng-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:t=
+op;border-top:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.=
+google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://cine-vue.com/2020/10/lf=
+f-2020-mogul-mowgli-review.html&amp;ct=3Dga&amp;cd=3DCAEYASoSMzI1MzUwNDc2NT=
+c5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;usg=3DAFQjCNFNW3tIJDhc=
+8sia1JJ5_AfdwOgaxA" style=3D"text-decoration:none"> <table align=3D"right" =
+style=3D"display:inline;border-collapse:collapse"> <tr> <td style=3D"paddin=
+g-left:18px"></td> <td height=3D"100" width=3D"100" valign=3D"bottom" style=
+=3D"padding:0px 0px 0px 0px;background-repeat:no-repeat;text-align:center;b=
+ackground-image:url(https://encrypted-tbn1.gstatic.com/images?q=3Dtbn:ANd9G=
+cT3o-JkpV7vkWkizpuJGW4Ds5hUagNwQBaBg-xIwcLarRJGp3s77Tre6bUg);border:1px sol=
+id #e4e4e4"> <link href=3D"https://encrypted-tbn1.gstatic.com/images?q=3Dtb=
+n:ANd9GcQceOeGx5GCgZMULjRvk5ppBOdFnryw3V4B8VBwXLa7OQd1Yz91rqvPuXNB8QI" item=
+prop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcT3o-JkpV7vkWkizpuJGW4Ds5h=
+UagNwQBaBg-xIwcLarRJGp3s77Tre6bUg"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://cine-vue.com/2020/10/lff-2020-mogul-mowgli-review.html&a=
+mp;ct=3Dga&amp;cd=3DCAEYASoSMzI1MzUwNDc2NTc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmM=
+xOmNvbTplbjpVUw&amp;usg=3DAFQjCNFNW3tIJDhc8sia1JJ5_AfdwOgaxA" itemprop=3D"u=
+rl" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16=
+px;line-height:20px"> <span itemprop=3D"name">#LFF 2020: Mogul Mowgli revie=
+w</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div i=
+temprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organiza=
+tion" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:n=
+one;color:#737373"> <span itemprop=3D"name">CineVue</span> </a> </div> <div=
+ itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;fo=
+nt-size:12px;line-height:18px">... of a veiled man named Toba Tek Singh (af=
+ter a town that was moved into Pakistan from India after the <b>1947 Partit=
+ion</b>), haunt Zed&#39;s waking dreams.</div> </div>   <table> <tr> <td wi=
+dth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/a=
+lerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://cine-vue.com/2020/10/lff-2=
+020-mogul-mowgli-review.html&amp;ss=3Dfb&amp;rt=3D%23LFF+2020:+Mogul+Mowgli=
++review&amp;cd=3DKhIzMjUzNTA0NzY1Nzk3MDU5OTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOm=
+VuOlVT&amp;ssp=3DAMJHsmXWBnD7IiFU1o2j-iLWvzczF_yvLQ" style=3D"text-decorati=
+on:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/image=
+s/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://cine-vue.com/2020/10/lff-2020=
+-mogul-mowgli-review.html&amp;ss=3Dtw&amp;rt=3D%23LFF+2020:+Mogul+Mowgli+re=
+view&amp;cd=3DKhIzMjUzNTA0NzY1Nzk3MDU5OTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuO=
+lVT&amp;ssp=3DAMJHsmXWBnD7IiFU1o2j-iLWvzczF_yvLQ" style=3D"text-decoration:=
+none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw=
+-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"pa=
+dding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.co=
+m/alerts/feedback?ffu=3Dhttps://cine-vue.com/2020/10/lff-2020-mogul-mowgli-=
+review.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzI=
+1MzUwNDc2NTc5NzA1OTk0&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" styl=
+e=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px">=
+ Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td styl=
+e=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http=
+://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"=
+padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;f=
+ont-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> =
+<a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://=
+in.news.yahoo.com/khushwant-singh-book-shows-india-040021264.html&amp;ct=3D=
+ga&amp;cd=3DCAEYAioSMzI1MzUwNDc2NTc5NzA1OTk0Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTp=
+lbjpVUw&amp;usg=3DAFQjCNHZaDJhk8fEnch7ZaCg_oRFfcZqVg" itemprop=3D"url" styl=
+e=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-=
+height:20px"> <span itemprop=3D"name">Khushwant Singh&#39;s Book Shows Indi=
+a&#39;s Police Brutality Since <b>Partition</b></span> </a> </span>  <div> =
+<div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;=
+font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span ite=
+mprop=3D"name">Yahoo India News</span> </a> </div> <div itemprop=3D"descrip=
+tion" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-he=
+ight:18px">On the midnight before 15th August <b>1947</b>, Jawaharlal Nehru=
+ made a speech that informally recognised India as a new and independent re=
+public.</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right=
+:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&a=
+mp;ru=3Dhttps://in.news.yahoo.com/khushwant-singh-book-shows-india-04002126=
+4.html&amp;ss=3Dfb&amp;rt=3DKhushwant+Singh%27s+Book+Shows+India%27s+Police=
++Brutality+Since+Partition&amp;cd=3DKhIzMjUzNTA0NzY1Nzk3MDU5OTQyGjQ0MjhmMGU=
+5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmVIyD60DLdyFJtLaeIhpA2ZcwtZfw" sty=
+le=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstat=
+ic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a=
+> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://ww=
+w.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://in.news.yaho=
+o.com/khushwant-singh-book-shows-india-040021264.html&amp;ss=3Dtw&amp;rt=3D=
+Khushwant+Singh%27s+Book+Shows+India%27s+Police+Brutality+Since+Partition&a=
+mp;cd=3DKhIzMjUzNTA0NzY1Nzk3MDU5OTQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&am=
+p;ssp=3DAMJHsmVIyD60DLdyFJtLaeIhpA2ZcwtZfw" style=3D"text-decoration:none">=
+ <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.pn=
+g" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:=
+0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/aler=
+ts/feedback?ffu=3Dhttps://in.news.yahoo.com/khushwant-singh-book-shows-indi=
+a-040021264.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMzI1MzUwNDc2NTc5NzA1OTk0&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg=
+" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:=
+10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <t=
+d style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=
+=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align=
+:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bord=
+er:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/=
+alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1602544222&a=
+mp;end=3D1602567348&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DMzI1MzUwNDc2NTc5NzA1OTk0#history" style=3D"text-decoration:none;vertic=
+al-align:middle;color:#427fed">  See more results  </a> <span style=3D"font=
+-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a hre=
+f=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DMzI1MzUwNDc2NTc5NzA1OTk0&amp;s=3DAB2Xq4jbm6iKDxmg7lu6a=
+hntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D=
+"text-decoration:none;vertical-align:middle;color:#427fed">Edit this alert<=
+/a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;c=
+olor:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-family:A=
+rial">  You have received this email because you have subscribed to <b>Goog=
+le Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzI1MzUwNDc2NTc5NzA1OTk0&=
+amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:n=
+one;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;c=
+olor:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3Dal=
+ertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzI1MzUwNDc2NTc5NzA1OTk0" styl=
+e=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> </div=
+> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/13269=
+326071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"=
+https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" =
+style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"dis=
+play:inline;line-height:16px;vertical-align:middle"> Receive this alert as =
+RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px=
+;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzI1MzUwNDc2NTc5NzA1OTk0&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decora=
+tion:none;color:#427fed"> <div style=3D"display:inline;line-height:16px;ver=
+tical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> =
+</div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000008cdd2005b186c918--

@@ -1,0 +1,298 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:8f0c:0:0:0:0:0 with SMTP id c12csp4613530iok;
+        Tue, 26 Jan 2021 20:38:44 -0800 (PST)
+X-Received: by 2002:a25:4981:: with SMTP id w123mr13392067yba.123.1611722324492;
+        Tue, 26 Jan 2021 20:38:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1611722324; cv=none;
+        d=google.com; s=arc-20160816;
+        b=PY1WTdXKMPN/ijxz+na+p/Wz/Yxz431iqSgx3Zi8Qojd+WVCAiUIOs1xUBlRWp0Uiv
+         Ufij1Q5kMaolzZCHQ1XxAvUPFICzt1PMRd3OVrGBGkRzH61965qqlQ2tjUdCHgctj0YA
+         xjURWRXrTd0U7MvuJ29scX/omUYBeWu+IO0/Whi1TCrwYRQSf3LRIaSKH9oqwX+YX2+Z
+         NRzf1TOJSj5uYm+0auU7LJQTjhoMgV/hOO4xIIkJmg/qXj2UkkjFK+q+ev4LavS+VkqQ
+         hiUg7YmV/qGFzySqW3GUwAdYMhV9iVSgIr5rWSDYwt/qGXNVEx62aly0ZFK5+jFVG623
+         ZHzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=G9+UketAeeE8VKzXCmMzjZlGKkQsSSrruwAcIj7n7Kg=;
+        b=ir8F4eiiG8CgB+9cdEz4ExWOLTkcmajYYQzXZVL3JlO1QPiXe6oSNkSjH9eCyuzkBG
+         GeJ2mus/olnxb8MdRlE+hNdRde7HYcaaJoTmo2WYErlbf9G1NoFvrvaJxEoRJe7++IDZ
+         RjUYrTrPQkSNIsfCUUoGllbW0+A1iU8UhB57HKRFwHHCt3gNSfO88QlV49gShhQVItXq
+         xObrY5p3CQXsy5bmQ9HoGyfpNN2IzxxV32uIjzz7u70itLYYmJRpVUf0WfwsfMe95rC7
+         0HDRMsTEQ17P6n0NdyDO0IVNBlV3IszMalxrr4IyW9Xm+62PEFaYiCUjkVH1t9VpnrLa
+         MmEw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=hb1KCIBr;
+       spf=pass (google.com: domain of 3vo4qybqkahsfnnfkdzkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3VO4QYBQKAHsfnnfkdZkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3VO4QYBQKAHsfnnfkdZkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id e134sor228023ybc.99.2021.01.26.20.38.44
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 26 Jan 2021 20:38:44 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3vo4qybqkahsfnnfkdzkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=hb1KCIBr;
+       spf=pass (google.com: domain of 3vo4qybqkahsfnnfkdzkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3VO4QYBQKAHsfnnfkdZkdqsr-mnqdokxfnnfkd.bnl@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=G9+UketAeeE8VKzXCmMzjZlGKkQsSSrruwAcIj7n7Kg=;
+        b=hb1KCIBrrmD1Zd8rbZJBNbacwiM3bOY9Ncn61OAlSYkVJF747UOEjXPYaCoxD5Hk1T
+         hZHoFxar94u5eWZhZF/XK0EgB5YuWqNrG4zAFZkG6OhGNpFjj1uVJv7rD1NQAgaeuha8
+         6MbmBlooaMhVW3XssaNnlcpsz3iHMfjdsSMFyDrxMW/W3MspUpRsgu5aCs5x1fpUDdnu
+         ToVF2lqEp4M0eDe2Wgq1hgnvfDkUGpIt7ZTbnpshgizonT5cdXvHxLu9hYK9BSiB3UO4
+         JXJCvk0/WSAx5afX+lQVS2RzuxaTpzKcCfs/sehd/+E5N/SzOAF5PAxT6uxgkJGoZ9UE
+         mN+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=G9+UketAeeE8VKzXCmMzjZlGKkQsSSrruwAcIj7n7Kg=;
+        b=jIxvuvjmMzW1AqNJecGLP57ulJiSjh1ZP8b7ssA37hd5pMF0rP+uYnCZrUOPmX7K/f
+         Khtxw5LHe+E3HxeiTwo91X8fom3gSL1LSyAn9CeelNuJ0qRkq1w9CBGkPRi9fU2nCqdO
+         8mxPizmy5qyTP/d6e4opKVs/DRm+/bXl6OwCKV/S80t95guSz/OfXdqHlWLEHb2yFYNM
+         nmlatKXSdalqVq4U3ggSu90jXEdWm1NgZ6DX9yGYElK+nM3O2vSlP1raMQw3vZQOVf70
+         C2gu5UQi4GmRrbGJdWcXmpWX4yyw347El1pe1jbFMPqPOOhMRTZ/HiaXotiivDhJy3IV
+         FN5A==
+X-Gm-Message-State: AOAM533AIZ8MQOhuoU10W57UqOi0fsZi+uxigJC860y9MX5+i9uwYtKe
+	ptFzl06gcG8=
+X-Google-Smtp-Source: ABdhPJxuLM2ncXgUKO/4IxpiAZoorfz8qi00zBfVoG3RwbuLsEvq4TL7jOE6xxquGJvuMGlETxQ=
+MIME-Version: 1.0
+X-Received: by 2002:a25:addf:: with SMTP id d31mr13875142ybe.473.1611722324262;
+ Tue, 26 Jan 2021 20:38:44 -0800 (PST)
+Date: Tue, 26 Jan 2021 20:38:44 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000009d403705b9da58bc@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000009d401b05b9da58b9"
+
+--0000000000009d401b05b9da58b9
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClNpbmRo
+dWRlc2g6IFBha2lzdGFuJ3MgTmV3IEhlYWRhY2hlIOKAlCBXaHkgU2luZGhpcyBXYW50IFRvIFNl
+Y2VkZSBGcm9tDQpQYWtpc3RhbiAmIENyZWF0ZSAuLi4NCkV1ckFzaWFuIFRpbWVzDQpUaGUgcGFy
+dGl0aW9uIG9mIDE5NDcgd2l0bmVzc2VkIGxhcmdlc2NhbGUgdmlvbGVuY2UgYmV0d2VlbiBIaW5k
+dXMsDQpNdXNsaW1zLCBhbmQgU2lraHMuIEhvd2V2ZXIsIFNpbmRoIHdhcyB0aGUgb25seSByZWdp
+b24gdGhhdCByZW1haW5lZA0KcGVhY2VmdWwgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91
+cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9ldXJhc2lhbnRpbWVzLmNvbS9zaW5kaHVkZXNoLXBh
+a2lzdGFucy1uZXctaGVhZGFjaGUtd2h5LXNpbmRoaXMtd2FudC10by1zZWNlZGUtZnJvbS1wYWtp
+c3Rhbi1jcmVhdGUtYS1zZXBhcmF0ZS1jb3VudHJ5LyZjdD1nYSZjZD1DQUVZQUNvVU1UVTBPRFEx
+TlRVek16QXpNekF5TVRrME1EUXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQm
+dXNnPUFGUWpDTkh0QldpZTF1LURLYlVBQWNKOUpIdDlXSkNFX0E+DQoNCg0KLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0K
+VW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRV
+ME9EUTFOVFV6TXpBek16QXlNVGswTURRJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1q
+OUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cu
+Z29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRV
+ME9EUTFOVFV6TXpBek16QXlNVGswTURRPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0
+czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1l
+biZnbD1VUyZtc2dpZD1NVFUwT0RRMU5UVXpNekF6TXpBeU1UazBNRFE+DQo=
+--0000000000009d401b05b9da58b9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 27, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Sindhudesh: Pakistan's New Headache =E2=80=94 Why Sindhis=
+ Want To Secede From Pakistan \u0026 Create ..."
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1611702527\u0026end=3D1611722324\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTU0ODQ1NTUzMzAzMzAyMTk0MDQ=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Sindhudesh: Pakistan's New Headache =E2=80=94 Why Sindhis W=
+ant To Secede From Pakistan \u0026 Create ...",
+      "description": "The partition of 1947 witnessed largescale violence b=
+etween Hindus, Muslims, and Sikhs. However, Sindh was the only region that =
+remained peaceful ...",
+      "image_url": "https://i.ytimg.com/vi/I2QBsQHf9P4/mqdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://eurasiantimes.com/sindhudesh-pakistans-new-headache-why-sindhis-want-t=
+o-secede-from-pakistan-create-a-separate-country/\u0026ct=3Dga\u0026cd=3DCA=
+EYACoUMTU0ODQ1NTUzMzAzMzAyMTk0MDQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u002=
+6usg=3DAFQjCNHtBWie1u-DKbUAAcJ9JHt9WJCE_A"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTU0ODQ1NTUzMzAzMzAyMTk0MDQ" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNTQ4NDU1NTMzMDMzMDIxOTQwNA" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 27, 202=
+1</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&a=
+mp;url=3Dhttps://eurasiantimes.com/sindhudesh-pakistans-new-headache-why-si=
+ndhis-want-to-secede-from-pakistan-create-a-separate-country/&amp;ct=3Dga&a=
+mp;cd=3DCAEYACoUMTU0ODQ1NTUzMzAzMzAyMTk0MDQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmV=
+uOlVT&amp;usg=3DAFQjCNHtBWie1u-DKbUAAcJ9JHt9WJCE_A" style=3D"text-decoratio=
+n:none"> <table align=3D"right" style=3D"display:inline;border-collapse:col=
+lapse"> <tr> <td style=3D"padding-left:18px"></td> <td height=3D"100" width=
+=3D"100" valign=3D"bottom" style=3D"padding:0px 0px 0px 0px;background-repe=
+at:no-repeat;text-align:center;background-image:url(https://encrypted-tbn1.=
+gstatic.com/images?q=3Dtbn:ANd9GcQ7lnH0ziWdBp_JFj53_INs0kXDd7oNH6v5_TEiZiXu=
+u1Lq2MXEcYdg2aY);border:1px solid #e4e4e4"> <link href=3D"https://encrypted=
+-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcTU1Ewv0QouAht0-IPze5gxo1qTVQDkTBhasv=
+Kfw0PB4f7qG8p8fWwbsfXCvA" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcQ7lnH0ziWdBp_JFj53_INs0kX=
+Dd7oNH6v5_TEiZiXuu1Lq2MXEcYdg2aY"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://eurasiantimes.com/sindhudesh-pakistans-new-headache-why-=
+sindhis-want-to-secede-from-pakistan-create-a-separate-country/&amp;ct=3Dga=
+&amp;cd=3DCAEYACoUMTU0ODQ1NTUzMzAzMzAyMTk0MDQyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tO=
+mVuOlVT&amp;usg=3DAFQjCNHtBWie1u-DKbUAAcJ9JHt9WJCE_A" itemprop=3D"url" styl=
+e=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-=
+height:20px"> <span itemprop=3D"name">Sindhudesh: Pakistan&#39;s New Headac=
+he =E2=80=94 Why Sindhis Want To Secede From Pakistan &amp; Create ...</spa=
+n> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itempro=
+p=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" =
+style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;co=
+lor:#737373"> <span itemprop=3D"name">EurAsian Times</span> </a> </div> <di=
+v itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;f=
+ont-size:12px;line-height:18px">The <b>partition</b> of <b>1947</b> witness=
+ed largescale violence between Hindus, Muslims, and Sikhs. However, Sindh w=
+as the only region that remained peaceful&nbsp;...</div> </div>   <table> <=
+tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.go=
+ogle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://eurasiantimes.co=
+m/sindhudesh-pakistans-new-headache-why-sindhis-want-to-secede-from-pakista=
+n-create-a-separate-country/&amp;ss=3Dfb&amp;rt=3DSindhudesh:+Pakistan%27s+=
+New+Headache+%E2%80%94+Why+Sindhis+Want+To+Secede+From+Pakistan+%26+Create+=
+...&amp;cd=3DKhQxNTQ4NDU1NTMzMDMzMDIxOTQwNDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;ssp=3DAMJHsmVV-DtnMYMYNhBiv2OUdSQY6zL9gg" style=3D"text-decoratio=
+n:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images=
+/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://eurasiantimes.com/sindhudesh-pak=
+istans-new-headache-why-sindhis-want-to-secede-from-pakistan-create-a-separ=
+ate-country/&amp;ss=3Dtw&amp;rt=3DSindhudesh:+Pakistan%27s+New+Headache+%E2=
+%80%94+Why+Sindhis+Want+To+Secede+From+Pakistan+%26+Create+...&amp;cd=3DKhQ=
+xNTQ4NDU1NTMzMDMzMDIxOTQwNDIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3D=
+AMJHsmVV-DtnMYMYNhBiv2OUdSQY6zL9gg" style=3D"text-decoration:none"> <img al=
+t=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" borde=
+r=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px =
+6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedb=
+ack?ffu=3Dhttps://eurasiantimes.com/sindhudesh-pakistans-new-headache-why-s=
+indhis-want-to-secede-from-pakistan-create-a-separate-country/&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTU0ODQ1NTUzMzAzMzAyMTk0M=
+DQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoratio=
+n:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant=
+ </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:=
+18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"back=
+ground-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center=
+;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font=
+-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDx=
+mg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1611702527&amp;end=3D1611722324&amp;s=
+ource=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTU0ODQ1NTUzMzAzMzAy=
+MTk0MDQ#history" style=3D"text-decoration:none;vertical-align:middle;color:=
+#427fed">  See more results  </a> <span style=3D"font-size:12px;padding-lef=
+t:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.googl=
+e.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TU0ODQ1NTUzMzAzMzAyMTk0MDQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&=
+amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:no=
+ne;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  <=
+/table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-a=
+lign:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have re=
+ceived this email because you have subscribed to <b>Google Alerts</b>. <div=
+> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DMTU0ODQ1NTUzMzAzMzAyMTk0MDQ&amp;s=3DAB2Xq4jb=
+m6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fe=
+d">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|<=
+/span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTU0ODQ1NTUzMzAzMzAyMTk0MDQ" style=3D"text-de=
+coration:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr=
+> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feeds/11904403995941195721/13269326071362937=
+275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.=
+gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"pad=
+ding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;=
+line-height:16px;vertical-align:middle"> Receive this alert as RSS feed </s=
+pan> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DMTU0ODQ1NTUzMzAzMzAyMTk0MDQ&amp;s=3DAB2Xq4jb=
+m6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;c=
+olor:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align=
+:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--=
+[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000009d401b05b9da58b9--

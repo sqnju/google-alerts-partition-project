@@ -1,0 +1,254 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:8419:0:0:0:0:0 with SMTP id h25csp123926ioj;
+        Tue, 18 Aug 2020 17:05:15 -0700 (PDT)
+X-Received: by 2002:a5b:410:: with SMTP id m16mr29467180ybp.309.1597795515111;
+        Tue, 18 Aug 2020 17:05:15 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1597795515; cv=none;
+        d=google.com; s=arc-20160816;
+        b=yWCzhlmM6WMDv2+VF38/5uP7wqFTv1jHplR2cywjqfghGRonjv1gKNenajiTTKU6kh
+         2/PqCeefdP4ZjI5FLYsC25eKGEH+dsBkM3wpnyTL6pqLc1VUJycEUdTC5krHEdS0lc3e
+         4+EQzX+TyfH+THi35deYxDL3/lgUhtohJOSrWwpDxudjFIbp4g+K5Gjr6Y592I6OoWJn
+         o2RzwI6TGQp7pBnKCQgLhcT8kApW9kyEupB1Bs8x3lJ9AgR4A5O3eHgaACowoJcSw0Un
+         WjCsSb7IpBtvD0eZvrXci3rexNYeBiby4+Q+YasD73+tn4zatOu6IZ5CXHm2fGMSsACp
+         lGPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=PazllsQanGRqrWm3epG8E1eOiP2Xya5CPnrtkYwWpEQ=;
+        b=v5FUFsFE933Y+GmkI9cxUsCljiUAQwu6i4lx1Fa8HmoK5rws3XxSDDCQYgqf+nIvdK
+         pdkqezkTfQAg0Vlolg0U8GH7kPYVcwsDo/8wI4b4lxV8mZ3SHedWYuOyT/75kkUnyhAn
+         I3EGVu5kYD9cDSU+axsPyknlTrUfO+KYdhMmgl5mNE3riB9Y9QPhMf3wXwb9LQcvbQk7
+         bW6uhjNLZk9KjH+VGzMcu1qsg4/MJf970lEkmo+XNdIjcVg5qjS2GKeI8QJvO065ya7c
+         GtStEMYOvmu6jJaSbeNqEV65WO5XShxLFWfK70TuxIXSkYCtScgXBVNafLoVvCqhGs9E
+         64Iw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=X33kP63J;
+       spf=pass (google.com: domain of 3umw8xxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3umw8XxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3umw8XxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id d37sor8307782ybi.190.2020.08.18.17.05.14
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 18 Aug 2020 17:05:15 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3umw8xxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=X33kP63J;
+       spf=pass (google.com: domain of 3umw8xxqkaiupxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3umw8XxQKAIUpxxpunjun021-wx0nyu7pxxpun.lxv@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=PazllsQanGRqrWm3epG8E1eOiP2Xya5CPnrtkYwWpEQ=;
+        b=X33kP63JG74cxpdwmQ38FydZL57JmxJb1SlsgrA4u/sgVvU3WrIe/4lD6cYhNkxbqQ
+         aaO4GfLFC5z+3J54YuK3kIYVSqi8s1dS3mJv8Ys4huruIQ8KgSKtDZblNRWEsDziB3AX
+         OpVi+YjaTkXPW9fD4Ez2X3ssVruroncDa0Z/a326TSILeyfUzWGE8PhAwnpxCYEPmeIg
+         LggXo7qUceL5d64IQTwqgj1rwkdlzQEZ7qPaKYuUWvt8047VpF7ugTvddtcLJZlQhh75
+         jCNvX1AhzzZIF5xkJS2FdcO99o1vR3OnJeR6EKDjSeaUeFtIbMXGjJzIeexBkMso1lK0
+         XaUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=PazllsQanGRqrWm3epG8E1eOiP2Xya5CPnrtkYwWpEQ=;
+        b=bu8H0/Vi13/97bbrsAtXyizInOUiuHMsEhnl0OUKUSbdTKgeBOAZXc8KPwcl1A0mUO
+         Ii4f1gnCA2aeJX9HBd+AIown2BDK5Iek/4t6Tn1Zy00KcZX1NBibbQvqRXTr7AkQtI64
+         w5q2M4lHFvoAsVWcGDSGNkFlyFHIzwNX3zBJI/1ELR/Th9B5zsx9zItjZ5Z4pqv2DYVm
+         srFkLyiOqZokJu4rp2M6CAxNdA8ylH3iWULvqFtApXEJHzLe+PNTGCadMkHsCx5rcvpQ
+         4ylRh0uugYh5ovd3mGT60Iw32SfWckbNy0aTE1jOsCd/42zfUZ9dh3/9sxjFU/eS9FTn
+         1PjA==
+X-Gm-Message-State: AOAM533ryQOxPnbPsqOKlcUVzh6h2Kc1WErE67VZPW4X7jiKUT/nbwv5
+	Z6OpZ3rvJLk=
+X-Google-Smtp-Source: ABdhPJy/rMk7c8qFZQj8X73CVNVk4CSk2ASBGmb44CuW7R7HsfrtJDHjoERf3+kTOnaUqLpcQYk=
+MIME-Version: 1.0
+X-Received: by 2002:a25:854c:: with SMTP id f12mr30936260ybn.130.1597795514676;
+ Tue, 18 Aug 2020 17:05:14 -0700 (PDT)
+Date: Tue, 18 Aug 2020 17:05:14 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000013764c05ad2fc279@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000013762c05ad2fc276"
+
+--00000000000013762c05ad2fc276
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkNsYWlt
+IG9uIEhpc3RvcmljIEZ1bmRzIERpc21pc3NlZCBpbiBGYXZvdXIgb2YgSHlkIE5pemFtJ3MgSGVp
+cnMNClRoZSBRdWludA0KLi4uIHJ1bGVkIGluIGZhdm91ciBvZiBJbmRpYSBhbmQgZGlzbWlzc2Vk
+IFBha2lzdGFuJ3MgY2xhaW0gb3ZlciBmdW5kcw0KYmVsb25naW5nIHRvIHRoZSBsYXRlIDd0aCBO
+aXphbSBvZiBIeWRlcmFiYWQgYXQgdGhlIHRpbWUgb2YgUGFydGl0aW9uIGluDQoxOTQ3IGFuZCAu
+Li4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3
+dy50aGVxdWludC5jb20vbmV3cy9pbmRpYS9jbGFpbS1vbi1oaXN0b3JpYy1mdW5kcy1kaXNtaXNz
+ZWQtaW4tZmF2b3VyLW9mLWh5ZC1uaXphbXMtaGVpcnMmY3Q9Z2EmY2Q9Q0FFWUFDb1VNVFUwTURj
+eU5qWTFNakUzTkRBNE5UUXpNREV5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZU
+JnVzZz1BRlFqQ05FQXMyV0IxZktnb3hIRGd1NUZZN2gzNjFDQ0dnPg0KDQoNCi0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0N
+ClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1U
+VTBNRGN5TmpZMU1qRTNOREE0TlRRek1ERSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWlt
+ajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3
+Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1U
+VTBNRGN5TmpZMU1qRTNOREE0TlRRek1ERT4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVy
+dHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9
+ZW4mZ2w9VVMmbXNnaWQ9TVRVME1EY3lOalkxTWpFM05EQTROVFF6TURFPg0K
+--00000000000013762c05ad2fc276
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: August 19, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Claim on Historic Funds Dismissed in Favour of Hyd Nizam'=
+s Heirs"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1597787366\u0026end=3D1597795514\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTU0MDcyNjY1MjE3NDA4NTQzMDE=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Claim on Historic Funds Dismissed in Favour of Hyd Nizam's =
+Heirs",
+      "description": "... ruled in favour of India and dismissed Pakistan's=
+ claim over funds belonging to the late 7th Nizam of Hyderabad at the time =
+of Partition in 1947 and ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thequint.com/news/india/claim-on-historic-funds-dismissed-in-favou=
+r-of-hyd-nizams-heirs\u0026ct=3Dga\u0026cd=3DCAEYACoUMTU0MDcyNjY1MjE3NDA4NT=
+QzMDEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEAs2WB1fKgoxHDg=
+u5FY7h361CCGg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTU0MDcyNjY1MjE3NDA4NTQzMDE" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNTQwNzI2NjUyMTc0MDg1NDMwMQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">August 19, 2020=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www=
+.thequint.com/news/india/claim-on-historic-funds-dismissed-in-favour-of-hyd=
+-nizams-heirs&amp;ct=3Dga&amp;cd=3DCAEYACoUMTU0MDcyNjY1MjE3NDA4NTQzMDEyGjQ0=
+MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEAs2WB1fKgoxHDgu5FY7h361CC=
+Gg" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:=
+none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Claim on His=
+toric Funds Dismissed in Favour of Hyd Nizam&#39;s Heirs</span> </a> </span=
+>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher=
+" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color=
+:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> =
+<span itemprop=3D"name">The Quint</span> </a> </div> <div itemprop=3D"descr=
+iption" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-=
+height:18px">... ruled in favour of India and dismissed Pakistan&#39;s clai=
+m over funds belonging to the late 7th Nizam of Hyderabad at the time of <b=
+>Partition</b> in <b>1947</b> and&nbsp;...</div> </div>   <table> <tr> <td =
+width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com=
+/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thequint.com/news/in=
+dia/claim-on-historic-funds-dismissed-in-favour-of-hyd-nizams-heirs&amp;ss=
+=3Dfb&amp;rt=3DClaim+on+Historic+Funds+Dismissed+in+Favour+of+Hyd+Nizam%27s=
++Heirs&amp;cd=3DKhQxNTQwNzI2NjUyMTc0MDg1NDMwMTIaNDQyOGYwZTliMGQ1NTZjMTpjb20=
+6ZW46VVM&amp;ssp=3DAMJHsmUG5rd0n4r71binp_mDEhRSR9koTA" style=3D"text-decora=
+tion:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/ima=
+ges/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thequint.com/news/india/c=
+laim-on-historic-funds-dismissed-in-favour-of-hyd-nizams-heirs&amp;ss=3Dtw&=
+amp;rt=3DClaim+on+Historic+Funds+Dismissed+in+Favour+of+Hyd+Nizam%27s+Heirs=
+&amp;cd=3DKhQxNTQwNzI2NjUyMTc0MDg1NDMwMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46V=
+VM&amp;ssp=3DAMJHsmUG5rd0n4r71binp_mDEhRSR9koTA" style=3D"text-decoration:n=
+one"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-=
+24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"pad=
+ding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com=
+/alerts/feedback?ffu=3Dhttps://www.thequint.com/news/india/claim-on-histori=
+c-funds-dismissed-in-favour-of-hyd-nizams-heirs&amp;source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTU0MDcyNjY1MjE3NDA4NTQzMDE&amp;s=3DAB2Xq4=
+jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-a=
+lign:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr>=
+ </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>=
+    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f=
+8f8;font-size:14px;vertical-align:middle;text-align:center;padding:10px 10p=
+x 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <=
+a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9=
+JlC5Aalg&amp;start=3D1597787366&amp;end=3D1597795514&amp;source=3Dalertsmai=
+l&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTU0MDcyNjY1MjE3NDA4NTQzMDE#history" =
+style=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See mo=
+re results  </a> <span style=3D"font-size:12px;padding-left:15px;padding-ri=
+ght:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit=
+?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTU0MDcyNjY1MjE3ND=
+A4NTQzMDE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dgunee=
+ta%401947partitionarchive.org" style=3D"text-decoration:none;vertical-align=
+:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table st=
+yle=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;width=
+:100%"> <tr> <td style=3D"font-family:Arial">  You have received this email=
+ because you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"http=
+s://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DU=
+S&amp;msgid=3DMTU0MDcyNjY1MjE3NDA4NTQzMDE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahnts=
+Lmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a=
+> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D=
+"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&=
+amp;msgid=3DMTU0MDcyNjY1MjE3NDA4NTQzMDE" style=3D"text-decoration:none;colo=
+r:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=
+=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts/feeds/11904403995941195721/13269326071362937275" style=3D"te=
+xt-decoration:none;color:#427fed"> <img src=3D"https://www.gstatic.com/aler=
+ts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px=
+ 0px;vertical-align:middle"> <span style=3D"display:inline;line-height:16px=
+;vertical-align:middle"> Receive this alert as RSS feed </span> </a> </td> =
+</tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3D=
+US&amp;msgid=3DMTU0MDcyNjY1MjE3NDA4NTQzMDE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahnt=
+sLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <=
+div style=3D"display:inline;line-height:16px;vertical-align:middle"> Send F=
+eedback </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000013762c05ad2fc276--

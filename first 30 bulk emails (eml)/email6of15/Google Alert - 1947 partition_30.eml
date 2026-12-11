@@ -1,0 +1,401 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5d:9806:0:0:0:0:0 with SMTP id a6csp4300004iol;
+        Tue, 7 May 2019 14:38:32 -0700 (PDT)
+X-Received: by 2002:a25:db8b:: with SMTP id g133mr22893292ybf.517.1557265112716;
+        Tue, 07 May 2019 14:38:32 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1557265112; cv=none;
+        d=google.com; s=arc-20160816;
+        b=o/5OHXj1oMPZeN8ieqm1bV2FeANtjZ5LmNsDbEWyHwTaxxwjxUxSlMzckFIdAtc8Q7
+         qiyqf5OqO2xVDiY98ibFabwqzmHz3LUbKACd8hIx4JiNE7QVKQatCeCEGbwXgpTjSbbO
+         0t5N5sFQ9OtfVAYaMZPJKiaatuhC9KsczvDW8oqahrqxuwoRz7DktJvM+YoYhSfEY8Bf
+         RFNAjv/t18HYrFj9vocE30UqGxf0YSCofmJtapyV+u0tZAIu5XYuEKy4yl/LyhpozyW9
+         m0l3efrh/5zpufbFH7x/2aunuU81ze85lYwl/0bof3R5pmIez52hde1XqBGOYPLb2au6
+         p61Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=1Ss6rWqGOWDrNIsu97ZzPXW45dKxkZy8bUG+D15xRPo=;
+        b=ZXGOoxmu+6KixC+A/cAKqRwRS5n4roiXbr2lamAg0O79+82bjf2RwrKGWEoVjJah+R
+         aWrIr8cFaZD2wRLnYxWH4H/VWDxbsF2LEUx1sYaRuKkh1uF/aXF1WKDeN497hEAdYuW8
+         qTp6xYUT1/cbGSoizdrXBRj/9sXGNwG1WXSZU4vUVbYlojUorAWIpvVW70UvUudcHwP4
+         WRUFoC6VeCAvM2pwKdT6zEo/bedRMoHwi2GqHzNi/fqSHmf71DdA8yxTas8LuTVeO8FC
+         nQjOK2/zBea6gpWsPPTGZQBbUaRdQRIt5VliBZVRHmV3i9H92a6ZIvACEfVMuKeKZlxr
+         QX9Q==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=uCs8oKJN;
+       spf=pass (google.com: domain of 32prrxbqkaamjrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=32PrRXBQKAAMjrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <32PrRXBQKAAMjrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id a129sor7261472ywg.202.2019.05.07.14.38.32
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 07 May 2019 14:38:32 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 32prrxbqkaamjrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=uCs8oKJN;
+       spf=pass (google.com: domain of 32prrxbqkaamjrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=32PrRXBQKAAMjrrjohdohuwv-qruhso1jrrjoh.frp@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=1Ss6rWqGOWDrNIsu97ZzPXW45dKxkZy8bUG+D15xRPo=;
+        b=uCs8oKJNrSUggrCEBrPnNW24baluAkDKxzP46J9cotZcEl4uYcbymSoZskrrMdb8R8
+         o9xdwLJ/c5Eak8zsWsS8dnwyQwZhuIL+gELrhXIuKlHoThzM4r59LnLnJeUTDc0SFLro
+         yCOE6i6fiHfA8HfTTkbuDD+DodRxW56C2KOZQ3Q1UgbYJef4AnBsfWFZoJcOAX8O3D4o
+         mFv1dXEZdPOb2uzF87n1hidW4qS+lzwa29BAOfRkvy3ZsSt0HBR/ffKhOoRYHmNQuLL9
+         +OQ5gaPEizoariVo/q9LNuZ3lnszgo5HJAwJ0HaGhoiw9nhhat31+H2SmU4X2Xa8Sr7J
+         irGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=1Ss6rWqGOWDrNIsu97ZzPXW45dKxkZy8bUG+D15xRPo=;
+        b=V1Xa+gx2Y5sSsPyZlXiv2uZt4Kv0tXgE8Avs1xV1pNbNUqQs6qpcxk6TwybpfO3wSL
+         aeM0C2fcCe5QXu1Ktl4yOzfNiwcTODkaF3TByIjFwsmTy349oUP30ScIaZqV1/Hm1its
+         PHaymHy09dSN2nQvlfkmqlMGHkYzB6QdbfLkkAX5ZWIUbFJ9tKYvwTk/v/kpXunad5xQ
+         H7c1wUqR1wLHywyS8DL9Seb4tM69H9IkoLgMujynmsyikvb4XaXJY0iIR6XVzPyp7Vf/
+         r9lpjcoT0vdG4BELBUFDrGKJs1CQQx7zHKE171oC4WI/NRU9SUEo9TjWDgi5bUndpD1J
+         s2cw==
+X-Gm-Message-State: APjAAAUTXvRjClnU6x0NWbKmRAw1oUFjRGMHZfPvrgNJt6hg8tEu2U+2
+	qpDmnr0emqc=
+X-Google-Smtp-Source: APXvYqxNo/8bR1BZFrk6mK4+iOGm/FZPkMWEQ+WvYrkNbgyXzJIJLU9X5vkh+LxrTAQ7MtxLa+M=
+MIME-Version: 1.0
+X-Received: by 2002:a81:518c:: with SMTP id f134mr6722995ywb.0.1557265112422;
+ Tue, 07 May 2019 14:38:32 -0700 (PDT)
+Date: Tue, 07 May 2019 14:38:32 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000d8da4d058853092f@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000d8da26058853092c"
+
+--000000000000d8da26058853092c
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAzIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpBZnRl
+ciBSb29oIEFmemEgc2hvcnRhZ2UgaW4gSW5kaWEsIFBha2lzdGFuIG9mZmVycyB0byBoZWxwDQpU
+aGUgRXhwcmVzcyBUcmlidW5lDQpDb3VydGVzeTogQHRoZXNpbmdpbmdzaW5naCBGb2xsb3c6IEBw
+dXJhbmlkaWxsaXdhbGV5IFRoZSBQYXJ0aXRpb24gb2YgUm9vaA0KQWZ6YTogRXN0YWJsaXNoZWQg
+aW4gMTkwNiBieSBIYWtlZW0gQWJkdWwgTWFqZWVkLCBIYW1kYXJkIChtZWFuaW5nIC4uLg0KPGh0
+dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vdHJpYnVuZS5j
+b20ucGsvc3RvcnkvMTk2Nzg0OC85LXJvb2gtYWZ6YS1zaG9ydGFnZS1pbmRpYS1wYWtpc3Rhbi1v
+ZmZlcnMtaGVscC8mY3Q9Z2EmY2Q9Q0FFWUFDb1RNemcwTnpBNE9UWTNOelUzT0RZMk5qVTBNaklh
+TkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkc3dnhpcEFEM2NX
+Wkt4ZTI2aXJKSzE1eXVBWkE+DQoNCkF1ZGlvIFBpY2tzIGZvciBBc2lhbiBQYWNpZmljIEFtZXJp
+Y2FuIEhlcml0YWdlIE1vbnRoDQpTY2hvb2wgTGlicmFyeSBKb3VybmFsDQpJbiBoZXIgZmlyc3Qt
+ZXZlciBkaWFyeSwgMTIteWVhci1vbGQgTmlzaGEgcmVjb3JkcyBoZXIgZmFtaWx5J3MgcGVyaWxv
+dXMNCmpvdXJuZXkgZnJvbSBQYWtpc3RhbiB0byBJbmRpYSBkdXJpbmcgdGhlIDE5NDcgUGFydGl0
+aW9uLiBBeXlhciBpcyBhbiBpZGVhbA0KbmFycmF0b3IgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cuc2Nob29sbGlicmFyeWpvdXJuYWwu
+Y29tLyUzRmRldGFpbFN0b3J5JTNEQXVkaW8tUGlja3MtZm9yLUFzaWFuLVBhY2lmaWMtQW1lcmlj
+YW4tSGVyaXRhZ2UtTW9udGgmY3Q9Z2EmY2Q9Q0FFWUFTb1RNemcwTnpBNE9UWTNOelUzT0RZMk5q
+VTBNaklhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkV1OXRU
+NGc0WUNaLUpiU2RzellXUFNfaVRuQXc+DQoNCkFmZ2hhbmlzdGFuOiBUaGUgR3JhdmV5YXJkIG9m
+IEVtcGlyZXMNClJpc2luZyBLYXNobWlyDQpUaGUgY3VycmVudCBzdGFuZGluZyBpbnRlcm5hdGlv
+bmFsIGJvcmRlciBiZXR3ZWVuIFBha2lzdGFuIChib3JuIG91dCBvZiB0aGUNCnBhcnRpdGlvbiBv
+ZiB0aGUgSW5kaWFuIHN1YmNvbnRpbmVudCBpbiAxOTQ3KSBhbmQgQWZnaGFuaXN0YW4gaGFzIHRo
+dXMgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cDov
+L3d3dy5yaXNpbmdrYXNobWlyLmNvbS9hcnRpY2xlL2FmZ2hhbmlzdGFuLXRoZS1ncmF2ZXlhcmQt
+b2YtZW1waXJlcy00NzQ5Lmh0bWwmY3Q9Z2EmY2Q9Q0FFWUFpb1RNemcwTnpBNE9UWTNOelUzT0RZ
+Mk5qVTBNaklhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkU1
+NzRFbFFvalVXaHVGVEh1MkkwbjdReTB2YWc+DQoNCg0KLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUg
+ZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cy9y
+ZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TXpnME56QTRPVFkzTnpV
+M09EWTJOalUwTWcmcz1BQjJYcTRqYm02aUtEeG1nN2x1NmFobnRzTG1pbWo5SmxDNUFhbGc+DQoN
+CkNyZWF0ZSBhbm90aGVyIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2Fs
+ZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NemcwTnpBNE9UWTNOelUz
+T0RZMk5qVTBNZz4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93
+d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9
+TXpnME56QTRPVFkzTnpVM09EWTJOalUwTWc+DQo=
+--000000000000d8da26058853092c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: May 7, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "After Rooh Afza shortage in India, Pakistan offers to hel=
+p"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Audio Picks for Asian Pacific American Heritage Month"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Afghanistan: The Graveyard of Empires"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1557254319\u0026end=3D1557265112\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMzg0NzA4OTY3NzU3ODY2NjU0Mg#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "After Rooh Afza shortage in India, Pakistan offers to help"=
+,
+      "description": "Courtesy: @thesingingsingh Follow: @puranidilliwaley =
+The Partition of Rooh Afza: Established in 1906 by Hakeem Abdul Majeed, Ham=
+dard (meaning ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://tribune.com.pk/story/1967848/9-rooh-afza-shortage-india-pakistan-offer=
+s-help/\u0026ct=3Dga\u0026cd=3DCAEYACoTMzg0NzA4OTY3NzU3ODY2NjU0MjIaNDQyOGYw=
+ZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNG7vxipAD3cWZKxe26irJK15yuAZA"
+    }, {
+      "type": "LINK",
+      "title": "Audio Picks for Asian Pacific American Heritage Month",
+      "description": "In her first-ever diary, 12-year-old Nisha records he=
+r family's perilous journey from Pakistan to India during the 1947 Partitio=
+n. Ayyar is an ideal narrator ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.schoollibraryjournal.com/%3FdetailStory%3DAudio-Picks-for-Asian-Pa=
+cific-American-Heritage-Month\u0026ct=3Dga\u0026cd=3DCAEYASoTMzg0NzA4OTY3Nz=
+U3ODY2NjU0MjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEu9tT4g4=
+YCZ-JbSdszYWPS_iTnAw"
+    }, {
+      "type": "LINK",
+      "title": "Afghanistan: The Graveyard of Empires",
+      "description": "The current standing international border between Pak=
+istan (born out of the partition of the Indian subcontinent in 1947) and Af=
+ghanistan has thus ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.risingkashmir.com/article/afghanistan-the-graveyard-of-empires-4749=
+.html\u0026ct=3Dga\u0026cd=3DCAEYAioTMzg0NzA4OTY3NzU3ODY2NjU0MjIaNDQyOGYwZT=
+liMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNE574ElQojUWhuFTHu2I0n7Qy0vag"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMzg0NzA4OTY3NzU3ODY2NjU0Mg" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMzODQ3MDg5Njc3NTc4NjY2NTQy" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">May 7, 2019</a> <=
+/div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D"=
+padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bott=
+om:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NEWS <=
+/span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemscope=
+=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18p=
+x"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-fam=
+ily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://tribune=
+.com.pk/story/1967848/9-rooh-afza-shortage-india-pakistan-offers-help/&amp;=
+ct=3Dga&amp;cd=3DCAEYACoTMzg0NzA4OTY3NzU3ODY2NjU0MjIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM&amp;usg=3DAFQjCNG7vxipAD3cWZKxe26irJK15yuAZA" itemprop=3D"url=
+" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px=
+;line-height:20px"> <span itemprop=3D"name">After Rooh Afza shortage in <b>=
+India, Pakistan</b> offers to help</span> </a> </span>  <div> <div style=3D=
+"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemt=
+ype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12p=
+x"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name=
+">The Express Tribune</span> </a> </div> <div itemprop=3D"description" styl=
+e=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px"=
+>Courtesy: @thesingingsingh Follow: @puranidilliwaley The <b>Partition</b> =
+of Rooh Afza: Established in 1906 by Hakeem Abdul Majeed, Hamdard (meaning&=
+nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-righ=
+t:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&=
+amp;ru=3Dhttps://tribune.com.pk/story/1967848/9-rooh-afza-shortage-india-pa=
+kistan-offers-help/&amp;ss=3Dgp&amp;rt=3DAfter+Rooh+Afza+shortage+in+India,=
++Pakistan+offers+to+help&amp;cd=3DKhMzODQ3MDg5Njc3NTc4NjY2NTQyMho0NDI4ZjBlO=
+WIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWTCvAtpE8QAenxy6sL9mYmr7v9kw" sty=
+le=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gs=
+tatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16">=
+</a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https:/=
+/www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://tribune.c=
+om.pk/story/1967848/9-rooh-afza-shortage-india-pakistan-offers-help/&amp;ss=
+=3Dfb&amp;rt=3DAfter+Rooh+Afza+shortage+in+India,+Pakistan+offers+to+help&a=
+mp;cd=3DKhMzODQ3MDg5Njc3NTc4NjY2NTQyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&=
+amp;ssp=3DAMJHsmWTCvAtpE8QAenxy6sL9mYmr7v9kw" style=3D"text-decoration:none=
+"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24=
+.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" s=
+tyle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?=
+hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://tribune.com.pk/story/1967848/9-rooh-af=
+za-shortage-india-pakistan-offers-help/&amp;ss=3Dtw&amp;rt=3DAfter+Rooh+Afz=
+a+shortage+in+India,+Pakistan+offers+to+help&amp;cd=3DKhMzODQ3MDg5Njc3NTc4N=
+jY2NTQyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWTCvAtpE8QAen=
+xy6sL9mYmr7v9kw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/tribune.com.pk/story/1967848/9-rooh-afza-shortage-india-pakistan-offers-he=
+lp/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzg0NzA4OTY=
+3NzU3ODY2NjU0Mg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"t=
+ext-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag =
+as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"p=
+adding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://sch=
+ema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"paddin=
+g:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-fa=
+mily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hre=
+f=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.sc=
+hoollibraryjournal.com/%3FdetailStory%3DAudio-Picks-for-Asian-Pacific-Ameri=
+can-Heritage-Month&amp;ct=3Dga&amp;cd=3DCAEYASoTMzg0NzA4OTY3NzU3ODY2NjU0MjI=
+aNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNEu9tT4g4YCZ-JbSdszYWPS=
+_iTnAw" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decorat=
+ion:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Audio Pi=
+cks for Asian Pacific American Heritage Month</span> </a> </span>  <div> <d=
+iv style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=
+=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;fo=
+nt-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemp=
+rop=3D"name">School Library Journal</span> </a> </div> <div itemprop=3D"des=
+cription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;lin=
+e-height:18px">In her first-ever diary, 12-year-old Nisha records her famil=
+y&#39;s perilous journey from Pakistan to India during the <b>1947 Partitio=
+n</b>. Ayyar is an ideal narrator&nbsp;...</div> </div>   <table> <tr> <td =
+width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com=
+/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.schoollibraryjournal=
+.com/%3FdetailStory%3DAudio-Picks-for-Asian-Pacific-American-Heritage-Month=
+&amp;ss=3Dgp&amp;rt=3DAudio+Picks+for+Asian+Pacific+American+Heritage+Month=
+&amp;cd=3DKhMzODQ3MDg5Njc3NTc4NjY2NTQyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVU=
+w&amp;ssp=3DAMJHsmWvda65H10BymiBvGnlKgYQlDPfkg" style=3D"text-decoration:no=
+ne"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/=
+gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.schoollibraryjournal.com/%3Fd=
+etailStory%3DAudio-Picks-for-Asian-Pacific-American-Heritage-Month&amp;ss=
+=3Dfb&amp;rt=3DAudio+Picks+for+Asian+Pacific+American+Heritage+Month&amp;cd=
+=3DKhMzODQ3MDg5Njc3NTc4NjY2NTQyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmWvda65H10BymiBvGnlKgYQlDPfkg" style=3D"text-decoration:none"> <i=
+mg alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.schoollibraryjournal.com/%3FdetailSt=
+ory%3DAudio-Picks-for-Asian-Pacific-American-Heritage-Month&amp;ss=3Dtw&amp=
+;rt=3DAudio+Picks+for+Asian+Pacific+American+Heritage+Month&amp;cd=3DKhMzOD=
+Q3MDg5Njc3NTc4NjY2NTQyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJH=
+smWvda65H10BymiBvGnlKgYQlDPfkg" style=3D"text-decoration:none"> <img alt=3D=
+"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px =
+15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?=
+ffu=3Dhttps://www.schoollibraryjournal.com/%3FdetailStory%3DAudio-Picks-for=
+-Asian-Pacific-American-Heritage-Month&amp;source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DMzg0NzA4OTY3NzU3ODY2NjU0Mg&amp;s=3DAB2Xq4jbm6iKDxmg=
+7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middl=
+e;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table> =
+ </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr it=
+emscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-l=
+eft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;b=
+order-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=
+=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj=
+&amp;sa=3Dt&amp;url=3Dhttp://www.risingkashmir.com/article/afghanistan-the-=
+graveyard-of-empires-4749.html&amp;ct=3Dga&amp;cd=3DCAEYAioTMzg0NzA4OTY3NzU=
+3ODY2NjU0MjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNE574ElQojU=
+WhuFTHu2I0n7Qy0vag" itemprop=3D"url" style=3D"color:#427fed;display:inline;=
+text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"na=
+me">Afghanistan: The Graveyard of Empires</span> </a> </span>  <div> <div s=
+tyle=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"=
+" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-s=
+ize:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">Rising Kashmir</span> </a> </div> <div itemprop=3D"description" s=
+tyle=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18=
+px">The current standing international border between Pakistan (born out of=
+ the <b>partition</b> of the Indian subcontinent in <b>1947</b>) and Afghan=
+istan has thus&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.risingkashmir.com/article/afghanistan=
+-the-graveyard-of-empires-4749.html&amp;ss=3Dgp&amp;rt=3DAfghanistan:+The+G=
+raveyard+of+Empires&amp;cd=3DKhMzODQ3MDg5Njc3NTc4NjY2NTQyMho0NDI4ZjBlOWIwZD=
+U1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWfWSnbrmrBnz6pqYYigO6DztngKQ" style=3D=
+"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic=
+.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> =
+</td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.=
+google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.risingkashm=
+ir.com/article/afghanistan-the-graveyard-of-empires-4749.html&amp;ss=3Dfb&a=
+mp;rt=3DAfghanistan:+The+Graveyard+of+Empires&amp;cd=3DKhMzODQ3MDg5Njc3NTc4=
+NjY2NTQyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWfWSnbrmrBnz=
+6pqYYigO6DztngKQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=
+=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.risingkashmir.com/article/afghanistan-the-graveyard-of-empire=
+s-4749.html&amp;ss=3Dtw&amp;rt=3DAfghanistan:+The+Graveyard+of+Empires&amp;=
+cd=3DKhMzODQ3MDg5Njc3NTc4NjY2NTQyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp=
+;ssp=3DAMJHsmWfWSnbrmrBnz6pqYYigO6DztngKQ" style=3D"text-decoration:none"> =
+<img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0=
+px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alert=
+s/feedback?ffu=3Dhttp://www.risingkashmir.com/article/afghanistan-the-grave=
+yard-of-empires-4749.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DMzg0NzA4OTY3NzU3ODY2NjU0Mg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;=
+font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div=
+> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D=
+"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vert=
+ical-align:middle;text-align:center;padding:10px 10px 10px 10px;line-height=
+:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.g=
+oogle.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D15=
+57254319&amp;end=3D1557265112&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3D=
+US&amp;msgid=3DMzg0NzA4OTY3NzU3ODY2NjU0Mg#history" style=3D"text-decoration=
+:none;vertical-align:middle;color:#427fed">  See more results  </a> <span s=
+tyle=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</=
+span> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzg0NzA4OTY3NzU3ODY2NjU0Mg&amp;s=3DAB2Xq4j=
+bm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive=
+.org" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">Ed=
+it this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;fo=
+nt-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D=
+"font-family:Arial">  You have received this email because you have subscri=
+bed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts=
+/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzg0NzA4OTY=
+3NzU3ODY2NjU0Mg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"t=
+ext-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0=
+px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/al=
+erts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzg0NzA4OTY3Nz=
+U3ODY2NjU0Mg" style=3D"text-decoration:none;color:#427fed">  View all your =
+alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403=
+995941195721/13269326071362937275" style=3D"text-decoration:none;color:#427=
+fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"=
+RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> =
+<span style=3D"display:inline;line-height:16px;vertical-align:middle"> Rece=
+ive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"paddi=
+ng:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/al=
+erts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzg0NzA4OTY3Nz=
+U3ODY2NjU0Mg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" st=
+yle=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;li=
+ne-height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr=
+> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000d8da26058853092c--

@@ -1,0 +1,371 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp3653032ioa;
+        Sun, 23 Dec 2018 20:14:45 -0800 (PST)
+X-Received: by 2002:a81:32c6:: with SMTP id y189mr11600686ywy.306.1545624885479;
+        Sun, 23 Dec 2018 20:14:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1545624885; cv=none;
+        d=google.com; s=arc-20160816;
+        b=FdjZ7I9Hdij+o9PUS6g04jbQJSM2cfWVEJEBfQWcwQqTNP2AVnsWpqKgOeIGke5WX5
+         aq7RZEAmAcQIdP/khbl2ZOx8Sx+0ulKC+tb0xsF8T9LSq+TlIGKxrrOIBdfsnV7MwR0S
+         IHp3Lo9iU62BPSibHVbdReMW5JBY/1UZhQtjIkpOEtHKcOqdHAkupsKdDMeaT8fUKSZ2
+         Fbt43SbMuexe3WOTYy/j58fj/oh4hCojrwxJ2oTmJq6RLazdmhgC9bah3YlFTbGKd+Ap
+         ttsJt3hSNeSaLLshejdw2+EkkxSUmF3V36oz7vZ0WebzG88gnYjr0JFmOvdZklyHHaO8
+         ePew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=41cd/jqMSC8psy4KO19Z/3s5xFvJ4T6E7JzEDJjrAoM=;
+        b=FZooCHu85ObsxLOX2upNM/YHNjinqg3dtENuGUxTLrsySX4DmOhy+MdIeOJHE5WFqq
+         ND4DLv7obgy2aMG9RyFNMt/G7A3V1Llvg2mDGXUtXaPBnyn9CPompSCYUFmX79yhdt7y
+         jopIMdl0K8dkAwHWCwRJhvIMGyCLETnJ++gJv1IgDo6DpClLHQxjl9k2JspGlk7rWbqT
+         VxQ/lxfpV5XhIHEhCR+C8gbRZJsuku3DCOOHK0zrZTlsQL75TAMND++9RtrZ5V5F/ms5
+         Bl/tX8CRJQbd/2Aeh6O5M1+Lun0mnDjapZGojPbJIUTVoGK4CY1CUq6ot0rCtYgQ97I+
+         20FQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=kgjsKSMd;
+       spf=pass (google.com: domain of 3nf0gxbqkafc5dd5a3za3gih-cdg3ean5dd5a3.1db@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3NF0gXBQKAFc5DD5A3zA3GIH-CDG3EAN5DD5A3.1DB@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3NF0gXBQKAFc5DD5A3zA3GIH-CDG3EAN5DD5A3.1DB@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id c17-v6sor16332085ybm.43.2018.12.23.20.14.45
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 23 Dec 2018 20:14:45 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3nf0gxbqkafc5dd5a3za3gih-cdg3ean5dd5a3.1db@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=kgjsKSMd;
+       spf=pass (google.com: domain of 3nf0gxbqkafc5dd5a3za3gih-cdg3ean5dd5a3.1db@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3NF0gXBQKAFc5DD5A3zA3GIH-CDG3EAN5DD5A3.1DB@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=41cd/jqMSC8psy4KO19Z/3s5xFvJ4T6E7JzEDJjrAoM=;
+        b=kgjsKSMdX3VkYGxSoE3m2hyEZSc/m0kKMTCnEed0g8gJ3RlNxs1Z7POP8NiXhx2X9l
+         biSrF1d0BqwzL39AiE0iPIPUK9lr/hU1HusJ3oO1SXbeiMBULq90LmpA+Zb+/tDwn9x+
+         YuJWk3cT0kMI/Yqh+TBDH1GJSY4s4j+IPfWrAOrMxlMXc5O9Z48bNF2rTgM1UZPErGQ0
+         zhxvKydQYyZvRVsSNLeXiTxu8wPKOUcO4w4I7V2VSGtTrlLgFCKLcsgbw9PYaK6OxF4r
+         9dRl3UvzEguijqHzLSp+BMsGLLpZ9KmAkFgFpKbH6jahK5Kyx2dWbvrX98Ybvi9aeFhB
+         mAtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=41cd/jqMSC8psy4KO19Z/3s5xFvJ4T6E7JzEDJjrAoM=;
+        b=ACEptI1BTsNjAjxioSel4+4F/RGtIucXvNP/ybsq4c1LtTKZ5lzJq7tKT0RvaLsK2E
+         syRSmOIeqej3utHsKrRG/U9GyiMvEeZSwF1kgSp3oBhV8AMigbWSm1C9U2nWowq4q7uo
+         B6ICOzwFxhfgsyciaQrqDRFfsXVNot1/wuZpMpnopZZAfh+1eOBeeRIEFE2k0yt/swFl
+         3dWxL6pQBXmFONg650yXU5k6b2fqL7ZQoNsXAbIjXlItwpgY8moRGnaoirRNVyTrIj25
+         a0+Ro5BrslkHiEW4bmD1Gxwr8+raZBw+cYIkY73YvkmXw1uj7PXgNmY8Cw8Y+Xw3grQG
+         3pdw==
+X-Gm-Message-State: AJcUukdNYC7g0du6MFzVZxu0BEPBJzWCLFW/Otvwi78ZWSzhR7N4Okbn
+	cfEJfzQPNww=
+X-Google-Smtp-Source: AFSGD/V1GSqVbRlsqHUw/MGJwrkr9qAkA4s4pbSu0JRCioyhr0HArUr1Mn2iuu1Mc7zp03ZYXL8=
+MIME-Version: 1.0
+X-Received: by 2002:a25:2003:: with SMTP id g3mr6737654ybg.100.1545624884910;
+ Sun, 23 Dec 2018 20:14:44 -0800 (PST)
+Date: Sun, 23 Dec 2018 20:14:44 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000389c4d057dbcd639@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000389c2c057dbcd634"
+
+--000000000000389c2c057dbcd634
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 3 new results for [1947 partition] ===
+
+26 Extremely Rare Photos From 1947 That Show The Horror Of Partition
+26 Extremely Rare Photos From 1947 That Show The Horror Of Partition.
+<https://www.google.com/url?rct=j&sa=t&url=https://www.pinterest.com/pin/114349278024705163/&ct=ga&cd=CAEYACoTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNFbA9YzClmLElHuHF6MVWl95gpUwQ>
+
+Stories About the Partition of India
+The 1947 Partition Archive is effort to bring lived memories to the public
+also include hosting Voices of Partition, witness storytelling events across
+the ...
+<https://www.google.com/url?rct=j&sa=t&url=http://crashab.ddns.net/cra302.html&ct=ga&cd=CAEYASoTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNG6zKtCTrgjaqSFdKTnAvI7od3RAQ>
+
+Images of 1947 riots
+The events of 1947 are vividly etched in my mind. Mohandas Karamchand
+Gandhi, touring India during the partition riots following ...
+<https://www.google.com/url?rct=j&sa=t&url=http://ironflesh.com/eb1htqs/ozuq9uf.php%3Fqmsqtmmif%3Dimages-of-1947-riots&ct=ga&cd=CAEYAioTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNEHfgs-nhwsEWyLs9gxCNacmIt0jQ>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=OTA1MzQ0OTA3NzM4NzU5MjgzMw&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=OTA1MzQ0OTA3NzM4NzU5MjgzMw>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=OTA1MzQ0OTA3NzM4NzU5MjgzMw>
+
+--000000000000389c2c057dbcd634
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 24, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "26 Extremely Rare Photos From 1947 That Show The Horror O=
+f Partition"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Stories About the Partition of India"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Images of 1947 riots"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1545588754\u0026end=3D1545624884\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "26 Extremely Rare Photos From 1947 That Show The Horror Of =
+Partition",
+      "description": "26 Extremely Rare Photos From 1947 That Show The Horr=
+or Of Partition.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.pinterest.com/pin/114349278024705163/\u0026ct=3Dga\u0026cd=3DCAEYA=
+CoTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=
+=3DAFQjCNFbA9YzClmLElHuHF6MVWl95gpUwQ"
+    }, {
+      "type": "LINK",
+      "title": "Stories About the Partition of India",
+      "description": "The 1947 Partition Archive is effort to bring lived m=
+emories to the public also include hosting Voices of Partition, witness sto=
+rytelling events across the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://crashab.ddns.net/cra302.html\u0026ct=3Dga\u0026cd=3DCAEYASoTOTA1MzQ0OTA=
+3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNG6zKt=
+CTrgjaqSFdKTnAvI7od3RAQ"
+    }, {
+      "type": "LINK",
+      "title": "Images of 1947 riots",
+      "description": "The events of 1947 are vividly etched in my mind. Moh=
+andas Karamchand Gandhi, touring India during the partition riots following=
+ ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://ironflesh.com/eb1htqs/ozuq9uf.php%3Fqmsqtmmif%3Dimages-of-1947-riots\u0=
+026ct=3Dga\u0026cd=3DCAEYAioTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEHfgs-nhwsEWyLs9gxCNacmIt0jQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM5MDUzNDQ5MDc3Mzg3NTkyODMz" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 24, 2018=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+WEB </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;ver=
+tical-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px =
+0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://www.pinterest.com/pin/114349278024705163/&amp;ct=3Dga&amp;cd=3DC=
+AEYACoTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNFbA9YzClmLElHuHF6MVWl95gpUwQ" style=3D"color:#427fed;display:in=
+line;text-decoration:none;font-size:16px;line-height:20px"> <span>26 Extrem=
+ely Rare Photos From <b>1947</b> That Show The Horror Of <b>Partition</b></=
+span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div styl=
+e=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:=
+#737373"> <span>Pinterest</span> </a> </div> <div style=3D"color:#252525;pa=
+dding:2px 0px 0px 0px;font-size:12px;line-height:18px">26 Extremely Rare Ph=
+otos From <b>1947</b> That Show The Horror Of <b>Partition</b>.</div> </div=
+>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"h=
+ttps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www=
+.pinterest.com/pin/114349278024705163/&amp;ss=3Dgp&amp;rt=3D26+Extremely+Ra=
+re+Photos+From+1947+That+Show+The+Horror+Of+Partition&amp;cd=3DKhM5MDUzNDQ5=
+MDc3Mzg3NTkyODMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWAKm=
+BgoKhBTm7kMDdxjb1woZGswg" style=3D"text-decoration:none"> <img alt=3D"Googl=
+e Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0=
+" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttps://www.pinterest.com/pin/114349278024705163/&amp;ss=3Dfb&a=
+mp;rt=3D26+Extremely+Rare+Photos+From+1947+That+Show+The+Horror+Of+Partitio=
+n&amp;cd=3DKhM5MDUzNDQ5MDc3Mzg3NTkyODMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpV=
+Uw&amp;ssp=3DAMJHsmWAKmBgoKhBTm7kMDdxjb1woZGswg" style=3D"text-decoration:n=
+one"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb=
+-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16=
+" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sha=
+re?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.pinterest.com/pin/1143492780247=
+05163/&amp;ss=3Dtw&amp;rt=3D26+Extremely+Rare+Photos+From+1947+That+Show+Th=
+e+Horror+Of+Partition&amp;cd=3DKhM5MDUzNDQ5MDc3Mzg3NTkyODMzMho0NDI4ZjBlOWIw=
+ZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWAKmBgoKhBTm7kMDdxjb1woZGswg" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttps://www.pinterest.com/pin/1=
+14349278024705163/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgi=
+d=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padding-=
+left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;=
+border-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D"pad=
+ding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=
+=3Dt&amp;url=3Dhttp://crashab.ddns.net/cra302.html&amp;ct=3Dga&amp;cd=3DCAE=
+YASoTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;us=
+g=3DAFQjCNG6zKtCTrgjaqSFdKTnAvI7od3RAQ" style=3D"color:#427fed;display:inli=
+ne;text-decoration:none;font-size:16px;line-height:20px"> <span>Stories Abo=
+ut the <b>Partition</b> of India</span> </a> </span>  <div> <div style=3D"p=
+adding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a st=
+yle=3D"text-decoration:none;color:#737373"> <span>Ddns.net</span> </a> </di=
+v> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-=
+height:18px">The <b>1947 Partition</b> Archive is effort to bring lived mem=
+ories to the public also include hosting Voices of Partition, witness story=
+telling events across the&nbsp;...</div> </div>   <table> <tr> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://crashab.ddns.net/cra302.html&amp;=
+ss=3Dgp&amp;rt=3DStories+About+the+Partition+of+India&amp;cd=3DKhM5MDUzNDQ5=
+MDc3Mzg3NTkyODMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUnd6=
+aYfjvJCOs6dLRDTTF5w3OHUQ" style=3D"text-decoration:none"> <img alt=3D"Googl=
+e Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0=
+" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttp://crashab.ddns.net/cra302.html&amp;ss=3Dfb&amp;rt=3DStorie=
+s+About+the+Partition+of+India&amp;cd=3DKhM5MDUzNDQ5MDc3Mzg3NTkyODMzMho0NDI=
+4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUnd6aYfjvJCOs6dLRDTTF5w3OHU=
+Q" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www=
+.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"1=
+6"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"http=
+s://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://crashab=
+.ddns.net/cra302.html&amp;ss=3Dtw&amp;rt=3DStories+About+the+Partition+of+I=
+ndia&amp;cd=3DKhM5MDUzNDQ5MDc3Mzg3NTkyODMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplb=
+jpVUw&amp;ssp=3DAMJHsmUnd6aYfjvJCOs6dLRDTTF5w3OHUQ" style=3D"text-decoratio=
+n:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/=
+tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"=
+padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.=
+com/alerts/feedback?ffu=3Dhttp://crashab.ddns.net/cra302.html&amp;source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw&a=
+mp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:no=
+ne;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a=
+> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px=
+"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=3D"pa=
+dding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;fon=
+t-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://ironfles=
+h.com/eb1htqs/ozuq9uf.php%3Fqmsqtmmif%3Dimages-of-1947-riots&amp;ct=3Dga&am=
+p;cd=3DCAEYAioTOTA1MzQ0OTA3NzM4NzU5MjgzMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46=
+VVM&amp;usg=3DAFQjCNEHfgs-nhwsEWyLs9gxCNacmIt0jQ" style=3D"color:#427fed;di=
+splay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span>I=
+mages of <b>1947</b> riots</span> </a> </span>  <div> <div style=3D"padding=
+:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=3D=
+"text-decoration:none;color:#737373"> <span>Iron Flesh</span> </a> </div> <=
+div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-heig=
+ht:18px">The events of <b>1947</b> are vividly etched in my mind. Mohandas =
+Karamchand Gandhi, touring India during the <b>partition</b> riots followin=
+g&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttp://ironflesh.com/eb1htqs/ozuq9uf.php%3Fqmsqtmmif%3Dimages-of=
+-1947-riots&amp;ss=3Dgp&amp;rt=3DImages+of+1947+riots&amp;cd=3DKhM5MDUzNDQ5=
+MDc3Mzg3NTkyODMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXWKp=
+smLSLhRIy1unY2FQhi1n1TzQ" style=3D"text-decoration:none"> <img alt=3D"Googl=
+e Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0=
+" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttp://ironflesh.com/eb1htqs/ozuq9uf.php%3Fqmsqtmmif%3Dimages-o=
+f-1947-riots&amp;ss=3Dfb&amp;rt=3DImages+of+1947+riots&amp;cd=3DKhM5MDUzNDQ=
+5MDc3Mzg3NTkyODMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXWK=
+psmLSLhRIy1unY2FQhi1n1TzQ" style=3D"text-decoration:none"> <img alt=3D"Face=
+book" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttp://ironflesh.com/eb1htqs/ozuq9uf.php%3Fqmsqtmmif%3Dimages-of-=
+1947-riots&amp;ss=3Dtw&amp;rt=3DImages+of+1947+riots&amp;cd=3DKhM5MDUzNDQ5M=
+Dc3Mzg3NTkyODMzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXWKps=
+mLSLhRIy1unY2FQhi1n1TzQ" style=3D"text-decoration:none"> <img alt=3D"Twitte=
+r" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" hei=
+ght=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;fo=
+nt-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dh=
+ttp://ironflesh.com/eb1htqs/ozuq9uf.php%3Fqmsqtmmif%3Dimages-of-1947-riots&=
+amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTA1MzQ0OTA3NzM=
+4NzU5MjgzMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-=
+decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as i=
+rrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"paddi=
+ng-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" styl=
+e=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-ali=
+gn:center;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4=
+e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq=
+4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1545588754&amp;end=3D1545624=
+884&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTA1MzQ0OTA=
+3NzM4NzU5MjgzMw#history" style=3D"text-decoration:none;vertical-align:middl=
+e;color:#427fed">  See more results  </a> <span style=3D"font-size:12px;pad=
+ding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://w=
+ww.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9Jl=
+C5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decora=
+tion:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> <=
+/tr>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#252525=
+;text-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You =
+have received this email because you have subscribed to <b>Google Alerts</b=
+>. <div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmai=
+l&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw&amp;s=3DAB=
+2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:=
+#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#2525=
+25">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&a=
+mp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw" style=3D"tex=
+t-decoration:none;color:#427fed">  View all your alerts  </a> </div> </td> =
+</tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a hre=
+f=3D"https://www.google.com/alerts/feeds/11904403995941195721/1326932607136=
+2937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://=
+www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D=
+"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inl=
+ine;line-height:16px;vertical-align:middle"> Receive this alert as RSS feed=
+ </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-fa=
+mily:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&a=
+mp;hl=3Den&amp;gl=3DUS&amp;msgid=3DOTA1MzQ0OTA3NzM4NzU5MjgzMw&amp;s=3DAB2Xq=
+4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:non=
+e;color:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-al=
+ign:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <=
+!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000389c2c057dbcd634--

@@ -1,0 +1,342 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:8e96:0:0:0:0:0 with SMTP id q144csp1570669iod;
+        Thu, 6 Jun 2019 14:38:35 -0700 (PDT)
+X-Received: by 2002:a81:b549:: with SMTP id c9mr15656007ywk.475.1559857115464;
+        Thu, 06 Jun 2019 14:38:35 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1559857115; cv=none;
+        d=google.com; s=arc-20160816;
+        b=wEwxGA7uiYU98pUHduux17lw0EfynFxUrQe0cD/sWj+iE36nOY6oLIdR5GgIThF1qh
+         Nedzt+ENs/uD7KvahPpE/erauFOGL8VI35uWf3YbXvyi7Q4oHBjjCGQ5KNp70RlDfim9
+         3k189p+IFVxVNFk305QYM2EA2SlHFnc5aMdpGG6nGYVmmVfYl04K71vB6LvK81+mjAgv
+         4KoOatwug4DSiHcB/eBebrtbk9MLcNtaivcOFJpwj+kYaAEN/usGg3OlrahqPPxJtH+Y
+         k4XFTTBJ1EbSxpj1i7jsPkpRokNb2yCl2Kx5mzn/m5jUW2W0lcrQTXcgzPPpUdNDmK2J
+         luuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=JXZcfkAGV/+alqXlHVyUgCtTrx3FqNj2xtg3Ukl8v9M=;
+        b=ZLxf3ndgaFAHhpe9JuVi6rWlq9Fu3ksxBWjonz+YXqU0ndZhd8szOR9UJvQ1igfgqm
+         zKrk3G/Crwv42pvaMTOXdmT/0gzdYVXQfVOrJMUsP7mrZqCN6peA2FxrCBN8EcD87bxZ
+         pGzDGGoeSVFhrdruzLxCD6A8kQOjRwpIYGwdAD/kdUPX8WK8ka2O5vngRASJfGEtznsp
+         cpL66XuKuGRdSZi6HRrUXdOpPoY+2BPZouBSn7LI+5oGWbsulRIeDkELAJ9Hmpx6zH4y
+         mqpH8T0p7tP0d59rjdU8lkfdox92qU86ZWBk/x52WgWyfu8leSajp2Q6VOapFB1qCFIl
+         xlyQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=X3hWZeMu;
+       spf=pass (google.com: domain of 324f5xbqkal4ksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=324f5XBQKAL4ksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <324f5XBQKAL4ksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id f23sor152812yba.178.2019.06.06.14.38.35
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Thu, 06 Jun 2019 14:38:35 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 324f5xbqkal4ksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=X3hWZeMu;
+       spf=pass (google.com: domain of 324f5xbqkal4ksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=324f5XBQKAL4ksskpiepivxw-rsvitp2ksskpi.gsq@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=JXZcfkAGV/+alqXlHVyUgCtTrx3FqNj2xtg3Ukl8v9M=;
+        b=X3hWZeMugLNBZv5te1ZGJ23n+r20pgqfVtC4wv5J7bdsxOlzW+ieYfhk12zAthXuc+
+         imuESY11Y7hhD4Z+jZn2pBXVukRRpBasrxS6N70nx7uDlnK6DmZW9wk8eswa19ERqnKK
+         CTgIbUJt1i/gmgDCCa0EHQk5ZZvM7vlZdSK6LPf8FZ1fu6XATVHF184NNPfPdyhDe73D
+         Uwqd+1YjRAkQZBKt5ogFbqF1Xpz2+5ZpYXXTHYAo9/VybytqHKu138q27j9xrUb+tl4p
+         OQat4pSgHIY7J5PoLVkOfUaM2Afxt9sKeRh3uYuZOAsArZTNxgq17gRLYZzptc3e2yHX
+         jHUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=JXZcfkAGV/+alqXlHVyUgCtTrx3FqNj2xtg3Ukl8v9M=;
+        b=F2LmuMCx3FA04XFhwsVIqBH4yJXoSFyVtSp6nxSSnrET/LdrjkH/lEVZ8z53/xFS5F
+         4um5x9hILjsLG3SMqzdnmaD8rZD8GVDaKk58KvKWL+EvKxNGIajBEfRxPQYLrkKVE7+c
+         /ZF1UhVft+wK7yccbiumZE9Q4H3ism4b5kjoqXtwfOwSeTPvn+HBmyo6g9aDhkkD89oc
+         08jq6/txRNtGUkyc9romWe1ZBknsxHJWU6fhSvbkTaNqWwD2yrxlqGLFsq6PRQHEiYay
+         imlWNaj/BN1lp8RNzVYEabTiR4EC1NzDPoYGg27QoQlJNtD++oxWXoYXQuwDi/ws7EVc
+         Fung==
+X-Gm-Message-State: APjAAAXLIu9FMHvvy8eE7FZXayZ50ZO8hhf8y9c3+zQ0jubm752PjZSe
+	OkEFrV1PNfE=
+X-Google-Smtp-Source: APXvYqwHpPfvcK6oHcS4m1lSnKFIOhhcFQCEZ1o5K3fSx7E5Y3pju8H39W36XCqUhDxQ2ncHHv8=
+MIME-Version: 1.0
+X-Received: by 2002:a25:aa68:: with SMTP id s95mr20383985ybi.294.1559857115235;
+ Thu, 06 Jun 2019 14:38:35 -0700 (PDT)
+Date: Thu, 06 Jun 2019 14:38:35 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000004107b0058aae89d0@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000410794058aae89cd"
+
+--000000000000410794058aae89cd
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpBbiBv
+Y2VhbiBvZiBuZWlnaGJvdXJzDQpUaGUgSW5kaWFuIEV4cHJlc3MNCk1hbnkgb2YgdGhlIHByb2Js
+ZW1zIGFmZmxpY3RpbmcgU0FBUkMgdG9kYXkgYXJlIGEgbGVnYWN5IG9mIHRoZQ0KU3ViY29udGlu
+ZW50J3MgdHJhZ2ljIFBhcnRpdGlvbiBpbiAxOTQ3LiBBcyBuZXcgc292ZXJlaWdudGllcyBlbWVy
+Z2VkIG91dCBvZg0KLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1
+cmw9aHR0cHM6Ly9pbmRpYW5leHByZXNzLmNvbS9hcnRpY2xlL29waW5pb24vY29sdW1ucy9uYXJl
+bmRyYS1tb2RpLW1hbGRpdmVzLXNyaS1sYW5rYS12aXNpdC01NzY4ODc1LyZjdD1nYSZjZD1DQUVZ
+QUNvVE5UYzRNekExT0RNM05qVTRPRFV5TlRFM056SWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpi
+MjA2Wlc0NlZWTSZ1c2c9QUZRakNOR2FLUU1RWHBXWm56bmd5MEVLdnZUVnpoZmR0Zz4NCg0KU3Ry
+ZWV0IHdpc2U6IEJlaGluZCBuYW1lcyBvZiBLaGFubmEgYW5kIE1laGVyY2hhbmQgbWFya2V0cywg
+YSBtaW5pc3Rlcg0KYnJvdWdodCB0byBJbmRpYSBieSBOZWhydQ0KVGhlIEluZGlhbiBFeHByZXNz
+DQouLi4gaW4gQXVndXN0IDE5NDcsIGhpcyBmYXRoZXIgc2V0IHVwIGEgc2hvcCBvbiBhIGZvb3Rw
+YXRoLCBzZWxsaW5nIHBsYXN0aWMNCmNvbWJzLCBoYW5kIC4uLiDigJxTaG9wcyBpbiB0aGUgYXJl
+YSB3ZXJlIGFsbG90dGVkIHRvIHJlZnVnZWVzLCB3aG8gbWlncmF0ZWQNCmR1cmluZyB0aGUgUGFy
+dGl0aW9uLCBieSB0aGUgVW5pb24gTWluaXN0ZXIgb2YgUmVoYWJpbGl0YXRpb24gTWVociBDaGFu
+ZA0KS2hhbm5hLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0
+dHBzOi8vaW5kaWFuZXhwcmVzcy5jb20vYXJ0aWNsZS9jaXRpZXMvZGVsaGkvc3RyZWV0LXdpc2Ut
+YmVoaW5kLW5hbWVzLW9mLWtoYW5uYS1hbmQtbWVoZXJjaGFuZC1tYXJrZXRzLWEtbWluaXN0ZXIt
+YnJvdWdodC10by1pbmRpYS1ieS1uZWhydS01NzY4OTk1LyZjdD1nYSZjZD1DQUVZQVNvVE5UYzRN
+ekExT0RNM05qVTRPRFV5TlRFM056SWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZW
+TSZ1c2c9QUZRakNORW5OWWlWNmp2U1dJM1dabVU1TVhiaEpkdm1Edz4NCg0KDQotIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+DQpVbnN1YnNjcmliZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2ds
+ZS5jb20vYWxlcnRzL3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1O
+VGM0TXpBMU9ETTNOalU0T0RVeU5URTNOdyZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWlt
+ajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3
+Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU5U
+YzRNekExT0RNM05qVTRPRFV5TlRFM053Pg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0
+czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1l
+biZnbD1VUyZtc2dpZD1OVGM0TXpBMU9ETTNOalU0T0RVeU5URTNOdz4NCg==
+--000000000000410794058aae89cd
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: June 6, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "An ocean of neighbours"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Street wise: Behind names of Khanna and Meherchand market=
+s, a minister brought to India by Nehru"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1559846316\u0026end=3D1559857115\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNTc4MzA1ODM3NjU4ODUyNTE3Nw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "An ocean of neighbours",
+      "description": "Many of the problems afflicting SAARC today are a leg=
+acy of the Subcontinent's tragic Partition in 1947. As new sovereignties em=
+erged out of ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://indianexpress.com/article/opinion/columns/narendra-modi-maldives-sri-l=
+anka-visit-5768875/\u0026ct=3Dga\u0026cd=3DCAEYACoTNTc4MzA1ODM3NjU4ODUyNTE3=
+NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNGaKQMQXpWZnzngy0EK=
+vvTVzhfdtg"
+    }, {
+      "type": "LINK",
+      "title": "Street wise: Behind names of Khanna and Meherchand markets,=
+ a minister brought to India by Nehru",
+      "description": "... in August 1947, his father set up a shop on a foo=
+tpath, selling plastic combs, hand ... =E2=80=9CShops in the area were allo=
+tted to refugees, who migrated during the Partition, by the Union Minister =
+of Rehabilitation Mehr Chand Khanna.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://indianexpress.com/article/cities/delhi/street-wise-behind-names-of-kha=
+nna-and-meherchand-markets-a-minister-brought-to-india-by-nehru-5768995/\u0=
+026ct=3Dga\u0026cd=3DCAEYASoTNTc4MzA1ODM3NjU4ODUyNTE3NzIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEnNYiV6jvSWI3WZmU5MXbhJdvmDw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNTc4MzA1ODM3NjU4ODUyNTE3Nw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM1NzgzMDU4Mzc2NTg4NTI1MTc3" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">June 6, 2019</a> =
+</div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D=
+"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-bot=
+tom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NEWS =
+</span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemscope=
+=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18p=
+x"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-fam=
+ily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://indiane=
+xpress.com/article/opinion/columns/narendra-modi-maldives-sri-lanka-visit-5=
+768875/&amp;ct=3Dga&amp;cd=3DCAEYACoTNTc4MzA1ODM3NjU4ODUyNTE3NzIaNDQyOGYwZT=
+liMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGaKQMQXpWZnzngy0EKvvTVzhfdtg" ite=
+mprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;fo=
+nt-size:16px;line-height:20px"> <span itemprop=3D"name">An ocean of neighbo=
+urs</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div=
+ itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organi=
+zation" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration=
+:none;color:#737373"> <span itemprop=3D"name">The Indian Express</span> </a=
+> </div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0=
+px 0px 0px;font-size:12px;line-height:18px">Many of the problems afflicting=
+ SAARC today are a legacy of the Subcontinent&#39;s tragic <b>Partition</b>=
+ in <b>1947</b>. As new sovereignties emerged out of&nbsp;...</div> </div> =
+  <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"htt=
+ps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://india=
+nexpress.com/article/opinion/columns/narendra-modi-maldives-sri-lanka-visit=
+-5768875/&amp;ss=3Dgp&amp;rt=3DAn+ocean+of+neighbours&amp;cd=3DKhM1NzgzMDU4=
+Mzc2NTg4NTI1MTc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWbzt=
+VMVfv77_Oe0pDNoQ0nlKDrxw" style=3D"text-decoration:none"> <img alt=3D"Googl=
+e Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0=
+" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttps://indianexpress.com/article/opinion/columns/narendra-modi=
+-maldives-sri-lanka-visit-5768875/&amp;ss=3Dfb&amp;rt=3DAn+ocean+of+neighbo=
+urs&amp;cd=3DKhM1NzgzMDU4Mzc2NTg4NTI1MTc3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbj=
+pVUw&amp;ssp=3DAMJHsmWbztVMVfv77_Oe0pDNoQ0nlKDrxw" style=3D"text-decoration=
+:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/=
+fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://indianexpress.com/article/opinion=
+/columns/narendra-modi-maldives-sri-lanka-visit-5768875/&amp;ss=3Dtw&amp;rt=
+=3DAn+ocean+of+neighbours&amp;cd=3DKhM1NzgzMDU4Mzc2NTg4NTI1MTc3Mho0NDI4ZjBl=
+OWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWbztVMVfv77_Oe0pDNoQ0nlKDrxw" st=
+yle=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstat=
+ic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a=
+> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://indianexpress.com/=
+article/opinion/columns/narendra-modi-maldives-sri-lanka-visit-5768875/&amp=
+;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTc4MzA1ODM3NjU4OD=
+UyNTE3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irre=
+levant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-=
+right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org=
+/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px =
+0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Ar=
+ial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"ht=
+tps://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://indianexpress=
+.com/article/cities/delhi/street-wise-behind-names-of-khanna-and-meherchand=
+-markets-a-minister-brought-to-india-by-nehru-5768995/&amp;ct=3Dga&amp;cd=
+=3DCAEYASoTNTc4MzA1ODM3NjU4ODUyNTE3NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&=
+amp;usg=3DAFQjCNEnNYiV6jvSWI3WZmU5MXbhJdvmDw" itemprop=3D"url" style=3D"col=
+or:#427fed;display:inline;text-decoration:none;font-size:16px;line-height:2=
+0px"> <span itemprop=3D"name">Street wise: Behind names of Khanna and Meher=
+chand markets, a minister brought to India by Nehru</span> </a> </span>  <d=
+iv> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" ite=
+mscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737=
+373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span=
+ itemprop=3D"name">The Indian Express</span> </a> </div> <div itemprop=3D"d=
+escription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;l=
+ine-height:18px">... in August <b>1947</b>, his father set up a shop on a f=
+ootpath, selling plastic combs, hand ... =E2=80=9CShops in the area were al=
+lotted to refugees, who migrated during the <b>Partition</b>, by the Union =
+Minister of Rehabilitation Mehr Chand Khanna.</div> </div>   <table> <tr> <=
+td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.=
+com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://indianexpress.com/art=
+icle/cities/delhi/street-wise-behind-names-of-khanna-and-meherchand-markets=
+-a-minister-brought-to-india-by-nehru-5768995/&amp;ss=3Dgp&amp;rt=3DStreet+=
+wise:+Behind+names+of+Khanna+and+Meherchand+markets,+a+minister+brought+to+=
+India+by+Nehru&amp;cd=3DKhM1NzgzMDU4Mzc2NTg4NTI1MTc3Mho0NDI4ZjBlOWIwZDU1NmM=
+xOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXzPA7rupqHneuByJN7k_qrBucMlg" style=3D"text=
+-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/=
+alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://indianexpress.com/a=
+rticle/cities/delhi/street-wise-behind-names-of-khanna-and-meherchand-marke=
+ts-a-minister-brought-to-india-by-nehru-5768995/&amp;ss=3Dfb&amp;rt=3DStree=
+t+wise:+Behind+names+of+Khanna+and+Meherchand+markets,+a+minister+brought+t=
+o+India+by+Nehru&amp;cd=3DKhM1NzgzMDU4Mzc2NTg4NTI1MTc3Mho0NDI4ZjBlOWIwZDU1N=
+mMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXzPA7rupqHneuByJN7k_qrBucMlg" style=3D"te=
+xt-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/a=
+lerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google=
+.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://indianexpress.com/ar=
+ticle/cities/delhi/street-wise-behind-names-of-khanna-and-meherchand-market=
+s-a-minister-brought-to-india-by-nehru-5768995/&amp;ss=3Dtw&amp;rt=3DStreet=
++wise:+Behind+names+of+Khanna+and+Meherchand+markets,+a+minister+brought+to=
++India+by+Nehru&amp;cd=3DKhM1NzgzMDU4Mzc2NTg4NTI1MTc3Mho0NDI4ZjBlOWIwZDU1Nm=
+MxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXzPA7rupqHneuByJN7k_qrBucMlg" style=3D"tex=
+t-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/ale=
+rts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <t=
+d style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://=
+www.google.com/alerts/feedback?ffu=3Dhttps://indianexpress.com/article/citi=
+es/delhi/street-wise-behind-names-of-khanna-and-meherchand-markets-a-minist=
+er-brought-to-india-by-nehru-5768995/&amp;source=3Dalertsmail&amp;hl=3Den&a=
+mp;gl=3DUS&amp;msgid=3DNTc4MzA1ODM3NjU4ODUyNTE3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7=
+lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle=
+;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  =
+</div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <t=
+d colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-si=
+ze:14px;vertical-align:middle;text-align:center;padding:10px 10px 10px 10px=
+;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&am=
+p;start=3D1559846316&amp;end=3D1559857115&amp;source=3Dalertsmail&amp;hl=3D=
+en&amp;gl=3DUS&amp;msgid=3DNTc4MzA1ODM3NjU4ODUyNTE3Nw#history" style=3D"tex=
+t-decoration:none;vertical-align:middle;color:#427fed">  See more results  =
+</a> <span style=3D"font-size:12px;padding-left:15px;padding-right:15px;col=
+or:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Dal=
+ertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTc4MzA1ODM3NjU4ODUyNTE3Nw&amp=
+;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947part=
+itionarchive.org" style=3D"text-decoration:none;vertical-align:middle;color=
+:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"paddin=
+g-top:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> =
+<td style=3D"font-family:Arial">  You have received this email because you =
+have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.googl=
+e.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DNTc4MzA1ODM3NjU4ODUyNTE3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span styl=
+e=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www=
+.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+NTc4MzA1ODM3NjU4ODUyNTE3Nw" style=3D"text-decoration:none;color:#427fed">  =
+View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px=
+ 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/=
+feeds/11904403995941195721/13269326071362937275" style=3D"text-decoration:n=
+one;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-1=
+6.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-a=
+lign:middle"> <span style=3D"display:inline;line-height:16px;vertical-align=
+:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td =
+style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www=
+.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+NTc4MzA1ODM3NjU4ODUyNTE3Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&=
+amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"dis=
+play:inline;line-height:16px;vertical-align:middle"> Send Feedback </div> <=
+/a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000410794058aae89cd--

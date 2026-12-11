@@ -1,0 +1,253 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5d:9316:0:0:0:0:0 with SMTP id l22csp1484700ion;
+        Fri, 22 Mar 2019 16:29:20 -0700 (PDT)
+X-Received: by 2002:a25:d0a:: with SMTP id 10mr10367795ybn.84.1553297360279;
+        Fri, 22 Mar 2019 16:29:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1553297360; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Qgj/qgsuBpBkxwwzm8uvWUe2IM44ZujLbGe6Y1p18Md1DpMfL7UxfXzTTLIcYvnHwe
+         Vm1wiHwZwQcfYHRyQsXyErzqErTnqYqNop9+DQy5AqwZw11FAJvrhUnVRa8o73jgsbeg
+         lv3m5pCnoD/XvhygZlvZX8G5RElQi+dZVmjinAXoqYcQeV8qWfShAlNyiw39+TahYX9t
+         5cGWxH4NKGzuWJ23MrK55x/bhONGk0XHFzhqkzWE9+cc7gl7jR+f80CK3btE1chXrdgq
+         czbvxaETGMxUSgsOX/zm0PzFws5sxjIxHKC3XhBJw9/y8hMlO78OAsMlmy4kqsrnIpzI
+         bPkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=iW8qjx6t3O42QJsS+c0cAgLTE4o+eYxQH8vssqqnT20=;
+        b=at8ur4CquaRpVb1OfrninQVajXgwR9DamWjypTAgajC1kKxU80DNx+IruZAuZ9b2ig
+         1Wn4Y7wQ3uyG7KnTdCvy9WFxR8H+WsITNUQt/weKM1AwoWZMxkHjmr39P0bvVSMEaSgh
+         A3NSNgcWOqNB47N6COzhgDlxTudXiBmdxpDSDPROoHQbXIMk9J6Vq+BiehTe+YJo1R1l
+         96jgqd6VrY52ljIWcy2auatOPH4e1egHMQQoaiSuwpnpDHNqmG6DSvbRCSqofwcTbXUh
+         UfJR6HTwYD84LeoXO+8QZeDRtKyIiHz2FdYd0eA9YWREUHNKE23DrUjUSj7mJjvrOd1g
+         uhiQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=IFXAzkSR;
+       spf=pass (google.com: domain of 30g-vxbqkao8xffxcvrcvikj-efivgcpxffxcv.tfd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30G-VXBQKAO8XffXcVRcVikj-efiVgcpXffXcV.Tfd@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <30G-VXBQKAO8XffXcVRcVikj-efiVgcpXffXcV.Tfd@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id x206sor3613524ywb.152.2019.03.22.16.29.20
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 22 Mar 2019 16:29:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 30g-vxbqkao8xffxcvrcvikj-efivgcpxffxcv.tfd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=IFXAzkSR;
+       spf=pass (google.com: domain of 30g-vxbqkao8xffxcvrcvikj-efivgcpxffxcv.tfd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30G-VXBQKAO8XffXcVRcVikj-efiVgcpXffXcV.Tfd@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=iW8qjx6t3O42QJsS+c0cAgLTE4o+eYxQH8vssqqnT20=;
+        b=IFXAzkSR8m2K0Tp+Lp6PxOuSoXVCvHJTh/g7x8hGFHmHNDGhtVmATe1OfAdbInx7Oj
+         G1eyjaG6Kb8RyWHPUHY1cxy6V/gcmIpSIUP4Try5F8ezcklJnXlQXNlWPCBe3SPsey19
+         rD4MzSIaU/Ccq5QEdqx1btmvp9j7CP3uG9wW9U5cEjzq0rTh88B0EXK4D5em0uAcdiSo
+         89OU3cXCeULpBviileZekWJHHiu4bwETxQVDyw5pFdCE68awgXc0fadlYCL4ZOnI9oH4
+         DL0dHlNHGNEjOitYyBFixGdhI/1/vE1h9v9qxK9r+e4quw/FF9ucSovve+6Wqn/aFbIJ
+         iX/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=iW8qjx6t3O42QJsS+c0cAgLTE4o+eYxQH8vssqqnT20=;
+        b=d8f86zrY1tx9aib4quismJjk22yaVpB68iHAVMBzfx6/nykNp3W7jKspKNWlQxN2cL
+         ZYpG/IVB8i2sRsoW2F7JA6gELSyaEAcEDnO2Zdg4sKFOUPhWqM3AUa+tV2Kf4oV57MfN
+         lh/ysEmIlavSSEMsHaxRbLqkHKzXUbzCTE6/UmbqF7tSvUMUQIR1DVOI4F3I3wXJcdG9
+         HZSG9mdVybLGM7CTjx6lzIgM4BlNgQc1iw5Closj0le9zl/JS2bnb0+IHMR9LT06/ZXP
+         tqN0hArt5xw5PpOD0gnQ4RndAe1gle5BWJRpeS/Lf8H9mXp5IYE8h+Y1ECZKr4jc++Eq
+         m6nA==
+X-Gm-Message-State: APjAAAVx6iJKSwgjimv7PdvjIyz3b32N9M2a9C77Wxb7OxhONeCk+x/5
+	GMSE90i3FA4=
+X-Google-Smtp-Source: APXvYqy65PmGbIDPdX9NKOCJPyJ8sgQdA6wUCprFdzZsn21FS9/TWTbatbiLGcs25C4brnoArGw=
+MIME-Version: 1.0
+X-Received: by 2002:a81:70c5:: with SMTP id l188mr10885461ywc.198.1553297360087;
+ Fri, 22 Mar 2019 16:29:20 -0700 (PDT)
+Date: Fri, 22 Mar 2019 16:29:20 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000060ebe10584b73912@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000060ebb70584b7390f"
+
+--00000000000060ebb70584b7390f
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 1 new result for [1947 partition] ===
+
+Past in Perspective
+The Nation
+The event is viewed as cardinal to the eventual Indo-Pak Partition in 1947,
+and is commemorated in Pakistan as Pakistan Day, or Republic Day.
+<https://www.google.com/url?rct=j&sa=t&url=https://nation.com.pk/23-Mar-2019/past-in-perspective&ct=ga&cd=CAEYACoTNjU0NzI3MzM1OTU5MTY2MzE5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNEu51IYshoA7dkk8DqLoErVZm9MaA>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=NjU0NzI3MzM1OTU5MTY2MzE5OQ&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NjU0NzI3MzM1OTU5MTY2MzE5OQ>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NjU0NzI3MzM1OTU5MTY2MzE5OQ>
+
+--00000000000060ebb70584b7390f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 22, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Past in Perspective"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1553292485\u0026end=3D1553297360\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNjU0NzI3MzM1OTU5MTY2MzE5OQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Past in Perspective",
+      "description": "The event is viewed as cardinal to the eventual Indo-=
+Pak Partition in 1947, and is commemorated in Pakistan as Pakistan Day, or =
+Republic Day.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://nation.com.pk/23-Mar-2019/past-in-perspective\u0026ct=3Dga\u0026cd=3DC=
+AEYACoTNjU0NzI3MzM1OTU5MTY2MzE5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u002=
+6usg=3DAFQjCNEu51IYshoA7dkk8DqLoErVZm9MaA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNjU0NzI3MzM1OTU5MTY2MzE5OQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM2NTQ3MjczMzU5NTkxNjYzMTk5" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 22, 2019</a=
+> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://natio=
+n.com.pk/23-Mar-2019/past-in-perspective&amp;ct=3Dga&amp;cd=3DCAEYACoTNjU0N=
+zI3MzM1OTU5MTY2MzE5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCN=
+Eu51IYshoA7dkk8DqLoErVZm9MaA" itemprop=3D"url" style=3D"color:#427fed;displ=
+ay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span item=
+prop=3D"name">Past in Perspective</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemty=
+pe=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px=
+"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name"=
+>The Nation</span> </a> </div> <div itemprop=3D"description" style=3D"color=
+:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">The event=
+ is viewed as cardinal to the eventual Indo-Pak <b>Partition</b> in <b>1947=
+</b>, and is commemorated in Pakistan as Pakistan Day, or Republic Day.</di=
+v> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a h=
+ref=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhtt=
+ps://nation.com.pk/23-Mar-2019/past-in-perspective&amp;ss=3Dgp&amp;rt=3DPas=
+t+in+Perspective&amp;cd=3DKhM2NTQ3MjczMzU5NTkxNjYzMTk5Mho0NDI4ZjBlOWIwZDU1N=
+mMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWqdZ_yIKFjGlWFhTCOxV8CQERb_Q" style=3D"te=
+xt-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.co=
+m/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </t=
+d> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://nation.com.pk/23-=
+Mar-2019/past-in-perspective&amp;ss=3Dfb&amp;rt=3DPast+in+Perspective&amp;c=
+d=3DKhM2NTQ3MjczMzU5NTkxNjYzMTk5Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;=
+ssp=3DAMJHsmWqdZ_yIKFjGlWFhTCOxV8CQERb_Q" style=3D"text-decoration:none"> <=
+img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png=
+" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://nation.com.pk/23-Mar-2019/past-in-perspe=
+ctive&amp;ss=3Dtw&amp;rt=3DPast+in+Perspective&amp;cd=3DKhM2NTQ3MjczMzU5NTk=
+xNjYzMTk5Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWqdZ_yIKFjG=
+lWFhTCOxV8CQERb_Q" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/nation.com.pk/23-Mar-2019/past-in-perspective&amp;source=3Dalertsmail&amp;=
+hl=3Den&amp;gl=3DUS&amp;msgid=3DNjU0NzI3MzM1OTU5MTY2MzE5OQ&amp;s=3DAB2Xq4jb=
+m6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-ali=
+gn:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> <=
+/table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>  =
+  <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f=
+8;font-size:14px;vertical-align:middle;text-align:center;padding:10px 10px =
+10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a =
+href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9Jl=
+C5Aalg&amp;start=3D1553292485&amp;end=3D1553297360&amp;source=3Dalertsmail&=
+amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjU0NzI3MzM1OTU5MTY2MzE5OQ#history" sty=
+le=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See more =
+results  </a> <span style=3D"font-size:12px;padding-left:15px;padding-right=
+:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjU0NzI3MzM1OTU5MTY2M=
+zE5OQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%4=
+01947partitionarchive.org" style=3D"text-decoration:none;vertical-align:mid=
+dle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=
+=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;width:10=
+0%"> <tr> <td style=3D"font-family:Arial">  You have received this email be=
+cause you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https:/=
+/www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DNjU0NzI3MzM1OTU5MTY2MzE5OQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <s=
+pan style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"htt=
+ps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DNjU0NzI3MzM1OTU5MTY2MzE5OQ" style=3D"text-decoration:none;color:#42=
+7fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"pad=
+ding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com=
+/alerts/feeds/11904403995941195721/13269326071362937275" style=3D"text-deco=
+ration:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/imag=
+es/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;ve=
+rtical-align:middle"> <span style=3D"display:inline;line-height:16px;vertic=
+al-align:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> <=
+tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"htt=
+ps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DNjU0NzI3MzM1OTU5MTY2MzE5OQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9J=
+lC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div styl=
+e=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedback =
+</div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--00000000000060ebb70584b7390f--

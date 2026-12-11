@@ -1,0 +1,388 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5d:9ace:0:0:0:0:0 with SMTP id x14csp2394087ion;
+        Sat, 18 Apr 2020 17:49:13 -0700 (PDT)
+X-Received: by 2002:a25:d993:: with SMTP id q141mr9306996ybg.403.1587257353761;
+        Sat, 18 Apr 2020 17:49:13 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1587257353; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Jq/z+8Z4w/ewoslD7dbDzrx5Xx3FZ+co6o/Aat6A9zkGudXao/18EDtma5dGe4J+R4
+         CGbzzaYA8KfIkCJWChJSXCleR8qp355XmNMkdJvXGYBjbvoPvY2DEmWT3eqM5q11/3gA
+         jKuTxzI8UxBxYdjc5b0Kut2ZBGfWgD6SS0uRx7jyzYmuCiBToJawFC6Jq5SosYs79Dv/
+         ou1GmEZaD6yJprrdXv9FOh0HPyrBeFDIou3IwKMfAgArq8/pVGAq52pTsodCTCrFC1Qg
+         vyAIQ2FPtzeQxRgCI2iipMY2F/E2q2LW9mrSlwnd47ezgDDFmJHwVZj8ZENLjc55ezSA
+         k9sA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=UntiGZpKZjgodgcsmUcmLYKdDu2cV2CC+WUSf+uwV6A=;
+        b=n0NUD+TNz9hH9szxxVBZHwppbcsAqm2V7eysO85PET3s/np0+dfhB1bYzBW1RqKPYv
+         SWH0D2BN6H3b13YFfYxtkXhBFjLYeTqtNLDM7DPYcV2131KH/a5bvYNfF4NgACF/SytV
+         NE2lwan2RfSPT7rDATqZSNDqS00yafjNg6u1pzJnWeIvOtRMhaOfCbIFRrqdBfhieqCw
+         ovRSkCTe2fL4tFmmZLwHrzE7yv2UINv9VfYgfJ9DVcj6dFEskwQajEmdrVjdoc13v9rR
+         oK2pYk/dzRcRZQ89ovY/FTIW+zdSbkej87+8hTdZ5/D/Y1tcxM8cIsX+OfgU+dO2CjsU
+         LnbA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=hVugDYos;
+       spf=pass (google.com: domain of 3cacbxhqkaliyggydwsdwjlk-fgjwhdqyggydw.uge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3CaCbXhQKALIYggYdWSdWjlk-fgjWhdqYggYdW.Uge@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3CaCbXhQKALIYggYdWSdWjlk-fgjWhdqYggYdW.Uge@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id u5sor20949156ybi.0.2020.04.18.17.49.13
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 18 Apr 2020 17:49:13 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3cacbxhqkaliyggydwsdwjlk-fgjwhdqyggydw.uge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=hVugDYos;
+       spf=pass (google.com: domain of 3cacbxhqkaliyggydwsdwjlk-fgjwhdqyggydw.uge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3CaCbXhQKALIYggYdWSdWjlk-fgjWhdqYggYdW.Uge@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=UntiGZpKZjgodgcsmUcmLYKdDu2cV2CC+WUSf+uwV6A=;
+        b=hVugDYoszouYndF4pHt17ATo8CzIRs+MLiIYqhLNOdSxbMP8tsSKyzVcsw0d5YvT6L
+         aH5CrL/Zc+7GyHVYS9E7eAR4E1QvxMxhTMGEW+KmTN17Z3jWzK2R9aUFFxvCvLd15r3l
+         FSDhB86WMqBOF9PIIQhCodqrviTQTR1GuSRdkTP7l7GGt1VHrK7ckt4vOghkjwROd5ho
+         iLQ40i1masYxM7SnIcp8OW/zWRfhV3dU7KWKzmh1HC48JswP793fSMF671XjcHRzSBdT
+         3guAiSbCkTN99SSiHU/jN2+kiYkfrGtxwlvCFgTxBKTwMaAJAU2bcGQEiU97Sr5ZmCp4
+         HkfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=UntiGZpKZjgodgcsmUcmLYKdDu2cV2CC+WUSf+uwV6A=;
+        b=dxkl33X8AvCWoFEsKp0rckCtg3TplT79jvWYyp1oib/To5QYqII8GDXqIvyChWCiZ6
+         2DtKcvCcARPdXnDSoTAV34jhBjS8+Hy7AMTxHlA8W0TjhYEEDvK7MOPJTEVvNOTFrZ/s
+         BAEXTChx8Xe0tJ1Z9cIAfHDrjW+p6+eQBVZaJj9gO+tXxfXelNQxEzo55BZUM/xba09e
+         Q86bzdri9VW4ugn6aoEbZvUFsCXBvtuwTEa9lK4JadTZtJcLBaI3drTEwG74UPF4X3fL
+         VM+BySxpKI8ZY5Zz/3uyzswW9mXiIAdhE4VQ7kaeRr3Cr+n1jrwt/Yn/BusRNRbNxBSp
+         Qtrw==
+X-Gm-Message-State: AGi0PuZ/CXkpguLTfrNu70Bsl/fMxkrQNUkkisreQcZkztetaUHw0u2X
+	CHR3rCUnE4I=
+X-Google-Smtp-Source: APiQypK+4TOvDe7wGnphRCs/xnt1TfJd5BiOEuTSKUSu1Ig6tjiqnNBMmbxHEdDE5ma0wHnQNro=
+MIME-Version: 1.0
+X-Received: by 2002:a25:281:: with SMTP id 123mr5337745ybc.50.1587257353322;
+ Sat, 18 Apr 2020 17:49:13 -0700 (PDT)
+Date: Sat, 18 Apr 2020 17:49:13 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000b642b205a39a2637@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000b6428705a39a2634"
+
+--000000000000b6428705a39a2634
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAzIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpTb25p
+YSBXYW50cyBhIEZyZWUgUHJlc3MgYnkgbm90IFBheWluZyBmb3IgaXQNClRoZSBOZXcgSW5kaWFu
+IEV4cHJlc3MNClRoZSBOZWhydSBhZG1pbmlzdHJhdGlvbiBmaWxlZCBudW1lcm91cyBjYXNlcyBh
+Z2FpbnN0IHBhcGVycywgd2hpY2ggb3Bwb3NlZA0KdGhlIDE5NDcgUGFydGl0aW9uLiBPbiBKdW5l
+IDI1LCAxOTc1LCBoaXMgZGF1Z2h0ZXIgYW5kIFNvbmlhJ3MgLi4uDQo8aHR0cHM6Ly93d3cuZ29v
+Z2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cubmV3aW5kaWFuZXhwcmVzcy5j
+b20vbWFnYXppbmUvdm9pY2VzLzIwMjAvYXByLzE5L3NvbmlhLXdhbnRzLWEtZnJlZS1wcmVzcy1i
+eS1ub3QtcGF5aW5nLWZvci1pdC0yMTMxMDczLmh0bWwmY3Q9Z2EmY2Q9Q0FFWUFDb1ROems1TWpj
+eE5EUTFNVEUzTmpBNE5EQTBNVElhTkRReU9HWXdaVGxpTUdRMU5UWmpNVHBqYjIwNlpXNDZWVk0m
+dXNnPUFGUWpDTkhlZk50OVpoalRLLW9PbGZtRTQ5ZVg1SzNsUWc+DQoNCkV4LWNvdW5jaWxsb3Ig
+dHVybnMgc2F2aW91ciBmb3IgZWxkZXJseSByZXNpZGVudHMgYW1pZCBDb3ZpZC0xOSBsb2NrZG93
+bg0KSGluZHVzdGFuIFRpbWVzDQpHZWhsb3Qgc2F5cyBhIFNpa2ggbGFkeSB3aG8gY2xhaW1zIHNo
+ZSBpcyAxMDEgeWVhcnMgb2xkIGNhbWUgdG8gUmFqYXN0aGFuDQpmcm9tIExhaG9yZSBkdXJpbmcg
+dGhlIHBhcnRpdGlvbiBpbiAxOTQ3LiDigJxXaGVuIEkgdGVsbCBoZXIgdGhhdCB3ZSBhcmUgaW4N
+Ci4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8v
+d3d3LmhpbmR1c3RhbnRpbWVzLmNvbS9qYWlwdXIvZXgtY291bmNpbGxvci10dXJucy1zYXZpb3Vy
+LWZvci1lbGRlcmx5LXJlc2lkZW50cy1hbWlkLWNvdmlkLTE5LWxvY2tkb3duL3N0b3J5LW8wZzlr
+MUtWSm1yZldvd0w1STM5ZE0uaHRtbCZjdD1nYSZjZD1DQUVZQVNvVE56azVNamN4TkRRMU1URTNO
+akE0TkRBME1USWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNO
+SGJsSklyanVjbENPSjRiZG1kZ25oT04tZ2NSdz4NCg0KUHJlLSBhbmQgcG9zdCAtMTk0NyBKJksg
+OiBNYW55IGZhdWx0bGluZXMgZXhwb3NlZA0KRGFpbHkgRXhjZWxzaW9yDQpQcmUtIGFuZCBwb3N0
+IC0xOTQ3IEomSyA6IE1hbnkgZmF1bHRsaW5lcyBleHBvc2VkIC4uLiBBIG5ldyBleGhhdXN0aXZl
+IGFuZA0KYXV0aG9yaXRhdGl2ZSBib29rIGVudGl0bGVkIDog4oCcMTk0NyBLYXNobWlyIEludmFz
+aW9uLSBXaHkgU3RhbGVtYXRlID8gLi4uDQpjaGFyYWN0ZXJzIG9uIHRoZSBzY2VuZSBhdCB0aGF0
+IGNydWNpYWwgcHJlLSBhbmQgcG9zdC1QYXJ0aXRpb24gcGVyaW9kIG9mDQpvdXIgaGlzdG9yeS4N
+CjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5k
+YWlseWV4Y2Vsc2lvci5jb20vcHJlLWFuZC1wb3N0LTE5NDctamstbWFueS1mYXVsdGxpbmVzLWV4
+cG9zZWQvJmN0PWdhJmNkPUNBRVlBaW9UTnprNU1qY3hORFExTVRFM05qQTROREEwTVRJYU5EUXlP
+R1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05FQ3IwTkI4MTNYYXdReThD
+RllGZ19vM05xbHFRPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29n
+bGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1h
+bGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU56azVNamN4TkRRMU1URTNOakE0TkRBME1RJnM9
+QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhl
+ciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFs
+ZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TnprNU1qY3hORFExTVRFM05qQTROREEwTVE+DQoN
+ClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20v
+YWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU56azVNamN4TkRRMU1U
+RTNOakE0TkRBME1RPg0K
+--000000000000b6428705a39a2634
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: April 19, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Sonia Wants a Free Press by not Paying for it"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Ex-councillor turns saviour for elderly residents amid Co=
+vid-19 lockdown"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Pre- and post -1947 J\u0026K : Many faultlines exposed"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1587255452\u0026end=3D1587257353\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzk5MjcxNDQ1MTE3NjA4NDA0MQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Sonia Wants a Free Press by not Paying for it",
+      "description": "The Nehru administration filed numerous cases against=
+ papers, which opposed the 1947 Partition. On June 25, 1975, his daughter a=
+nd Sonia's ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.newindianexpress.com/magazine/voices/2020/apr/19/sonia-wants-a-fre=
+e-press-by-not-paying-for-it-2131073.html\u0026ct=3Dga\u0026cd=3DCAEYACoTNz=
+k5MjcxNDQ1MTE3NjA4NDA0MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAF=
+QjCNHefNt9ZhjTK-oOlfmE49eX5K3lQg"
+    }, {
+      "type": "LINK",
+      "title": "Ex-councillor turns saviour for elderly residents amid Covi=
+d-19 lockdown",
+      "description": "Gehlot says a Sikh lady who claims she is 101 years o=
+ld came to Rajasthan from Lahore during the partition in 1947. =E2=80=9CWhe=
+n I tell her that we are in ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.hindustantimes.com/jaipur/ex-councillor-turns-saviour-for-elderly-=
+residents-amid-covid-19-lockdown/story-o0g9k1KVJmrfWowL5I39dM.html\u0026ct=
+=3Dga\u0026cd=3DCAEYASoTNzk5MjcxNDQ1MTE3NjA4NDA0MTIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM\u0026usg=3DAFQjCNHblJIrjuclCOJ4bdmdgnhON-gcRw"
+    }, {
+      "type": "LINK",
+      "title": "Pre- and post -1947 J\u0026K : Many faultlines exposed",
+      "description": "Pre- and post -1947 J\u0026K : Many faultlines expose=
+d ... A new exhaustive and authoritative book entitled : =E2=80=9C1947 Kash=
+mir Invasion- Why Stalemate ? ... characters on the scene at that crucial p=
+re- and post-Partition period of our history.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.dailyexcelsior.com/pre-and-post-1947-jk-many-faultlines-exposed/\u=
+0026ct=3Dga\u0026cd=3DCAEYAioTNzk5MjcxNDQ1MTE3NjA4NDA0MTIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNECr0NB813XawQy8CFYFg_o3NqlqQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3NjA4NDA0MQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3OTkyNzE0NDUxMTc2MDg0MDQx" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">April 19, 2020</a=
+> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.n=
+ewindianexpress.com/magazine/voices/2020/apr/19/sonia-wants-a-free-press-by=
+-not-paying-for-it-2131073.html&amp;ct=3Dga&amp;cd=3DCAEYACoTNzk5MjcxNDQ1MT=
+E3NjA4NDA0MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHefNt9Zhj=
+TK-oOlfmE49eX5K3lQg" itemprop=3D"url" style=3D"color:#427fed;display:inline=
+;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"n=
+ame">Sonia Wants a Free Press by not Paying for it</span> </a> </span>  <di=
+v> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" item=
+scope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#7373=
+73;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span =
+itemprop=3D"name">The New Indian Express</span> </a> </div> <div itemprop=
+=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:1=
+2px;line-height:18px">The Nehru administration filed numerous cases against=
+ papers, which opposed the <b>1947 Partition</b>. On June 25, 1975, his dau=
+ghter and Sonia&#39;s&nbsp;...</div> </div>   <table> <tr> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.newindianexpress.com/magazine/vo=
+ices/2020/apr/19/sonia-wants-a-free-press-by-not-paying-for-it-2131073.html=
+&amp;ss=3Dfb&amp;rt=3DSonia+Wants+a+Free+Press+by+not+Paying+for+it&amp;cd=
+=3DKhM3OTkyNzE0NDUxMTc2MDg0MDQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmWue9de8-8Dk31eC5zqx_8AkHjgfA" style=3D"text-decoration:none"> <i=
+mg alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.newindianexpress.com/magazine/voices=
+/2020/apr/19/sonia-wants-a-free-press-by-not-paying-for-it-2131073.html&amp=
+;ss=3Dtw&amp;rt=3DSonia+Wants+a+Free+Press+by+not+Paying+for+it&amp;cd=3DKh=
+M3OTkyNzE0NDUxMTc2MDg0MDQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3D=
+AMJHsmWue9de8-8Dk31eC5zqx_8AkHjgfA" style=3D"text-decoration:none"> <img al=
+t=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" borde=
+r=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px =
+6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedb=
+ack?ffu=3Dhttps://www.newindianexpress.com/magazine/voices/2020/apr/19/soni=
+a-wants-a-free-press-by-not-paying-for-it-2131073.html&amp;source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3NjA4NDA0MQ&amp;s=3D=
+AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vert=
+ical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td>=
+ </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td>=
+ </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vert=
+ical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <di=
+v>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.=
+com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.hindustantimes.com/jaipur/=
+ex-councillor-turns-saviour-for-elderly-residents-amid-covid-19-lockdown/st=
+ory-o0g9k1KVJmrfWowL5I39dM.html&amp;ct=3Dga&amp;cd=3DCAEYASoTNzk5MjcxNDQ1MT=
+E3NjA4NDA0MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHblJIrjuc=
+lCOJ4bdmdgnhON-gcRw" itemprop=3D"url" style=3D"color:#427fed;display:inline=
+;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"n=
+ame">Ex-councillor turns saviour for elderly residents amid Covid-19 lockdo=
+wn</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div =
+itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organiz=
+ation" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:=
+none;color:#737373"> <span itemprop=3D"name">Hindustan Times</span> </a> </=
+div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0=
+px 0px;font-size:12px;line-height:18px">Gehlot says a Sikh lady who claims =
+she is 101 years old came to Rajasthan from Lahore during the <b>partition<=
+/b> in <b>1947</b>. =E2=80=9CWhen I tell her that we are in&nbsp;...</div> =
+</div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//www.hindustantimes.com/jaipur/ex-councillor-turns-saviour-for-elderly-res=
+idents-amid-covid-19-lockdown/story-o0g9k1KVJmrfWowL5I39dM.html&amp;ss=3Dfb=
+&amp;rt=3DEx-councillor+turns+saviour+for+elderly+residents+amid+Covid-19+l=
+ockdown&amp;cd=3DKhM3OTkyNzE0NDUxMTc2MDg0MDQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbT=
+plbjpVUw&amp;ssp=3DAMJHsmX8I2wbAKt_9SZpZVWtTrX-WIiXFA" style=3D"text-decora=
+tion:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/ima=
+ges/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.hindustantimes.com/jaipur=
+/ex-councillor-turns-saviour-for-elderly-residents-amid-covid-19-lockdown/s=
+tory-o0g9k1KVJmrfWowL5I39dM.html&amp;ss=3Dtw&amp;rt=3DEx-councillor+turns+s=
+aviour+for+elderly+residents+amid+Covid-19+lockdown&amp;cd=3DKhM3OTkyNzE0ND=
+UxMTc2MDg0MDQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmX8I2wb=
+AKt_9SZpZVWtTrX-WIiXFA" style=3D"text-decoration:none"> <img alt=3D"Twitter=
+" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;fon=
+t-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dht=
+tps://www.hindustantimes.com/jaipur/ex-councillor-turns-saviour-for-elderly=
+-residents-amid-covid-19-lockdown/story-o0g9k1KVJmrfWowL5I39dM.html&amp;sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3NjA4ND=
+A0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irreleva=
+nt </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-righ=
+t:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Art=
+icle"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px =
+12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial"=
+> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https:=
+//www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.dailyexcelsio=
+r.com/pre-and-post-1947-jk-many-faultlines-exposed/&amp;ct=3Dga&amp;cd=3DCA=
+EYAioTNzk5MjcxNDQ1MTE3NjA4NDA0MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;u=
+sg=3DAFQjCNECr0NB813XawQy8CFYFg_o3NqlqQ" itemprop=3D"url" style=3D"color:#4=
+27fed;display:inline;text-decoration:none;font-size:16px;line-height:20px">=
+ <span itemprop=3D"name">Pre- and post -<b>1947</b> J&amp;K : Many faultlin=
+es exposed</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px=
+"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org=
+/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-dec=
+oration:none;color:#737373"> <span itemprop=3D"name">Daily Excelsior</span>=
+ </a> </div> <div itemprop=3D"description" style=3D"color:#252525;padding:2=
+px 0px 0px 0px;font-size:12px;line-height:18px">Pre- and post -<b>1947</b> =
+J&amp;K : Many faultlines exposed ... A new exhaustive and authoritative bo=
+ok entitled : =E2=80=9C<b>1947</b> Kashmir Invasion- Why Stalemate ? ... ch=
+aracters on the scene at that crucial pre- and post-<b>Partition</b> period=
+ of our history.</div> </div>   <table> <tr> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://www.dailyexcelsior.com/pre-and-post-1947-jk-many-f=
+aultlines-exposed/&amp;ss=3Dfb&amp;rt=3DPre-+and+post+-1947+J%26K+:+Many+fa=
+ultlines+exposed&amp;cd=3DKhM3OTkyNzE0NDUxMTc2MDg0MDQxMho0NDI4ZjBlOWIwZDU1N=
+mMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWuTtXPA37YwrTqAHI8Lpv9ZCwT0A" style=3D"te=
+xt-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/a=
+lerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google=
+.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dailyexcelsior.c=
+om/pre-and-post-1947-jk-many-faultlines-exposed/&amp;ss=3Dtw&amp;rt=3DPre-+=
+and+post+-1947+J%26K+:+Many+faultlines+exposed&amp;cd=3DKhM3OTkyNzE0NDUxMTc=
+2MDg0MDQxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWuTtXPA37Yw=
+rTqAHI8Lpv9ZCwT0A" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/www.dailyexcelsior.com/pre-and-post-1947-jk-many-faultlines-exposed/&amp;s=
+ource=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3NjA4=
+NDA0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decor=
+ation:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrele=
+vant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-ri=
+ght:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"=
+background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:ce=
+nter;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1587255452&amp;end=3D1587257353&a=
+mp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3=
+NjA4NDA0MQ#history" style=3D"text-decoration:none;vertical-align:middle;col=
+or:#427fed">  See more results  </a> <span style=3D"font-size:12px;padding-=
+left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.go=
+ogle.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DNzk5MjcxNDQ1MTE3NjA4NDA0MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration=
+:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>=
+  </table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;tex=
+t-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have=
+ received this email because you have subscribed to <b>Google Alerts</b>. <=
+div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&am=
+p;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3NjA4NDA0MQ&amp;s=3DAB2Xq4=
+jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427=
+fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">=
+|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3NjA4NDA0MQ" style=3D"text-de=
+coration:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr=
+> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feeds/11904403995941195721/13269326071362937=
+275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.=
+gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"pad=
+ding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;=
+line-height:16px;vertical-align:middle"> Receive this alert as RSS feed </s=
+pan> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DNzk5MjcxNDQ1MTE3NjA4NDA0MQ&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;co=
+lor:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:=
+middle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[=
+if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000b6428705a39a2634--

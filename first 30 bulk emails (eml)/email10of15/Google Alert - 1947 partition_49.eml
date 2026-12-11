@@ -1,0 +1,334 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a19:178b:0:0:0:0:0 with SMTP id 11-v6csp233699lfx;
+        Sun, 20 May 2018 02:40:30 -0700 (PDT)
+X-Received: by 2002:a25:888c:: with SMTP id d12-v6mr5813368ybl.304.1526809230554;
+        Sun, 20 May 2018 02:40:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1526809230; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Hm8Qars39l1+3q1kK6pPIu2Lzy4J5eMS+KSvMRYgTJbAzeaWVaYa3MEAI/q9TUyxFK
+         Pttx98ssVeLyS6UIk1LEDALIN7CpnIHcrizkcYVJGYmUS67X18ukF3NknbZwfuVxDvF+
+         s7j2+sbOq9v99gQeOg0HJ09krYzjzamSLZAWS9i+e3x5k1WbTNHRnyZ1P7OtZJgtOVcZ
+         4JKG9U5VYvvwQP390rReCJp8uDgDQuo9yc0unK9pmvUVvN8DIE1UlgIn8UFv74IavrOd
+         J65v1pIeFEVvi2ccXk9hT0TTxVtoCzRQQaFjRQ+ECvBu1HXxOSE1ezlsWSP/CBRjr6ch
+         WU8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=0nUctfu4MoTGvNes38K59eD8avxZ6s+RBzh2bonqWVM=;
+        b=MrGe0TWYXTJ9kMZzop5JxhehjK7Dw601C/mpCpUrvI8swPpGZxSc4NadQGWH6rAp98
+         pLLO/X0odzfvYTySIdRwGClvICiBXtLUpYWGp46QaR4cloMxDWjMwFrdBipEXw36tP4d
+         Juqwr3lCH+m1YHo3LMvIveu2Cjw4fwuamdNX0PE7QY2SsUEdqmKQoK1YpnfnVJWWIt+4
+         +I/A97drMU0EZ91VvjN+8HQs1tJuPa8VEMQ6Gx3zdOJHvlP6ij9GXMOaGGrDE3dx07+T
+         HXnbm8uNP4muEGngAYRCFV0Q4lUT6YvB5sG01MYa34PHo97AAGFyA2FmX8qeK+pl4PxZ
+         jVKA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=oWg8VTfB;
+       spf=pass (google.com: domain of 3jkibwxqkapudlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3jkIBWxQKAPUdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3jkIBWxQKAPUdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id b15-v6sor2874228ywb.149.2018.05.20.02.40.30
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 20 May 2018 02:40:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3jkibwxqkapudlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=oWg8VTfB;
+       spf=pass (google.com: domain of 3jkibwxqkapudlldibxiboqp-klobmivdlldib.zlj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3jkIBWxQKAPUdlldibXiboqp-klobmivdlldib.Zlj@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=0nUctfu4MoTGvNes38K59eD8avxZ6s+RBzh2bonqWVM=;
+        b=oWg8VTfBKZObyGSLjtSkiBPXbYZ4HNlHkCy2apSoZ23RRzNhSXTULudrwugEVO8U6P
+         2MLskYMbDPVyzqVH69oNfMmX+ut7xfZOJwfqFhBpSnZW9P2Xyawmk2+oiyFefzkzvmwi
+         Q8mLL6YuNTfQYxO4ytGJ7B8CHc5EDBX6Z5m8lCT0StgjcPE0Rj7CnLpjOycMMjmmxuu2
+         zjMbTpO3XRxIVEwSu0QFPoO2DppP16w2wjzFkrjpHUKjiaFqwg0LziX5zadRAaPx8Pek
+         gVMBNVXJqwvk6BfEss6cjLF+dcK7kAaUxGsXRvZb7rl3Mr+rsOpLYRzVPHyMIgPVBQfM
+         y93w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=0nUctfu4MoTGvNes38K59eD8avxZ6s+RBzh2bonqWVM=;
+        b=HoN32O1pKX4eV9bGOXzPeV0zEt4rn2wQVmIhbcmUuqPVA6kcQhpHmna3GAdo+skQ4X
+         tcfwc4TtnJFqsMiMjm/Fv9ZhSF642DOENaIAsu2cWFxREQOtkrLSe2FzJpvJM3WutHzA
+         plL1xTh7Vd7BcZ1xvGBAmnLiSHB6fw3VfTwxWB01VJR0IC7evk8W+luQkv2mrt1ZmKyR
+         laSKaqv5kH8cMvlp2mq7FwxM45U2OaHZw0lTeo8wqOjseRAedlnAo80KM3t2U6IQyYH/
+         a0bjdV8ch/DAAKYzWIvVvV4VVD5Uw6JRzUhUihqVT8RlZ7I45fTRlQrqXXGtFYfbG/yy
+         D4UA==
+X-Gm-Message-State: ALKqPweSgm7HT0kjaTducl5AWQm4UvAC2ddaN8udRLX1rwtdAHGEfwo3
+	ltXPq0gWZMg=
+X-Google-Smtp-Source: AB8JxZoFYGC51VLPP2jZ1Ze38sqCzgn45RA01LOjjZF2Px3QnG496FBQx1HnzWIvVoZtQSZnJFQ=
+MIME-Version: 1.0
+X-Received: by 2002:a81:698b:: with SMTP id e133-v6mr5480069ywc.238.1526809230210;
+ Sun, 20 May 2018 02:40:30 -0700 (PDT)
+Date: Sun, 20 May 2018 02:40:30 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000ce787b056c9ff96b@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000ce784f056c9ff968"
+
+--000000000000ce784f056c9ff968
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpXaHkg
+SmlubmFoIG11c3QgYmUgYmxhbWVkIGZvciBQYXJ0aXRpb24NCkRhaWx5TyAoYmxvZykNCkluZGlh
+J3MgUGFydGl0aW9uIGhhcHBlbmVkIGluIEF1Z3VzdCAxOTQ3LiBUaGUgc28tY2FsbGVkIE1vdW50
+YmF0dGVuIFBsYW4NCmRpdmlkaW5nIEluZGlhIHdhcyBjb2luZWQgYW5kIGFub2ludGVkIGluIDE5
+NDcuIFRoZSBSYWRjbGlmZmUgbGluZSB3YXMgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91
+cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cuZGFpbHlvLmluL3ZvaWNlcy9wYXJ0aXRpb24t
+amlubmFoLWFtYmVka2FyLWNodXJjaGlsbC1wYXBlcnMtbWFoYXRtYS1nYW5kaGktYWFrYXItcGF0
+ZWxzLWJsb2ctaW5kaWFzLWZyZWVkb20tbW91bnRiYXR0ZW4tcGxhbi9zdG9yeS8xLzI0Mjg1Lmh0
+bWwmY3Q9Z2EmY2Q9Q0FFWUFDb1VNVEUzTnpJek9EazVOVGs1TnpVeU5qRTBPREl5R2pRME1qaG1N
+R1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05FbHJLWlAxZU53bGtSZjNlY3ln
+bUw1LWNlczV3Pg0KDQpSZW1lbWJlcmluZyBUaGUgVW5zdW5nIEhlcm8gT2YgMTk0NyBJbmRpYS1Q
+YWtpc3RhbiBXYXI6IEhhdmlsZGFyIE1ham9yIFBpcnUNClNpbmdoDQpUb3BZYXBzDQpSZW1lbWJl
+cmluZyBUaGUgVW5zdW5nIEhlcm8gT2YgMTk0NyBJbmRpYS1QYWtpc3RhbiBXYXI6IEhhdmlsZGFy
+IE1ham9yIFBpcnUNCi4uLiBBZnRlciB0aGUgcGFydGl0aW9uIG9mIEluZGlhLCBoZSBiZWNhbWUg
+YSBwYXJ0IG9mIDZ0aCBCYXR0YWxpb24gb2YgdGhlDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3RvcHlhcHMuY29tL21ham9yLXBpcnUtc2lu
+Z2gtc3RvcnkmY3Q9Z2EmY2Q9Q0FFWUFTb1VNVEUzTnpJek9EazVOVGs1TnpVeU5qRTBPREl5R2pR
+ME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05FNlM0UzFJRzlGaWw1
+ekp6a3h2LWtFQlJCQ1FBPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBH
+b29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1URTNOekl6T0RrNU5UazVOelV5TmpFME9E
+SSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFu
+b3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1URTNOekl6T0RrNU5UazVOelV5TmpFME9E
+ST4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRFM056SXpP
+RGs1TlRrNU56VXlOakUwT0RJPg0K
+--000000000000ce784f056c9ff968
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: May 20, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Why Jinnah must be blamed for Partition"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Remembering The Unsung Hero Of 1947 India-Pakistan War: H=
+avildar Major Piru Singh"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1526799289\u0026end=3D1526809230\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTE3NzIzODk5NTk5NzUyNjE0ODI=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Why Jinnah must be blamed for Partition",
+      "description": "India's Partition happened in August 1947. The so-cal=
+led Mountbatten Plan dividing India was coined and anointed in 1947. The Ra=
+dcliffe line was ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.dailyo.in/voices/partition-jinnah-ambedkar-churchill-papers-mahatm=
+a-gandhi-aakar-patels-blog-indias-freedom-mountbatten-plan/story/1/24285.ht=
+ml\u0026ct=3Dga\u0026cd=3DCAEYACoUMTE3NzIzODk5NTk5NzUyNjE0ODIyGjQ0MjhmMGU5Y=
+jBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNElrKZP1eNwlkRf3ecygmL5-ces5w"
+    }, {
+      "type": "LINK",
+      "title": "Remembering The Unsung Hero Of 1947 India-Pakistan War: Hav=
+ildar Major Piru Singh",
+      "description": "Remembering The Unsung Hero Of 1947 India-Pakistan Wa=
+r: Havildar Major Piru ... After the partition of India, he became a part o=
+f 6th Battalion of the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://topyaps.com/major-piru-singh-story\u0026ct=3Dga\u0026cd=3DCAEYASoUMTE3=
+NzIzODk5NTk5NzUyNjE0ODIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQ=
+jCNE6S4S1IG9Fil5zJzkxv-kEBRBCQA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTE3NzIzODk5NTk5NzUyNjE0ODI" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMTc3MjM4OTk1OTk3NTI2MTQ4Mg" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px =
+0px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span st=
+yle=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ve=
+rtical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px=
+"> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px=
+">&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">May 20, 2018</=
+a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www=
+.dailyo.in/voices/partition-jinnah-ambedkar-churchill-papers-mahatma-gandhi=
+-aakar-patels-blog-indias-freedom-mountbatten-plan/story/1/24285.html&amp;c=
+t=3Dga&amp;cd=3DCAEYACoUMTE3NzIzODk5NTk5NzUyNjE0ODIyGjQ0MjhmMGU5YjBkNTU2YzE=
+6Y29tOmVuOlVT&amp;usg=3DAFQjCNElrKZP1eNwlkRf3ecygmL5-ces5w" itemprop=3D"url=
+" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px=
+;line-height:20px"> <span itemprop=3D"name">Why Jinnah must be blamed for <=
+b>Partition</b></span> </a> </span>  <div> <div style=3D"padding:2px 0px 8p=
+x 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schem=
+a.org/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"tex=
+t-decoration:none;color:#737373"> <span itemprop=3D"name">DailyO (blog)</sp=
+an> </a> </div> <div itemprop=3D"description" style=3D"color:#252525;paddin=
+g:2px 0px 0px 0px;font-size:12px;line-height:18px">India&#39;s <b>Partition=
+</b> happened in August <b>1947</b>. The so-called Mountbatten Plan dividin=
+g India was coined and anointed in <b>1947</b>. The Radcliffe line was&nbsp=
+;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6p=
+x"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;=
+ru=3Dhttps://www.dailyo.in/voices/partition-jinnah-ambedkar-churchill-paper=
+s-mahatma-gandhi-aakar-patels-blog-indias-freedom-mountbatten-plan/story/1/=
+24285.html&amp;ss=3Dgp&amp;rt=3DWhy+Jinnah+must+be+blamed+for+Partition&amp=
+;cd=3DKhQxMTc3MjM4OTk1OTk3NTI2MTQ4MjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&a=
+mp;ssp=3DAMJHsmVyqNc1H7hpmVa17ZsJlWJ-ajtkSw" style=3D"text-decoration:none"=
+> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-=
+24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dailyo.in/voices/partition-jinna=
+h-ambedkar-churchill-papers-mahatma-gandhi-aakar-patels-blog-indias-freedom=
+-mountbatten-plan/story/1/24285.html&amp;ss=3Dfb&amp;rt=3DWhy+Jinnah+must+b=
+e+blamed+for+Partition&amp;cd=3DKhQxMTc3MjM4OTk1OTk3NTI2MTQ4MjIaNDQyOGYwZTl=
+iMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVyqNc1H7hpmVa17ZsJlWJ-ajtkSw" styl=
+e=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstati=
+c.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www=
+.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.dailyo.in=
+/voices/partition-jinnah-ambedkar-churchill-papers-mahatma-gandhi-aakar-pat=
+els-blog-indias-freedom-mountbatten-plan/story/1/24285.html&amp;ss=3Dtw&amp=
+;rt=3DWhy+Jinnah+must+be+blamed+for+Partition&amp;cd=3DKhQxMTc3MjM4OTk1OTk3=
+NTI2MTQ4MjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVyqNc1H7hpm=
+Va17ZsJlWJ-ajtkSw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/www.dailyo.in/voices/partition-jinnah-ambedkar-churchill-papers-mahatma-ga=
+ndhi-aakar-patels-blog-indias-freedom-mountbatten-plan/story/1/24285.html&a=
+mp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE3NzIzODk5NTk5=
+NzUyNjE0ODI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-=
+decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as i=
+rrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"paddi=
+ng-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.=
+org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18=
+px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family=
+:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D=
+"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://topyaps.co=
+m/major-piru-singh-story&amp;ct=3Dga&amp;cd=3DCAEYASoUMTE3NzIzODk5NTk5NzUyN=
+jE0ODIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNE6S4S1IG9Fil5zJ=
+zkxv-kEBRBCQA" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-=
+decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">R=
+emembering The Unsung Hero Of <b>1947 India-Pakistan</b> War: Havildar Majo=
+r Piru Singh</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0=
+px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.o=
+rg/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-d=
+ecoration:none;color:#737373"> <span itemprop=3D"name">TopYaps</span> </a> =
+</div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px=
+ 0px 0px;font-size:12px;line-height:18px">Remembering The Unsung Hero Of <b=
+>1947 India-Pakistan</b> War: Havildar Major Piru ... After the <b>partitio=
+n</b> of India, he became a part of 6th Battalion of the&nbsp;...</div> </d=
+iv>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://t=
+opyaps.com/major-piru-singh-story&amp;ss=3Dgp&amp;rt=3DRemembering+The+Unsu=
+ng+Hero+Of+1947+India-Pakistan+War:+Havildar+Major+Piru+Singh&amp;cd=3DKhQx=
+MTc3MjM4OTk1OTk3NTI2MTQ4MjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DA=
+MJHsmXSIiSEV7RLMGp3nMVQHJmQzTjT-Q" style=3D"text-decoration:none"> <img alt=
+=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttps://topyaps.com/major-piru-singh-story&amp;ss=3Dfb=
+&amp;rt=3DRemembering+The+Unsung+Hero+Of+1947+India-Pakistan+War:+Havildar+=
+Major+Piru+Singh&amp;cd=3DKhQxMTc3MjM4OTk1OTk3NTI2MTQ4MjIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXSIiSEV7RLMGp3nMVQHJmQzTjT-Q" style=3D"t=
+ext-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/=
+alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://topyaps.com/major-p=
+iru-singh-story&amp;ss=3Dtw&amp;rt=3DRemembering+The+Unsung+Hero+Of+1947+In=
+dia-Pakistan+War:+Havildar+Major+Piru+Singh&amp;cd=3DKhQxMTc3MjM4OTk1OTk3NT=
+I2MTQ4MjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXSIiSEV7RLMGp=
+3nMVQHJmQzTjT-Q" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/topyaps.com/major-piru-singh-story&amp;source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DMTE3NzIzODk5NTk5NzUyNjE0ODI&amp;s=3DAB2Xq4jbm6iKDxmg7l=
+u6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;=
+color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  <=
+/div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td=
+ colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-siz=
+e:14px;vertical-align:middle;text-align:center;padding:10px 10px 10px 10px;=
+line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"ht=
+tps://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp=
+;start=3D1526799289&amp;end=3D1526809230&amp;source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DMTE3NzIzODk5NTk5NzUyNjE0ODI#history" style=3D"tex=
+t-decoration:none;vertical-align:middle;color:#427fed">  See more results  =
+</a> <span style=3D"font-size:12px;padding-left:15px;padding-right:15px;col=
+or:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Dal=
+ertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTE3NzIzODk5NTk5NzUyNjE0ODI&am=
+p;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947par=
+titionarchive.org" style=3D"text-decoration:none;vertical-align:middle;colo=
+r:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"paddi=
+ng-top:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr>=
+ <td style=3D"font-family:Arial">  You have received this email because you=
+ have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.goog=
+le.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTE3NzIzODk5NTk5NzUyNjE0ODI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span sty=
+le=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://ww=
+w.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTE3NzIzODk5NTk5NzUyNjE0ODI" style=3D"text-decoration:none;color:#427fed=
+">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding=
+:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/ale=
+rts/feeds/11904403995941195721/13269326071362937275" style=3D"text-decorati=
+on:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/r=
+ss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertic=
+al-align:middle"> <span style=3D"display:inline;line-height:16px;vertical-a=
+lign:middle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> =
+<td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https:/=
+/www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgi=
+d=3DMTE3NzIzODk5NTk5NzUyNjE0ODI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5=
+Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=
+=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedback <=
+/div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--000000000000ce784f056c9ff968--

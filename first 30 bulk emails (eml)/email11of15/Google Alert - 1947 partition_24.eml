@@ -1,0 +1,272 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 10.25.225.24 with SMTP id y24csp4750355lfg;
+        Thu, 1 Mar 2018 20:22:22 -0800 (PST)
+X-Received: by 2002:a25:d297:: with SMTP id j145-v6mr2927509ybg.437.1519964542341;
+        Thu, 01 Mar 2018 20:22:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1519964542; cv=none;
+        d=google.com; s=arc-20160816;
+        b=EdlXo3mm+l4GXDfaQx33PjOBVKffHDqhqMGi9KMQVpep0v3WQ64vzRnsaxgJUxsf16
+         yP0Hhf4THUWgNao+B9E8frx+jt/kYhx1AzuDp6WCnrruray/LqJyg5rhKjzbdifB06lF
+         CcudifrJdX/8IdVN4cMwX3iOx2xQR2c8EPUrZSWgEFx5ZSD8iL566q6Mcw1sYr9Ba/NO
+         vIun3WPoK7xUj7EbMi9pGzd8WlDFsMsRHxzhx9vfNqNUDyoaSJB6CSLj937nqfWGgpD9
+         cPgbWMWmj88ZcZEzzWM7VDdHMk8mjjvNFSPYzxd9dc5e/XapD4h1HYpD33GQrhIlPnGW
+         sfGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=Fd8XMxZ/lFplpkz40KL9Uge2/v7gV0hYFtlNgTWbWxY=;
+        b=GgFu5L32zzisW0edZZEKqqJR5HbpJ/01DxmkNcOYyh1GNJu+F+KL2mGcvkthTviY+E
+         z1YWMYvYPEKzxvPP9uivaki4kwlzRbvqGNf7kUpoxu9BeS0vwZ3J6j7JwXe6fr2RdmJS
+         PTWW22vmOcniejUc9YHZcIEMunacXOrkHjj6IEgFapxe79wrAJExOp0izllty6QH4fn7
+         dOvTMD6GJIgNCXFVVfwqkqknV3DAzNnM3MpQbnk9TzWtF4OgdZt6o2WQUj08fNW95eOA
+         VCM3Tl4XfM0+nMhXZT3+IUQ50yu4gwy7uiOjCKFlj/Ka3KH1eM8gQrU/URUA5JOSGOfv
+         o0lA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=gyOianv9;
+       spf=pass (google.com: domain of 3ftgywhqkaf8dlldib7iboqp-klobmivdlldib.9lj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ftGYWhQKAF8DLLDIB7IBOQP-KLOBMIVDLLDIB.9LJ@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3ftGYWhQKAF8DLLDIB7IBOQP-KLOBMIVDLLDIB.9LJ@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id b14-v6sor2395675ybn.85.2018.03.01.20.22.22
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Thu, 01 Mar 2018 20:22:22 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3ftgywhqkaf8dlldib7iboqp-klobmivdlldib.9lj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=gyOianv9;
+       spf=pass (google.com: domain of 3ftgywhqkaf8dlldib7iboqp-klobmivdlldib.9lj@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ftGYWhQKAF8DLLDIB7IBOQP-KLOBMIVDLLDIB.9LJ@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=Fd8XMxZ/lFplpkz40KL9Uge2/v7gV0hYFtlNgTWbWxY=;
+        b=gyOianv9vGf2NqEW4s1hITX8u4jSEXILtQ1CR3U3WjVecDpGWa6CxrSACumcHKfZS6
+         Cu4Jnl5hsSXdykWk5UDUNDPGyiI7dAEK33uiUKz0uZPk4JgGm2ipFIFflznnykqKT252
+         xIDWPyHfDdJIEhfmYIVFfSNDug7YvuVK9z4Kl9ZJUwmtQ6YZYvpo9P+fx3PO9WrQRY6v
+         86hWrNKNc+XhkdBFVwwzUhEcLg1odcTgxzY/aGzdyB9wYhNZpZ6kShclYANRq9C607gY
+         SWZbtXFBxRCzE3kQJnFfPikexB0vFQvuOEKleQ3NKQZ1iwF39n6E8y84SaYCUSbpIEOv
+         T25A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=Fd8XMxZ/lFplpkz40KL9Uge2/v7gV0hYFtlNgTWbWxY=;
+        b=fcue00tsVCVqCVYsV5agp8aQ6aD7YfJGP1mlwadC7QohLAv8CZJ2JNoaLtwFPOlpdL
+         kAa7qH6bBKOb1xGXJwJhlAHXo4/YKRMEjrpbdAckwu5t/krXl2w3gFuO03z3Tb7sFifL
+         RcG50og2CcwDo7TbDgdRPxGk60HktseZUJ+lvhOm9UmL48/622canvKzmatoSQzNZPI1
+         wqm1YCPRqm+NYoUweEeIcDRzLQ8quWkvjb8uOZfrtsHncLtlBh7Cgh6yVtfYI6zR1fzu
+         nPM/fQlL4w9eHiZudfiLB0SKw1EESj+C06kqHusw0VyUJbQTlCk5IF9px8lfE0MkNQ4F
+         8G7Q==
+X-Gm-Message-State: APf1xPDihRRJqxe8w2x5oeAOgwe3spy09DWaMI3fOpXZakyY+Jce2Kx7
+	Wudi6bo+K3Y=
+X-Google-Smtp-Source: AG47ELvwrb2hRDvFOv5odLUCBWBqDP/oY5WnIjy974NNATFR32Q0UB84dY5nsGdN8g5slM92pOY=
+MIME-Version: 1.0
+X-Received: by 2002:a25:acdc:: with SMTP id x28-v6mr2017443ybd.24.1519964542043;
+ Thu, 01 Mar 2018 20:22:22 -0800 (PST)
+Date: Thu, 01 Mar 2018 20:22:22 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000099889805666652c0@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000099886905666652bd"
+
+--00000000000099886905666652bd
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCldlIGhh
+dmUgYmVjb21lIGRlc2Vuc2l0aXNlZCB0byBzdWZmZXJpbmcgb2YgJ3RoZSBvdGhlcic6IFJpeWFz
+DQpUaGUgSGluZHUNCktvbXUgY29uc2lzdGVudGx5IGRlZmluZXMgaGlzIHdvcmsgYXMgYW4g4oCc
+YXJjaGl2ZeKAnSBvZiB0aGUgcHJlc2VudC4gVGhlDQp0aXRsZSBzZXJpZXMgaGVyZSwgd29vZGN1
+dCBwcmludHMgb2YgaW1hZ2VzIHNlYXJlZCBpbnRvIHB1YmxpYyBtZW1vcnksIGlzDQpwcmVjaXNl
+bHkgdGhhdCwgYW4gYXJjaGl2ZSBvZiBhY3RzIG9mIHNvY2lhbCB2aW9sZW5jZSBpbiBwb3N0LWlu
+ZGVwZW5kZW50DQpJbmRpYTogUGFydGl0aW9uIDE5NDcsIGFudGktU2lraCByaW90cyAxOTg0LCBN
+dW1iYWkgcmlvdHMgYW5kIHRlcnJvciBhdHRhY2tzDQoxOTkyIGFuZCAxOTkzLCAuLi4NCjxodHRw
+czovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vd3d3LnRoZWhpbmR1
+LmNvbS9lbnRlcnRhaW5tZW50L2FydC93ZS1oYXZlLWJlY29tZS1kZXNlbnNpdGlzZWQtdG8tc3Vm
+ZmVyaW5nLW9mLXRoZS1vdGhlci1yaXlhcy9hcnRpY2xlMjI4OTc5ODAuZWNlJmN0PWdhJmNkPUNB
+RVlBQ29UTWpjNE1UWTNOalF4TlRjNE5URTROemt6TmpJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRw
+amIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05IYndVYmFSbnM1VU9nUzNFaEY1NjEwOWx5dGhnPg0KDQoN
+Ci0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6
+Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmds
+PVVTJm1zZ2lkPU1qYzRNVFkzTmpReE5UYzROVEU0Tnprek5nJnM9QUIyWHE0amJtNmlLRHhtZzds
+dTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8
+aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9
+VVMmbXNnaWQ9TWpjNE1UWTNOalF4TlRjNE5URTROemt6Tmc+DQoNClNpZ24gaW4gdG8gbWFuYWdl
+IHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVy
+dHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1qYzRNVFkzTmpReE5UYzROVEU0Tnprek5nPg0K
+--00000000000099886905666652bd
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: March 2, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "We have become desensitised to suffering of 'the other': =
+Riyas"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1519947518\u0026end=3D1519964542\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMjc4MTY3NjQxNTc4NTE4NzkzNg#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "We have become desensitised to suffering of 'the other': Ri=
+yas",
+      "description": "Komu consistently defines his work as an =E2=80=9Carc=
+hive=E2=80=9D of the present. The title series here, woodcut prints of imag=
+es seared into public memory, is precisely that, an archive of acts of soci=
+al violence in post-independent India: Partition 1947, anti-Sikh riots 1984=
+, Mumbai riots and terror attacks 1992 and 1993, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.thehindu.com/entertainment/art/we-have-become-desensitised-to-suffe=
+ring-of-the-other-riyas/article22897980.ece\u0026ct=3Dga\u0026cd=3DCAEYACoT=
+Mjc4MTY3NjQxNTc4NTE4NzkzNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3D=
+AFQjCNHbwUbaRns5UOgS3EhF56109lythg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjc4MTY3NjQxNTc4NTE4NzkzNg" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMyNzgxNjc2NDE1Nzg1MTg3OTM2" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px =
+0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">March 2, 2018</a>=
+ </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.th=
+ehindu.com/entertainment/art/we-have-become-desensitised-to-suffering-of-th=
+e-other-riyas/article22897980.ece&amp;ct=3Dga&amp;cd=3DCAEYACoTMjc4MTY3NjQx=
+NTc4NTE4NzkzNjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHbwUbaR=
+ns5UOgS3EhF56109lythg" itemprop=3D"url" style=3D"color:#427fed;display:inli=
+ne;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D=
+"name">We have become desensitised to suffering of &#39;the other&#39;: Riy=
+as</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div =
+itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organiz=
+ation" style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:=
+none;color:#737373"> <span itemprop=3D"name">The Hindu</span> </a> </div> <=
+div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px=
+;font-size:12px;line-height:18px">Komu consistently defines his work as an =
+=E2=80=9Carchive=E2=80=9D of the present. The title series here, woodcut pr=
+ints of images seared into public memory, is precisely that, an archive of =
+acts of social violence in post-independent India: <b>Partition 1947</b>, a=
+nti-Sikh riots 1984, Mumbai riots and terror attacks 1992 and 1993,&nbsp;..=
+.</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px">=
+ <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.thehindu.com/entertainment/art/we-have-become-desensitised-to=
+-suffering-of-the-other-riyas/article22897980.ece&amp;ss=3Dgp&amp;rt=3DWe+h=
+ave+become+desensitised+to+suffering+of+%27the+other%27:+Riyas&amp;cd=3DKhM=
+yNzgxNjc2NDE1Nzg1MTg3OTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DA=
+MJHsmUHUM2cxPaWfpm1fG_yJlx5XGx56w" style=3D"text-decoration:none"> <img alt=
+=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttp://www.thehindu.com/entertainment/art/we-have-beco=
+me-desensitised-to-suffering-of-the-other-riyas/article22897980.ece&amp;ss=
+=3Dfb&amp;rt=3DWe+have+become+desensitised+to+suffering+of+%27the+other%27:=
++Riyas&amp;cd=3DKhMyNzgxNjc2NDE1Nzg1MTg3OTM2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTp=
+lbjpVUw&amp;ssp=3DAMJHsmUHUM2cxPaWfpm1fG_yJlx5XGx56w" style=3D"text-decorat=
+ion:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/imag=
+es/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.thehindu.com/entertainment=
+/art/we-have-become-desensitised-to-suffering-of-the-other-riyas/article228=
+97980.ece&amp;ss=3Dtw&amp;rt=3DWe+have+become+desensitised+to+suffering+of+=
+%27the+other%27:+Riyas&amp;cd=3DKhMyNzgxNjc2NDE1Nzg1MTg3OTM2Mho0NDI4ZjBlOWI=
+wZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUHUM2cxPaWfpm1fG_yJlx5XGx56w" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttp://www.thehindu.com/enterta=
+inment/art/we-have-become-desensitised-to-suffering-of-the-other-riyas/arti=
+cle22897980.ece&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMjc4MTY3NjQxNTc4NTE4NzkzNg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-siz=
+e:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> =
+<td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" vali=
+gn=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-ali=
+gn:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bo=
+rder:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.co=
+m/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1519947518=
+&amp;end=3D1519964542&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DMjc4MTY3NjQxNTc4NTE4NzkzNg#history" style=3D"text-decoration:none;ve=
+rtical-align:middle;color:#427fed">  See more results  </a> <span style=3D"=
+font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a=
+ href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den=
+&amp;gl=3DUS&amp;msgid=3DMjc4MTY3NjQxNTc4NTE4NzkzNg&amp;s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" st=
+yle=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this =
+alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:=
+12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fa=
+mily:Arial">  You have received this email because you have subscribed to <=
+b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?=
+source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjc4MTY3NjQxNTc4NTE=
+4NzkzNg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-deco=
+ration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0=
+px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjc4MTY3NjQxNTc4NTE4Nz=
+kzNg" style=3D"text-decoration:none;color:#427fed">  View all your alerts  =
+</a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1190440399594119=
+5721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <i=
+mg src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bor=
+der=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span st=
+yle=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this=
+ alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0=
+px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjc4MTY3NjQxNTc4NTE4Nz=
+kzNg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--00000000000099886905666652bd--

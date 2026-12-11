@@ -1,0 +1,533 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp312181ioa;
+        Tue, 15 Jan 2019 22:23:13 -0800 (PST)
+X-Received: by 2002:a25:cd47:: with SMTP id d68mr6118478ybf.90.1547619793138;
+        Tue, 15 Jan 2019 22:23:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1547619793; cv=none;
+        d=google.com; s=arc-20160816;
+        b=PxoTD6N9J/FUZNcfXeABTwEPzhpe/wbnny2Qlt2fa8NZy9V7PsyC3qz0FGza7Tvrul
+         kWHpvl6IbbB7uJ35/50fyJK73SohorkZWXbI9ztCXHa/xJw64DuC5KOXt2eHP+1YHttf
+         InzA5H7WvY9aJxkRru/1Ltuyru8bFYYw2mXl0xE1VOkH1/7EbIIqE6MsGaNbN+Cx/EaD
+         MoxEBtTHm0ipY4mqXCxLAewJ5gcmqz+fYXPnwY2gl5qzsXZnn2EbzmbIpjAaVdFXgTOd
+         0fRCfXICwhl9tJIG1y7k1EUun/lNFry3ZYms2NSocU34sOC9zM+7UtXCO8dLJwGxu3LW
+         lQkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=NuJqA5G7b2gCaaBnUC6so8Hn2YExmT5aa5+8Ki+FdK0=;
+        b=nkSwMswInz8LraaOe2EuUxG5DbQ64TBdY+eCjKQq7P4VJzorJT9pSO7iH8naLrSsX5
+         p422mpM/YFzTzPtDtI92VlVNngmJNp+sJ1cD79J/9pvOzxzWwceBC1R8mU1LKiXkE7+F
+         J8CFbjfH9PZccMVNjTXEYG5G5jR3JjPtPATB4l88YAO2IXzy37xLESy5j+fF+cCXzgXR
+         QvDNLDIj4jq0C2BrbCNHpvtmlUlNAWnpiT9wFnLoItJadGiuRzy4q9fjHe2etapsXqlJ
+         9Aje0XjaZJHr/qluPRAMvyk/upqlZb5PO/x2Mo0f6NdPgfKJFWfCPSQ6WVtq4+qM1TZR
+         0+7Q==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=RQfWjUsU;
+       spf=pass (google.com: domain of 30m0-xbqkae8x55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30M0-XBQKAE8x55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <30M0-XBQKAE8x55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id q9sor2756699ybo.85.2019.01.15.22.23.13
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 15 Jan 2019 22:23:13 -0800 (PST)
+Received-SPF: pass (google.com: domain of 30m0-xbqkae8x55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=RQfWjUsU;
+       spf=pass (google.com: domain of 30m0-xbqkae8x55x2vr2v8a9-458v62fx55x2v.t53@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30M0-XBQKAE8x55x2vr2v8A9-458v62Fx55x2v.t53@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=NuJqA5G7b2gCaaBnUC6so8Hn2YExmT5aa5+8Ki+FdK0=;
+        b=RQfWjUsUxpWz73PSRjsikJvyjmg060G7wR6k7w5TKwQHg6tX/6LA0wtJw5NSyD/Fzr
+         MJ7PEIc183FUMhqHr/eSP3obzam81x7qy5ttF9lhxUgehWZSaIv+2QzxKEnQuD5EU/iW
+         5fPoPPqyNp8NAU2t/2vlil+foNTKxeo4Ue1hdgUibpbWRV3wzSR/VRua9Bp0w1Oa3bwK
+         WOp5ECp7dOBpkIRre6W6nEZO4ta1pFZaP4MP/F4zqGZ8D3pMYtXFrn8rk8chTSIsjUOG
+         kI5Kn3/2OeR9vldZJhCi2OCCo/Va0ZqJZ7oSy/IWHdc+pjj0JfrpIs99veSPBjxjmQpF
+         /7jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=NuJqA5G7b2gCaaBnUC6so8Hn2YExmT5aa5+8Ki+FdK0=;
+        b=OSpaCMiB6lLZei5Dr5AJNKtbz1iwwCbfdgQKMvIqpf17bVuR6Y8tJB6WlzvzNJ4WQP
+         Att4PjBPOrsV5WSk5vR7GjVQQf2vn10iew6XTgh5GZiBIf3H9BiE4e5sBdZu7ccPB4Dx
+         NA40ZG2j7auPvhPKjb1gf95nbPP6F12eA6MAkvdRNtagjjDTebT5pAKyE3HSf8La4xAO
+         kfm3+Z9bFTPLmR7FIBzvp2+AAuMbVns2gojZtpFWikpWBzaQqBcAyEJGkzuNeigAd/Al
+         xYlvpVp0mKGyEBbCkPNGkqAhe/GQhHhnjvPDIaKkFVOPYGCo5YtTMXTqVtclfFpHp76K
+         R67Q==
+X-Gm-Message-State: AJcUukdWM7UUR2SsbA0/6bgeHq2dyF0q30AlGfHQckbLQl2U2xtXWNwi
+	GQwo+5IdXfQ=
+X-Google-Smtp-Source: ALg8bN7UnvNfzm4/h40ubOsxp2qCsOhbG/PWxw9RKWbDF24PW0+z1ESv801rmkQ4YmNgSIRSOhE=
+MIME-Version: 1.0
+X-Received: by 2002:a25:c64e:: with SMTP id k75mr2709782ybf.90.1547619792903;
+ Tue, 15 Jan 2019 22:23:12 -0800 (PST)
+Date: Tue, 15 Jan 2019 22:23:12 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000000ded1057f8d50a7@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000000dea0057f8d50a4"
+
+--00000000000000dea0057f8d50a4
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSA1IG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpLYXJ0
+YXJwdXIncyBleGNsdXNpb24gZnJvbSBJbmRpYSBub3QgQ29uZyBmYXVsdA0KVGhlIFRyaWJ1bmUN
+Ckl0IHdvdWxkIGFwcGVhciB0aGF0IE1vZGkgaXMgdW5hd2FyZSBvZiBob3cgSW5kaWEgd2FzIHBh
+cnRpdGlvbmVkLiAuLi4NCmNvbG9ueSB3aGVuIFByaW1lIE1pbmlzdGVyIENsZW1lbnQgQXR0bGVl
+IGFubm91bmNlZCBQYXJ0aXRpb24gb24gSnVuZSAzLA0KMTk0NywgLi4uDQo8aHR0cHM6Ly93d3cu
+Z29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cudHJpYnVuZWluZGlhLmNv
+bS9uZXdzL2NvbW1lbnQva2FydGFycHVyLXMtZXhjbHVzaW9uLWZyb20taW5kaWEtbm90LWNvbmct
+ZmF1bHQvNzE0NDE0Lmh0bWwmY3Q9Z2EmY2Q9Q0FFWUFDb1VNVEl5TlRVNU9URTRNekkzTXpNMU5q
+VTNPVGt5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05FZGZk
+OUFNQnNnaU9vbFlZazJ3UzJlYm5oVGRBPg0KDQpBIGJpdHRlciBwYXJ0aW5nOiBUaGUgdHVyYnVs
+ZW50IHBlcmlvZCBhZnRlciBQYXJ0aXRpb24gd2hlbiB0aGUgUkJJIGFjdGVkDQphcyBQYWtpc3Rh
+bidzIGNlbnRyYWwgYmFuaw0KU2Nyb2xsLmluDQpQYWtpc3RhbiB3YXMgc3BsaXQgaW50byB0d28g
+Z2VvZ3JhcGhpY2FsIGhhbHZlcyBieSBJbmRpYSBpbiAxOTQ3LiBEaGFrYSBkaWQNCm5vdCBoYXZl
+IGEgY2VudHJhbCBiYW5rIG9mZmljZSwgd2hpY2ggdGhlIFJCSSBzZXQgdXAuIFRoaXMgYnJhbmNo
+IGluIERoYWthDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVy
+bD1odHRwczovL3Njcm9sbC5pbi9hcnRpY2xlLzkwOTU3My9hLWJpdHRlci1wYXJ0aW5nLXRoZS10
+dXJidWxlbnQtcGVyaW9kLWFmdGVyLXBhcnRpdGlvbi13aGVuLXRoZS1yYmktYWN0ZWQtYXMtcGFr
+aXN0YW5zLWNlbnRyYWwtYmFuayZjdD1nYSZjZD1DQUVZQVNvVU1USXlOVFU1T1RFNE16STNNek0x
+TmpVM09Ua3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkYw
+V0dlcTk5cGZPSkl5ODQtRC1YdEV4N05CbVE+DQoNCidCZXlvbmQgQm9yZGVycywnIFR3ZWV0cyBO
+YW5kaXRhIERhcyBBcyBQYWtpc3RhbmlzIFByb3Rlc3QgQmFuIE9uIE1hbnRvDQpORFRWDQouLi4g
+TXIgQWhtZWQgd3JvdGU6ICJNYW50byBjZWxlYnJhdGVzIHRoZSBsaWZlIG9mIGFuIFVyZHUgd3Jp
+dGVyIHdobyBjaG9zZQ0KUGFraXN0YW4gYXMgaGlzIGhvbWUgZHVyaW5nIHRoZSBJbmRpYW4gcGFy
+dGl0aW9uIChpbiAxOTQ3KSBidXQgaXMNCmNvbGxlY3RpdmVseSAuLi4NCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5uZHR2LmNvbS9lbnRlcnRh
+aW5tZW50L2JleW9uZC1ib3JkZXJzLXR3ZWV0cy1uYW5kaXRhLWRhcy1hcy1wYWtpc3RhbmlzLXBy
+b3Rlc3QtYmFuLW9uLW1hbnRvLTE5Nzc4NzAmY3Q9Z2EmY2Q9Q0FFWUFpb1VNVEl5TlRVNU9URTRN
+ekkzTXpNMU5qVTNPVGt5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1B
+RlFqQ05IOWVvSWNFQ1JMVUJzdkFOLVpnOVBIVXFpRWtnPg0KDQpQdW5qYWIgQ00gc2Vla3Mgd2Fp
+dmVyIG9mIHBhc3Nwb3J0IGNvbmRpdGlvbiBmb3IgS2FydGFycHVyIHZpc2l0DQpEYWlqaXdvcmxk
+LmNvbQ0KQ2hhbmRpZ2FyaCwgSmFuIDE1IChJQU5TKTogUHVuamFiIENoaWVmIE1pbmlzdGVyIEFt
+YXJpbmRlciBTaW5naCBvbiBUdWVzZGF5DQpzb3VnaHQgd2FpdmVyIG9mIHRoZSBwYXNzcG9ydCBj
+b25kaXRpb24gZm9yIHBpbGdyaW1zIHRvIHBheSBvYmVpc2FuY2UgLi4uDQo8aHR0cHM6Ly93d3cu
+Z29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cDovL3d3dy5kYWlqaXdvcmxkLmNvbS9u
+ZXdzL25ld3NEaXNwbGF5LmFzcHglM0ZuZXdzSUQlM0Q1NTM1OTcmY3Q9Z2EmY2Q9Q0FFWUF5b1VN
+VEl5TlRVNU9URTRNekkzTXpNMU5qVTNPVGt5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9t
+VnVPbFZUJnVzZz1BRlFqQ05FdVJ1UVQyQ3JSdkFGd3o4QVU0MV9yMndlQ1VnPg0KDQpDb250aW51
+aW5nIEF0dGFja3MNCkJyaWdodGVyIEthc2htaXIgKHByZXNzIHJlbGVhc2UpDQpUaGVzZSBlbGVt
+ZW50cyBuZWVkIHRvIGJlIHJlbWluZGVkIHRoYXQgTWFoYXJhamEgSGFyaSBTaW5naCwgdGhlIHJ1
+bGVyIG9mDQp0aGUgc3RhdGUgb2YgSmFtbXUgYW5kIEthc2htaXIgYXQgdGhlIHRpbWUgb2YgdGhl
+IGJsb29keSBwYXJ0aXRpb24gaW4gMTk0NywNCi4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20v
+dXJsP3JjdD1qJnNhPXQmdXJsPWh0dHA6Ly9icmlnaHRlcmthc2htaXIuY29tL2NvbnRpbnVpbmct
+YXR0YWNrcy8mY3Q9Z2EmY2Q9Q0FFWUJDb1VNVEl5TlRVNU9URTRNekkzTXpNMU5qVTNPVGt5R2pR
+ME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05GZU03MXEyeFBmRDk4
+Zjc3eUIxdTlZaXFlZ0tBPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBH
+b29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1USXlOVFU1T1RFNE16STNNek0xTmpVM09U
+ayZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFu
+b3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1USXlOVFU1T1RFNE16STNNek0xTmpVM09U
+az4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRJeU5UVTVP
+VEU0TXpJM016TTFOalUzT1RrPg0K
+--00000000000000dea0057f8d50a4
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 16, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Kartarpur's exclusion from India not Cong fault"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "A bitter parting: The turbulent period after Partition wh=
+en the RBI acted as Pakistan's central bank"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "'Beyond Borders,' Tweets Nandita Das As Pakistanis Protes=
+t Ban On Manto"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1547548145\u0026end=3D1547619792\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Kartarpur's exclusion from India not Cong fault",
+      "description": "It would appear that Modi is unaware of how India was=
+ partitioned. ... colony when Prime Minister Clement Attlee announced Parti=
+tion on June 3, 1947, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.tribuneindia.com/news/comment/kartarpur-s-exclusion-from-india-not=
+-cong-fault/714414.html\u0026ct=3Dga\u0026cd=3DCAEYACoUMTIyNTU5OTE4MzI3MzM1=
+NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEdfd9AMBsgiOo=
+lYYk2wS2ebnhTdA"
+    }, {
+      "type": "LINK",
+      "title": "A bitter parting: The turbulent period after Partition when=
+ the RBI acted as Pakistan's central bank",
+      "description": "Pakistan was split into two geographical halves by In=
+dia in 1947. Dhaka did not have a central bank office, which the RBI set up=
+. This branch in Dhaka ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://scroll.in/article/909573/a-bitter-parting-the-turbulent-period-after-p=
+artition-when-the-rbi-acted-as-pakistans-central-bank\u0026ct=3Dga\u0026cd=
+=3DCAEYASoUMTIyNTU5OTE4MzI3MzM1NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT=
+\u0026usg=3DAFQjCNF0WGeq99pfOJIy84-D-XtEx7NBmQ"
+    }, {
+      "type": "LINK",
+      "title": "'Beyond Borders,' Tweets Nandita Das As Pakistanis Protest =
+Ban On Manto",
+      "description": "... Mr Ahmed wrote: \"Manto celebrates the life of an=
+ Urdu writer who chose Pakistan as his home during the Indian partition (in=
+ 1947) but is collectively ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.ndtv.com/entertainment/beyond-borders-tweets-nandita-das-as-pakist=
+anis-protest-ban-on-manto-1977870\u0026ct=3Dga\u0026cd=3DCAEYAioUMTIyNTU5OT=
+E4MzI3MzM1NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNH9e=
+oIcECRLUBsvAN-Zg9PHUqiEkg"
+    }, {
+      "type": "LINK",
+      "title": "Punjab CM seeks waiver of passport condition for Kartarpur =
+visit",
+      "description": "Chandigarh, Jan 15 (IANS): Punjab Chief Minister Amar=
+inder Singh on Tuesday sought waiver of the passport condition for pilgrims=
+ to pay obeisance ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.daijiworld.com/news/newsDisplay.aspx%3FnewsID%3D553597\u0026ct=3Dga=
+\u0026cd=3DCAEYAyoUMTIyNTU5OTE4MzI3MzM1NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29t=
+OmVuOlVT\u0026usg=3DAFQjCNEuRuQT2CrRvAFwz8AU41_r2weCUg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">January 16, 201=
+9</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td st=
+yle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bord=
+er-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373">=
+ NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr item=
+scope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fon=
+t-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a=
+ href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://ww=
+w.tribuneindia.com/news/comment/kartarpur-s-exclusion-from-india-not-cong-f=
+ault/714414.html&amp;ct=3Dga&amp;cd=3DCAEYACoUMTIyNTU5OTE4MzI3MzM1NjU3OTkyG=
+jQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEdfd9AMBsgiOolYYk2wS2eb=
+nhTdA" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decorati=
+on:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Kartarpur=
+&#39;s exclusion from India not Cong fault</span> </a> </span>  <div> <div =
+style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D=
+"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-=
+size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">The Tribune</span> </a> </div> <div itemprop=3D"description" styl=
+e=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px"=
+>It would appear that Modi is unaware of how India was <b>partitioned</b>. =
+... colony when Prime Minister Clement Attlee announced <b>Partition</b> on=
+ June 3, <b>1947</b>,&nbsp;...</div> </div>   <table> <tr> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.tribuneindia.com/news/comment/ka=
+rtarpur-s-exclusion-from-india-not-cong-fault/714414.html&amp;ss=3Dgp&amp;r=
+t=3DKartarpur%27s+exclusion+from+India+not+Cong+fault&amp;cd=3DKhQxMjI1NTk5=
+MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXuQ=
+4xlLQww4KtgP2pBKiYmHtpT0A" style=3D"text-decoration:none"> <img alt=3D"Goog=
+le Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"=
+0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-=
+right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=
+=3DUS&amp;ru=3Dhttps://www.tribuneindia.com/news/comment/kartarpur-s-exclus=
+ion-from-india-not-cong-fault/714414.html&amp;ss=3Dfb&amp;rt=3DKartarpur%27=
+s+exclusion+from+India+not+Cong+fault&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5=
+OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXuQ4xlLQww4KtgP2pBK=
+iYmHtpT0A" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"htt=
+ps://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" wi=
+dth=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//www.tribuneindia.com/news/comment/kartarpur-s-exclusion-from-india-not-co=
+ng-fault/714414.html&amp;ss=3Dtw&amp;rt=3DKartarpur%27s+exclusion+from+Indi=
+a+not+Cong+fault&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXuQ4xlLQww4KtgP2pBKiYmHtpT0A" style=3D"t=
+ext-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/a=
+lerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:=
+//www.google.com/alerts/feedback?ffu=3Dhttps://www.tribuneindia.com/news/co=
+mment/kartarpur-s-exclusion-from-india-not-cong-fault/714414.html&amp;sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3=
+OTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorati=
+on:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevan=
+t </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right=
+:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org/Arti=
+cle"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 1=
+2px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial">=
+ <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https:/=
+/www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://scroll.in/article/=
+909573/a-bitter-parting-the-turbulent-period-after-partition-when-the-rbi-a=
+cted-as-pakistans-central-bank&amp;ct=3Dga&amp;cd=3DCAEYASoUMTIyNTU5OTE4MzI=
+3MzM1NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNF0WGeq99p=
+fOJIy84-D-XtEx7NBmQ" itemprop=3D"url" style=3D"color:#427fed;display:inline=
+;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"n=
+ame">A bitter parting: The turbulent period after <b>Partition</b> when the=
+ RBI acted as Pakistan&#39;s central bank</span> </a> </span>  <div> <div s=
+tyle=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"=
+" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-s=
+ize:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">Scroll.in</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+Pakistan was split into two geographical halves by India in <b>1947</b>. Dh=
+aka did not have a central bank office, which the RBI set up. This branch i=
+n Dhaka&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://scroll.in/article/909573/a-bitter-parting-the-turb=
+ulent-period-after-partition-when-the-rbi-acted-as-pakistans-central-bank&a=
+mp;ss=3Dgp&amp;rt=3DA+bitter+parting:+The+turbulent+period+after+Partition+=
+when+the+RBI+acted+as+Pakistan%27s+central+bank&amp;cd=3DKhQxMjI1NTk5MTgzMj=
+czMzU2NTc5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUOBG03nlK=
+JKYibAIW9wGZIjNJH3w" style=3D"text-decoration:none"> <img alt=3D"Google Plu=
+s" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" hei=
+ght=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:=
+6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&am=
+p;ru=3Dhttps://scroll.in/article/909573/a-bitter-parting-the-turbulent-peri=
+od-after-partition-when-the-rbi-acted-as-pakistans-central-bank&amp;ss=3Dfb=
+&amp;rt=3DA+bitter+parting:+The+turbulent+period+after+Partition+when+the+R=
+BI+acted+as+Pakistan%27s+central+bank&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5=
+OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUOBG03nlKJKYibAIW9w=
+GZIjNJH3w" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"htt=
+ps://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" wi=
+dth=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//scroll.in/article/909573/a-bitter-parting-the-turbulent-period-after-part=
+ition-when-the-rbi-acted-as-pakistans-central-bank&amp;ss=3Dtw&amp;rt=3DA+b=
+itter+parting:+The+turbulent+period+after+Partition+when+the+RBI+acted+as+P=
+akistan%27s+central+bank&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZ=
+TliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUOBG03nlKJKYibAIW9wGZIjNJH3w" st=
+yle=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstat=
+ic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a=
+> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://scroll.in/article/=
+909573/a-bitter-parting-the-turbulent-period-after-partition-when-the-rbi-a=
+cted-as-pakistans-central-bank&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6a=
+hntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;col=
+or:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </di=
+v> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border=
+-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"pa=
+dding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;s=
+a=3Dt&amp;url=3Dhttps://www.ndtv.com/entertainment/beyond-borders-tweets-na=
+ndita-das-as-pakistanis-protest-ban-on-manto-1977870&amp;ct=3Dga&amp;cd=3DC=
+AEYAioUMTIyNTU5OTE4MzI3MzM1NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp=
+;usg=3DAFQjCNH9eoIcECRLUBsvAN-Zg9PHUqiEkg" itemprop=3D"url" style=3D"color:=
+#427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px=
+"> <span itemprop=3D"name">&#39;Beyond Borders,&#39; Tweets Nandita Das As =
+Pakistanis Protest Ban On Manto</span> </a> </span>  <div> <div style=3D"pa=
+dding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=
+=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px">=
+ <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">N=
+DTV</span> </a> </div> <div itemprop=3D"description" style=3D"color:#252525=
+;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">... Mr Ahmed wrot=
+e: &quot;Manto celebrates the life of an Urdu writer who chose Pakistan as =
+his home during the Indian <b>partition</b> (in <b>1947</b>) but is collect=
+ively&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"paddin=
+g-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=
+=3DUS&amp;ru=3Dhttps://www.ndtv.com/entertainment/beyond-borders-tweets-nan=
+dita-das-as-pakistanis-protest-ban-on-manto-1977870&amp;ss=3Dgp&amp;rt=3D%2=
+7Beyond+Borders,%27+Tweets+Nandita+Das+As+Pakistanis+Protest+Ban+On+Manto&a=
+mp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM=
+&amp;ssp=3DAMJHsmXQ9gNKuQAx2kilY_rwBLT2n-7MdA" style=3D"text-decoration:non=
+e"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/g=
+p-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"1=
+6" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sh=
+are?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.ndtv.com/entertainment/beyond-=
+borders-tweets-nandita-das-as-pakistanis-protest-ban-on-manto-1977870&amp;s=
+s=3Dfb&amp;rt=3D%27Beyond+Borders,%27+Tweets+Nandita+Das+As+Pakistanis+Prot=
+est+Ban+On+Manto&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXQ9gNKuQAx2kilY_rwBLT2n-7MdA" style=3D"t=
+ext-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/=
+alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.ndtv.com/entert=
+ainment/beyond-borders-tweets-nandita-das-as-pakistanis-protest-ban-on-mant=
+o-1977870&amp;ss=3Dtw&amp;rt=3D%27Beyond+Borders,%27+Tweets+Nandita+Das+As+=
+Pakistanis+Protest+Ban+On+Manto&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaND=
+QyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXQ9gNKuQAx2kilY_rwBLT2n-7=
+MdA" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://ww=
+w.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"=
+16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a=
+ href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.ndtv.com/=
+entertainment/beyond-borders-tweets-nandita-das-as-pakistanis-protest-ban-o=
+n-manto-1977870&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtyp=
+e=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td =
+style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid =
+#e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0=
+px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttp://www.daijiworld.com/news/newsDisplay.aspx%3FnewsID%3D553597&amp;ct=
+=3Dga&amp;cd=3DCAEYAyoUMTIyNTU5OTE4MzI3MzM1NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6=
+Y29tOmVuOlVT&amp;usg=3DAFQjCNEuRuQT2CrRvAFwz8AU41_r2weCUg" itemprop=3D"url"=
+ style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;=
+line-height:20px"> <span itemprop=3D"name">Punjab CM seeks waiver of passpo=
+rt condition for Kartarpur visit</span> </a> </span>  <div> <div style=3D"p=
+adding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtyp=
+e=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px"=
+> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">=
+Daijiworld.com</span> </a> </div> <div itemprop=3D"description" style=3D"co=
+lor:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Chandi=
+garh, Jan 15 (IANS): Punjab Chief Minister Amarinder Singh on Tuesday sough=
+t waiver of the passport condition for pilgrims to pay obeisance&nbsp;...</=
+div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a=
+ href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dh=
+ttp://www.daijiworld.com/news/newsDisplay.aspx%3FnewsID%3D553597&amp;ss=3Dg=
+p&amp;rt=3DPunjab+CM+seeks+waiver+of+passport+condition+for+Kartarpur+visit=
+&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46V=
+VM&amp;ssp=3DAMJHsmUExEgfwjOtVvMFE5clxKTVzZEukw" style=3D"text-decoration:n=
+one"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images=
+/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.daijiworld.com/news/newsDispl=
+ay.aspx%3FnewsID%3D553597&amp;ss=3Dfb&amp;rt=3DPunjab+CM+seeks+waiver+of+pa=
+ssport+condition+for+Kartarpur+visit&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5O=
+TIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUExEgfwjOtVvMFE5clxK=
+TVzZEukw" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"http=
+s://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" wid=
+th=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp:/=
+/www.daijiworld.com/news/newsDisplay.aspx%3FnewsID%3D553597&amp;ss=3Dtw&amp=
+;rt=3DPunjab+CM+seeks+waiver+of+passport+condition+for+Kartarpur+visit&amp;=
+cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&am=
+p;ssp=3DAMJHsmUExEgfwjOtVvMFE5clxKTVzZEukw" style=3D"text-decoration:none">=
+ <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.pn=
+g" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:=
+0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/aler=
+ts/feedback?ffu=3Dhttp://www.daijiworld.com/news/newsDisplay.aspx%3FnewsID%=
+3D553597&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNT=
+U5OTE4MzI3MzM1NjU3OTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" styl=
+e=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px">=
+ Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td styl=
+e=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http=
+://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"=
+padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;f=
+ont-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> =
+<a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://b=
+righterkashmir.com/continuing-attacks/&amp;ct=3Dga&amp;cd=3DCAEYBCoUMTIyNTU=
+5OTE4MzI3MzM1NjU3OTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNF=
+eM71q2xPfD98f77yB1u9YiqegKA" itemprop=3D"url" style=3D"color:#427fed;displa=
+y:inline;text-decoration:none;font-size:16px;line-height:20px"> <span itemp=
+rop=3D"name">Continuing Attacks</span> </a> </span>  <div> <div style=3D"pa=
+dding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=
+=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px">=
+ <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">B=
+righter Kashmir (press release)</span> </a> </div> <div itemprop=3D"descrip=
+tion" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-he=
+ight:18px">These elements need to be reminded that Maharaja Hari Singh, the=
+ ruler of the state of Jammu and Kashmir at the time of the bloody <b>parti=
+tion</b> in <b>1947</b>,&nbsp;...</div> </div>   <table> <tr> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://brighterkashmir.com/continuing-att=
+acks/&amp;ss=3Dgp&amp;rt=3DContinuing+Attacks&amp;cd=3DKhQxMjI1NTk5MTgzMjcz=
+MzU2NTc5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUhdEbVl8ze7=
+62FYdrqDArVxTwiVg" style=3D"text-decoration:none"> <img alt=3D"Google Plus"=
+ src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" heigh=
+t=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6p=
+x"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;=
+ru=3Dhttp://brighterkashmir.com/continuing-attacks/&amp;ss=3Dfb&amp;rt=3DCo=
+ntinuing+Attacks&amp;cd=3DKhQxMjI1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUhdEbVl8ze762FYdrqDArVxTwiVg" style=3D"t=
+ext-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/=
+alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://brighterkashmir.com/=
+continuing-attacks/&amp;ss=3Dtw&amp;rt=3DContinuing+Attacks&amp;cd=3DKhQxMj=
+I1NTk5MTgzMjczMzU2NTc5OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJ=
+HsmUhdEbVl8ze762FYdrqDArVxTwiVg" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttp://brighterkashmir.com/continuing-attacks/&amp;source=3Dalerts=
+mail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;v=
+ertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </=
+td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></=
+td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-c=
+olor:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;padding=
+:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family:=
+Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg&amp;start=3D1547548145&amp;end=3D1547619792&amp;source=3D=
+alertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk#=
+history" style=3D"text-decoration:none;vertical-align:middle;color:#427fed"=
+>  See more results  </a> <span style=3D"font-size:12px;padding-left:15px;p=
+adding-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/al=
+erts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNTU5O=
+TE4MzI3MzM1NjU3OTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;emai=
+l=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:none;verti=
+cal-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </table> =
+<table style=3D"padding-top:6px;font-size:12px;color:#252525;text-align:cen=
+ter;width:100%"> <tr> <td style=3D"font-family:Arial">  You have received t=
+his email because you have subscribed to <b>Google Alerts</b>. <div> <a hre=
+f=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&a=
+mp;gl=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk&amp;s=3DAB2Xq4jbm6iKDxmg=
+7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsub=
+scribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <=
+a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk" style=3D"text-decoration:=
+none;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <t=
+d style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://=
+www.google.com/alerts/feeds/11904403995941195721/13269326071362937275" styl=
+e=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gstatic.c=
+om/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px =
+8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line-heig=
+ht:16px;vertical-align:middle"> Receive this alert as RSS feed </span> </a>=
+ </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> =
+<a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&am=
+p;gl=3DUS&amp;msgid=3DMTIyNTU5OTE4MzI3MzM1NjU3OTk&amp;s=3DAB2Xq4jbm6iKDxmg7=
+lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427=
+fed"> <div style=3D"display:inline;line-height:16px;vertical-align:middle">=
+ Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--00000000000000dea0057f8d50a4--

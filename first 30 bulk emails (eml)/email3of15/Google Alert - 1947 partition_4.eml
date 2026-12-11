@@ -1,0 +1,248 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a901:0:0:0:0:0 with SMTP id c1csp8644013iod;
+        Sat, 26 Dec 2020 13:16:46 -0800 (PST)
+X-Received: by 2002:a25:680c:: with SMTP id d12mr56572623ybc.336.1609017406709;
+        Sat, 26 Dec 2020 13:16:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1609017406; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Jc8lUPOvQ9aBbHptRMLBtKt3Hbhsr8f+ctGKloYeLRfUjVTPUqM3RF9vXSG/XyhcWK
+         wEmtQ4y9Y4OpNOXnfO+6TOI4NbFa9xdJ4x2cMyh2ShiZFONGRi2nAV07D4Cogdi9fm1g
+         OP1wTbJhMwDGFMWuXdjpiif7Bnxme1jjWe5uIJotjjKH6Pz8MhUpUKHmOGoP9JFM7pii
+         GDB/cnB54zgw3XdM6/BNPqxB4D268FGoK3veGTknkKhJn5VoBkCd9VT8xm0RTdRRYJHO
+         5EKMiPFrg0QI6J9/0mmrnUQKWAGuEHn/0PIrNEHfseRtEKGCReNbcA97WzhBl7jJRZZT
+         PUXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=hxc3LZghMFGEVaZ0cyPA9SPNHnxU5V/dHKQejslvfLE=;
+        b=RWakm2RWivXqMs3sfiw6gQjgx0M6CR+aoQ/4Oi/LFsjpsyj7YY5IzG3MpTu4yEAWB/
+         iRTqzb78NbfZQxUz4FhFfwuxSjxiyiRbYvOYk4JdY+i3027wC1xuNhEyLPzVgPiAIQg4
+         sCmxbF0TNYL3uWDQKBQgIwJjSZKVscBMUWbAc8UFbo9dBZTfR8YT5h1eQIOOea8Dx7z9
+         L1IdxkgTedDa1m71SZXLZNbtzjIPAgVuwc5mjhrElrS0DrGiDsUASqHoOLABxAJfGMhN
+         hxk8psPMWBULxCeaEJD1IRjZrUdRZkijEce7mfOXME3NuOS+RZAudHLLUKGdTTxRPZ7H
+         u2tw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=O2xi5G7K;
+       spf=pass (google.com: domain of 3pqjnxxqkadmvddvatpatgih-cdgteanvddvat.rdb@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3PqjnXxQKADMVddVaTPaTgih-cdgTeanVddVaT.Rdb@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3PqjnXxQKADMVddVaTPaTgih-cdgTeanVddVaT.Rdb@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id r15sor9177142ybb.137.2020.12.26.13.16.46
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 26 Dec 2020 13:16:46 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3pqjnxxqkadmvddvatpatgih-cdgteanvddvat.rdb@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=O2xi5G7K;
+       spf=pass (google.com: domain of 3pqjnxxqkadmvddvatpatgih-cdgteanvddvat.rdb@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3PqjnXxQKADMVddVaTPaTgih-cdgTeanVddVaT.Rdb@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=hxc3LZghMFGEVaZ0cyPA9SPNHnxU5V/dHKQejslvfLE=;
+        b=O2xi5G7KIOducz8ulFjc7TZz0RIYHtxjZxFu52nA71+DRWKSAVW4x3mE9DEVLq4VyX
+         ucYQnGnCWk2SvMu1HIMfQv79BAONmaRgDOi3Or3z3sTIMEgGY0OKSZznrYqqZDPzyu3q
+         rezRgrIn6rGL0v9/XR+1s9xlBukil6Yje8aLRZWmauULHnn58l9HSqRmZTuuqf+3e//t
+         fuxBwyb4IIs7zq+d/Mrmnj6yU+s+D+v6rD79AAFm7ASLWW/3+2siJR6eAnbsYBsTBfPJ
+         JL97hVqskkMFL0xJv3EnKYT0mfGS3u27JQ5uH+Jg7gOsYqJBLHMpNJP+IDsvhtf/OmbS
+         F4KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=hxc3LZghMFGEVaZ0cyPA9SPNHnxU5V/dHKQejslvfLE=;
+        b=b/LiL4BuQNWSvUlRMYBOgJhYM+1UuQP6TA2vv8MsJP2zpQqQzyh9lBC6FNVWkkODMm
+         IVjbQ44P1uiEOMqKFi5MmvEwMQPV4OXQ7f7+DNHymOYupz3hQnDnUld+KSBC9ymxxAt9
+         VOgJRc1IeJAPB+kLgA5dIa0lKcQ+Fou4rLIk+bkL7nEFYZX/IzpMVklZYRKabvWk1Uq2
+         5YEga+JEaArCE/LJ22bzEPDMl5rFp9TdFqfiAXbjO1gjVxyFX3pO3QCIzW1ozQ/ld59V
+         ZY1N64mpjL+4BPmLr0xtIYxwsIpkec7JP80tt6O7c2uhnwO0w52IO8F3KpA9A6ciqrfs
+         Xeaw==
+X-Gm-Message-State: AOAM53004m9Sw3vgf0jOJmDlC7KdXtqu9A6kBdwyxr5cqVlINp49Um/n
+	4mp2hnQq150=
+X-Google-Smtp-Source: ABdhPJzIfSydKW5R5NZQFY8z0ypHAy5u3VVPOfq8RuV1Nxb3424lFLMvkSoBBwePH315B75urY4=
+MIME-Version: 1.0
+X-Received: by 2002:a25:df4b:: with SMTP id w72mr41940457ybg.130.1609017406050;
+ Sat, 26 Dec 2020 13:16:46 -0800 (PST)
+Date: Sat, 26 Dec 2020 13:16:46 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000ecd1c905b7648ef0@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000ecd1b205b7648eed"
+
+--000000000000ecd1b205b7648eed
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 1 new result for [1947 partition] ===
+
+In memory of Quaid-e-Azam
+PakTribune.com
+Knowing the ill-intentions of the Congress leaders and the British who were
+against the partitioning of India, Mr. Jinnah told him not to divulge his
+...
+<https://www.google.com/url?rct=j&sa=t&url=https://www.paktribune.com/article-details/in-memory-of-quaid-e-azam&ct=ga&cd=CAEYACoUMTYzNTY5MjA1MzA0MDMwMzI5MTAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNEvg0N762cf2S_OOG0w80KQfzkbiA>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTYzNTY5MjA1MzA0MDMwMzI5MTA&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTYzNTY5MjA1MzA0MDMwMzI5MTA>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTYzNTY5MjA1MzA0MDMwMzI5MTA>
+
+--000000000000ecd1b205b7648eed
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 26, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "In memory of Quaid-e-Azam"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1608970107\u0026end=3D1609017406\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTYzNTY5MjA1MzA0MDMwMzI5MTA=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "In memory of Quaid-e-Azam",
+      "description": "Knowing the ill-intentions of the Congress leaders an=
+d the British who were against the partitioning of India, Mr. Jinnah told h=
+im not to divulge his ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.paktribune.com/article-details/in-memory-of-quaid-e-azam\u0026ct=
+=3Dga\u0026cd=3DCAEYACoUMTYzNTY5MjA1MzA0MDMwMzI5MTAyGjQ0MjhmMGU5YjBkNTU2YzE=
+6Y29tOmVuOlVT\u0026usg=3DAFQjCNEvg0N762cf2S_OOG0w80KQfzkbiA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTYzNTY5MjA1MzA0MDMwMzI5MTA" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNjM1NjkyMDUzMDQwMzAzMjkxMA" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 26, 20=
+20</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://w=
+ww.paktribune.com/article-details/in-memory-of-quaid-e-azam&amp;ct=3Dga&amp=
+;cd=3DCAEYACoUMTYzNTY5MjA1MzA0MDMwMzI5MTAyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuO=
+lVT&amp;usg=3DAFQjCNEvg0N762cf2S_OOG0w80KQfzkbiA" itemprop=3D"url" style=3D=
+"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-heig=
+ht:20px"> <span itemprop=3D"name">In memory of Quaid-e-Azam</span> </a> </s=
+pan>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publis=
+her" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"co=
+lor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373=
+"> <span itemprop=3D"name">PakTribune.com</span> </a> </div> <div itemprop=
+=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:1=
+2px;line-height:18px">Knowing the ill-intentions of the Congress leaders an=
+d the British who were against the <b>partitioning</b> of <b>India</b>, Mr.=
+ Jinnah told him not to divulge his&nbsp;...</div> </div>   <table> <tr> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.paktribune.com/art=
+icle-details/in-memory-of-quaid-e-azam&amp;ss=3Dfb&amp;rt=3DIn+memory+of+Qu=
+aid-e-Azam&amp;cd=3DKhQxNjM1NjkyMDUzMDQwMzAzMjkxMDIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM&amp;ssp=3DAMJHsmXD-WU5gY9sqbTbdILbBwnuKKH0Lw" style=3D"text-de=
+coration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts=
+/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td w=
+idth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/=
+alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.paktribune.com/articl=
+e-details/in-memory-of-quaid-e-azam&amp;ss=3Dtw&amp;rt=3DIn+memory+of+Quaid=
+-e-Azam&amp;cd=3DKhQxNjM1NjkyMDUzMDQwMzAzMjkxMDIaNDQyOGYwZTliMGQ1NTZjMTpjb2=
+06ZW46VVM&amp;ssp=3DAMJHsmXD-WU5gY9sqbTbdILbBwnuKKH0Lw" style=3D"text-decor=
+ation:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/ima=
+ges/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=
+=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts/feedback?ffu=3Dhttps://www.paktribune.com/article-details/in=
+-memory-of-quaid-e-azam&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTYzNTY5MjA1MzA0MDMwMzI5MTA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;f=
+ont-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div>=
+ </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"=
+3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;verti=
+cal-align:middle;text-align:center;padding:10px 10px 10px 10px;line-height:=
+20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.go=
+ogle.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D160=
+8970107&amp;end=3D1609017406&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DU=
+S&amp;msgid=3DMTYzNTY5MjA1MzA0MDMwMzI5MTA#history" style=3D"text-decoration=
+:none;vertical-align:middle;color:#427fed">  See more results  </a> <span s=
+tyle=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</=
+span> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzNTY5MjA1MzA0MDMwMzI5MTA&amp;s=3DAB2Xq4=
+jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchiv=
+e.org" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">E=
+dit this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;f=
+ont-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=
+=3D"font-family:Arial">  You have received this email because you have subs=
+cribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/ale=
+rts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzNTY5=
+MjA1MzA0MDMwMzI5MTA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padd=
+ing:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.c=
+om/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzNTY5M=
+jA1MzA0MDMwMzI5MTA" style=3D"text-decoration:none;color:#427fed">  View all=
+ your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0p=
+x 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11=
+904403995941195721/13269326071362937275" style=3D"text-decoration:none;colo=
+r:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" a=
+lt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:mid=
+dle"> <span style=3D"display:inline;line-height:16px;vertical-align:middle"=
+> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D=
+"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.=
+com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYzNTY5=
+MjA1MzA0MDMwMzI5MTA&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=
+=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display:in=
+line;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> </t=
+d> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000ecd1b205b7648eed--

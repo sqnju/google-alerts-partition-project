@@ -1,0 +1,337 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp10655964ioa;
+        Sun, 30 Dec 2018 13:11:12 -0800 (PST)
+X-Received: by 2002:a25:3b94:: with SMTP id i142mr35632960yba.507.1546204272547;
+        Sun, 30 Dec 2018 13:11:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1546204272; cv=none;
+        d=google.com; s=arc-20160816;
+        b=PvUyuGHAcD75z5q+gmFkHnNAPsDb8e8eJ93enb2Ce2kOzWgOlqHXBOtqCwcDTiSbvb
+         FO8S9SEsPsplNlEFBMqrL9UemPLmoiePAi7XmjimoGMH8C/Ptld0iTU7GKTzlBqR//x0
+         czVtnesO11LKrBhv9fLS/FJXoEni8QqFso6ecoYkrdE+b4xGu+0anuwcjsTxrTTZwr7W
+         WkzZcRWeheQceI+Fwa5KZ2ZQquBDvdxlYnyf20YByibXR+ZvRkLXmPFOnqC0hyHvlc4s
+         WBdb91A4bjDJoQ7NwvohJeaiaIkbs+eq7kq6LFHKc2xEL44HMkPlhYYLfdtkc4JOK1GI
+         CYYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=bBRcDhYCgaVl1YO+z7TCEE4TUqrWw5K0NHPbQX8FMbo=;
+        b=bMUQaSjYdDSyzfvkRQAruP3W1McpTIzvmO+MFsCsG0zcAmW3tlAdtqogMY+cEGjQ4g
+         w8wW+dY7n02HNLnDS89+T4pOv4MaOZlbdX3tmJiOrfXjP9Fwq4IOEIA33jw62zcyo0Vd
+         cf2wh9hK0WvO2CkPt/sXaG8gwGQfdEMG9CxLWguHRRW5bHBjQOVD3DyGi5rcssFe8HCb
+         16ScaAwib3qMxxoiEI7dwaG2Zsyqg6SKCiE1uMBNgBrJsv2QacjrPQW5Xd8ar6ix+x4h
+         zE+bsVauM24k5Nk2/jNPdZCBvmAxa8qby739SwoXhcUWyokkd3WTs9ugQvH2tYD4MDxr
+         9Heg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=XmxqS+Z5;
+       spf=pass (google.com: domain of 3cdqpxbqkagujrrjohdohuwv-qruhsobjrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3cDQpXBQKAGUJRRJOHDOHUWV-QRUHSObJRRJOH.FRP@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3cDQpXBQKAGUJRRJOHDOHUWV-QRUHSObJRRJOH.FRP@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id j3sor4321761ybo.141.2018.12.30.13.11.12
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 30 Dec 2018 13:11:12 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3cdqpxbqkagujrrjohdohuwv-qruhsobjrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=XmxqS+Z5;
+       spf=pass (google.com: domain of 3cdqpxbqkagujrrjohdohuwv-qruhsobjrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3cDQpXBQKAGUJRRJOHDOHUWV-QRUHSObJRRJOH.FRP@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=bBRcDhYCgaVl1YO+z7TCEE4TUqrWw5K0NHPbQX8FMbo=;
+        b=XmxqS+Z5ojCTQglNi6vXJW1VZjFwUSNqdzbQIs71sJ8hGezCdBKifaoUoQJbxpAu1S
+         c5DvNMY3pF8HoMU23A6H406yzVpthNS1EPs94tPUDM+A7c7upEDZqqSacnEppKDUjy8I
+         9TKNwYWTuV5NLBjZHTkZKbWbGUcCuam/8c7piO/PaB5oc77hGs1+RndXdOarykOVryOz
+         65slBMwOqzptJ3R4FLeEaKDoEvruTsIsWvwsPvyqbcmPTNCbSFARHnWU/GhayzsgJcs/
+         JTjLBRlji/0z3Jzghkq6G1patzRpWLJ1yq7ZmLYpx5f1/7xDAmTYXMrhaO8/iIsSNnAB
+         0TgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=bBRcDhYCgaVl1YO+z7TCEE4TUqrWw5K0NHPbQX8FMbo=;
+        b=ZsQLeca4JfEgBrEzMuhk7ogiEJnLXv3rGD/XxjSisU9Cdxud0NWiGaIS3BsCSLPEig
+         zcZThdrTAcgI4z1QwFD5LEDEB7Tz6X8aEwt0N5nlcp7xIzWI7I3kH2iuUMknBarAwlrz
+         ss9p00pM/5rdXzESCflTFFvR2jGVpKxRpw4svnpyUg3X5/WVE8j0tY+k7yRawtvoZuCX
+         18PiddrFiolBGMWfa45RvRWUZZB5ynVrt3lIP4UIgGZFrnmkX15DWh0pS/22iFxo3T69
+         qveJ1g8TYdz2Kv9dc7GudlZ7p2uGrcQq6IQYYSRVsHvvuIYZWuTwtvZPtNUkf8qvpSQN
+         a8Yw==
+X-Gm-Message-State: AJcUukfDtJlL5XAQuxXGYkzV/wAu93pfLHmFG/wSKFBzoIubD4TyxEr2
+	VpDeDlXZzUA=
+X-Google-Smtp-Source: ALg8bN4btsyuqOT7tIPb0EFQs5H+9DQ012WPijD+XoBdX1EQ/octLYsiv0TvX6F0NXHpVnZrN8A=
+MIME-Version: 1.0
+X-Received: by 2002:a5b:2c7:: with SMTP id h7mr14074701ybp.53.1546204272300;
+ Sun, 30 Dec 2018 13:11:12 -0800 (PST)
+Date: Sun, 30 Dec 2018 13:11:12 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000669359057e43bc0d@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000669339057e43bc0a"
+
+--000000000000669339057e43bc0a
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpCaGFn
+YXQgU2luZ2ggc3RyZXNzZWQgJ3JlbGlnaW9uLWZyZWUgcG9saXRpY3MnDQpUaGUgVHJpYnVuZQ0K
+4oCcVGhpcyBwb2xpY3kgdWx0aW1hdGVseSBsZWQgdG8gUGFydGl0aW9uIGluIDE5NDcuIEhlLCB0
+aHVzLCBzdGFuZHMgb3V0IGluDQpib2xkIHJlbGllZiBhcyBhIG1vZGVybiBuYXRpb25hbCBsZWFk
+ZXIgYW5kIHRoaW5rZXIsIGVtcGhhc2lzaW5nIHRoZQ0Kc2VwYXJhdGlvbiAuLi4NCjxodHRwczov
+L3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy50cmlidW5laW5k
+aWEuY29tL25ld3MvbmF0aW9uL2JoYWdhdC1zaW5naC1zdHJlc3NlZC1yZWxpZ2lvbi1mcmVlLXBv
+bGl0aWNzLzcwNjQzNi5odG1sJmN0PWdhJmNkPUNBRVlBQ29VTVRZd09USXdNRFU1TkRBM01qWXpO
+RFUyTURJeUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNORTdC
+ek9JOWRITkZnX2prczZjeEtTeE1yTnRXZz4NCg0KQnVzaW5lc3MgYW5kIHdlbGZhcmUNCkRhaWx5
+IFRpbWVzDQpBdCB0aGUgdGltZSBvZiBwYXJ0aXRpb24gKDE5NDcpIHdoZW4gUGFraXN0YW4gY2Ft
+ZSBpbnRvIGJlaW5nLCB0aGUgYmFsYW5jZQ0KZnVuZCBvZiAxOC4yIG1pbGxpb24gcnVwZWVzIHdh
+cyB0cmFuc2ZlcnJlZCB0byBQYWtpc3RhbiBhcyBwZXIgdGhlDQpwcm9wb3J0aW9uIC4uLg0KPGh0
+dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vZGFpbHl0aW1l
+cy5jb20ucGsvMzM4OTk0L2J1c2luZXNzLWFuZC13ZWxmYXJlLyZjdD1nYSZjZD1DQUVZQVNvVU1U
+WXdPVEl3TURVNU5EQTNNall6TkRVMk1ESXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21W
+dU9sVlQmdXNnPUFGUWpDTkUtU25iVmFBX0lvSThJamtCXzZVUTVWOVprZHc+DQoNCg0KLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNn
+aWQ9TVRZd09USXdNRFU1TkRBM01qWXpORFUyTURJJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50
+c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6
+Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNn
+aWQ9TVRZd09USXdNRFU1TkRBM01qWXpORFUyTURJPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3Vy
+IGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFp
+bCZobD1lbiZnbD1VUyZtc2dpZD1NVFl3T1RJd01EVTVOREEzTWpZek5EVTJNREk+DQo=
+--000000000000669339057e43bc0a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 30, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Bhagat Singh stressed 'religion-free politics'"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Business and welfare"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1546198416\u0026end=3D1546204272\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTYwOTIwMDU5NDA3MjYzNDU2MDI=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Bhagat Singh stressed 'religion-free politics'",
+      "description": "=E2=80=9CThis policy ultimately led to Partition in 1=
+947. He, thus, stands out in bold relief as a modern national leader and th=
+inker, emphasising the separation ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.tribuneindia.com/news/nation/bhagat-singh-stressed-religion-free-p=
+olitics/706436.html\u0026ct=3Dga\u0026cd=3DCAEYACoUMTYwOTIwMDU5NDA3MjYzNDU2=
+MDIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNE7BzOI9dHNFg_jks6=
+cxKSxMrNtWg"
+    }, {
+      "type": "LINK",
+      "title": "Business and welfare",
+      "description": "At the time of partition (1947) when Pakistan came in=
+to being, the balance fund of 18.2 million rupees was transferred to Pakist=
+an as per the proportion ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://dailytimes.com.pk/338994/business-and-welfare/\u0026ct=3Dga\u0026cd=3D=
+CAEYAioUMTYwOTIwMDU5NDA3MjYzNDU2MDIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0=
+026usg=3DAFQjCNE-SnbVaA_IoI8IjkB_6UQ5V9Zkdw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTYwOTIwMDU5NDA3MjYzNDU2MDI" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNjA5MjAwNTk0MDcyNjM0NTYwMg" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 30, 20=
+18</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://w=
+ww.tribuneindia.com/news/nation/bhagat-singh-stressed-religion-free-politic=
+s/706436.html&amp;ct=3Dga&amp;cd=3DCAEYACoUMTYwOTIwMDU5NDA3MjYzNDU2MDIyGjQ0=
+MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNE7BzOI9dHNFg_jks6cxKSxMrNt=
+Wg" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:=
+none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Bhagat Singh=
+ stressed &#39;religion-free politics&#39;</span> </a> </span>  <div> <div =
+style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D=
+"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-=
+size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=
+=3D"name">The Tribune</span> </a> </div> <div itemprop=3D"description" styl=
+e=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px"=
+>=E2=80=9CThis policy ultimately led to <b>Partition</b> in <b>1947</b>. He=
+, thus, stands out in bold relief as a modern national leader and thinker, =
+emphasising the separation&nbsp;...</div> </div>    <div style=3D"font-size=
+:12px;line-height:18px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;=
+sa=3Dt&amp;url=3Dhttps://www.thehansindia.com/posts/index/National/2018-12-=
+31/Bhagat-Singh-was-wary-of-fundamentalists-Irfan-Habib/467082&amp;ct=3Dga&=
+amp;cd=3DCAEYACoUMTYwOTIwMDU5NDA3MjYzNDU2MDIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOm=
+VuOlVT&amp;usg=3DAFQjCNEcPXmPN_GoxAdb-dsWZdcdMQMNtg" style=3D"color:#427FED=
+;text-decoration:none">Bhagat Singh was wary of fundamentalists: Irfan Habi=
+b</a> <span style=3D"color:#737373"> - <a style=3D"text-decoration:none;col=
+or:#737373">The Hans India</a></span> </div>   <div style=3D"padding:0px 0p=
+x 8px 0px"> <a href=3D"http://news.google.com/news/story?ncl=3Dhttps://www.=
+tribuneindia.com/news/nation/bhagat-singh-stressed-religion-free-politics/7=
+06436.html&amp;hl=3Den&amp;geo=3DUS" target=3D"_blank" style=3D"font-size:1=
+0px;color:#427FED;text-decoration:none"> Full Coverage </a> </div>   <table=
+> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www=
+.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.tribunein=
+dia.com/news/nation/bhagat-singh-stressed-religion-free-politics/706436.htm=
+l&amp;ss=3Dgp&amp;rt=3DBhagat+Singh+stressed+%27religion-free+politics%27&a=
+mp;cd=3DKhQxNjA5MjAwNTk0MDcyNjM0NTYwMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM=
+&amp;ssp=3DAMJHsmXkafriB4kuNEBTmlGmzT0uFHVErg" style=3D"text-decoration:non=
+e"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/g=
+p-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"1=
+6" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sh=
+are?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.tribuneindia.com/news/nation/b=
+hagat-singh-stressed-religion-free-politics/706436.html&amp;ss=3Dfb&amp;rt=
+=3DBhagat+Singh+stressed+%27religion-free+politics%27&amp;cd=3DKhQxNjA5MjAw=
+NTk0MDcyNjM0NTYwMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXka=
+friB4kuNEBTmlGmzT0uFHVErg" style=3D"text-decoration:none"> <img alt=3D"Face=
+book" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttps://www.tribuneindia.com/news/nation/bhagat-singh-stressed-re=
+ligion-free-politics/706436.html&amp;ss=3Dtw&amp;rt=3DBhagat+Singh+stressed=
++%27religion-free+politics%27&amp;cd=3DKhQxNjA5MjAwNTk0MDcyNjM0NTYwMjIaNDQy=
+OGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXkafriB4kuNEBTmlGmzT0uFHVEr=
+g" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.=
+gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16=
+"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a h=
+ref=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.tribuneindi=
+a.com/news/nation/bhagat-singh-stressed-religion-free-politics/706436.html&=
+amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYwOTIwMDU5NDA=
+3MjYzNDU2MDI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text=
+-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as =
+irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padd=
+ing-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema=
+.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:1=
+8px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-famil=
+y:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://dailyti=
+mes.com.pk/338994/business-and-welfare/&amp;ct=3Dga&amp;cd=3DCAEYAioUMTYwOT=
+IwMDU5NDA3MjYzNDU2MDIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCN=
+E-SnbVaA_IoI8IjkB_6UQ5V9Zkdw" itemprop=3D"url" style=3D"color:#427fed;displ=
+ay:inline;text-decoration:none;font-size:16px;line-height:20px"> <span item=
+prop=3D"name">Business and welfare</span> </a> </span>  <div> <div style=3D=
+"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemt=
+ype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12p=
+x"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name=
+">Daily Times</span> </a> </div> <div itemprop=3D"description" style=3D"col=
+or:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">At the =
+time of <b>partition</b> (<b>1947</b>) when Pakistan came into being, the b=
+alance fund of 18.2 million rupees was transferred to Pakistan as per the p=
+roportion&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"pa=
+dding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&am=
+p;gl=3DUS&amp;ru=3Dhttps://dailytimes.com.pk/338994/business-and-welfare/&a=
+mp;ss=3Dgp&amp;rt=3DBusiness+and+welfare&amp;cd=3DKhQxNjA5MjAwNTk0MDcyNjM0N=
+TYwMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUCBez4irx4Wrem8S=
+OblWu_f1xorg" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=
+=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://dailytimes.com.pk/338994/business-and-welfare/&amp;ss=3Dfb&amp;r=
+t=3DBusiness+and+welfare&amp;cd=3DKhQxNjA5MjAwNTk0MDcyNjM0NTYwMjIaNDQyOGYwZ=
+TliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUCBez4irx4Wrem8SOblWu_f1xorg" st=
+yle=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gsta=
+tic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></=
+a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://w=
+ww.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://dailytimes.=
+com.pk/338994/business-and-welfare/&amp;ss=3Dtw&amp;rt=3DBusiness+and+welfa=
+re&amp;cd=3DKhQxNjA5MjAwNTk0MDcyNjM0NTYwMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW4=
+6VVM&amp;ssp=3DAMJHsmUCBez4irx4Wrem8SOblWu_f1xorg" style=3D"text-decoration=
+:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/t=
+w-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"p=
+adding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts/feedback?ffu=3Dhttps://dailytimes.com.pk/338994/business-and-welf=
+are/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYwOTIwMD=
+U5NDA3MjYzNDU2MDI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D=
+"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Fla=
+g as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D=
+"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle=
+" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;te=
+xt-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px sol=
+id #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1546198416&amp;end=
+=3D1546204272&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TYwOTIwMDU5NDA3MjYzNDU2MDI#history" style=3D"text-decoration:none;vertical-=
+align:middle;color:#427fed">  See more results  </a> <span style=3D"font-si=
+ze:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=
+=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTYwOTIwMDU5NDA3MjYzNDU2MDI&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYwOTIwMDU5NDA3MjYzND=
+U2MDI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decora=
+tion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px=
+ 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYwOTIwMDU5NDA3MjYzNDU2=
+MDI" style=3D"text-decoration:none;color:#427fed">  View all your alerts  <=
+/a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fami=
+ly:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195=
+721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <im=
+g src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bord=
+er=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span sty=
+le=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this =
+alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTYwOTIwMDU5NDA3MjYzNDU=
+2MDI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000669339057e43bc0a--

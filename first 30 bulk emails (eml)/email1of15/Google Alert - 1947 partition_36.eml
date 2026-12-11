@@ -1,0 +1,319 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6838:a04f:0:0:0:0 with SMTP id w15csp2639989nki;
+        Mon, 14 Jun 2021 01:26:32 -0700 (PDT)
+X-Received: by 2002:a25:d448:: with SMTP id m69mr22464115ybf.422.1623659192733;
+        Mon, 14 Jun 2021 01:26:32 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1623659192; cv=none;
+        d=google.com; s=arc-20160816;
+        b=KbCGzXrcwmFspKx9vfirKhkswaVhSL1SQ9lO1da7jYORBMs2lq3eklaZobNvMM0Fcz
+         j2xMksykR8ls4kow8acN9RYl4crsh2wFNfMYsQtw1/3KL+3M7267zIeJV6b/akSu2Wi4
+         PxQZDMAkPhl2TZCzqvVCmLVTsJao4R9Vre4z8ZZ8tmISCvsEPoUP7sfivPOP5V2Zz0wW
+         HWPeiYMPl3xAyBPMAivmvAuJrD5J4+llrwIsljWOkHiAN0b+MlUQekU1e707nreXd8YJ
+         gLQqgtnCphNEDUkHOgHe3UNsdqt7md7ypgHfIpIRHARk+O982d1qTrgaPhbBoSzzmicO
+         yXng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=yGl3PAwrLZAqtKrQEeUzXVfpSGDLrPtc+VmahWXih7w=;
+        b=jUIQKz/xgXbZQtiWQ3q+qYsQGt4+dHYS+KyXniKJjzCpf4L5jwPfISi8wgC2+xFvwO
+         vAtYQpBFJVBxN6hGZmtoxG1xsdqkYKQyzV5oM2lsTqM8e1uW+YGnPWb/x1J0Q4GgHMyi
+         l8v3LlAjh1olnEV9pUnwIhU3u888haT6KfHYj/1Ea4smz5BI+qotUseBDazuoCQAFoCn
+         mAoq6bNFRuWJKTcPcjIlmmBV5kcfmFG18hE2sLda8apieXV+fT9x/BayeAsuefE2nfmr
+         B6nEWcvrwbdllbjaPJT6549N2hpIPsS521nhkF8L4KqVBK1UTolxqciYfLNkVQPjI9aE
+         1/Yw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=bymqcfxl;
+       spf=pass (google.com: domain of 3ublhybqkaacnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3uBLHYBQKAAcnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3uBLHYBQKAAcnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id c5sor663293ybo.129.2021.06.14.01.26.32
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 14 Jun 2021 01:26:32 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3ublhybqkaacnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=bymqcfxl;
+       spf=pass (google.com: domain of 3ublhybqkaacnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3uBLHYBQKAAcnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=yGl3PAwrLZAqtKrQEeUzXVfpSGDLrPtc+VmahWXih7w=;
+        b=bymqcfxlfd73bAd3wTIo7GNXQZxJFpkqh/meqlomdp/YIGWQErYw79Sb1sGyQ/2U1h
+         e3V9jQ60hlIjrSWdqn9uy8kPB6TNMDjsnAIlodic/oQIYnmF874sR9X1Ao1dCa9UTja6
+         W4TJDZi4dPj87UwcCYlmmwz6z7PDAB2X4VcLKqwkNQS5XPd7+KYs+lmyy3Fqq/BFtAEJ
+         Xagy+4kbWRWBPpNihLKICtsU0YbZk387l4VHg0erhaQyua/UW+cZmIKsWoBuGATBi1E7
+         1hVgtUvWhqgDLx0JLiYOtIjwnVea/1qNtYvz+wTXlEmKBSPp4z9mRRI06yfRXoWanB1S
+         hSgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=yGl3PAwrLZAqtKrQEeUzXVfpSGDLrPtc+VmahWXih7w=;
+        b=KIO4K5YF9bM7mxn5sOwTndxh9G2v40JvhVRp7w8pPSGziL0nCBlcvDlXl6g6/lUq1a
+         SvVCpscHsL3rrPs9utkbxqj+zp9LxXR3nSHdyPHqql42bQiVGATI5bL1V0ynDv3MgHl2
+         f/BdWvODhU7fM2cv12F4hsAwxad9RufdTsgvLoPANwsi8LJBPW2emg0ML7saI27N8tAw
+         F6t0d+QTilt5txS//XEdUSxkjQLlFDLZ9PN1aGZQgVAWaZgSaftf6ZPUnWUiX3Hufp6n
+         gaE3YPnfpKWngVGN8U1tiw7bkgHX4gOtSqULnMI4ZFVs9EMJUrRIxu+s8HqrSghXSkVL
+         B8NQ==
+X-Gm-Message-State: AOAM530i7chMuf/XCQYiYodnTuQHzWWme7KY4FTBMs90uQbz0nAw+7SI
+	qg04oytV0mY=
+X-Google-Smtp-Source: ABdhPJymQW0gkFKcmnvKNIQmi/WRLmc5jfx+IkD6c59T7+7wA3GOz25IYKCbk22qacCr53S/bGo=
+MIME-Version: 1.0
+X-Received: by 2002:a25:b793:: with SMTP id n19mr21533776ybh.488.1623659192428;
+ Mon, 14 Jun 2021 01:26:32 -0700 (PDT)
+Date: Mon, 14 Jun 2021 01:26:32 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000066a98f05c4b59d32@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000066a97705c4b59d2f"
+
+--00000000000066a97705c4b59d2f
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpOb25h
+Z2VuYXJpYW4gYnVzaW5lc3NtYW4gQmFzYW50IENoYWRoYSBkaWVzIGluIEluZGlhIGF0IGFnZSBv
+ZiA5Mg0KVGhlIE5ld3MgSW50ZXJuYXRpb25hbA0KS25vd24gYXMg4oCcR3VsYWIgUmFpICYgU29u
+c+KAnSB0aGUgc2hvcCBjYXJyaWVkIG9uIHVudGlsIDE5NDggYmVmb3JlIHRoZQ0KZmFtaWx5IG1p
+Z3JhdGVkIHRvIEluZGlhIGFmdGVyIFBhcnRpdGlvbi4gRXZlbiBpbiBoaXMgYWR2YW5jZWQgYWdl
+LCBCYXNhbnQNCi4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJs
+PWh0dHBzOi8vd3d3LnRoZW5ld3MuY29tLnBrL3ByaW50Lzg0OTQyNC1ub25hZ2VuYXJpYW4tYnVz
+aW5lc3NtYW4tYmFzYW50LWNoYWRoYS1kaWVzLWluLWluZGlhLWF0LWFnZS1vZi05MiZjdD1nYSZj
+ZD1DQUVZQUNvVU1USXlOek13TWpjeU5EYzVOVGcxTURNNU1qRXlHalEwTWpobU1HVTVZakJrTlRV
+Mll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkZoVXBSMS1rUS1GcmRkUTRSU0dOcHJMUldkQ0E+
+DQoNCkthc2htaXIgZGlzcHV0ZSBtb3JlIGRhbmdlcm91cyB0aGFuIGEgdm9sY2FubzogQVBIQw0K
+S2FzaG1pciBNZWRpYSBTZXJ2aWNlDQrigJxJdCBpcyBwdXJlbHkgYSBwb2xpdGljYWwgcHJvYmxl
+bSBpbiB0aGUgc2hhcGUgb2YgYW4gdW5maW5pc2hlZCBhZ2VuZGEgb2YNCnRoZSBwYXJ0aXRpb24g
+b2YgSW5kaWEgaW4gMTk0NyxzbyBpdCBjYW4gYmUgcmVzb2x2ZWQgcGVhY2VmdWxseSBhbmQgYW1p
+Y2FibHkNCmJ5IC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJs
+PWh0dHBzOi8vd3d3Lmttc25ld3Mub3JnL2ttcy8yMDIxLzA2LzE0L2thc2htaXItZGlzcHV0ZS1t
+b3JlLWRhbmdlcm91cy10aGFuLWEtdm9sY2Fuby1hcGhjLmh0bWwmY3Q9Z2EmY2Q9Q0FFWUFTb1VN
+VEl5TnpNd01qY3lORGM1TlRnMU1ETTVNakV5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9t
+VnVPbFZUJnVzZz1BRlFqQ05GM2Q3a1ljckxYZTlFejR6WVl4bFBIMGYwaGdBPg0KDQoNCi0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cu
+Z29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1z
+Z2lkPU1USXlOek13TWpjeU5EYzVOVGcxTURNNU1qRSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhu
+dHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBz
+Oi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1z
+Z2lkPU1USXlOek13TWpjeU5EYzVOVGcxTURNNU1qRT4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91
+ciBhbGVydHM6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21h
+aWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRJeU56TXdNamN5TkRjNU5UZzFNRE01TWpFPg0K
+--00000000000066a97705c4b59d2f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: June 14, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Nonagenarian businessman Basant Chadha dies in India at a=
+ge of 92"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Kashmir dispute more dangerous than a volcano: APHC"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1623647857\u0026end=3D1623659192\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTIyNzMwMjcyNDc5NTg1MDM5MjE=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Nonagenarian businessman Basant Chadha dies in India at age=
+ of 92",
+      "description": "Known as =E2=80=9CGulab Rai \u0026 Sons=E2=80=9D the =
+shop carried on until 1948 before the family migrated to India after Partit=
+ion. Even in his advanced age, Basant ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thenews.com.pk/print/849424-nonagenarian-businessman-basant-chadha=
+-dies-in-india-at-age-of-92\u0026ct=3Dga\u0026cd=3DCAEYACoUMTIyNzMwMjcyNDc5=
+NTg1MDM5MjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFhUpR1-kQ=
+-FrddQ4RSGNprLRWdCA"
+    }, {
+      "type": "LINK",
+      "title": "Kashmir dispute more dangerous than a volcano: APHC",
+      "description": "=E2=80=9CIt is purely a political problem in the shap=
+e of an unfinished agenda of the partition of India in 1947,so it can be re=
+solved peacefully and amicably by ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.kmsnews.org/kms/2021/06/14/kashmir-dispute-more-dangerous-than-a-v=
+olcano-aphc.html\u0026ct=3Dga\u0026cd=3DCAEYASoUMTIyNzMwMjcyNDc5NTg1MDM5MjE=
+yGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNF3d7kYcrLXe9Ez4zYYxl=
+PH0f0hgA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNzMwMjcyNDc5NTg1MDM5MjE" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMjI3MzAyNzI0Nzk1ODUwMzkyMQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">June 14, 2021</=
+a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.t=
+henews.com.pk/print/849424-nonagenarian-businessman-basant-chadha-dies-in-i=
+ndia-at-age-of-92&amp;ct=3Dga&amp;cd=3DCAEYACoUMTIyNzMwMjcyNDc5NTg1MDM5MjEy=
+GjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFhUpR1-kQ-FrddQ4RSGNpr=
+LRWdCA" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decorat=
+ion:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Nonagena=
+rian businessman Basant Chadha dies in <b>India</b> at age of 92</span> </a=
+> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"p=
+ublisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=
+=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#=
+737373"> <span itemprop=3D"name">The News International</span> </a> </div> =
+<div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0p=
+x;font-size:12px;line-height:18px">Known as =E2=80=9CGulab Rai &amp; Sons=
+=E2=80=9D the shop carried on until 1948 before the family migrated to <b>I=
+ndia</b> after <b>Partition</b>. Even in his advanced age, Basant&nbsp;...<=
+/div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <=
+a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3D=
+https://www.thenews.com.pk/print/849424-nonagenarian-businessman-basant-cha=
+dha-dies-in-india-at-age-of-92&amp;ss=3Dfb&amp;rt=3DNonagenarian+businessma=
+n+Basant+Chadha+dies+in+India+at+age+of+92&amp;cd=3DKhQxMjI3MzAyNzI0Nzk1ODU=
+wMzkyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWjydNoffJrTmaN=
+ZNBf9GislLTP0w" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=
+=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://www.thenews.com.pk/print/849424-nonagenarian-businessman-basant-=
+chadha-dies-in-india-at-age-of-92&amp;ss=3Dtw&amp;rt=3DNonagenarian+busines=
+sman+Basant+Chadha+dies+in+India+at+age+of+92&amp;cd=3DKhQxMjI3MzAyNzI0Nzk1=
+ODUwMzkyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWjydNoffJrT=
+maNZNBf9GislLTP0w" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/www.thenews.com.pk/print/849424-nonagenarian-businessman-basant-chadha-die=
+s-in-india-at-age-of-92&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTIyNzMwMjcyNDc5NTg1MDM5MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;f=
+ont-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div>=
+ </td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" i=
+temtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td=
+> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px =
+solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px=
+ 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp=
+;url=3Dhttps://www.kmsnews.org/kms/2021/06/14/kashmir-dispute-more-dangerou=
+s-than-a-volcano-aphc.html&amp;ct=3Dga&amp;cd=3DCAEYASoUMTIyNzMwMjcyNDc5NTg=
+1MDM5MjEyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNF3d7kYcrLXe9E=
+z4zYYxlPH0f0hgA" itemprop=3D"url" style=3D"color:#427fed;display:inline;tex=
+t-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name"=
+>Kashmir dispute more dangerous than a volcano: APHC</span> </a> </span>  <=
+div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" it=
+emscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#73=
+7373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <spa=
+n itemprop=3D"name">Kashmir Media Service</span> </a> </div> <div itemprop=
+=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:1=
+2px;line-height:18px">=E2=80=9CIt is purely a political problem in the shap=
+e of an unfinished agenda of the <b>partition</b> of <b>India</b> in <b>194=
+7</b>,so it can be resolved peacefully and amicably by&nbsp;...</div> </div=
+>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"h=
+ttps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www=
+.kmsnews.org/kms/2021/06/14/kashmir-dispute-more-dangerous-than-a-volcano-a=
+phc.html&amp;ss=3Dfb&amp;rt=3DKashmir+dispute+more+dangerous+than+a+volcano=
+:+APHC&amp;cd=3DKhQxMjI3MzAyNzI0Nzk1ODUwMzkyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb20=
+6ZW46VVM&amp;ssp=3DAMJHsmWhl9C5KILl1OHqeuzEgYEogVLVkQ" style=3D"text-decora=
+tion:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/ima=
+ges/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.kmsnews.org/kms/2021/06/1=
+4/kashmir-dispute-more-dangerous-than-a-volcano-aphc.html&amp;ss=3Dtw&amp;r=
+t=3DKashmir+dispute+more+dangerous+than+a+volcano:+APHC&amp;cd=3DKhQxMjI3Mz=
+AyNzI0Nzk1ODUwMzkyMTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmW=
+hl9C5KILl1OHqeuzEgYEogVLVkQ" style=3D"text-decoration:none"> <img alt=3D"Tw=
+itter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15p=
+x;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=
+=3Dhttps://www.kmsnews.org/kms/2021/06/14/kashmir-dispute-more-dangerous-th=
+an-a-volcano-aphc.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DMTIyNzMwMjcyNDc5NTg1MDM5MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9=
+JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;fo=
+nt-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> =
+</td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3=
+" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertic=
+al-align:middle;text-align:center;padding:10px 10px 10px 10px;line-height:2=
+0px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1623=
+647857&amp;end=3D1623659192&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS=
+&amp;msgid=3DMTIyNzMwMjcyNDc5NTg1MDM5MjE#history" style=3D"text-decoration:=
+none;vertical-align:middle;color:#427fed">  See more results  </a> <span st=
+yle=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</s=
+pan> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;=
+hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNzMwMjcyNDc5NTg1MDM5MjE&amp;s=3DAB2Xq4j=
+bm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive=
+.org" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">Ed=
+it this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;fo=
+nt-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D=
+"font-family:Arial">  You have received this email because you have subscri=
+bed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts=
+/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNzMwMjc=
+yNDc5NTg1MDM5MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"=
+text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:=
+0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/a=
+lerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNzMwMjcyN=
+Dc5NTg1MDM5MjE" style=3D"text-decoration:none;color:#427fed">  View all you=
+r alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0p=
+x;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/119044=
+03995941195721/13269326071362937275" style=3D"text-decoration:none;color:#4=
+27fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=
+=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middl=
+e"> <span style=3D"display:inline;line-height:16px;vertical-align:middle"> =
+Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"p=
+adding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.co=
+m/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTIyNzMwMj=
+cyNDc5NTg1MDM5MjE&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=
+=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display:in=
+line;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> </t=
+d> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000066a97705c4b59d2f--

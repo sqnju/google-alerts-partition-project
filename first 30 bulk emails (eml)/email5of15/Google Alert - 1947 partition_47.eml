@@ -1,0 +1,255 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a70b:0:0:0:0:0 with SMTP id b11csp2011441iod;
+        Sun, 10 Nov 2019 02:22:10 -0800 (PST)
+X-Received: by 2002:a25:9941:: with SMTP id n1mr15674196ybo.43.1573381330827;
+        Sun, 10 Nov 2019 02:22:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1573381330; cv=none;
+        d=google.com; s=arc-20160816;
+        b=k6M3P8d94Lsz+brYiDq9xkVqeu7SEVq64okwndGa0EeelUSvh8jzngAC3yv/ZdIS2q
+         Lm8arCuHeXG2H92HlzRok+3lC4fatfL9TP4AsWix7ioQDetgG305dVv52m1/eUK894Yw
+         Eg7Har3AvOt78IDAQ+yG/WLHQBq26Pa/ub46PfSdV3TjVy8NbxhGW5vDvMG+YeLa0WUI
+         D3cDNsh5iM3KiW+YjcP2JaBbY3k4NDlrfrXhYykCjEk/mmwXmgPbnESdo6rAzAcWnL5m
+         3QoarXQgPxg4mCUUlQZTL9kK6A0uKu+hiUWxOaeli+L5phFn8ScgUFKMnY/mfiJWgbIi
+         skVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=yiHTY9WfPtQxP8WutjC2Rgge3G3+IiN2br+A89kcpMg=;
+        b=TQ59qUX6L/nGExtlXtEcjWB6D2uGUoIB84BDbQSs9TCxLePXmI5WbDb11ipnLHZExe
+         1J+nbVkEQzIwQLucid2waiSfcLqrp6tqAhBRtRMdPl05nUEeiWYCzFF6rmprpjiCjLSF
+         zdS0gzCtS7V8XoUxa97T0kE/J0zLvS/4aD/zeG6tqIIJcZQEDEIf3QsfDyHz8DtsIvKM
+         A27UFf4wdA5C/fRRMk8nKXUj8RZKuZBVl68GvmV5i8XOWwApMEd4GJLT+iKaZPsNJatg
+         z2q70YDQAv9fZti0ZrqYzx4+bhldOSK54xnWE1nEpwRqOBICqo2so+/68UP6TYIEXww5
+         DN8g==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="nDETbwF/";
+       spf=pass (google.com: domain of 30uthxrqkak8vddvatpatgih-cdgteanvddvat.rdb@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30uTHXRQKAK8VddVaTPaTgih-cdgTeanVddVaT.Rdb@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <30uTHXRQKAK8VddVaTPaTgih-cdgTeanVddVaT.Rdb@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id u13sor7415984ybc.212.2019.11.10.02.22.10
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sun, 10 Nov 2019 02:22:10 -0800 (PST)
+Received-SPF: pass (google.com: domain of 30uthxrqkak8vddvatpatgih-cdgteanvddvat.rdb@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="nDETbwF/";
+       spf=pass (google.com: domain of 30uthxrqkak8vddvatpatgih-cdgteanvddvat.rdb@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=30uTHXRQKAK8VddVaTPaTgih-cdgTeanVddVaT.Rdb@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=yiHTY9WfPtQxP8WutjC2Rgge3G3+IiN2br+A89kcpMg=;
+        b=nDETbwF/ZLiodb8OOodrZCq5TNGmjW0zkI1OjD/pMM6JGaQJXCzD8dQm90hL+pYZpi
+         SaadTKjcyTRARKQNDuYcKktGpFZi6ZKyI2LVpE7uXmFHtv8ay1NscIXlIaO6gdl3NXNQ
+         odMXfF6VPvhROB3KgPESkW7Qqv/uk360GymBZuu+llKkYVNy4Cbp71H0cJmunbfk7uJ2
+         kTJvultLDmhbtGSN0gYgr2XlAtmJbSMJHULAafH/98ZxUJyA293Bx4UeHF4kUcgUCO+s
+         od3CCzgORi8lK+OqIxP0RZsLC5EaBPaVz1zA1Mf5ux3VK6Knajk5dYToDUyWcia2B0Ab
+         QL/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=yiHTY9WfPtQxP8WutjC2Rgge3G3+IiN2br+A89kcpMg=;
+        b=BIia7RWAqDdGHyXQ9HImh/OhqnZT1HXbT07fOb4EElleHY4WuD4zTYHbYbnrWFM9qy
+         F02ypTNk5vNJncCqhyZcaQkHK0qlL3MXmD+oqwPRllkC7YOsyBA9OP15Pas6Lyh6xfQ/
+         n3BzQJp7EDYvgPzQ3U8IlV+Mgq86+Py74neXGmvoF/2bMlTBVLUj5Bk1+56ODDkdIEf0
+         IU16EPK3wW2XWu4REQ+/R9L45Hx+sk3G8W3hy8a1IkEE158awvxpPWlv4pn7akGPBNRf
+         zakzsNRQEMxl5twKqiL/W3zN4cfRW9n+4/i/laQ/gfnhkcNXhrNKV22uarSCdiPHHORR
+         SMqA==
+X-Gm-Message-State: APjAAAVWjmqdytqARHnDNnykmlxVTcMb219iTitkZZCFbMxK59PFI9/Z
+	pXBjZNmzlbo=
+X-Google-Smtp-Source: APXvYqya6hmBhONEq8rpnjl/xs7SFvHHdffpOjYd5wxXjyrJ0iRTcYI5AgHtDDyhrxVJAEtQTkg=
+MIME-Version: 1.0
+X-Received: by 2002:a25:e791:: with SMTP id e139mr16577144ybh.348.1573381330411;
+ Sun, 10 Nov 2019 02:22:10 -0800 (PST)
+Date: Sun, 10 Nov 2019 02:22:10 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000004ba07d0596fb6301@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000004ba0620596fb63fe"
+
+--0000000000004ba0620596fb63fe
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCk1ham9y
+IGZsYXNoYmFjazogQ2hlY2sgb3V0IE1hbm1vaGFuIFNpbmdoJ3Mgc2Nob29sIHJlY29yZCBmcm9t
+IENsYXNzIDENCkZyZWUgUHJlc3MgSm91cm5hbA0KSGlzIGZhbWlseSBtaWdyYXRlZCB0byBBbXJp
+dHNhciBpbiBJbmRpYSBhdCB0aGUgdGltZSBvZiB0aGUgUGFydGl0aW9uIGluDQoxOTQ3LiBIZSBh
+dHRlbmRlZCBQYW5qYWIgVW5pdmVyc2l0eSwgZ2V0dGluZyBhbiBNQSBpbiBFY29ub21pY3MgaW4g
+MTk1NCwgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0
+cHM6Ly93d3cuZnJlZXByZXNzam91cm5hbC5pbi9pbmRpYS9tYWpvci1mbGFzaGJhY2stY2hlY2st
+b3V0LW1hbm1vaGFuLXNpbmdocy1zY2hvb2wtcmVjb3JkLWZyb20tY2xhc3MtMSZjdD1nYSZjZD1D
+QUVZQUNvVE9EYzVNRE13TmpReE1EWXpNamMyTmpZME5USWFORFF5T0dZd1pUbGlNR1ExTlRaak1U
+cGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOSDdTX3I3TFlkazRTV2gzNGo5MmczTjRVbjMzdz4NCg0K
+DQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBz
+Oi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZn
+bD1VUyZtc2dpZD1PRGM1TURNd05qUXhNRFl6TWpjMk5qWTBOUSZzPUFCMlhxNGpibTZpS0R4bWc3
+bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0K
+PGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmds
+PVVTJm1zZ2lkPU9EYzVNRE13TmpReE1EWXpNamMyTmpZME5RPg0KDQpTaWduIGluIHRvIG1hbmFn
+ZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxl
+cnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1PRGM1TURNd05qUXhNRFl6TWpjMk5qWTBOUT4NCg==
+--0000000000004ba0620596fb63fe
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: November 10, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Major flashback: Check out Manmohan Singh's school record=
+ from Class 1"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1573373565\u0026end=3D1573381330\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DODc5MDMwNjQxMDYzMjc2NjY0NQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Major flashback: Check out Manmohan Singh's school record f=
+rom Class 1",
+      "description": "His family migrated to Amritsar in India at the time =
+of the Partition in 1947. He attended Panjab University, getting an MA in E=
+conomics in 1954, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.freepressjournal.in/india/major-flashback-check-out-manmohan-singh=
+s-school-record-from-class-1\u0026ct=3Dga\u0026cd=3DCAEYACoTODc5MDMwNjQxMDY=
+zMjc2NjY0NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNH7S_r7LYd=
+k4SWh34j92g3N4Un33w"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODc5MDMwNjQxMDYzMjc2NjY0NQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM4NzkwMzA2NDEwNjMyNzY2NjQ1" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">November 10, 2019=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www=
+.freepressjournal.in/india/major-flashback-check-out-manmohan-singhs-school=
+-record-from-class-1&amp;ct=3Dga&amp;cd=3DCAEYACoTODc5MDMwNjQxMDYzMjc2NjY0N=
+TIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNH7S_r7LYdk4SWh34j92g=
+3N4Un33w" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decor=
+ation:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Major =
+flashback: Check out Manmohan Singh&#39;s school record from Class 1</span>=
+ </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=
+=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" s=
+tyle=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;col=
+or:#737373"> <span itemprop=3D"name">Free Press Journal</span> </a> </div> =
+<div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0p=
+x;font-size:12px;line-height:18px">His family migrated to Amritsar in India=
+ at the time of the <b>Partition</b> in <b>1947</b>. He attended Panjab Uni=
+versity, getting an MA in Economics in 1954,&nbsp;...</div> </div>   <table=
+> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www=
+.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.freepress=
+journal.in/india/major-flashback-check-out-manmohan-singhs-school-record-fr=
+om-class-1&amp;ss=3Dfb&amp;rt=3DMajor+flashback:+Check+out+Manmohan+Singh%2=
+7s+school+record+from+Class+1&amp;cd=3DKhM4NzkwMzA2NDEwNjMyNzY2NjQ1Mho0NDI4=
+ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWjy5KcrqqRt4jNsVWdM4UhIoXknA=
+" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.=
+gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16=
+"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https=
+://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.fre=
+epressjournal.in/india/major-flashback-check-out-manmohan-singhs-school-rec=
+ord-from-class-1&amp;ss=3Dtw&amp;rt=3DMajor+flashback:+Check+out+Manmohan+S=
+ingh%27s+school+record+from+Class+1&amp;cd=3DKhM4NzkwMzA2NDEwNjMyNzY2NjQ1Mh=
+o0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWjy5KcrqqRt4jNsVWdM4Uh=
+IoXknA" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https:/=
+/www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.freep=
+ressjournal.in/india/major-flashback-check-out-manmohan-singhs-school-recor=
+d-from-class-1&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+ODc5MDMwNjQxMDYzMjc2NjY0NQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg"=
+ style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:1=
+0px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td=
+ style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=
+=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align=
+:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bord=
+er:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/=
+alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1573373565&a=
+mp;end=3D1573381330&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DODc5MDMwNjQxMDYzMjc2NjY0NQ#history" style=3D"text-decoration:none;vert=
+ical-align:middle;color:#427fed">  See more results  </a> <span style=3D"fo=
+nt-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a h=
+ref=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&a=
+mp;gl=3DUS&amp;msgid=3DODc5MDMwNjQxMDYzMjc2NjY0NQ&amp;s=3DAB2Xq4jbm6iKDxmg7=
+lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" styl=
+e=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this al=
+ert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12=
+px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fami=
+ly:Arial">  You have received this email because you have subscribed to <b>=
+Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODc5MDMwNjQxMDYzMjc2N=
+jY0NQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decora=
+tion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px=
+ 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODc5MDMwNjQxMDYzMjc2NjY0=
+NQ" style=3D"text-decoration:none;color:#427fed">  View all your alerts  </=
+a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-famil=
+y:Arial"> <a href=3D"https://www.google.com/alerts/feeds/119044039959411957=
+21/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img=
+ src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" borde=
+r=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span styl=
+e=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this a=
+lert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px=
+ 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODc5MDMwNjQxMDYzMjc2NjY0=
+NQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"tex=
+t-decoration:none;color:#427fed"> <div style=3D"display:inline;line-height:=
+16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table>=
+ </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000004ba0620596fb63fe--

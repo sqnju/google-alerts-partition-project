@@ -1,0 +1,296 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:691a:0:0:0:0:0 with SMTP id e26csp4184235ioc;
+        Tue, 8 Sep 2020 02:39:37 -0700 (PDT)
+X-Received: by 2002:a25:27c1:: with SMTP id n184mr32579564ybn.319.1599557977769;
+        Tue, 08 Sep 2020 02:39:37 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1599557977; cv=none;
+        d=google.com; s=arc-20160816;
+        b=TuM/57z5fPMETrKhjXMGqXQdBdk/p0rD6U9qkPTx+WiE+KgNtkcQE3mDShykfBYhLa
+         nZmYfQRkxyUpKEhcDeLqq3pGjD/jVeD0pUbX8n/rEaoXjvmDF1MWbOXl1afyk5KXoGrE
+         dywBcuabkYHEeAEBKGCovZ8sp3V0cjUkiK/KoH2byLpmhurLrpttX2IqSkzSFmJGF2PC
+         DCpEzcgC8f3J3CxK8HCThPfIVWK3u8gVt28Iwpdw3Cisjset26nmvxvrQFeSRrHxbPyi
+         lO4PfhC9WdBq6pFH+VNViCBIJW+qS5b6rGKj/FfgjKCJFQawsUSMaCmIQE+fVwNMeotA
+         wXYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=HHAexA7qwVXZSoMaWym6quA6aNgZf9aN42IgRbPRl0Y=;
+        b=V2Fi/scG7P0sh6usc7hMOH/3ub8/AR5bjjBIVAjiAZVXzdSGqazQaGgbZ/LDBziReC
+         tIhp8xpai0sbKLgu9V+xhAeg/+b6l79CWEk6rwAKsopIRdUqyIeMBQFcf3RHlTBt7Rdt
+         EVykEEj1aLHRsFchHWA/X8IVzwAcsDKxMfjTWi0xOmUo8NBA4MyaSAa6nYgvvJ5DsMZP
+         bYnPynyQAzmDOUX1rTUspQh6d+hI6W1RcvXG082vY3d6e4Ii9PygPlKtdCf1gy6aKQYN
+         bY2ZJPGexGOp/L1UgDsRwjzeIZmnh4/XPWdxkXogE83NvQp0N1hcCytrQh11u2v2uR+u
+         6hyw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=nfWtoGJ9;
+       spf=pass (google.com: domain of 3wvfxxxqkafo8gg8d62d6jlk-fgj6hdq8gg8d6.4ge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3WVFXXxQKAFo8GG8D62D6JLK-FGJ6HDQ8GG8D6.4GE@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3WVFXXxQKAFo8GG8D62D6JLK-FGJ6HDQ8GG8D6.4GE@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id d195sor3833032ybc.201.2020.09.08.02.39.37
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 08 Sep 2020 02:39:37 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3wvfxxxqkafo8gg8d62d6jlk-fgj6hdq8gg8d6.4ge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=nfWtoGJ9;
+       spf=pass (google.com: domain of 3wvfxxxqkafo8gg8d62d6jlk-fgj6hdq8gg8d6.4ge@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3WVFXXxQKAFo8GG8D62D6JLK-FGJ6HDQ8GG8D6.4GE@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=HHAexA7qwVXZSoMaWym6quA6aNgZf9aN42IgRbPRl0Y=;
+        b=nfWtoGJ9huxsmmXsIXy7WgritR/4YSBexcYj+O+55LhgqF3XMD9K6Srsy4QY9Nux2h
+         NcFKcFP8ykMeHlaJh0FuIbmTGI1hqGdjEXBT1yZafeflfLMiQM4769f8jsbqhzbY3v58
+         ICoDZ1Z3c+9cQOTfSawbcJbD470CuuHcId9bFd61u27utaQsJu53qtxfMl/5RhbvuIKb
+         wUyEAWtc81aXHhKoAekw7o3i2gCUGuVtXFgKgO9hK6y5zM2ZDqV7vKufBCogqH1rFAyP
+         0NcKKHr5Ittf4sH0ddNXIKx4zuJyu2zMl1+qkurC7F+j/u6ilCLGD8y8jA0Tyigafb+2
+         93Ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=HHAexA7qwVXZSoMaWym6quA6aNgZf9aN42IgRbPRl0Y=;
+        b=ftthEHwRZkB80pN91mM0aX85mqYFBQ8KeeHVXvub/UQJ8nBbGAnXebSYqcJSoJXs+x
+         bHzucy5FsRjg9yZBD2HibsFL7KWGcmPYdO4opfnjSmJfcc2ZikO5R3LHP7ARACAanv06
+         mKXxx7bPyZSOeCfDAlS9Es3hl6nDMEp78dpBY3dsQPQGe/uQGL8sk3TjffbhUeC/fL/O
+         U3n2RkQMk7AYIkLDJTQzRN1tFK+NBCs5b45k+Q+G+JwgFNOH4SeKJZffvdYLTav+2k4P
+         yrUqJnaVR40aT+oisrjvVL9wIjtd08Cyc1wsUD8TTEhDaQN4scJJu/zT8RoKVyLqmsdM
+         5I6A==
+X-Gm-Message-State: AOAM533VdZDqApEuJiMJy7G0BQlaFGE4VTh6tFPKYFMwHAHx4GbmbwDR
+	R98M/0m5z58=
+X-Google-Smtp-Source: ABdhPJzWtmWrW/uR7IrAGjcR5Fxh/Diuwlcp0TeE93Yc6jkWAY64x8bejkYIj+EJub8ISSvne1s=
+MIME-Version: 1.0
+X-Received: by 2002:a25:d3d4:: with SMTP id e203mr33485774ybf.491.1599557977487;
+ Tue, 08 Sep 2020 02:39:37 -0700 (PDT)
+Date: Tue, 08 Sep 2020 02:39:37 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000000bba7a05aeca1dce@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000000bba5605aeca1dcb"
+
+--0000000000000bba5605aeca1dcb
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCkluZGlh
+biBNdXNsaW1zIE5lZWQgUG9saXRpY2FsIFJlcHJlc2VudGF0aW9uLCBOb3QgU2hhbSBTZWN1bGFy
+aXNtDQpUaGUgUXVpbnQNCkFmdGVyIHRoZSBQYXJ0aXRpb24gb2YgMTk0NywgdW5saWtlIE11aGFt
+bWFkIEFsaSBKaW5uYWgncyBvZmZlcmluZyBvZg0Kc2VjdWxhcmlzbSBhcyBkZXNzZXJ0IHRvIFBh
+a2lzdGFuLCBJbmRpYSBoYWQgdG8gbWFrZSBhIG1lYWwgb2YgZGlzcGFyYXRlIC4uLg0KPGh0dHBz
+Oi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vd3d3LnRoZXF1aW50
+LmNvbS92b2ljZXMvb3Bpbmlvbi9pbmRpYW4tbXVzbGltcy1sZWFkZXJzaGlwLXBvbGl0aWNhbC1y
+ZXByZXNlbnRhdGlvbi1jb25ncmVzcy1ianAtc2VjdWxhcmlzbS1oaW5kdS1yaWdodC13aW5nJmN0
+PWdhJmNkPUNBRVlBQ29UT0RVMk1UWTJNREV4TWpjM056QXdNRFkzTVRJYU5EUXlPR1l3WlRsaU1H
+UTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05FaW9WZTJ4SmNOLUMtSkdjMzA4ZmNYZHdx
+djFBPg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6
+DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWls
+JmhsPWVuJmdsPVVTJm1zZ2lkPU9EVTJNVFkyTURFeE1qYzNOekF3TURZM01RJnM9QUIyWHE0amJt
+NmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUg
+QWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwm
+aGw9ZW4mZ2w9VVMmbXNnaWQ9T0RVMk1UWTJNREV4TWpjM056QXdNRFkzTVE+DQoNClNpZ24gaW4g
+dG8gbWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3Nv
+dXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU9EVTJNVFkyTURFeE1qYzNOekF3TURZ
+M01RPg0K
+--0000000000000bba5605aeca1dcb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: September 8, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Indian Muslims Need Political Representation, Not Sham Se=
+cularism"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1599522005\u0026end=3D1599557977\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DODU2MTY2MDExMjc3NzAwMDY3MQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Indian Muslims Need Political Representation, Not Sham Secu=
+larism",
+      "description": "After the Partition of 1947, unlike Muhammad Ali Jinn=
+ah's offering of secularism as dessert to Pakistan, India had to make a mea=
+l of disparate ...",
+      "image_url": "https://i.ytimg.com/vi/WR7c9A7rFF4/maxresdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thequint.com/voices/opinion/indian-muslims-leadership-political-re=
+presentation-congress-bjp-secularism-hindu-right-wing\u0026ct=3Dga\u0026cd=
+=3DCAEYACoTODU2MTY2MDExMjc3NzAwMDY3MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\=
+u0026usg=3DAFQjCNEioVe2xJcN-C-JGc308fcXdwqv1A"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODU2MTY2MDExMjc3NzAwMDY3MQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM4NTYxNjYwMTEyNzc3MDAwNjcx" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">September 8, 2020=
+</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;borde=
+r-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> =
+NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr items=
+cope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left=
+:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font=
+-family:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&am=
+p;url=3Dhttps://www.thequint.com/voices/opinion/indian-muslims-leadership-p=
+olitical-representation-congress-bjp-secularism-hindu-right-wing&amp;ct=3Dg=
+a&amp;cd=3DCAEYACoTODU2MTY2MDExMjc3NzAwMDY3MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206=
+ZW46VVM&amp;usg=3DAFQjCNEioVe2xJcN-C-JGc308fcXdwqv1A" style=3D"text-decorat=
+ion:none"> <table align=3D"right" style=3D"display:inline;border-collapse:c=
+ollapse"> <tr> <td style=3D"padding-left:18px"></td> <td height=3D"100" wid=
+th=3D"100" valign=3D"bottom" style=3D"padding:0px 0px 0px 0px;background-re=
+peat:no-repeat;text-align:center;background-image:url(https://encrypted-tbn=
+1.gstatic.com/images?q=3Dtbn:ANd9GcR-T3cRjA3Tk9sz_9TFco-BNQL1WzQ47pp3GFo4s9=
+RyoU1Fg_0Y8jXINCY);border:1px solid #e4e4e4"> <link href=3D"https://encrypt=
+ed-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcSJQ6ok2baIK83JnUh02fEC6j_atuwOrRTQ=
+77rraZ3kAwYvnBmXGL-lPBdluw" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcR-T3cRjA3Tk9sz_9TFco-BNQL=
+1WzQ47pp3GFo4s9RyoU1Fg_0Y8jXINCY"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.thequint.com/voices/opinion/indian-muslims-leadershi=
+p-political-representation-congress-bjp-secularism-hindu-right-wing&amp;ct=
+=3Dga&amp;cd=3DCAEYACoTODU2MTY2MDExMjc3NzAwMDY3MTIaNDQyOGYwZTliMGQ1NTZjMTpj=
+b206ZW46VVM&amp;usg=3DAFQjCNEioVe2xJcN-C-JGc308fcXdwqv1A" itemprop=3D"url" =
+style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;l=
+ine-height:20px"> <span itemprop=3D"name">Indian Muslims Need Political Rep=
+resentation, Not Sham Secularism</span> </a> </span>  <div> <div style=3D"p=
+adding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtyp=
+e=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px"=
+> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">=
+The Quint</span> </a> </div> <div itemprop=3D"description" style=3D"color:#=
+252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">After the <=
+b>Partition</b> of <b>1947</b>, unlike Muhammad Ali Jinnah&#39;s offering o=
+f secularism as dessert to Pakistan, India had to make a meal of disparate&=
+nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-righ=
+t:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&=
+amp;ru=3Dhttps://www.thequint.com/voices/opinion/indian-muslims-leadership-=
+political-representation-congress-bjp-secularism-hindu-right-wing&amp;ss=3D=
+fb&amp;rt=3DIndian+Muslims+Need+Political+Representation,+Not+Sham+Seculari=
+sm&amp;cd=3DKhM4NTYxNjYwMTEyNzc3MDAwNjcxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjp=
+VUw&amp;ssp=3DAMJHsmUvyOoAKzse4obglsv-5XZTLV1tvA" style=3D"text-decoration:=
+none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/f=
+b-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"1=
+6" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sh=
+are?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thequint.com/voices/opinion/in=
+dian-muslims-leadership-political-representation-congress-bjp-secularism-hi=
+ndu-right-wing&amp;ss=3Dtw&amp;rt=3DIndian+Muslims+Need+Political+Represent=
+ation,+Not+Sham+Secularism&amp;cd=3DKhM4NTYxNjYwMTEyNzc3MDAwNjcxMho0NDI4ZjB=
+lOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmUvyOoAKzse4obglsv-5XZTLV1tvA" s=
+tyle=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gsta=
+tic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></=
+a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.thequint.com/v=
+oices/opinion/indian-muslims-leadership-political-representation-congress-b=
+jp-secularism-hindu-right-wing&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=
+=3DUS&amp;msgid=3DODU2MTY2MDExMjc3NzAwMDY3MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ah=
+ntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;colo=
+r:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div=
+> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td col=
+span=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14=
+px;vertical-align:middle;text-align:center;padding:10px 10px 10px 10px;line=
+-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https:=
+//www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;sta=
+rt=3D1599522005&amp;end=3D1599557977&amp;source=3Dalertsmail&amp;hl=3Den&am=
+p;gl=3DUS&amp;msgid=3DODU2MTY2MDExMjc3NzAwMDY3MQ#history" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#427fed">  See more results  </a> =
+<span style=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#a=
+aa">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODU2MTY2MDExMjc3NzAwMDY3MQ&amp;s=3D=
+AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partition=
+archive.org" style=3D"text-decoration:none;vertical-align:middle;color:#427=
+fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding-top=
+:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td s=
+tyle=3D"font-family:Arial">  You have received this email because you have =
+subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com=
+/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODU2=
+MTY2MDExMjc3NzAwMDY3MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" sty=
+le=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"pa=
+dding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google=
+.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODU2MTY=
+2MDExMjc3NzAwMDY3MQ" style=3D"text-decoration:none;color:#427fed">  View al=
+l your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0=
+px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1=
+1904403995941195721/13269326071362937275" style=3D"text-decoration:none;col=
+or:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" =
+alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:mi=
+ddle"> <span style=3D"display:inline;line-height:16px;vertical-align:middle=
+"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=
+=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.goog=
+le.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODU2M=
+TY2MDExMjc3NzAwMDY3MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;f=
+fu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display:=
+inline;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> <=
+/td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000000bba5605aeca1dcb--

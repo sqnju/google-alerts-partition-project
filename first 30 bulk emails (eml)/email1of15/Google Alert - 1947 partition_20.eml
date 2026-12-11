@@ -1,0 +1,313 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6838:7519:0:0:0:0 with SMTP id e25csp1338171nks;
+        Fri, 13 Aug 2021 07:23:21 -0700 (PDT)
+X-Received: by 2002:a05:6902:1144:: with SMTP id p4mr3413334ybu.418.1628864601259;
+        Fri, 13 Aug 2021 07:23:21 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1628864601; cv=none;
+        d=google.com; s=arc-20160816;
+        b=LyzZh9DodKcrpDINdQ5UAY6SLZFYs3GxGKcKtLUl14l0lviZ4zPOwuJzJa1s6CYhsm
+         A7on5Q3tu79IxdKqSrMm9Qlz1O5koBmyUMhTd3DfO5V+rb974Vv8XaIqmL5jQORnfWcY
+         FkCg29J/vrRgP/qDqZ0hJIHcyMOKtmUU2AXsqMkKIKD7am6vKuhTglqlOWa4OEPaVNEm
+         G0Y/3buzeCIxZ52sNxKNhbiesoJA6zdyNrpw8w40UBup0Vs6lmHeEOGH7MQqHJ3I9okE
+         03F6exTU73qDxXxjfY4jcQG0F14oAWU44eXlQWl3KXM1rB5B1pOx/s/aw1A4QDOpLswY
+         IW5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=zVnQJ/500AnuNhTHd9t1zwMF6X/M9xyUMSJ46tPN1Vo=;
+        b=bc/Wq1uCTcgLXmGChn9UNU+GjbOgfmY5o/bgV1h2Yw91RHKMyvYXKDoG7mo3QIuOP7
+         PODxXTWJFo7HHXfONpMt2A022H2WgyfbXSzR3qXgOCGj6TbCpaBx3rGVIRgaoSnzOZNJ
+         S0hVaHwXHXxIVKceDjpi1EHkTsyp8IBvnt4jrBLDsGzaSRezL7lzVgl8DLhODb8jOYly
+         fV8UAbqhn+QImyIdCugGtPiG+vY4hjI8pNubxtYjO6tWPqTuNerXu+46u5IU8Jpm71VN
+         zusKapnZKXkARympWw4EL55BO1i1/DcO+xmbXy2IbVF9Z1l+UNfeuUedxgukWK8tFEr4
+         B57Q==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=GGkWp1P5;
+       spf=pass (google.com: domain of 3wyawyrqkamiowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3WYAWYRQKAMIowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3WYAWYRQKAMIowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id m189sor515043ybf.136.2021.08.13.07.23.21
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 13 Aug 2021 07:23:21 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3wyawyrqkamiowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=GGkWp1P5;
+       spf=pass (google.com: domain of 3wyawyrqkamiowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3WYAWYRQKAMIowwotmitmz10-vwzmxt6owwotm.kwu@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=zVnQJ/500AnuNhTHd9t1zwMF6X/M9xyUMSJ46tPN1Vo=;
+        b=GGkWp1P5kYEYPG1KEhHIAp/bF/vfAv/pv1zlTdrZoQZ9fvEfCZr5vlr/mZiR36MlZP
+         tpHzTLtcj5WW71pYZYI0kiAh3pQTjTe4Cxjlkw4tUwhm4Uhbg5L6hG4ZSsEVNz3OQ91D
+         jKCgyqgUSssYQiuBHiUZZSmCU2vIToSFDM/vmhUGelnKcTdWmoxEjIkMTUrnMNU8oGNH
+         pUthQHsiT1frG6NXsenwv0MgnlDMifv6I3R8DvC+mE/Z1OGx9pydayzhJRRGW6cow9tn
+         KtJpsEh4eRJOw3yy1nDXN5KoOsZSCW5+XnGCAe7cpwWO5im/EnPHaqXUkx3xDGjGyqpa
+         t+JA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=zVnQJ/500AnuNhTHd9t1zwMF6X/M9xyUMSJ46tPN1Vo=;
+        b=PKPV8IAWwqOjjdEII4MVRY2ykTafgK7meBwh4M4wXkGll0miL+TCkBNjzflEOvKwgc
+         Jk0VHnLV8KtdCqfO+FcSetfA5luArXJTXwAgr8mRJNAqT6B7eSOjz0iw5PcSSexiVg4B
+         wEAyHqKsPHkNGGEpzz/6Rhlm9mxUCqTku+o9f3BURGUfILO/Yx1WKju6NqAoB4lV2M27
+         vpWEixllbgJivLCBhdEOjk3uGWUHECAVOZURppW9EtK/4jhSrdDkRQ849L2H68KcYHqe
+         exqYRlE+6tL6yir5eCJ8jZuIhaPfPSSMTZkcY2EXkhnQPLZ01uazQWCx5tLli3jZKXMg
+         JxCg==
+X-Gm-Message-State: AOAM530a763t5wPxOIyOCYleamC9RYz3jkmt+RWWtzMDcgO92MABJxOt
+	H0POFcLRMyM=
+X-Google-Smtp-Source: ABdhPJzR/DIGYycDUEw5DCSOza6CoS8Sggct0EkGa2gRPW4uXG8/BGH9QVWvmAMW0AWy1nGFkok=
+MIME-Version: 1.0
+X-Received: by 2002:a25:b3c9:: with SMTP id x9mr3134643ybf.514.1628864601049;
+ Fri, 13 Aug 2021 07:23:21 -0700 (PDT)
+Date: Fri, 13 Aug 2021 07:23:21 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000eeca3705c9719758@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000eeca0205c9719755"
+
+--000000000000eeca0205c9719755
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDIgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClRoZSAx
+OTQ3IFBhcnRpdGlvbiBvZiBQdW5qYWIgYnkgSXNodGlhcSBBaG1lZA0KVGhlIDE5NDcgUGFydGl0
+aW9uIG9mIEluZGlhOiBBIFBhcmFkaWdtIGZvciBQYXRob2xvZ2ljYWwgUG9saXRpY3MgaW4gSW5k
+aWENCmFuZCBQYWtpc3Rhbi4gKFByZS1QdWJsaWNhdGlvbiBWZXJzaW9uKS4gMS4gSXNodGlhcSBB
+aG1lZC4gQXNzb2NpYXRlDQpQcm9mZXNzb3IsIC4uLg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20v
+dXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vYXBuYW9yZy5jb20vcHJvc2UtY29udGVudC9lbmds
+aXNoLWFydGljbGVzL3BhZ2UtMS9hcnRpY2xlLTUvaW5kZXguaHRtbCZjdD1nYSZjZD1DQUVZQUNv
+VE16VXhNVEl4TmpRME1Ua3hNVGt4TmpFMU1USWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2
+Wlc0NlZWTSZ1c2c9QUZRakNOSDAyX2dmWjcwRzhjTE43LXVSYmtrY3hRNHNoQT4NCg0KMTMuIFdo
+eSBVU0EgYWxsaWVkIHdpdGggUGFraXN0YW4gYWZ0ZXIgdGhlIHBhcnRpdGlvbiB8IENoZWdnLmNv
+bQ0KV2h5IFVTQSBhbGxpZWQgd2l0aCBQYWtpc3RhbiBhZnRlciB0aGUgcGFydGl0aW9uIG9mIDE5
+NDc/IDE0LiBXcml0ZSBhYm91dA0KdGhlIEthcmwgTWFyaydzIGlkZWEgYWJvdXQgdGhlIHJlYXNv
+bnMgb2YgZ3JlYXQgSW5kaWFuIG11dGlueT8gMTUuIFdoYXQgd2FzDQouLi4NCjxodHRwczovL3d3
+dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3dy5jaGVnZy5jb20vaG9t
+ZXdvcmstaGVscC9xdWVzdGlvbnMtYW5kLWFuc3dlcnMvMTMtdXNhLWFsbGllZC1wYWtpc3Rhbi1w
+YXJ0aXRpb24tMTk0Ny0xNC13cml0ZS1rYXJsLW1hcmstcy1pZGVhLXJlYXNvbnMtZ3JlYXQtaW5k
+aWFuLW11dGluLXE4Mjc5OTEyOSZjdD1nYSZjZD1DQUVZQVNvVE16VXhNVEl4TmpRME1Ua3hNVGt4
+TmpFMU1USWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOR1FE
+dlB3TGg5b3R3Z0lCV1lTMDFlOEkyeUc2Zz4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBm
+cm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3Jl
+bW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NelV4TVRJeE5qUTBNVGt4
+TVRreE5qRTFNUSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0K
+Q3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxl
+cnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU16VXhNVEl4TmpRME1Ua3hN
+VGt4TmpFMU1RPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3
+dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1N
+elV4TVRJeE5qUTBNVGt4TVRreE5qRTFNUT4NCg==
+--000000000000eeca0205c9719755
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: August 13, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "The 1947 Partition of Punjab by Ishtiaq Ahmed"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "13. Why USA allied with Pakistan after the partition | Ch=
+egg.com"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1628833543\u0026end=3D1628864601\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMzUxMTIxNjQ0MTkxMTkxNjE1MQ#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "The 1947 Partition of Punjab by Ishtiaq Ahmed",
+      "description": "The 1947 Partition of India: A Paradigm for Pathologi=
+cal Politics in India and Pakistan. (Pre-Publication Version). 1. Ishtiaq A=
+hmed. Associate Professor, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://apnaorg.com/prose-content/english-articles/page-1/article-5/index.html=
+\u0026ct=3Dga\u0026cd=3DCAEYACoTMzUxMTIxNjQ0MTkxMTkxNjE1MTIaNDQyOGYwZTliMGQ=
+1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNH02_gfZ70G8cLN7-uRbkkcxQ4shA"
+    }, {
+      "type": "LINK",
+      "title": "13. Why USA allied with Pakistan after the partition | Cheg=
+g.com",
+      "description": "Why USA allied with Pakistan after the partition of 1=
+947? 14. Write about the Karl Mark's idea about the reasons of great Indian=
+ mutiny? 15. What was ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.chegg.com/homework-help/questions-and-answers/13-usa-allied-pakist=
+an-partition-1947-14-write-karl-mark-s-idea-reasons-great-indian-mutin-q827=
+99129\u0026ct=3Dga\u0026cd=3DCAEYASoTMzUxMTIxNjQ0MTkxMTkxNjE1MTIaNDQyOGYwZT=
+liMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNGQDvPwLh9otwgIBWYS01e8I2yG6g"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMzUxMTIxNjQ0MTkxMTkxNjE1MQ" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMzNTExMjE2NDQxOTExOTE2MTUx" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">August 13, 2021</=
+a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WE=
+B </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;verti=
+cal-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+https://apnaorg.com/prose-content/english-articles/page-1/article-5/index.h=
+tml&amp;ct=3Dga&amp;cd=3DCAEYACoTMzUxMTIxNjQ0MTkxMTkxNjE1MTIaNDQyOGYwZTliMG=
+Q1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNH02_gfZ70G8cLN7-uRbkkcxQ4shA" style=
+=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-h=
+eight:20px"> <span>The <b>1947 Partition</b> of Punjab by Ishtiaq Ahmed</sp=
+an> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=
+=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#=
+737373"> <span>ApnaOrg</span> </a> </div> <div style=3D"color:#252525;paddi=
+ng:2px 0px 0px 0px;font-size:12px;line-height:18px">The <b>1947 Partition</=
+b> of India: A Paradigm for Pathological Politics in India and Pakistan. (P=
+re-Publication Version). 1. Ishtiaq Ahmed. Associate Professor,&nbsp;...</d=
+iv> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a =
+href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dht=
+tps://apnaorg.com/prose-content/english-articles/page-1/article-5/index.htm=
+l&amp;ss=3Dfb&amp;rt=3DThe+1947+Partition+of+Punjab+by+Ishtiaq+Ahmed&amp;cd=
+=3DKhMzNTExMjE2NDQxOTExOTE2MTUxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmWZLwqOgk8gmP5LWeaRdKSDKcMZYA" style=3D"text-decoration:none"> <i=
+mg alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://apnaorg.com/prose-content/english-articl=
+es/page-1/article-5/index.html&amp;ss=3Dtw&amp;rt=3DThe+1947+Partition+of+P=
+unjab+by+Ishtiaq+Ahmed&amp;cd=3DKhMzNTExMjE2NDQxOTExOTE2MTUxMho0NDI4ZjBlOWI=
+wZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWZLwqOgk8gmP5LWeaRdKSDKcMZYA" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttps://apnaorg.com/prose-conte=
+nt/english-articles/page-1/article-5/index.html&amp;source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzUxMTIxNjQ0MTkxMTkxNjE1MQ&amp;s=3DAB2Xq4j=
+bm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-al=
+ign:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> =
+</table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr> =
+   <tr> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px=
+ 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial=
+">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.=
+google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.chegg.com/homework-=
+help/questions-and-answers/13-usa-allied-pakistan-partition-1947-14-write-k=
+arl-mark-s-idea-reasons-great-indian-mutin-q82799129&amp;ct=3Dga&amp;cd=3DC=
+AEYASoTMzUxMTIxNjQ0MTkxMTkxNjE1MTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNGQDvPwLh9otwgIBWYS01e8I2yG6g" style=3D"color:#427fed;display:in=
+line;text-decoration:none;font-size:16px;line-height:20px"> <span>13. Why U=
+SA allied with Pakistan after the <b>partition</b> | Chegg.com</span> </a> =
+</span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:=
+#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <=
+span>Chegg</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0=
+px 0px;font-size:12px;line-height:18px">Why USA allied with Pakistan after =
+the <b>partition</b> of <b>1947</b>? 14. Write about the Karl Mark&#39;s id=
+ea about the reasons of great Indian mutiny? 15. What was&nbsp;...</div> </=
+div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps:=
+//www.chegg.com/homework-help/questions-and-answers/13-usa-allied-pakistan-=
+partition-1947-14-write-karl-mark-s-idea-reasons-great-indian-mutin-q827991=
+29&amp;ss=3Dfb&amp;rt=3D13.+Why+USA+allied+with+Pakistan+after+the+partitio=
+n+%7C+Chegg.com&amp;cd=3DKhMzNTExMjE2NDQxOTExOTE2MTUxMho0NDI4ZjBlOWIwZDU1Nm=
+MxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVLCzzWSYa9tpODJMgJH9y4TdBdBA" style=3D"tex=
+t-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/al=
+erts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.=
+com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.chegg.com/homewor=
+k-help/questions-and-answers/13-usa-allied-pakistan-partition-1947-14-write=
+-karl-mark-s-idea-reasons-great-indian-mutin-q82799129&amp;ss=3Dtw&amp;rt=
+=3D13.+Why+USA+allied+with+Pakistan+after+the+partition+%7C+Chegg.com&amp;c=
+d=3DKhMzNTExMjE2NDQxOTExOTE2MTUxMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;=
+ssp=3DAMJHsmVLCzzWSYa9tpODJMgJH9y4TdBdBA" style=3D"text-decoration:none"> <=
+img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0p=
+x 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts=
+/feedback?ffu=3Dhttps://www.chegg.com/homework-help/questions-and-answers/1=
+3-usa-allied-pakistan-partition-1947-14-write-karl-mark-s-idea-reasons-grea=
+t-indian-mutin-q82799129&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&am=
+p;msgid=3DMzUxMTIxNjQ0MTkxMTkxNjE1MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;f=
+ont-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div>=
+ </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"=
+3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;verti=
+cal-align:middle;text-align:center;padding:10px 10px 10px 10px;line-height:=
+20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.go=
+ogle.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D162=
+8833543&amp;end=3D1628864601&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DU=
+S&amp;msgid=3DMzUxMTIxNjQ0MTkxMTkxNjE1MQ#history" style=3D"text-decoration:=
+none;vertical-align:middle;color:#427fed">  See more results  </a> <span st=
+yle=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</s=
+pan> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;=
+hl=3Den&amp;gl=3DUS&amp;msgid=3DMzUxMTIxNjQ0MTkxMTkxNjE1MQ&amp;s=3DAB2Xq4jb=
+m6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.=
+org" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edi=
+t this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;fon=
+t-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"=
+font-family:Arial">  You have received this email because you have subscrib=
+ed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/=
+remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzUxMTIxNjQ0=
+MTkxMTkxNjE1MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"te=
+xt-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0p=
+x 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/ale=
+rts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzUxMTIxNjQ0MTk=
+xMTkxNjE1MQ" style=3D"text-decoration:none;color:#427fed">  View all your a=
+lerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;f=
+ont-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/119044039=
+95941195721/13269326071362937275" style=3D"text-decoration:none;color:#427f=
+ed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"R=
+SS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <=
+span style=3D"display:inline;line-height:16px;vertical-align:middle"> Recei=
+ve this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"paddin=
+g:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/ale=
+rts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzUxMTIxNjQ0MTk=
+xMTkxNjE1MQ&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" sty=
+le=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;lin=
+e-height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr>=
+ </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000eeca0205c9719755--

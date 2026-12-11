@@ -1,0 +1,410 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:7711:0:0:0:0:0 with SMTP id n17-v6csp134803iom;
+        Thu, 13 Sep 2018 16:57:18 -0700 (PDT)
+X-Received: by 2002:a25:a4c8:: with SMTP id g66-v6mr4626910ybi.76.1536883038522;
+        Thu, 13 Sep 2018 16:57:18 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1536883038; cv=none;
+        d=google.com; s=arc-20160816;
+        b=tBWveOP3ZODfBvth7tAC1ludW8Xprb0qi7GMvbOS+0ZUPoXUkRgJqtSc+LGSxdr3PE
+         ILaG/qnm0q36GrYklL8ZnRB9L5Erq9dl6U3EDUmVZ1fPpeBP3IvUs8R8M69aDWSoMxni
+         pRukcdw1JAKK0Y/QvnzBdAZn3ktfTllk5uWPNwxPJ1HNXmaL+QNlBT0FDqnJToVoAL5v
+         y7n5XMwUt1pqfTW6xjd6mjJNUzuq2c/x8J5pCDFHmPg2E+9Ofj6H7NgsjsBuACP5hEty
+         3nBIeAmwqhCvdvWH18zuo4sznnB8jyVQ/t/Sv8MziCrRSB2dshNvVLZ1A1jzAL2zFJfO
+         Js/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=iZtrcBtlDWES5uQ1FWdM7iUXZbcYCHBu+/NghqZcJMI=;
+        b=M4tiCvQVcbz5HFe/UpcR6T1iBuZidGLrRAdg9zcwf6fOzeYxpDrfOknMNoOGKcekDD
+         przMTh6uRUdXjLaCdhPQtpJ7M3cpS3AfYRWjHUsbJUP27oCdmq0YR2JSqAnt1ZgljKI0
+         FaGf71li5cRe5irJtncUS/kyGt+sy6GRg3IRXtHWC0rXdH7cOD+0iisMhUhNUNkhaRyi
+         h6ecFho6OaTPFEDal0iOETjACV2QRllKW3B3MryClqMkTgq+Eb6D1kk/DFj8Zwo6FG1P
+         n7qUWlj1mvbyD+FhtLmnv7gO1VQkrPhPTumuHxzprtzZ7TE5eDHCzmq+LcwaarVyUHif
+         9FDw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=tXebiwoB;
+       spf=pass (google.com: domain of 3xfmawxqkaj4emmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3XfmaWxQKAJ4EMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3XfmaWxQKAJ4EMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id v196-v6sor932779ywe.198.2018.09.13.16.57.18
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Thu, 13 Sep 2018 16:57:18 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3xfmawxqkaj4emmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=tXebiwoB;
+       spf=pass (google.com: domain of 3xfmawxqkaj4emmejc8jcprq-lmpcnjwemmejc.amk@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3XfmaWxQKAJ4EMMEJC8JCPRQ-LMPCNJWEMMEJC.AMK@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=iZtrcBtlDWES5uQ1FWdM7iUXZbcYCHBu+/NghqZcJMI=;
+        b=tXebiwoBImB98pPOENoi9JhwZGpI6ihNRMt6pjRJobxzfcwWC6Gmvk0ZDub3fHO3cM
+         jXSgewbbgzfMvWWAjG4uQi/bDd/Sl//T5/rMG9Svvvm7VR2z+oyh5yylNtsYw8SYNlYD
+         KufR7GLPyUUzYKIuZOxYuXLt2AiyH7puT9LxR0YTgKepwM0JFGyI5gaX1AvrssJzXcwe
+         kXFbIdCUS5PcanzhOgntvAoJOc3n9sHdDC/vjN6RnjGsubM/4MRmurjCyCkoW8l06Zgu
+         JE+s4v4IfETO4Nr4CmdW0CKth6hpqdmiuDzEaOqKu+AoitwPRMJTOF9Feo8/6bOeTOAn
+         pWvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=iZtrcBtlDWES5uQ1FWdM7iUXZbcYCHBu+/NghqZcJMI=;
+        b=RLYeR4WGFmEL+K/E2hjNcISvWgEanCI20bWVSpBK4EKC/ManpVUcdOVOkIi3czCSYS
+         HzSKfUjCDjT05AI/YdhYTvFenmWUjMCF7x16M4ulK3NFC/XH/rR1pmeedtvtMkrKg70u
+         mGNV6Q+H6SgZS/Flg6XKsqz/Rz96gKhYMbmuZTAFk8rwkkdgcTQcvjG+QDkoD3Fx686R
+         ifVJIMrCBsxFEfXUerPpVmPKTyJ7lAnJ8qW5xiJtBybhkHzBSjqnHTeu8TA9J4zsGztC
+         wX83DhfVBt6D29/c1w4pTuVhnfxTZWFMZGA92bKrGKn79RwY8DT8ZRiKhlPfHFUpeWpk
+         zeVA==
+X-Gm-Message-State: APzg51CXAUtZAFyVsh7407I9Hebyw4gG2xdyqSnRklBV0Ek6bzrpFCkV
+	PRbDM5DMJJY=
+X-Google-Smtp-Source: ANB0Vdbi912Z1qmwzvOZIbRhwTMg9YADODVJnoJ2C+kP6JGoL9GVnlFsYwXErvkr2MXEKgV9s0s=
+MIME-Version: 1.0
+X-Received: by 2002:a0d:ec06:: with SMTP id v6-v6mr2214898ywe.222.1536883037890;
+ Thu, 13 Sep 2018 16:57:17 -0700 (PDT)
+Date: Thu, 13 Sep 2018 16:57:17 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000088ea020575c97781@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000088e9cd0575c9777e"
+
+--00000000000088e9cd0575c9777e
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAzIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpFeC1P
+YmFtYSBBaWRlOiBVUyBTaG91bGQgJ0dldCBCZWhpbmQnIFBsYW4gZm9yICdQZWFjZWZ1bCBFdGhu
+aWMgQ2xlYW5zaW5nJw0KaW4gQmFsa2Fucw0KUEogTWVkaWENClRoaXMgc29ydCBvZiBwYXJ0aXRp
+b24gYWxvbmcgZXRobmljIG9yIHJlbGlnaW91cyBsaW5lcyBoYXMgYWx3YXlzIHJlc3VsdGVkDQpp
+biBtYXNzIGNhc3VhbHRpZXMuIFRoZSAxOTQ3IEJyaXRpc2ggcGFydGl0aW9uIG9mIEluZGlhIHRo
+YXQgY3JlYXRlZCB0aGUgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9
+dCZ1cmw9aHR0cHM6Ly9wam1lZGlhLmNvbS90cmVuZGluZy9leC1vYmFtYS1haWRlLXNheXMtdXMt
+c2hvdWxkLWdldC1iZWhpbmQtcGxhbi1mb3ItcGVhY2VmdWwtZXRobmljLWNsZWFuc2luZy1pbi1i
+YWxrYW5zLyZjdD1nYSZjZD1DQUVZQUNvVU1USTNPREV3TnpNMU1UQXlOVGczTmpnMU9EY3lHalEw
+TWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkV5Sy1qeVRBWUVwUEI0
+V0JNOVZqb3JUVksyUUE+DQoNCklzIElzcmFlbCBtb3JhbGx5IG9ibGlnZWQgdG8gZml4IFBhbGVz
+dGluaWFuIGZvbGx5Pw0KSmV3aXNoIE5ld3MgKGJsb2cpDQpVTiBwYXJ0aXRpb24gcmVzb2x1dGlv
+biAxODEgb2YgMjkgTm92ZW1iZXIgMTk0Ny4gVGhleSB3ZXJlIHJlcHVsc2VkIGFuZCB0aGUNCnBy
+aWNlIHRoZXkgcGFpZCBmb3IgdGhhdCBncmF2ZXN0IG9mIGNyaW1lcyBhZ2FpbnN0IGh1bWFuaXR5
+IHdhcyBJc3JhZWwncyAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10
+JnVybD1odHRwczovL2Jsb2dzLnRpbWVzb2Zpc3JhZWwuY29tL2lzLWlzcmFlbC1tb3JhbGx5LW9i
+bGlnZWQtdG8tZml4LXBhbGVzdGluaWFuLWZvbGx5LyZjdD1nYSZjZD1DQUVZQVNvVU1USTNPREV3
+TnpNMU1UQXlOVGczTmpnMU9EY3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQm
+dXNnPUFGUWpDTkhnYUlFM2xBbXhHNDhCR0lNbkNxbWYtR0JNQ0E+DQoNClRlcnJvcmlzbSBhdCB0
+aGUgVGFqOiAnSG90ZWwgTXVtYmFpJyBwdWxscyBubyBwdW5jaGVzIGF0IFRJRkYNClRoZSBDb252
+ZXJzYXRpb24gQ0ENClRoaXMgY29uZmxpY3QgYmVnYW4gd2l0aCB0aGUgMTk0NyBwYXJ0aXRpb24g
+b2YgQnJpdGlzaCBjb2xvbmlhbCBJbmRpYSBpbnRvDQp0aGUgdHdvIHNvdmVyZWlnbiBuYXRpb25z
+IG9mIEluZGlhIGFuZCBQYWtpc3RhbiBhbmQgaGFzIGdvbmUgdGhyb3VnaCAuLi4NCjxodHRwczov
+L3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vdGhlY29udmVyc2F0aW9u
+LmNvbS90ZXJyb3Jpc20tYXQtdGhlLXRhai1ob3RlbC1tdW1iYWktcHVsbHMtbm8tcHVuY2hlcy1h
+dC10aWZmLTEwMjk3MSZjdD1nYSZjZD1DQUVZQWlvVU1USTNPREV3TnpNMU1UQXlOVGczTmpnMU9E
+Y3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkhGVmUwbUNq
+VlZKVUlxWHYxRmNyUTM3Tk5oY0E+DQoNCg0KLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0KVW5zdWJzY3JpYmUgZnJvbSB0
+aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cy9yZW1vdmU/
+c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRJM09ERXdOek0xTVRBeU5UZzNO
+amcxT0RjJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVh
+dGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/
+c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRJM09ERXdOek0xTVRBeU5UZzNO
+amcxT0RjPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5n
+b29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1NVEkz
+T0RFd056TTFNVEF5TlRnM05qZzFPRGM+DQo=
+--00000000000088e9cd0575c9777e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: September 13, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Ex-Obama Aide: US Should 'Get Behind' Plan for 'Peaceful =
+Ethnic Cleansing' in Balkans"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Is Israel morally obliged to fix Palestinian folly?"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Terrorism at the Taj: 'Hotel Mumbai' pulls no punches at =
+TIFF"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1536874189\u0026end=3D1536883037\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTI3ODEwNzM1MTAyNTg3Njg1ODc=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Ex-Obama Aide: US Should 'Get Behind' Plan for 'Peaceful Et=
+hnic Cleansing' in Balkans",
+      "description": "This sort of partition along ethnic or religious line=
+s has always resulted in mass casualties. The 1947 British partition of Ind=
+ia that created the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://pjmedia.com/trending/ex-obama-aide-says-us-should-get-behind-plan-for-=
+peaceful-ethnic-cleansing-in-balkans/\u0026ct=3Dga\u0026cd=3DCAEYACoUMTI3OD=
+EwNzM1MTAyNTg3Njg1ODcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjC=
+NEyK-jyTAYEpPB4WBM9VjorTVK2QA"
+    }, {
+      "type": "LINK",
+      "title": "Is Israel morally obliged to fix Palestinian folly?",
+      "description": "UN partition resolution 181 of 29 November 1947. They=
+ were repulsed and the price they paid for that gravest of crimes against h=
+umanity was Israel's ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://blogs.timesofisrael.com/is-israel-morally-obliged-to-fix-palestinian-f=
+olly/\u0026ct=3Dga\u0026cd=3DCAEYASoUMTI3ODEwNzM1MTAyNTg3Njg1ODcyGjQ0MjhmMG=
+U5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNHgaIE3lAmxG48BGIMnCqmf-GBMCA"
+    }, {
+      "type": "LINK",
+      "title": "Terrorism at the Taj: 'Hotel Mumbai' pulls no punches at TI=
+FF",
+      "description": "This conflict began with the 1947 partition of Britis=
+h colonial India into the two sovereign nations of India and Pakistan and h=
+as gone through ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://theconversation.com/terrorism-at-the-taj-hotel-mumbai-pulls-no-punches-=
+at-tiff-102971\u0026ct=3Dga\u0026cd=3DCAEYAioUMTI3ODEwNzM1MTAyNTg3Njg1ODcyG=
+jQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNHFVe0mCjVVJUIqXv1FcrQ3=
+7NNhcA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTI3ODEwNzM1MTAyNTg3Njg1ODc" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMjc4MTA3MzUxMDI1ODc2ODU4Nw" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">September 13, 2=
+018</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td =
+style=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bo=
+rder-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373=
+"> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr it=
+emscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-l=
+eft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;f=
+ont-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> =
+<a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://=
+pjmedia.com/trending/ex-obama-aide-says-us-should-get-behind-plan-for-peace=
+ful-ethnic-cleansing-in-balkans/&amp;ct=3Dga&amp;cd=3DCAEYACoUMTI3ODEwNzM1M=
+TAyNTg3Njg1ODcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEyK-jyT=
+AYEpPB4WBM9VjorTVK2QA" itemprop=3D"url" style=3D"color:#427fed;display:inli=
+ne;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D=
+"name">Ex-Obama Aide: US Should &#39;Get Behind&#39; Plan for &#39;Peaceful=
+ Ethnic Cleansing&#39; in Balkans</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemty=
+pe=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12px=
+"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name"=
+>PJ Media</span> </a> </div> <div itemprop=3D"description" style=3D"color:#=
+252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">This sort o=
+f <b>partition</b> along ethnic or religious lines has always resulted in m=
+ass casualties. The <b>1947</b> British <b>partition</b> of India that crea=
+ted the&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://pjmedia.com/trending/ex-obama-aide-says-us-should-=
+get-behind-plan-for-peaceful-ethnic-cleansing-in-balkans/&amp;ss=3Dgp&amp;r=
+t=3DEx-Obama+Aide:+US+Should+%27Get+Behind%27+Plan+for+%27Peaceful+Ethnic+C=
+leansing%27+in+Balkans&amp;cd=3DKhQxMjc4MTA3MzUxMDI1ODc2ODU4NzIaNDQyOGYwZTl=
+iMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVttJYnff9AxRHkiU663G74JR1vWA" styl=
+e=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gst=
+atic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"><=
+/a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://=
+www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://pjmedia.co=
+m/trending/ex-obama-aide-says-us-should-get-behind-plan-for-peaceful-ethnic=
+-cleansing-in-balkans/&amp;ss=3Dfb&amp;rt=3DEx-Obama+Aide:+US+Should+%27Get=
++Behind%27+Plan+for+%27Peaceful+Ethnic+Cleansing%27+in+Balkans&amp;cd=3DKhQ=
+xMjc4MTA3MzUxMDI1ODc2ODU4NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3D=
+AMJHsmVttJYnff9AxRHkiU663G74JR1vWA" style=3D"text-decoration:none"> <img al=
+t=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" bord=
+er=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"pa=
+dding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&am=
+p;gl=3DUS&amp;ru=3Dhttps://pjmedia.com/trending/ex-obama-aide-says-us-shoul=
+d-get-behind-plan-for-peaceful-ethnic-cleansing-in-balkans/&amp;ss=3Dtw&amp=
+;rt=3DEx-Obama+Aide:+US+Should+%27Get+Behind%27+Plan+for+%27Peaceful+Ethnic=
++Cleansing%27+in+Balkans&amp;cd=3DKhQxMjc4MTA3MzUxMDI1ODc2ODU4NzIaNDQyOGYwZ=
+TliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVttJYnff9AxRHkiU663G74JR1vWA" st=
+yle=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstat=
+ic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a=
+> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://pjmedia.com/trendi=
+ng/ex-obama-aide-says-us-should-get-behind-plan-for-peaceful-ethnic-cleansi=
+ng-in-balkans/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+MTI3ODEwNzM1MTAyNTg3Njg1ODc&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg=
+" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:=
+10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <t=
+d style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=
+=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td s=
+tyle=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #=
+e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+https://blogs.timesofisrael.com/is-israel-morally-obliged-to-fix-palestinia=
+n-folly/&amp;ct=3Dga&amp;cd=3DCAEYASoUMTI3ODEwNzM1MTAyNTg3Njg1ODcyGjQ0MjhmM=
+GU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNHgaIE3lAmxG48BGIMnCqmf-GBMCA" i=
+temprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;=
+font-size:16px;line-height:20px"> <span itemprop=3D"name">Is Israel morally=
+ obliged to fix Palestinian folly?</span> </a> </span>  <div> <div style=3D=
+"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemt=
+ype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:12p=
+x"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name=
+">Jewish News (blog)</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+UN <b>partition</b> resolution 181 of 29 November <b>1947</b>. They were re=
+pulsed and the price they paid for that gravest of crimes against humanity =
+was Israel&#39;s&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" styl=
+e=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://blogs.timesofisrael.com/is-israel-morall=
+y-obliged-to-fix-palestinian-folly/&amp;ss=3Dgp&amp;rt=3DIs+Israel+morally+=
+obliged+to+fix+Palestinian+folly%3F&amp;cd=3DKhQxMjc4MTA3MzUxMDI1ODc2ODU4Nz=
+IaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmV10EPMMV0B-ZacDSzSQ3u=
+UK2xfqw" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"ht=
+tps://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" w=
+idth=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a hre=
+f=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps=
+://blogs.timesofisrael.com/is-israel-morally-obliged-to-fix-palestinian-fol=
+ly/&amp;ss=3Dfb&amp;rt=3DIs+Israel+morally+obliged+to+fix+Palestinian+folly=
+%3F&amp;cd=3DKhQxMjc4MTA3MzUxMDI1ODc2ODU4NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW=
+46VVM&amp;ssp=3DAMJHsmV10EPMMV0B-ZacDSzSQ3uUK2xfqw" style=3D"text-decoratio=
+n:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images=
+/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D=
+"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/=
+share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://blogs.timesofisrael.com/is-israe=
+l-morally-obliged-to-fix-palestinian-folly/&amp;ss=3Dtw&amp;rt=3DIs+Israel+=
+morally+obliged+to+fix+Palestinian+folly%3F&amp;cd=3DKhQxMjc4MTA3MzUxMDI1OD=
+c2ODU4NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmV10EPMMV0B-Za=
+cDSzSQ3uUK2xfqw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/blogs.timesofisrael.com/is-israel-morally-obliged-to-fix-palestinian-folly=
+/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTI3ODEwNzM1M=
+TAyNTg3Njg1ODc&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"te=
+xt-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag a=
+s irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"pa=
+dding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://sche=
+ma.org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding=
+:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-fam=
+ily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=
+=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://theconve=
+rsation.com/terrorism-at-the-taj-hotel-mumbai-pulls-no-punches-at-tiff-1029=
+71&amp;ct=3Dga&amp;cd=3DCAEYAioUMTI3ODEwNzM1MTAyNTg3Njg1ODcyGjQ0MjhmMGU5YjB=
+kNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNHFVe0mCjVVJUIqXv1FcrQ37NNhcA" itempro=
+p=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-s=
+ize:16px;line-height:20px"> <span itemprop=3D"name">Terrorism at the Taj: &=
+#39;Hotel Mumbai&#39; pulls no punches at TIFF</span> </a> </span>  <div> <=
+div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscop=
+e=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#737373;f=
+ont-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span item=
+prop=3D"name">The Conversation CA</span> </a> </div> <div itemprop=3D"descr=
+iption" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-=
+height:18px">This conflict began with the <b>1947 partition</b> of British =
+colonial India into the two sovereign nations of India and Pakistan and has=
+ gone through&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://theconversation.com/terrorism-at-the-taj-=
+hotel-mumbai-pulls-no-punches-at-tiff-102971&amp;ss=3Dgp&amp;rt=3DTerrorism=
++at+the+Taj:+%27Hotel+Mumbai%27+pulls+no+punches+at+TIFF&amp;cd=3DKhQxMjc4M=
+TA3MzUxMDI1ODc2ODU4NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsm=
+Wt9JnBbd8ey8NVR6ZyK3CK706FQw" style=3D"text-decoration:none"> <img alt=3D"G=
+oogle Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttp://theconversation.com/terrorism-at-the-taj-hotel-mumb=
+ai-pulls-no-punches-at-tiff-102971&amp;ss=3Dfb&amp;rt=3DTerrorism+at+the+Ta=
+j:+%27Hotel+Mumbai%27+pulls+no+punches+at+TIFF&amp;cd=3DKhQxMjc4MTA3MzUxMDI=
+1ODc2ODU4NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWt9JnBbd8e=
+y8NVR6ZyK3CK706FQw" style=3D"text-decoration:none"> <img alt=3D"Facebook" s=
+rc=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=
+=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px=
+"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;r=
+u=3Dhttp://theconversation.com/terrorism-at-the-taj-hotel-mumbai-pulls-no-p=
+unches-at-tiff-102971&amp;ss=3Dtw&amp;rt=3DTerrorism+at+the+Taj:+%27Hotel+M=
+umbai%27+pulls+no+punches+at+TIFF&amp;cd=3DKhQxMjc4MTA3MzUxMDI1ODc2ODU4NzIa=
+NDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWt9JnBbd8ey8NVR6ZyK3CK7=
+06FQw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://=
+www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://theconvers=
+ation.com/terrorism-at-the-taj-hotel-mumbai-pulls-no-punches-at-tiff-102971=
+&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTI3ODEwNzM1MT=
+AyNTg3Njg1ODc&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"tex=
+t-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as=
+ irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"pad=
+ding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" st=
+yle=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle;text-a=
+lign:center;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #=
+e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2=
+Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1536874189&amp;end=3D15368=
+83037&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTI3ODEwN=
+zM1MTAyNTg3Njg1ODc#history" style=3D"text-decoration:none;vertical-align:mi=
+ddle;color:#427fed">  See more results  </a> <span style=3D"font-size:12px;=
+padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https:=
+//www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&am=
+p;msgid=3DMTI3ODEwNzM1MTAyNTg3Njg1ODc&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-de=
+coration:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </t=
+d> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#25=
+2525;text-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  =
+You have received this email because you have subscribed to <b>Google Alert=
+s</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTI3ODEwNzM1MTAyNTg3Njg1ODc&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;c=
+olor:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:=
+#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsm=
+ail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTI3ODEwNzM1MTAyNTg3Njg1ODc" style=
+=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> </div>=
+ </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial">=
+ <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/132693=
+26071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"h=
+ttps://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" s=
+tyle=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"disp=
+lay:inline;line-height:16px;vertical-align:middle"> Receive this alert as R=
+SS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTI3ODEwNzM1MTAyNTg3Njg1ODc&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decora=
+tion:none;color:#427fed"> <div style=3D"display:inline;line-height:16px;ver=
+tical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> =
+</div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--00000000000088e9cd0575c9777e--

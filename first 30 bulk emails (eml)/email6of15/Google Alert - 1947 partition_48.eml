@@ -1,0 +1,561 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:3112:0:0:0:0:0 with SMTP id j18csp4765543ioa;
+        Tue, 12 Feb 2019 23:33:15 -0800 (PST)
+X-Received: by 2002:a81:a44d:: with SMTP id b74mr3475950ywh.340.1550043195848;
+        Tue, 12 Feb 2019 23:33:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1550043195; cv=none;
+        d=google.com; s=arc-20160816;
+        b=m3gyfbJNJ/wnMouCp4wKAVCBpHSxVy069iUevOc6pWcbNe86YBGF9aTWZBkbo3O6DW
+         lI2crTKU9htxtVh5uiYRIgJ6RZ1QJ4IM358bir1/Chay1WUJLJ6UKGQskH6huST+L1ZY
+         9EaxiZGH7VRubKPbZ5FYA3XWfaeYododnLg9VKLNio4HXYOjWx26kTdv4pJBEsCQutzQ
+         CcO4VSv9TjFiChKtl02S7xpHxUyuYF9MymOahxQxAQVHNqglL0maD8uSx/YxiQen0fi/
+         Gkey3GmnPE7jsbgdqDhPAf7/HN7MdbW77JW4/SX4pWJffCOJ6of0j8sXGJK+JTPog5nj
+         NdIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=fhPdRsjI9N1yPrnz3/vQK7o4JRYAO1mQQ4RWnqfB/jk=;
+        b=RNJ++zIlTt0CZVgUvQBSt4uxbHQ61vuSDCUdYQFTULUara92NMdZ7r5ZX0erg9ObtG
+         rBWqBvh8FcvJkUm0onrm7INbeshRaJ5NiS+lY4eoQeLohEptZRo46wYLV9xLtUDJ5QRZ
+         S7u3/iMulNT4WxwP+0BOWRGaIPvPI4SgtcP161o2CxrX1Yyawo2l2UF1b9Gw4BnTibCG
+         sAbH3kXSoN84IIs4LdAeNaPjQrALnZ5Dv2Ldxik5UusLtFWDqRe2n14N4DP/c6YEiUbH
+         Tp3EjCiCk78ca6opcLav5QOgDibEJ5HPJlzU2lBex+cz77DUcEK8q0UY8tohFhjAyeOZ
+         hQag==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="l+HnZzc/";
+       spf=pass (google.com: domain of 3o8hjxbqkaeqmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3O8hjXBQKAEQmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3O8hjXBQKAEQmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id a5sor2018879ywf.161.2019.02.12.23.33.15
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 12 Feb 2019 23:33:15 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3o8hjxbqkaeqmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b="l+HnZzc/";
+       spf=pass (google.com: domain of 3o8hjxbqkaeqmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3O8hjXBQKAEQmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=fhPdRsjI9N1yPrnz3/vQK7o4JRYAO1mQQ4RWnqfB/jk=;
+        b=l+HnZzc/jjULaODAnLnyItvYOaGzkq9530dy31Lzg5LqIBTjcULX6YHZwqfkEnSfqr
+         YWFU6uBkG2iJbFiPKvvtSzZjmRl6Y8u89xMzG0S0ay+QS4wWbxCntoLlQwZe7kOBnIbZ
+         tNy6wFUR9dxGYjnlq2ByYnMkdhfCbvM8KDik8BqK0lJVn4fOT7Yo3v/0V+IBYnMMIzZu
+         hmNFdcuNE+PMhjdtRooJgAUo24i/fIFDAJ1zD0wY+2H3n0S2bVQDuXJ8FP7ObcFjpr5n
+         DS1q+Bxt4Or7+mJS+g5NWKFouKNr6gi7gnKaMXpjNxQuh7iCCyYtyOomhZviQxNOZwEj
+         CPjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=fhPdRsjI9N1yPrnz3/vQK7o4JRYAO1mQQ4RWnqfB/jk=;
+        b=ePIxMD1cCpAOKrpQsH4F8IrxsNwuxHiGAOgi58cfht4qNOwyLJgN4PfpBUj6CeUcen
+         R73ysrLhoZs3X23L28XyHHScoKTofZ58g9RpmkdVV1k8Rob58/EFJAjtARKuPC1j7vhw
+         16M2ES83ocCvcTIcD2WbEroa+FJqr/TVye4eVKD0Pq02QjZgOWMWLAS36P+sjo3ioWPM
+         mVacCg7uTpK7SqoCqNa4e4wFpCW1iq20myJGvZoa+/tIGao1TCvsRE84aXxiojYZluGq
+         Jq1plpwnzDY4gBYp5doAR1nDfUeEHkNWj/0BjEwF+xOVX7RVM7aLTgW6oFGJQKYB3SPy
+         PDeg==
+X-Gm-Message-State: AHQUAub3I53KaNZ+uglM3XP6dqSFs6IWhooT3TTxDrQ3CEYad8UKKTVL
+	965GjFJPPoU=
+X-Google-Smtp-Source: AHgI3IY8XD4a0E9RG1z+6xBIDosSs6lFlB5BHIxh+pdNydYROJD5lfaZYFBoK6FhQqLm1y6MLpY=
+MIME-Version: 1.0
+X-Received: by 2002:a81:49c8:: with SMTP id w191mr2028433ywa.12.1550043195590;
+ Tue, 12 Feb 2019 23:33:15 -0800 (PST)
+Date: Tue, 12 Feb 2019 23:33:15 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000000f4a570581c18ed5@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000000f4a2e0581c18ed2"
+
+--0000000000000f4a2e0581c18ed2
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDYgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClNob3Vs
+ZCB0aGUgMTk0NyBwYXJ0aXRpb24gYmUgY29tcGFyZWQgdG8gdGhlIGhvbG9jYXVzdD8NCkkgaGFk
+IHRoZSBwbGVhc3VyZSB0b2RheSB0byBjaGF0IHdpdGggc29tZW9uZSB3aG8gc3Vydml2ZWQgdGhl
+IDE5NDcNCnBhcnRpdGlvbi4gTGlzdGVuaW5nIHRvIGhpbSB3YXMgYW4gZXllLW9wZW5lciwgaW50
+ZXJlc3RpbmcgYW5kIHJhdGhlciBzYWQgaWYNCkknbSAuLi4NCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vd3d3LnBha3Bhc3Npb24ubmV0L3BwZm9ydW0v
+c2hvd3RocmVhZC5waHAlM0YyODEzOTktU2hvdWxkLXRoZS0xOTQ3LXBhcnRpdGlvbi1iZS1jb21w
+YXJlZC10by10aGUtaG9sb2NhdXN0JmN0PWdhJmNkPUNBRVlBQ29VTVRNMU16TXpOekEzT0RJNE1U
+QXlPRFF3TmpVeUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xWVCZ1c2c9QUZRakNO
+RVFTS0tVbVVYS3IxVWVlUkJmLUR6NVpMOGlFdz4NCg0KMTk0NyBpbmRpYSBwYWsgcHVuamFiIGR1
+bmdhIGxvbmcgaGluZGkgbmV3cw0KQXQgbWlkbmlnaHQsIG9uIEF1Z3VzdCAxNSwgMTk0NywgSW5k
+aWEgYW5kIFBha2lzdGFuIHN0cm9kZSB0byBmcmVlZG9tLiAuDQplZHUvMTk0Ny1wYXJ0aXRpb24v
+YnJvd3NlL2ludGVydmlld3M/dmlldz1saXN0V2hlbiBQYWtpc3RhbiBhbmQgSW5kaWEgd2VyZQ0K
+Li4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cDovL3d3
+dy5jYXRhbGluYXZpZXdnYXJkZW5zLmNvbS93cC1jb250ZW50L3VwbG9hZHMvcW50Zzd1bi9jbXU0
+aXh5LnBocCUzRmR4eW1tc3NmcyUzRDE5NDctaW5kaWEtcGFrLXB1bmphYi1kdW5nYS1sb25nLWhp
+bmRpLW5ld3MmY3Q9Z2EmY2Q9Q0FFWUFTb1VNVE0xTXpNek56QTNPREk0TVRBeU9EUXdOalV5R2pR
+ME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1BRlFqQ05Hb042ZFYwSW1RUURq
+NEdLRFJvRkxUbFFuNGpnPg0KDQpXaGF0IGxlZCB0byB0aGUgcGFydGl0aW9uIG9mIEluZGlhIGlu
+IDE5NDc/IEEuKSBQb2xpdGlhbCBUZW5zaW9ucyBCLikNClJlbGlnaW91cyBUZW5zaW9ucyBDLikg
+Q3VsdHVyYWwNCldoYXQgbGVkIHRvIHRoZSBwYXJ0aXRpb24gb2YgSW5kaWEgaW4gMTk0Nz8gLSAx
+MjExNTk3MS4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRw
+czovL2JyYWlubHkuY29tL3F1ZXN0aW9uLzEyMTE1OTcxJmN0PWdhJmNkPUNBRVlBaW9VTVRNMU16
+TXpOekEzT0RJNE1UQXlPRFF3TmpVeUdqUTBNamhtTUdVNVlqQmtOVFUyWXpFNlkyOXRPbVZ1T2xW
+VCZ1c2c9QUZRakNOSG9TU0JpQTJWZ2FSTGNYN21TeldpMDZucWdpZz4NCg0KV2hhdCBsZWQgdG8g
+dGhlIHBhcnRpdGlvbiBvZiBJbmRpYSBpbiAxOTQ3PyBBLiBSZWxpZ2lvdXMgdGVuc2lvbnMgQi4N
+CkVjb25vbWljIHRlbnNpb25zIEMuIFBvbGl0aWNhbA0KQ2xpY2sgaGVyZSB0byBnZXQgYW4gYW5z
+d2VyIHRvIHlvdXIgcXVlc3Rpb24g4pyNIFdoYXQgbGVkIHRvIHRoZSBwYXJ0aXRpb24gb2YNCklu
+ZGlhIGluIDE5NDc/IEEuIFJlbGlnaW91cyB0ZW5zaW9ucyBCLiBFY29ub21pYyB0ZW5zaW9ucyBD
+LiBQb2xpdGljYWwgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1
+cmw9aHR0cHM6Ly9icmFpbmx5LmNvbS9xdWVzdGlvbi8xMjExMjk0NCZjdD1nYSZjZD1DQUVZQXlv
+VU1UTTFNek16TnpBM09ESTRNVEF5T0RRd05qVXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0
+T21WdU9sVlQmdXNnPUFGUWpDTkdJcGZkN1RmQk5QeFo1ZVM4ZXplTE8wdW1iWWc+DQoNClB1bmph
+YiBtYXAgYmVmb3JlIDE5NDcNClByZS1wYXJ0aXRpb24gTWFwIG9mIFB1bmphYiBQdW5qYWIgd2Fz
+IGEgaHVnZSBhcmVhIHByaW9yIHRvIHRoZSAxOTQ3DQpwYXJ0aXRpb24sIGFuZCBmdXJ0aGVyIHN1
+YnNlcXVlbnQgZGlzbWVtYmVybWVudCBpbnRvIEhpbWFjaGFsIFByYWRlc2ggYW5kDQouLi4NCjxo
+dHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vdGlkZXdhdGVy
+c2hvcC5kaXZpcmdpbmlhLm9yZy9udmVieWV1L3lhNXJnb2kucGhwJTNGZHh5bW1zc2ZzJTNEcHVu
+amFiLW1hcC1iZWZvcmUtMTk0NyZjdD1nYSZjZD1DQUVZQkNvVU1UTTFNek16TnpBM09ESTRNVEF5
+T0RRd05qVXlHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFGUWpDTkYt
+T0pVQWZ1V1BMQ2VfamFvVVBOV0NzVXZsU2c+DQoNCjE5NDcgaW5kaWEgcGFrIHB1bmphYiBkdW5n
+YSBsb25nIGhpbmRpIG5ld3MNCkEgaGlzdG9yaWMgZGVjaXNpb24gd2FzIHRha2VuIGluIERlbGhp
+Lg0KZWR1LzE5NDctcGFydGl0aW9uL2Jyb3dzZS9pbnRlcnZpZXdzP3ZpZXc9bGlzdFdoZW4gUGFr
+aXN0YW4gYW5kIEluZGlhIHdlcmUNCmRpdmlkZWQgaW4gMTk0NyB0aGVyZSBoYXBwZW5lZCAuLi4N
+CjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwOi8vd3d3LnR0
+Yy1ncnMuYXQvbnRrb3l5OS84ZXBmdnpxLnBocCUzRmdqcnVwa2h2aiUzRDE5NDctaW5kaWEtcGFr
+LXB1bmphYi1kdW5nYS1sb25nLWhpbmRpLW5ld3MmY3Q9Z2EmY2Q9Q0FFWUJTb1VNVE0xTXpNek56
+QTNPREk0TVRBeU9EUXdOalV5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVz
+Zz1BRlFqQ05GRjR6Y0plLWM1eXNrZzE3aHkzS1VMbEJZNDNRPg0KDQoNCi0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVu
+c3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNv
+bS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UTTFN
+ek16TnpBM09ESTRNVEF5T0RRd05qVSZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlK
+bEM1QWFsZz4NCg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdv
+b2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1UTTFN
+ek16TnpBM09ESTRNVEF5T0RRd05qVT4NCg0KU2lnbiBpbiB0byBtYW5hZ2UgeW91ciBhbGVydHM6
+DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4m
+Z2w9VVMmbXNnaWQ9TVRNMU16TXpOekEzT0RJNE1UQXlPRFF3TmpVPg0K
+--0000000000000f4a2e0581c18ed2
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: February 13, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Should the 1947 partition be compared to the holocaust?"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "1947 india pak punjab dunga long hindi news"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "What led to the partition of India in 1947? A.) Politial =
+Tensions B.) Religious Tensions C.) Cultural"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1550036113\u0026end=3D1550043195\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTM1MzMzNzA3ODI4MTAyODQwNjU=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Should the 1947 partition be compared to the holocaust?",
+      "description": "I had the pleasure today to chat with someone who sur=
+vived the 1947 partition. Listening to him was an eye-opener, interesting a=
+nd rather sad if I'm ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.pakpassion.net/ppforum/showthread.php%3F281399-Should-the-1947-part=
+ition-be-compared-to-the-holocaust\u0026ct=3Dga\u0026cd=3DCAEYACoUMTM1MzMzN=
+zA3ODI4MTAyODQwNjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEQ=
+SKKUmUXKr1UeeRBf-Dz5ZL8iEw"
+    }, {
+      "type": "LINK",
+      "title": "1947 india pak punjab dunga long hindi news",
+      "description": "At midnight, on August 15, 1947, India and Pakistan s=
+trode to freedom. . edu/1947-partition/browse/interviews?view=3DlistWhen Pa=
+kistan and India were ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.catalinaviewgardens.com/wp-content/uploads/qntg7un/cmu4ixy.php%3Fdx=
+ymmssfs%3D1947-india-pak-punjab-dunga-long-hindi-news\u0026ct=3Dga\u0026cd=
+=3DCAEYASoUMTM1MzMzNzA3ODI4MTAyODQwNjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT=
+\u0026usg=3DAFQjCNGoN6dV0ImQQDj4GKDRoFLTlQn4jg"
+    }, {
+      "type": "LINK",
+      "title": "What led to the partition of India in 1947? A.) Politial Te=
+nsions B.) Religious Tensions C.) Cultural",
+      "description": "What led to the partition of India in 1947? - 1211597=
+1.",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://brainly.com/question/12115971\u0026ct=3Dga\u0026cd=3DCAEYAioUMTM1MzMzN=
+zA3ODI4MTAyODQwNjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNHo=
+SSBiA2VgaRLcX7mSzWi06nqgig"
+    }, {
+      "type": "LINK",
+      "title": "What led to the partition of India in 1947? A. Religious te=
+nsions B. Economic tensions C. Political",
+      "description": "Click here to get an answer to your question =E2=9C=
+=8D What led to the partition of India in 1947? A. Religious tensions B. Ec=
+onomic tensions C. Political ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://brainly.com/question/12112944\u0026ct=3Dga\u0026cd=3DCAEYAyoUMTM1MzMzN=
+zA3ODI4MTAyODQwNjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNGI=
+pfd7TfBNPxZ5eS8ezeLO0umbYg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTAyODQwNjU" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">February 13, 20=
+19</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> WEB </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td=
+ style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;v=
+ertical-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6p=
+x 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;ur=
+l=3Dhttp://www.pakpassion.net/ppforum/showthread.php%3F281399-Should-the-19=
+47-partition-be-compared-to-the-holocaust&amp;ct=3Dga&amp;cd=3DCAEYACoUMTM1=
+MzMzNzA3ODI4MTAyODQwNjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQj=
+CNEQSKKUmUXKr1UeeRBf-Dz5ZL8iEw" style=3D"color:#427fed;display:inline;text-=
+decoration:none;font-size:16px;line-height:20px"> <span>Should the <b>1947 =
+partition</b> be compared to the holocaust?</span> </a> </span>  <div> <div=
+ style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:1=
+2px"> <a style=3D"text-decoration:none;color:#737373"> <span>PakPassion.net=
+</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;fon=
+t-size:12px;line-height:18px">I had the pleasure today to chat with someone=
+ who survived the <b>1947 partition</b>. Listening to him was an eye-opener=
+, interesting and rather sad if I&#39;m&nbsp;...</div> </div>   <table> <tr=
+> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goog=
+le.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.pakpassion.net/=
+ppforum/showthread.php%3F281399-Should-the-1947-partition-be-compared-to-th=
+e-holocaust&amp;ss=3Dgp&amp;rt=3DShould+the+1947+partition+be+compared+to+t=
+he+holocaust%3F&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWluzTWh58eUa0Wnr8mlmJy4InLJQ" style=3D"te=
+xt-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.co=
+m/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </t=
+d> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.pakpassion.net=
+/ppforum/showthread.php%3F281399-Should-the-1947-partition-be-compared-to-t=
+he-holocaust&amp;ss=3Dfb&amp;rt=3DShould+the+1947+partition+be+compared+to+=
+the+holocaust%3F&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWluzTWh58eUa0Wnr8mlmJy4InLJQ" style=3D"t=
+ext-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/=
+alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.pakpassion.net/p=
+pforum/showthread.php%3F281399-Should-the-1947-partition-be-compared-to-the=
+-holocaust&amp;ss=3Dtw&amp;rt=3DShould+the+1947+partition+be+compared+to+th=
+e+holocaust%3F&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NTZ=
+jMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWluzTWh58eUa0Wnr8mlmJy4InLJQ" style=3D"tex=
+t-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/ale=
+rts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <t=
+d style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://=
+www.google.com/alerts/feedback?ffu=3Dhttp://www.pakpassion.net/ppforum/show=
+thread.php%3F281399-Should-the-1947-partition-be-compared-to-the-holocaust&=
+amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI=
+4MTAyODQwNjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text=
+-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as =
+irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padd=
+ing-right:18px"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <=
+td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px sol=
+id #e4e4e4;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0=
+px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhtt=
+p://www.catalinaviewgardens.com/wp-content/uploads/qntg7un/cmu4ixy.php%3Fdx=
+ymmssfs%3D1947-india-pak-punjab-dunga-long-hindi-news&amp;ct=3Dga&amp;cd=3D=
+CAEYASoUMTM1MzMzNzA3ODI4MTAyODQwNjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&am=
+p;usg=3DAFQjCNGoN6dV0ImQQDj4GKDRoFLTlQn4jg" style=3D"color:#427fed;display:=
+inline;text-decoration:none;font-size:16px;line-height:20px"> <span><b>1947=
+</b> india pak punjab dunga long hindi news</span> </a> </span>  <div> <div=
+ style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:1=
+2px"> <a style=3D"text-decoration:none;color:#737373"> <span>Catalina View =
+Gardens</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px =
+0px;font-size:12px;line-height:18px">At midnight, on August 15, 1947, India=
+ and Pakistan strode to freedom. . edu/<b>1947</b>-<b>partition</b>/browse/=
+interviews?view=3DlistWhen Pakistan and India were&nbsp;...</div> </div>   =
+<table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https=
+://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.cata=
+linaviewgardens.com/wp-content/uploads/qntg7un/cmu4ixy.php%3Fdxymmssfs%3D19=
+47-india-pak-punjab-dunga-long-hindi-news&amp;ss=3Dgp&amp;rt=3D1947+india+p=
+ak+punjab+dunga+long+hindi+news&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaND=
+QyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXqKaqYYi69SyYKhoAEXqjHsdo=
+mlQ" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https:=
+//www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://ww=
+w.catalinaviewgardens.com/wp-content/uploads/qntg7un/cmu4ixy.php%3Fdxymmssf=
+s%3D1947-india-pak-punjab-dunga-long-hindi-news&amp;ss=3Dfb&amp;rt=3D1947+i=
+ndia+pak+punjab+dunga+long+hindi+news&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2=
+NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXqKaqYYi69SyYKhoAEX=
+qjHsdomlQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"htt=
+ps://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" wi=
+dth=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=
+=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp:/=
+/www.catalinaviewgardens.com/wp-content/uploads/qntg7un/cmu4ixy.php%3Fdxymm=
+ssfs%3D1947-india-pak-punjab-dunga-long-hindi-news&amp;ss=3Dtw&amp;rt=3D194=
+7+india+pak+punjab+dunga+long+hindi+news&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4N=
+DA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXqKaqYYi69SyYKho=
+AEXqjHsdomlQ" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"h=
+ttps://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" =
+width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:A=
+rial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://www.c=
+atalinaviewgardens.com/wp-content/uploads/qntg7un/cmu4ixy.php%3Fdxymmssfs%3=
+D1947-india-pak-punjab-dunga-long-hindi-news&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTAyODQwNjU&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-alig=
+n:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </=
+table>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>   =
+ <tr> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 1=
+2px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial">=
+  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.go=
+ogle.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://brainly.com/question/1211=
+5971&amp;ct=3Dga&amp;cd=3DCAEYAioUMTM1MzMzNzA3ODI4MTAyODQwNjUyGjQ0MjhmMGU5Y=
+jBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNHoSSBiA2VgaRLcX7mSzWi06nqgig" style=
+=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-h=
+eight:20px"> <span>What led to the <b>partition</b> of India in <b>1947</b>=
+? A.) Politial Tensions B.) Religious Tensions C.) Cultural</span> </a> </s=
+pan>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#73=
+7373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <spa=
+n>Brainly.com</span> </a> </div> <div style=3D"color:#252525;padding:2px 0p=
+x 0px 0px;font-size:12px;line-height:18px">What led to the <b>partition</b>=
+ of India in <b>1947</b>? - 12115971.</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brainly.com/question/12115971=
+&amp;ss=3Dgp&amp;rt=3DWhat+led+to+the+partition+of+India+in+1947%3F+A.)+Pol=
+itial+Tensions+B.)+Religious+Tensions+C.)+Cultural&amp;cd=3DKhQxMzUzMzM3MDc=
+4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUhK-Pq=
+eyUld7vcSABjew3-BFhJIQ" style=3D"text-decoration:none"> <img alt=3D"Google =
+Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" =
+height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-rig=
+ht:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS=
+&amp;ru=3Dhttps://brainly.com/question/12115971&amp;ss=3Dfb&amp;rt=3DWhat+l=
+ed+to+the+partition+of+India+in+1947%3F+A.)+Politial+Tensions+B.)+Religious=
++Tensions+C.)+Cultural&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTl=
+iMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUhK-PqeyUld7vcSABjew3-BFhJIQ" styl=
+e=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstati=
+c.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www=
+.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brainly.com/q=
+uestion/12115971&amp;ss=3Dtw&amp;rt=3DWhat+led+to+the+partition+of+India+in=
++1947%3F+A.)+Politial+Tensions+B.)+Religious+Tensions+C.)+Cultural&amp;cd=
+=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+ssp=3DAMJHsmUhK-PqeyUld7vcSABjew3-BFhJIQ" style=3D"text-decoration:none"> <=
+img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0p=
+x 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts=
+/feedback?ffu=3Dhttps://brainly.com/question/12115971&amp;source=3Dalertsma=
+il&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTAyODQwNjU&amp;s=3D=
+AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vert=
+ical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td>=
+ </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"></td>=
+ </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=3D"padding:1=
+8px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-famil=
+y:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https=
+://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://brainly.com/ques=
+tion/12112944&amp;ct=3Dga&amp;cd=3DCAEYAyoUMTM1MzMzNzA3ODI4MTAyODQwNjUyGjQ0=
+MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNGIpfd7TfBNPxZ5eS8ezeLO0umb=
+Yg" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16=
+px;line-height:20px"> <span>What led to the <b>partition</b> of India in <b=
+>1947</b>? A. Religious tensions B. Economic tensions C. Political</span> <=
+/a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"co=
+lor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373=
+"> <span>Brainly.com</span> </a> </div> <div style=3D"color:#252525;padding=
+:2px 0px 0px 0px;font-size:12px;line-height:18px">Click here to get an answ=
+er to your question =E2=9C=8D   What led to the <b>partition</b> of India i=
+n <b>1947</b>? A. Religious tensions B. Economic tensions C. Political&nbsp=
+;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6p=
+x"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;=
+ru=3Dhttps://brainly.com/question/12112944&amp;ss=3Dgp&amp;rt=3DWhat+led+to=
++the+partition+of+India+in+1947%3F+A.+Religious+tensions+B.+Economic+tensio=
+ns+C.+Political&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUdgekp3x6iWc4v4ckDQ6T1EFrhpQ" style=3D"te=
+xt-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.co=
+m/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </t=
+d> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brainly.com/quest=
+ion/12112944&amp;ss=3Dfb&amp;rt=3DWhat+led+to+the+partition+of+India+in+194=
+7%3F+A.+Religious+tensions+B.+Economic+tensions+C.+Political&amp;cd=3DKhQxM=
+zUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAM=
+JHsmUdgekp3x6iWc4v4ckDQ6T1EFrhpQ" style=3D"text-decoration:none"> <img alt=
+=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" borde=
+r=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"pad=
+ding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp=
+;gl=3DUS&amp;ru=3Dhttps://brainly.com/question/12112944&amp;ss=3Dtw&amp;rt=
+=3DWhat+led+to+the+partition+of+India+in+1947%3F+A.+Religious+tensions+B.+E=
+conomic+tensions+C.+Political&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQy=
+OGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUdgekp3x6iWc4v4ckDQ6T1EFrhp=
+Q" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.=
+gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16=
+"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a h=
+ref=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://brainly.com/que=
+stion/12112944&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3D=
+MTM1MzMzNzA3ODI4MTAyODQwNjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg=
+" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:=
+10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <t=
+d style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padding-lef=
+t:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;bor=
+der-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D"paddin=
+g:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3D=
+t&amp;url=3Dhttp://tidewatershop.divirginia.org/nvebyeu/ya5rgoi.php%3Fdxymm=
+ssfs%3Dpunjab-map-before-1947&amp;ct=3Dga&amp;cd=3DCAEYBCoUMTM1MzMzNzA3ODI4=
+MTAyODQwNjUyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNF-OJUAfuWP=
+LCe_jaoUPNWCsUvlSg" style=3D"color:#427fed;display:inline;text-decoration:n=
+one;font-size:16px;line-height:20px"> <span>Punjab map before <b>1947</b></=
+span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div styl=
+e=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:=
+#737373"> <span>Tidewater DI Shop</span> </a> </div> <div style=3D"color:#2=
+52525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Pre-partitio=
+n Map of Punjab Punjab was a huge area prior to the <b>1947 partition</b>, =
+and further subsequent dismemberment into Himachal Pradesh and&nbsp;...</di=
+v> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a h=
+ref=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhtt=
+p://tidewatershop.divirginia.org/nvebyeu/ya5rgoi.php%3Fdxymmssfs%3Dpunjab-m=
+ap-before-1947&amp;ss=3Dgp&amp;rt=3DPunjab+map+before+1947&amp;cd=3DKhQxMzU=
+zMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJH=
+smXdM0zZfyJxy_AyLcB-aVRp_3l1fw" style=3D"text-decoration:none"> <img alt=3D=
+"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" borde=
+r=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"pad=
+ding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp=
+;gl=3DUS&amp;ru=3Dhttp://tidewatershop.divirginia.org/nvebyeu/ya5rgoi.php%3=
+Fdxymmssfs%3Dpunjab-map-before-1947&amp;ss=3Dfb&amp;rt=3DPunjab+map+before+=
+1947&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206Z=
+W46VVM&amp;ssp=3DAMJHsmXdM0zZfyJxy_AyLcB-aVRp_3l1fw" style=3D"text-decorati=
+on:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/image=
+s/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://tidewatershop.divirginia.org/n=
+vebyeu/ya5rgoi.php%3Fdxymmssfs%3Dpunjab-map-before-1947&amp;ss=3Dtw&amp;rt=
+=3DPunjab+map+before+1947&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYw=
+ZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXdM0zZfyJxy_AyLcB-aVRp_3l1fw" s=
+tyle=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gsta=
+tic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></=
+a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://tidewatershop.divir=
+ginia.org/nvebyeu/ya5rgoi.php%3Fdxymmssfs%3Dpunjab-map-before-1947&amp;sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTAyODQ=
+wNjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decorat=
+ion:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irreleva=
+nt </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-righ=
+t:18px"></td> </tr>    <tr> <td style=3D"padding-left:18px"></td> <td style=
+=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4=
+e4;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px"> <a =
+href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.=
+ttc-grs.at/ntkoyy9/8epfvzq.php%3Fgjrupkhvj%3D1947-india-pak-punjab-dunga-lo=
+ng-hindi-news&amp;ct=3Dga&amp;cd=3DCAEYBSoUMTM1MzMzNzA3ODI4MTAyODQwNjUyGjQ0=
+MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFF4zcJe-c5yskg17hy3KULlBY4=
+3Q" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16=
+px;line-height:20px"> <span><b>1947</b> india pak punjab dunga long hindi n=
+ews</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div=
+ style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;c=
+olor:#737373"> <span>ttc-grs.at</span> </a> </div> <div style=3D"color:#252=
+525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">A historic dec=
+ision was taken in Delhi. edu/<b>1947</b>-<b>partition</b>/browse/interview=
+s?view=3DlistWhen Pakistan and India were divided in 1947 there happened&nb=
+sp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:=
+6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&am=
+p;ru=3Dhttp://www.ttc-grs.at/ntkoyy9/8epfvzq.php%3Fgjrupkhvj%3D1947-india-p=
+ak-punjab-dunga-long-hindi-news&amp;ss=3Dgp&amp;rt=3D1947+india+pak+punjab+=
+dunga+long+hindi+news&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTli=
+MGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVus3a6Jk0nUo_2WCQRbKU0EqQzeg" style=
+=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://www.gsta=
+tic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></=
+a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://w=
+ww.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.ttc-grs.=
+at/ntkoyy9/8epfvzq.php%3Fgjrupkhvj%3D1947-india-pak-punjab-dunga-long-hindi=
+-news&amp;ss=3Dfb&amp;rt=3D1947+india+pak+punjab+dunga+long+hindi+news&amp;=
+cd=3DKhQxMzUzMzM3MDc4MjgxMDI4NDA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&am=
+p;ssp=3DAMJHsmVus3a6Jk0nUo_2WCQRbKU0EqQzeg" style=3D"text-decoration:none">=
+ <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.p=
+ng" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" sty=
+le=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.ttc-grs.at/ntkoyy9/8epfvzq.php%3Fgjru=
+pkhvj%3D1947-india-pak-punjab-dunga-long-hindi-news&amp;ss=3Dtw&amp;rt=3D19=
+47+india+pak+punjab+dunga+long+hindi+news&amp;cd=3DKhQxMzUzMzM3MDc4MjgxMDI4=
+NDA2NTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmVus3a6Jk0nUo_2W=
+CQRbKU0EqQzeg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"=
+https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16"=
+ width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:=
+Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://www.=
+ttc-grs.at/ntkoyy9/8epfvzq.php%3Fgjrupkhvj%3D1947-india-pak-punjab-dunga-lo=
+ng-hindi-news&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TM1MzMzNzA3ODI4MTAyODQwNjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg"=
+ style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:1=
+0px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td=
+ style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=
+=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align=
+:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bord=
+er:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/=
+alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1550036113&a=
+mp;end=3D1550043195&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DMTM1MzMzNzA3ODI4MTAyODQwNjU#history" style=3D"text-decoration:none;ver=
+tical-align:middle;color:#427fed">  See more results  </a> <span style=3D"f=
+ont-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a =
+href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTAyODQwNjU&amp;s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" st=
+yle=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this =
+alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:=
+12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-fa=
+mily:Arial">  You have received this email because you have subscribed to <=
+b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?=
+source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTA=
+yODQwNjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px =
+0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTAyO=
+DQwNjU" style=3D"text-decoration:none;color:#427fed">  View all your alerts=
+  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-f=
+amily:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941=
+195721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> =
+<img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" b=
+order=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span =
+style=3D"display:inline;line-height:16px;vertical-align:middle"> Receive th=
+is alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px=
+ 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?s=
+ource=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTM1MzMzNzA3ODI4MTAy=
+ODQwNjU&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=
+=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;line-=
+height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> <=
+/table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--0000000000000f4a2e0581c18ed2--

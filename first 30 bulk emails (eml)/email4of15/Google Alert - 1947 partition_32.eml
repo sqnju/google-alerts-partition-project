@@ -1,0 +1,349 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5d:87d6:0:0:0:0:0 with SMTP id q22csp201424ios;
+        Tue, 9 Jun 2020 23:41:14 -0700 (PDT)
+X-Received: by 2002:a25:da92:: with SMTP id n140mr2972440ybf.313.1591771273987;
+        Tue, 09 Jun 2020 23:41:13 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1591771273; cv=none;
+        d=google.com; s=arc-20160816;
+        b=CpNSALubG0C7EZ4/PvBa84fsowzAsDzrFikw9gzgPekNLIBLkrH6fGqvNjVLpr5Vev
+         2N1HQvCpYJ8he1CbPZ73Hyr35HLDx3CQGJqo23rDrhWMvzm5V99qXvMIVj24vMak2cp+
+         pk5IaIWh60lJgBuSos87UHYImZnUkQomuK73vLs/QocZdXhQH10qiDuVsYHW1Wtw2c0H
+         2mIfRTSOcBRgWqlz/KvrYF9RZ0orqdHokY7rWIeetobA67gmnxcsg0bx9R+0MPwFmZJT
+         HiDXz2Yola6wLtOxHhTEDplMkz8wxChY+tLUfFrWKcdUm2td4VFPwWTWVs/B0TQmOTEk
+         g50g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=U1vqc0rEN++CE8aYqzRHOmwUQQOW2ZO8Bf54S18q5ys=;
+        b=Ed8ByN2wTBo1FgZEEKSK9ICl9FzDOWnc6F/43EyZ6rXRIQYo8Q/Mb4ecTPSo1tIkJC
+         mvTkRN4SbXlcxpKdDEALcqR7RYiTfX45gIKIQM/I2D+6nKBJTbZv7JR7R74FhkyfyUCR
+         QxudW4YnES3dowc3/uo5D+TwQPLD8UgRXstwLwm8zw+8L2qQeRac1qK9fThIf5T7R/Ft
+         DqdyjzGq1KG9pzTVeL8t0Xk8oB0o7r8j/aA9wYM1jl2Jz3NC5gAA7+xEl4h4T7s61FqZ
+         bqga9KGVgdS22PUMiFCXkR1mZXMr5JVb3g3VDfA6FUDNK/imkdOo0OhEMlW5ot4HoY2c
+         7NiA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=lB5aJIMc;
+       spf=pass (google.com: domain of 3iydgxhqkaaoqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3iYDgXhQKAAoqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3iYDgXhQKAAoqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id j205sor3641415ybg.195.2020.06.09.23.41.13
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 09 Jun 2020 23:41:13 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3iydgxhqkaaoqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=lB5aJIMc;
+       spf=pass (google.com: domain of 3iydgxhqkaaoqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3iYDgXhQKAAoqyyqvokvo132-xy1ozv8qyyqvo.myw@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=U1vqc0rEN++CE8aYqzRHOmwUQQOW2ZO8Bf54S18q5ys=;
+        b=lB5aJIMcXCLPJvRgwADuxoxTT/TMD7NX7UMooGaAi2UmzxP1YPK5qaVQOuLsFNSze6
+         dZ0ytL4KR/lAK+Re8giMH1KVSPQaYMBhlKnGTMac/njXOXD6O7p0PSqH8krZRnyZmDcN
+         toGljZ4C5mII6RTQd4kQRvcq9JbLHpdetNK6jYWCXOtAc5UiEAxRwcBO+0+Ue8J0zMZo
+         n+qH1O5Fx0fiPI5HDBEe0gmL8huTTlZ4kDTmW1LiiQrnY2WXlcbwnzh3u1KNPMa/X8bf
+         m4XIzHgIIkpemNTD9+62WibpM/hd1jzakwlOjSLMbwfYK1aiwBEHpnqCYyjpvwCyA8Cz
+         V/uQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=U1vqc0rEN++CE8aYqzRHOmwUQQOW2ZO8Bf54S18q5ys=;
+        b=tSkMzge54JKsewG7gQnjhpe/yDFQ5C4ND3pAaY5eSWhK7BERE7i7uAP8r8t+L/rTir
+         L6q4d3bqZ9FNvI24k3lfaVfoozaLme7OpLIqNkwRh5D34yI9cYyctRiSsj59WgvUvrNF
+         Jk0WFAKYKCEWXFy4YbVKP09fG4L87W3ZW7Yo+5AbDURoqGN3KTGN9AqqeS9oP3H6Rhx8
+         qu21PwFpeqxnkZT+aJLLC29ZdbLvFbVddBlaqZ3Z11m6lODk4TMbgn4VfIpzsc5GrNUB
+         xmfhd8UoGPsrw15mF/hbmNZp4cmCI+hkYT4yw5cLcrawYrRhNYvJPi/TqzLaImp7qhZm
+         9iUQ==
+X-Gm-Message-State: AOAM532MrPATtBR/afoDjfXA3+mogqMjoDv29zWQq+XlZytwK9hjjypu
+	fWZfSNIJdRA=
+X-Google-Smtp-Source: ABdhPJz4Jsd8DUgHhG4ArCPPpkQNy6K5UdB6rlcA4zkIB5n6hiV6IY5laJVDdW5hRWJ0OGdAQm8=
+MIME-Version: 1.0
+X-Received: by 2002:a25:b701:: with SMTP id t1mr3024353ybj.515.1591771273527;
+ Tue, 09 Jun 2020 23:41:13 -0700 (PDT)
+Date: Tue, 09 Jun 2020 23:41:13 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000005280fe05a7b521f2@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000005280e405a7b521ec"
+
+--0000000000005280e405a7b521ec
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 3 new results for [1947 partition] ===
+
+Download Reporting The Partition Of Punjab 1947 By Raghuvendra Tanwar
+Request PDF On Jul 1, 2008, Sumit Ganguly published Raghuvendra Tanwar,
+Reporting the Partition of Punjab, 1947: Press, ...
+<https://www.google.com/url?rct=j&sa=t&url=http://sakitachikubi29.ddns.net/428.html&ct=ga&cd=CAEYACoTNjA0NDk1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNHwyiWybV3W08F-ImFtgYzzo-Tg4Q>
+
+The Paradoxes Of Partition, 1937-47
+were incompatible, and it proposed that Palestine be partitioned into three
+zones: an Arab state. Partition Library - 1947 Partition Archive. Once ...
+<https://www.google.com/url?rct=j&sa=t&url=http://kudanriha12.ddns.net/1394.html&ct=ga&cd=CAEYASoTNjA0NDk1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNG9mJAzrbHhGeX0SeWnHxTZ8FygtQ>
+
+Karachi Photos 1947
+Karachi 1947. Despite lack of resources and equipment after the Partition
+in 1947, Pakistani film industry grew into eminence and the period between
+...
+<https://www.google.com/url?rct=j&sa=t&url=http://bliz-peugeot.it/thfc/karachi-photos-1947.html&ct=ga&cd=CAEYAioTNjA0NDk1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&usg=AFQjCNEp00CZ4Si-e7rjFLxwzIHJa-Et7A>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=NjA0NDk1ODk5NDk3OTE4NTQxMw&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NjA0NDk1ODk5NDk3OTE4NTQxMw>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NjA0NDk1ODk5NDk3OTE4NTQxMw>
+
+--0000000000005280e405a7b521ec
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: June 10, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Download Reporting The Partition Of Punjab 1947 By Raghuv=
+endra Tanwar"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "The Paradoxes Of Partition, 1937-47"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Karachi Photos 1947"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1591768663\u0026end=3D1591771273\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNjA0NDk1ODk5NDk3OTE4NTQxMw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Download Reporting The Partition Of Punjab 1947 By Raghuven=
+dra Tanwar",
+      "description": "Request PDF On Jul 1, 2008, Sumit Ganguly published R=
+aghuvendra Tanwar, Reporting the Partition of Punjab, 1947: Press, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://sakitachikubi29.ddns.net/428.html\u0026ct=3Dga\u0026cd=3DCAEYACoTNjA0ND=
+k1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCN=
+HwyiWybV3W08F-ImFtgYzzo-Tg4Q"
+    }, {
+      "type": "LINK",
+      "title": "The Paradoxes Of Partition, 1937-47",
+      "description": "were incompatible, and it proposed that Palestine be =
+partitioned into three zones: an Arab state. Partition Library - 1947 Parti=
+tion Archive. Once ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://kudanriha12.ddns.net/1394.html\u0026ct=3Dga\u0026cd=3DCAEYASoTNjA0NDk1O=
+Dk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNG9m=
+JAzrbHhGeX0SeWnHxTZ8FygtQ"
+    }, {
+      "type": "LINK",
+      "title": "Karachi Photos 1947",
+      "description": "Karachi 1947. Despite lack of resources and equipment=
+ after the Partition in 1947, Pakistani film industry grew into eminence an=
+d the period between ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://bliz-peugeot.it/thfc/karachi-photos-1947.html\u0026ct=3Dga\u0026cd=3DCA=
+EYAioTNjA0NDk1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026=
+usg=3DAFQjCNEp00CZ4Si-e7rjFLxwzIHJa-Et7A"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNjA0NDk1ODk5NDk3OTE4NTQxMw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM2MDQ0OTU4OTk0OTc5MTg1NDEz" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">June 10, 2020</a>=
+ </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WE=
+B </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;verti=
+cal-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+http://sakitachikubi29.ddns.net/428.html&amp;ct=3Dga&amp;cd=3DCAEYACoTNjA0N=
+Dk1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCN=
+HwyiWybV3W08F-ImFtgYzzo-Tg4Q" style=3D"color:#427fed;display:inline;text-de=
+coration:none;font-size:16px;line-height:20px"> <span>Download Reporting Th=
+e <b>Partition</b> Of Punjab <b>1947</b> By Raghuvendra Tanwar</span> </a> =
+</span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:=
+#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <=
+span>ddns.net</span> </a> </div> <div style=3D"color:#252525;padding:2px 0p=
+x 0px 0px;font-size:12px;line-height:18px">Request PDF On Jul 1, 2008, Sumi=
+t Ganguly published Raghuvendra Tanwar, Reporting the <b>Partition</b> of P=
+unjab, <b>1947</b>: Press,&nbsp;...</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://sakitachikubi29.ddns.net/428.h=
+tml&amp;ss=3Dfb&amp;rt=3DDownload+Reporting+The+Partition+Of+Punjab+1947+By=
++Raghuvendra+Tanwar&amp;cd=3DKhM2MDQ0OTU4OTk0OTc5MTg1NDEzMho0NDI4ZjBlOWIwZD=
+U1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXOQEIpDI15_oMeU868pCwIIGesBg" style=3D=
+"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.co=
+m/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </t=
+d> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goo=
+gle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://sakitachikubi29.dd=
+ns.net/428.html&amp;ss=3Dtw&amp;rt=3DDownload+Reporting+The+Partition+Of+Pu=
+njab+1947+By+Raghuvendra+Tanwar&amp;cd=3DKhM2MDQ0OTU4OTk0OTc5MTg1NDEzMho0ND=
+I4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXOQEIpDI15_oMeU868pCwIIGes=
+Bg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www=
+.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"1=
+6"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a =
+href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://sakitachikubi29=
+.ddns.net/428.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgi=
+d=3DNjA0NDk1ODk5NDk3OTE4NTQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padding-=
+left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;=
+border-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D"pad=
+ding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=
+=3Dt&amp;url=3Dhttp://kudanriha12.ddns.net/1394.html&amp;ct=3Dga&amp;cd=3DC=
+AEYASoTNjA0NDk1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNG9mJAzrbHhGeX0SeWnHxTZ8FygtQ" style=3D"color:#427fed;display:in=
+line;text-decoration:none;font-size:16px;line-height:20px"> <span>The Parad=
+oxes Of <b>Partition</b>, 1937-47</span> </a> </span>  <div> <div style=3D"=
+padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a s=
+tyle=3D"text-decoration:none;color:#737373"> <span>Managed DNS Services</sp=
+an> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-si=
+ze:12px;line-height:18px">were incompatible, and it proposed that Palestine=
+ be partitioned into three zones: an Arab state. Partition Library - <b>194=
+7 Partition</b> Archive. Once&nbsp;...</div> </div>   <table> <tr> <td widt=
+h=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/ale=
+rts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://kudanriha12.ddns.net/1394.htm=
+l&amp;ss=3Dfb&amp;rt=3DThe+Paradoxes+Of+Partition,+1937-47&amp;cd=3DKhM2MDQ=
+0OTU4OTk0OTc5MTg1NDEzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHs=
+mWrA2avoFPph9HSc8l8RIuEx6vvaw" style=3D"text-decoration:none"> <img alt=3D"=
+Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding=
+-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=
+=3DUS&amp;ru=3Dhttp://kudanriha12.ddns.net/1394.html&amp;ss=3Dtw&amp;rt=3DT=
+he+Paradoxes+Of+Partition,+1937-47&amp;cd=3DKhM2MDQ0OTU4OTk0OTc5MTg1NDEzMho=
+0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWrA2avoFPph9HSc8l8RIuEx=
+6vvaw" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://=
+www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://kudanriha1=
+2.ddns.net/1394.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;ms=
+gid=3DNjA0NDk1ODk5NDk3OTE4NTQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC=
+5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-=
+size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </t=
+d> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"paddin=
+g-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:to=
+p;border-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D"p=
+adding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;=
+sa=3Dt&amp;url=3Dhttp://bliz-peugeot.it/thfc/karachi-photos-1947.html&amp;c=
+t=3Dga&amp;cd=3DCAEYAioTNjA0NDk1ODk5NDk3OTE4NTQxMzIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM&amp;usg=3DAFQjCNEp00CZ4Si-e7rjFLxwzIHJa-Et7A" style=3D"color:#=
+427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"=
+> <span>Karachi Photos <b>1947</b></span> </a> </span>  <div> <div style=3D=
+"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a =
+style=3D"text-decoration:none;color:#737373"> <span>Bliz</span> </a> </div>=
+ <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-he=
+ight:18px">Karachi <b>1947</b>. Despite lack of resources and equipment aft=
+er the <b>Partition</b> in <b>1947</b>, Pakistani film industry grew into e=
+minence and the period between&nbsp;...</div> </div>   <table> <tr> <td wid=
+th=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/al=
+erts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://bliz-peugeot.it/thfc/karachi=
+-photos-1947.html&amp;ss=3Dfb&amp;rt=3DKarachi+Photos+1947&amp;cd=3DKhM2MDQ=
+0OTU4OTk0OTc5MTg1NDEzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHs=
+mW18hfvZk1UMwbD6UgwqxDUevKCBg" style=3D"text-decoration:none"> <img alt=3D"=
+Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding=
+-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=
+=3DUS&amp;ru=3Dhttp://bliz-peugeot.it/thfc/karachi-photos-1947.html&amp;ss=
+=3Dtw&amp;rt=3DKarachi+Photos+1947&amp;cd=3DKhM2MDQ0OTU4OTk0OTc5MTg1NDEzMho=
+0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmW18hfvZk1UMwbD6UgwqxDUe=
+vKCBg" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://=
+www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://bliz-peuge=
+ot.it/thfc/karachi-photos-1947.html&amp;source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DNjA0NDk1ODk5NDk3OTE4NTQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;c=
+olor:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </=
+div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td =
+colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size=
+:14px;vertical-align:middle;text-align:center;padding:10px 10px 10px 10px;l=
+ine-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"htt=
+ps://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+start=3D1591768663&amp;end=3D1591771273&amp;source=3Dalertsmail&amp;hl=3Den=
+&amp;gl=3DUS&amp;msgid=3DNjA0NDk1ODk5NDk3OTE4NTQxMw#history" style=3D"text-=
+decoration:none;vertical-align:middle;color:#427fed">  See more results  </=
+a> <span style=3D"font-size:12px;padding-left:15px;padding-right:15px;color=
+:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA0NDk1ODk5NDk3OTE4NTQxMw&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partit=
+ionarchive.org" style=3D"text-decoration:none;vertical-align:middle;color:#=
+427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding-=
+top:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <t=
+d style=3D"font-family:Arial">  You have received this email because you ha=
+ve subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.=
+com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DN=
+jA0NDk1ODk5NDk3OTE4NTQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" =
+style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D=
+"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.goo=
+gle.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA0=
+NDk1ODk5NDk3OTE4NTQxMw" style=3D"text-decoration:none;color:#427fed">  View=
+ all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feed=
+s/11904403995941195721/13269326071362937275" style=3D"text-decoration:none;=
+color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gi=
+f" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align=
+:middle"> <span style=3D"display:inline;line-height:16px;vertical-align:mid=
+dle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td styl=
+e=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNjA0=
+NDk1ODk5NDk3OTE4NTQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display=
+:inline;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> =
+</td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--0000000000005280e405a7b521ec--

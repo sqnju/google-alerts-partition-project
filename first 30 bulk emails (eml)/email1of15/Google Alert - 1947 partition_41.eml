@@ -1,0 +1,311 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6838:a04:0:0:0:0 with SMTP id t4csp1723484nkb;
+        Sat, 22 May 2021 20:17:13 -0700 (PDT)
+X-Received: by 2002:a25:f30f:: with SMTP id c15mr20240655ybs.522.1621739833371;
+        Sat, 22 May 2021 20:17:13 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1621739833; cv=none;
+        d=google.com; s=arc-20160816;
+        b=MuDSroCng8mHs8HmaBuIPHrg2XewAcuZP+PoQ82uyuVY+5UvBFcYxHjOu5QI2FU73M
+         Uzjc0/mKSbsoU1LZykyuUdfoVPUlf58hB7Y23DS717YqsLKIED6ep+HdInZrFX+aFcTU
+         uF8ah3jF3D+b+10pqAm2/bVo9sjujTYMcrRXHNDFBWIueaj1eh5o/cLaEi9GDMTE2JZa
+         tGwZuiFcDth0O5wG9Ki/rNRiu6XcDm93e6gn7aktQR/oEXBxY0Hhs4fORdIQZ53NkTbA
+         XXptGKPbIPTX2kHP9H6x3F5e8pDXcAbRP/TJekvfSxwXY9gQlfGni0lWA7mb5N4jFTl6
+         V8fQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=TDxNqDrCREdct78L9rGuO9GYw0MRM5Lpjt+irzNpGsg=;
+        b=C4EJJDrX9ei5fE9by4XJLMDhSexMyvIsBovV9BFjOFfX1y/OZISxo+3hzMqc/5McY7
+         QniwbvkqyLfNhcW1kSBn2hBYSLDBA4AjfVmlf6e6WBULLVHLZMbafdwcsdIpXmoKp6wq
+         0Vg4OrOno9sn7wBT8deEXF7CL3Ik4/KvuwaQBwev8xpIRlJJpDWuUZD5aGS2iYmdVY6d
+         56UGsSpDm6as8mCV3VysQnwmPDcppI+xSmbEErFOB3Y3xafJ4Hbu8q6pQjBAxbifsCCm
+         b/9zAGWFCaN4EIOIZug1RmKg5dPsp17a7YLniiF7mydyecIx6pkClZAxhiDmEeeSJNxG
+         9Rwg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=qjeDMI66;
+       spf=pass (google.com: domain of 3ommpybqkah0hpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3OMmpYBQKAH0hpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3OMmpYBQKAH0hpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id c12sor3314600ybl.91.2021.05.22.20.17.12
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 22 May 2021 20:17:13 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3ommpybqkah0hpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=qjeDMI66;
+       spf=pass (google.com: domain of 3ommpybqkah0hpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3OMmpYBQKAH0hpphmfbmfsut-opsfqmzhpphmf.dpn@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=TDxNqDrCREdct78L9rGuO9GYw0MRM5Lpjt+irzNpGsg=;
+        b=qjeDMI66efZp4SDnJwUWunYOXB+uAD/1HemLi/kEI7KGmo/UNPbrPSTeBnvVaeV/PM
+         DR+BP/QpKEhY2tA4nNaMEnNnYhnPp+6yZGFnv76rzS35gp6/aEiBUK/u8VaIinU0V1wA
+         sEOqHLGHZmihHte5pQG8rR5yReFytkQhSUh7kiDPzP9c953gPbRvZAn5taeAPkhLsyhM
+         shUMJCT7bVqaNGYedFk/ghBgDyD69qFZqGNJNQNz38HhPpeX86Y5DmojOo0U9Tn34rol
+         wZeSrPfwA/H7jygNF8zWSFuB067N/AEF/EGkpU6R3SH3QAPGq8wi0U8xBjiSSSAvQPSV
+         +txQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=TDxNqDrCREdct78L9rGuO9GYw0MRM5Lpjt+irzNpGsg=;
+        b=IRzSnEvN+DZqJ/hJRtTkS+6DJphepnxDjEByMs97VsSJHRQA9qq6Q2muKP+KcTM2tc
+         FlQWSTXHy6XlTn8Ac4iDm4wNjUQ+2u12k2v4OAxQTADQHEBznF1yqR2C3baZJOsMUR7N
+         ciREx51I25Vfs2SB5JkM8mLu9P3MLRsdPpX9nz/o7QXcpDo0PNyreXuO1f/UYZi90c/C
+         ZLIM/SVpDZTiWHoKeRhmWF89AYQxg5zTvhMjVnL5/ArCmMmvCcyuZQBDA3qGqvsaDuuq
+         /jpfukSrHwG1tzwmOTZXwWkRKEiVBZPJHEx0rTnInSlO04WmJN55irKS/5YEamnmIXJr
+         Cg6w==
+X-Gm-Message-State: AOAM5332TTMk13x1FSus0vvguiRwv48HPMnZZdX6HYejiPs/Ehj2WJwQ
+	GZAJLBlEk9Y=
+X-Google-Smtp-Source: ABdhPJyxwJ1RxySAhmbHDELGDkhFdWAhDKIyFmAzwT/JQUkh5IpjzUNYUkt9KB+EmHZRietFNEc=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6902:1008:: with SMTP id w8mr26620998ybt.330.1621739832624;
+ Sat, 22 May 2021 20:17:12 -0700 (PDT)
+Date: Sat, 22 May 2021 20:17:12 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000a4463f05c2f6bacc@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000a4461205c2f6bac6"
+
+--000000000000a4461205c2f6bac6
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDIgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNCltTb2x2
+ZWRdIE9uIHdoaWNoIGRhdGUgd2FzIHRoZSBwYXJ0aXRpb24gb2YgSW5kaWEgYW5ub3VuY2VkPw0K
+VGhlIFBhcnRpdGlvbiBvZiBJbmRpYSB3YXMgdGhlIGRpdmlzaW9uIG9mIEJyaXRpc2ggSW5kaWEg
+aW4gMTk0NyB3aGljaA0KYWNjb21wYW5pZWQgdGhlIGNyZWF0aW9uIFBha2lzdGFuLiBJdCB3YXMg
+YW5ub3VuY2VkIGF0IGEgcHJlc3MgY29uZmVyZW5jZSBieQ0KLi4uDQo8aHR0cHM6Ly93d3cuZ29v
+Z2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly90ZXN0Ym9vay5jb20vcXVlc3Rpb24t
+YW5zd2VyL29uLXdoaWNoLWRhdGUtd2FzLXRoZS1wYXJ0aXRpb24tb2YtaW5kaWEtYW5ub3VuY2Vk
+LS01OTBjNTc1N2QzODIyNTA4ZWE5MGM0NWYmY3Q9Z2EmY2Q9Q0FFWUFDb1VNVFEyTVRFMk1qQTVN
+elF4TkRVd09EUXhNVGt5R2pRME1qaG1NR1U1WWpCa05UVTJZekU2WTI5dE9tVnVPbFZUJnVzZz1B
+RlFqQ05IY0dVLWdEWm91NzRGaWUwTGUtUlN5bXE4TXNBPg0KDQpXZWxjb21lIHRvIHRoZSBFdmVy
+eSBXaGF0IFdhcyBQYWtpc3RhbiBDYWxsZWQgQmVmb3JlIDE5NDcNClRoZSBCbG9vZHkgTGVnYWN5
+IG9mIEluZGlhbiBQYXJ0aXRpb24gfCBUaGUgTmV3IFlvcmtlciBpbWcuIFdoYXQncw0KaGFwcGVu
+aW5nIGluIEthc2htaXI6IFdoYXQgeW91IG5lZWQgdG8ga25vdyBhYm91dCB0aGUgLi4uIFdoeSBh
+cmUgc29tZSAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1o
+dHRwczovL2xpenNoZXJpZGFuLmluZm8vcGhvdG8tY29sbGVjdGlvbi93aGF0LXdhcy1wYWtpc3Rh
+bi1jYWxsZWQtYmVmb3JlLTE5NDcuYXNweCZjdD1nYSZjZD1DQUVZQVNvVU1UUTJNVEUyTWpBNU16
+UXhORFV3T0RReE1Ua3lHalEwTWpobU1HVTVZakJrTlRVMll6RTZZMjl0T21WdU9sVlQmdXNnPUFG
+UWpDTkVxSXRFdjlyTzBWUi1MSVVVeFNncXlueXVCZnc+DQoNCg0KLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLQ0KVW5zdWJz
+Y3JpYmUgZnJvbSB0aGlzIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2Fs
+ZXJ0cy9yZW1vdmU/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRRMk1URTJN
+akE1TXpReE5EVXdPRFF4TVRrJnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVB
+YWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TVRRMk1URTJN
+akE1TXpReE5EVXdPRFF4TVRrPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxo
+dHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1V
+UyZtc2dpZD1NVFEyTVRFMk1qQTVNelF4TkRVd09EUXhNVGs+DQo=
+--000000000000a4461205c2f6bac6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: May 23, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "[Solved] On which date was the partition of India announc=
+ed?"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Welcome to the Every What Was Pakistan Called Before 1947=
+"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1621735709\u0026end=3D1621739832\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "[Solved] On which date was the partition of India announced=
+?",
+      "description": "The Partition of India was the division of British In=
+dia in 1947 which accompanied the creation Pakistan. It was announced at a =
+press conference by ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://testbook.com/question-answer/on-which-date-was-the-partition-of-india-=
+announced--590c5757d3822508ea90c45f\u0026ct=3Dga\u0026cd=3DCAEYACoUMTQ2MTE2=
+MjA5MzQxNDUwODQxMTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNH=
+cGU-gDZou74Fie0Le-RSymq8MsA"
+    }, {
+      "type": "LINK",
+      "title": "Welcome to the Every What Was Pakistan Called Before 1947",
+      "description": "The Bloody Legacy of Indian Partition | The New Yorke=
+r img. What's happening in Kashmir: What you need to know about the ... Why=
+ are some ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://lizsheridan.info/photo-collection/what-was-pakistan-called-before-1947=
+.aspx\u0026ct=3Dga\u0026cd=3DCAEYASoUMTQ2MTE2MjA5MzQxNDUwODQxMTkyGjQ0MjhmMG=
+U5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNEqItEv9rO0VR-LIUUxSgqynyuBfw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNDYxMTYyMDkzNDE0NTA4NDExOQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">May 23, 2021</a=
+> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WE=
+B </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td sty=
+le=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;verti=
+cal-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0p=
+x 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3D=
+https://testbook.com/question-answer/on-which-date-was-the-partition-of-ind=
+ia-announced--590c5757d3822508ea90c45f&amp;ct=3Dga&amp;cd=3DCAEYACoUMTQ2MTE=
+2MjA5MzQxNDUwODQxMTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNH=
+cGU-gDZou74Fie0Le-RSymq8MsA" style=3D"color:#427fed;display:inline;text-dec=
+oration:none;font-size:16px;line-height:20px"> <span>[Solved] On which date=
+ was the <b>partition</b> of India announced?</span> </a> </span>  <div> <d=
+iv style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size=
+:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>Testbook.com=
+</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;fon=
+t-size:12px;line-height:18px">The <b>Partition</b> of India was the divisio=
+n of British India in <b>1947</b> which accompanied the creation Pakistan. =
+It was announced at a press conference by&nbsp;...</div> </div>   <table> <=
+tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.go=
+ogle.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://testbook.com/que=
+stion-answer/on-which-date-was-the-partition-of-india-announced--590c5757d3=
+822508ea90c45f&amp;ss=3Dfb&amp;rt=3D%5BSolved%5D+On+which+date+was+the+part=
+ition+of+India+announced%3F&amp;cd=3DKhQxNDYxMTYyMDkzNDE0NTA4NDExOTIaNDQyOG=
+YwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXVUm5ObQbSOxN5fp1P2lyeHjVHrA"=
+ style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.g=
+static.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"=
+></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https:=
+//www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://testbook=
+.com/question-answer/on-which-date-was-the-partition-of-india-announced--59=
+0c5757d3822508ea90c45f&amp;ss=3Dtw&amp;rt=3D%5BSolved%5D+On+which+date+was+=
+the+partition+of+India+announced%3F&amp;cd=3DKhQxNDYxMTYyMDkzNDE0NTA4NDExOT=
+IaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXVUm5ObQbSOxN5fp1P2ly=
+eHjVHrA" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https:=
+//www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://testbook.=
+com/question-answer/on-which-date-was-the-partition-of-india-announced--590=
+c5757d3822508ea90c45f&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9J=
+lC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;fon=
+t-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> <=
+/td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td style=3D"padd=
+ing-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:=
+top;border-top:1px solid #e4e4e4;font-family:Arial">  <div>  <span style=3D=
+"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&am=
+p;sa=3Dt&amp;url=3Dhttps://lizsheridan.info/photo-collection/what-was-pakis=
+tan-called-before-1947.aspx&amp;ct=3Dga&amp;cd=3DCAEYASoUMTQ2MTE2MjA5MzQxND=
+UwODQxMTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNEqItEv9rO0VR=
+-LIUUxSgqynyuBfw" style=3D"color:#427fed;display:inline;text-decoration:non=
+e;font-size:16px;line-height:20px"> <span>Welcome to the Every What Was Pak=
+istan Called Before <b>1947</b></span> </a> </span>  <div> <div style=3D"pa=
+dding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a sty=
+le=3D"text-decoration:none;color:#737373"> <span>lizsheridan.info</span> </=
+a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12p=
+x;line-height:18px">The Bloody Legacy of Indian <b>Partition</b> | The New =
+Yorker img. What&#39;s happening in Kashmir: What you need to know about th=
+e ... Why are some&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://lizsheridan.info/photo-collection/what-=
+was-pakistan-called-before-1947.aspx&amp;ss=3Dfb&amp;rt=3DWelcome+to+the+Ev=
+ery+What+Was+Pakistan+Called+Before+1947&amp;cd=3DKhQxNDYxMTYyMDkzNDE0NTA4N=
+DExOTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmWD2sYG_KuR_EACWc=
+sgguMccncFyg" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"=
+https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16"=
+ width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a h=
+ref=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhtt=
+ps://lizsheridan.info/photo-collection/what-was-pakistan-called-before-1947=
+.aspx&amp;ss=3Dtw&amp;rt=3DWelcome+to+the+Every+What+Was+Pakistan+Called+Be=
+fore+1947&amp;cd=3DKhQxNDYxMTYyMDkzNDE0NTA4NDExOTIaNDQyOGYwZTliMGQ1NTZjMTpj=
+b206ZW46VVM&amp;ssp=3DAMJHsmWD2sYG_KuR_EACWcsgguMccncFyg" style=3D"text-dec=
+oration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/i=
+mages/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td sty=
+le=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.g=
+oogle.com/alerts/feedback?ffu=3Dhttps://lizsheridan.info/photo-collection/w=
+hat-was-pakistan-called-before-1947.aspx&amp;source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk&amp;s=3DAB2Xq4jbm6iKD=
+xmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:mi=
+ddle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </tabl=
+e>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr=
+> <td colspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;fon=
+t-size:14px;vertical-align:middle;text-align:center;padding:10px 10px 10px =
+10px;line-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aa=
+lg&amp;start=3D1621735709&amp;end=3D1621739832&amp;source=3Dalertsmail&amp;=
+hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk#history" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">  See more re=
+sults  </a> <span style=3D"font-size:12px;padding-left:15px;padding-right:1=
+5px;color:#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ2MTE2MjA5MzQxNDUwODQ=
+xMTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%40=
+1947partitionarchive.org" style=3D"text-decoration:none;vertical-align:midd=
+le;color:#427fed">Edit this alert</a>  </td> </tr>  </table> <table style=
+=3D"padding-top:6px;font-size:12px;color:#252525;text-align:center;width:10=
+0%"> <tr> <td style=3D"font-family:Arial">  You have received this email be=
+cause you have subscribed to <b>Google Alerts</b>. <div> <a href=3D"https:/=
+/www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&a=
+mp;msgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmi=
+mj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <=
+span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"ht=
+tps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk" style=3D"text-decoration:none;color:#=
+427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"p=
+adding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts/feeds/11904403995941195721/13269326071362937275" style=3D"text-de=
+coration:none;color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/im=
+ages/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;=
+vertical-align:middle"> <span style=3D"display:inline;line-height:16px;vert=
+ical-align:middle"> Receive this alert as RSS feed </span> </a> </td> </tr>=
+ <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&am=
+p;msgid=3DMTQ2MTE2MjA5MzQxNDUwODQxMTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmim=
+j9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div s=
+tyle=3D"display:inline;line-height:16px;vertical-align:middle"> Send Feedba=
+ck </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000a4461205c2f6bac6--

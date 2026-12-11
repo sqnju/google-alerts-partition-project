@@ -1,0 +1,352 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a901:0:0:0:0:0 with SMTP id c1csp2693713iod;
+        Fri, 18 Dec 2020 15:07:35 -0800 (PST)
+X-Received: by 2002:a25:aa84:: with SMTP id t4mr9569801ybi.483.1608332855251;
+        Fri, 18 Dec 2020 15:07:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1608332855; cv=none;
+        d=google.com; s=arc-20160816;
+        b=nSQpKR9nyLxNeKdwp1Wb74wgA+jSkOPgHKAYbzTt8aZ0E5UNJ2eUURQE9ayhsGsasj
+         bMxdbiYsUiInYsGrivdX/0e4fdSwYe1ciGbLBswUwjwTOCUp9hUf50NzuK7hWyRdLb9O
+         l5YSbJWwrekhpqWCqBOMo0tvuPni/kQuFOYi5CVBrwq/2sCbPYRCP0Oe1GIBU8NfXmiz
+         diaxa7AIKyS3Nqkm1ozgWVFncEEx8Jt4jkrUxBqIP3H/XQNyHSfOaZawGHd/uAxJaNoU
+         aFQK8dxtzqMBnuiXMrpV9DGz5m+9v7Oq0Cl46MT/WoG1QO0lU1By3Wflz80hVyhvnnn8
+         9uWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=vO2VET8j5OXHBWSwGpwLoI2MVpvKNyTTBCKTGMgfk2A=;
+        b=Um0lJJmYjkBmPFz6hOS28QzDaCAMxz8N0+E1a6a+3VtHUSE2VL4OkByCQVeZFoCN6X
+         LPdFIIXWVqu3tp5UjvVRGrJqPrBvW+eCHb/Liqc5VBgqDAjT0g0ZZjB5snnx12kk3Qpp
+         D+xixRT3royPKBdR9v2v/FY2uwfKqBQCpetzZwERpQjmUBnqCWzUzjWv2zYpdJYvdQNK
+         grEge596GvCsT5UlhXTe1V0CTGIZmvfjzhGb3WD2n/YpdWqUXcrjxx4kshuNChxd5Kwb
+         l8FzP2sGB6xSTtrJ3vC63aRdWX85R6h+NQlRz76MWjg5NSpYDGwFNJii8uQFDBLdsR2x
+         iMeg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=wI2qUzgy;
+       spf=pass (google.com: domain of 3nzbdxxqkab4aiiaf84f8lnm-hil8jfsaiiaf8.6ig@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3NzbdXxQKAB4AIIAF84F8LNM-HIL8JFSAIIAF8.6IG@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3NzbdXxQKAB4AIIAF84F8LNM-HIL8JFSAIIAF8.6IG@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id p143sor3076318yba.171.2020.12.18.15.07.35
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Fri, 18 Dec 2020 15:07:35 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3nzbdxxqkab4aiiaf84f8lnm-hil8jfsaiiaf8.6ig@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=wI2qUzgy;
+       spf=pass (google.com: domain of 3nzbdxxqkab4aiiaf84f8lnm-hil8jfsaiiaf8.6ig@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3NzbdXxQKAB4AIIAF84F8LNM-HIL8JFSAIIAF8.6IG@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=vO2VET8j5OXHBWSwGpwLoI2MVpvKNyTTBCKTGMgfk2A=;
+        b=wI2qUzgy/Wo+6yaYIXCfcErFfM71fjolzfA2hmkKAlt2pkQdbvcASeQippHQ25823M
+         lpK+hYN95NXkZ4QWhdq7iHV7mMSp/kZOkrqmdpixIzHNOQ/HPhphhmqoCNXrIQX1QjQu
+         CGyeKXg7Wkkm7tDl0XhLttE0oqGP7HnnzacTSd7uP8P0mm2UOqtuRx7U0lAgicnxdWh+
+         8PjNSHRPlKR9TKNT3072xv8WNgNumUVrHDjEYcH3I2YCH6Aoi9QZo1iHPA93P8PPSUnZ
+         x+fFPKd5pX6iws1KwSN2qKhsJfYxVYmoQ1SOWaQyiLyON9vRkDubGiaM/rRB6bm3G51U
+         ++qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=vO2VET8j5OXHBWSwGpwLoI2MVpvKNyTTBCKTGMgfk2A=;
+        b=K5JXbm00p87GJzMp94Ge+BonG3a/eG+hmQS5e/PqRh42NpC4n0JuNSHUG3jXfYk7Oq
+         UFfSZrCRMLDvRvtSKcQjCLs1CXIhUzfXqQ1oJ+jldNozZST6Qf4EFWzi4EbB91mnzf+X
+         xlJVXX8stMMpFtTRfPIWtRXr3o0fM7qwtXhPtioGYT42PC4dxX3bpvpBiGOq0piarPes
+         ezzJ4kPAQpyUPuWTDDuBrame8K2CA0H/uZ73Ldb01lL4wrkSxDempRbs05ro1hR24Uqb
+         C9Q/zxMsX/qwaLxgBpBCX7ZjE/EvFKA+JLIrVZLkJPDBubs0ICmbkRTN5f8ie6cqg2MU
+         /AlQ==
+X-Gm-Message-State: AOAM531sBBbzLcyDm+QSxVIZIBzXWj1QlpnVJ/f2EAFGsRWx8hcySl3q
+	tlFWjrkxwFc=
+X-Google-Smtp-Source: ABdhPJwlf8IRgBlugGGDG5Izrzpg6pmYb+ncROmyov2WtXM0Zi6jM/xX8ylL0i3C+gsi7WZXcQw=
+MIME-Version: 1.0
+X-Received: by 2002:a25:d0d4:: with SMTP id h203mr9655216ybg.274.1608332855065;
+ Fri, 18 Dec 2020 15:07:35 -0800 (PST)
+Date: Fri, 18 Dec 2020 15:07:34 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <00000000000081bcfe05b6c52c5e@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000081bccf05b6c52c5b"
+
+--00000000000081bccf05b6c52c5b
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== News - 2 new results for [1947 partition] ===
+
+Pakistan still wrong about main cause of 'Fall of Dhaka'. By Hem Raj Jain
+Pakistan Christian Post
+(2)- Pakistan should understand that the partition of India was a moral and
+legal fraud and inconsistent & incoherent in perception because there was
+...
+<https://www.google.com/url?rct=j&sa=t&url=http://www.pakistanchristianpost.com/opinion-details/3734&ct=ga&cd=CAEYACoUMTQ5Nzc1NzE4NDYyNDk3MzMyNTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNECFAuuIQMMRDpXvd59IBV2aeGQ_Q>
+
+Book Review: Ten Studies in Kashmir History and Politics
+News Intervention
+The major strands in the history of Kashmir after 1947 that emerge from the
+essays are: a) the Partition of India, the tribal invasion of Pakistan, and
+the ...
+<https://www.google.com/url?rct=j&sa=t&url=https://www.newsintervention.com/book-review-ten-studies-in-kashmir-history-and-politics/&ct=ga&cd=CAEYASoUMTQ5Nzc1NzE4NDYyNDk3MzMyNTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNFi53_hfhIjhc2lh1UUTou9iCSXwQ>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTQ5Nzc1NzE4NDYyNDk3MzMyNTk&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTQ5Nzc1NzE4NDYyNDk3MzMyNTk>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTQ5Nzc1NzE4NDYyNDk3MzMyNTk>
+
+--00000000000081bccf05b6c52c5b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 18, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Pakistan still wrong about main cause of 'Fall of Dhaka'.=
+ By Hem Raj Jain"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Book Review: Ten Studies in Kashmir History and Politics"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1608326767\u0026end=3D1608332854\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTQ5Nzc1NzE4NDYyNDk3MzMyNTk=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Pakistan still wrong about main cause of 'Fall of Dhaka'. B=
+y Hem Raj Jain",
+      "description": "(2)- Pakistan should understand that the partition of=
+ India was a moral and legal fraud and inconsistent \u0026 incoherent in pe=
+rception because there was ...",
+      "image_url": "https://i.ytimg.com/vi/CVjPR91NZiY/maxresdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.pakistanchristianpost.com/opinion-details/3734\u0026ct=3Dga\u0026cd=
+=3DCAEYACoUMTQ5Nzc1NzE4NDYyNDk3MzMyNTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT=
+\u0026usg=3DAFQjCNECFAuuIQMMRDpXvd59IBV2aeGQ_Q"
+    }, {
+      "type": "LINK",
+      "title": "Book Review: Ten Studies in Kashmir History and Politics",
+      "description": "The major strands in the history of Kashmir after 194=
+7 that emerge from the essays are: a) the Partition of India, the tribal in=
+vasion of Pakistan, and the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.newsintervention.com/book-review-ten-studies-in-kashmir-history-an=
+d-politics/\u0026ct=3Dga\u0026cd=3DCAEYASoUMTQ5Nzc1NzE4NDYyNDk3MzMyNTkyGjQ0=
+MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026usg=3DAFQjCNFi53_hfhIjhc2lh1UUTou9iCS=
+XwQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTQ5Nzc1NzE4NDYyNDk3MzMyNTk" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNDk3NzU3MTg0NjI0OTczMzI1OQ" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0=
+px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span sty=
+le=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ver=
+tical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"=
+> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px"=
+>&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 18, 20=
+20</a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&=
+amp;url=3Dhttp://www.pakistanchristianpost.com/opinion-details/3734&amp;ct=
+=3Dga&amp;cd=3DCAEYACoUMTQ5Nzc1NzE4NDYyNDk3MzMyNTkyGjQ0MjhmMGU5YjBkNTU2YzE6=
+Y29tOmVuOlVT&amp;usg=3DAFQjCNECFAuuIQMMRDpXvd59IBV2aeGQ_Q" style=3D"text-de=
+coration:none"> <table align=3D"right" style=3D"display:inline;border-colla=
+pse:collapse"> <tr> <td style=3D"padding-left:18px"></td> <td height=3D"100=
+" width=3D"100" valign=3D"bottom" style=3D"padding:0px 0px 0px 0px;backgrou=
+nd-repeat:no-repeat;text-align:center;background-image:url(https://encrypte=
+d-tbn0.gstatic.com/images?q=3Dtbn:ANd9GcR2b6X5IXH_SIDfHhsPivCTY52KLAnsqYrNX=
+MPXgRqaV4Wgx82tM58cKME);border:1px solid #e4e4e4"> <link href=3D"https://en=
+crypted-tbn0.gstatic.com/images?q=3Dtbn:ANd9GcSTtzkmhArvecwtdgXXXiBr1Ex5w_U=
+ea4GZsaBmBe5_1JbS9-W-jPkUINGcfg" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn0.gstatic.com/images%3Fq%3Dtbn:ANd9GcR2b6X5IXH_SIDfHhsPivCTY52=
+KLAnsqYrNXMPXgRqaV4Wgx82tM58cKME"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttp://www.pakistanchristianpost.com/opinion-details/3734&amp;ct=
+=3Dga&amp;cd=3DCAEYACoUMTQ5Nzc1NzE4NDYyNDk3MzMyNTkyGjQ0MjhmMGU5YjBkNTU2YzE6=
+Y29tOmVuOlVT&amp;usg=3DAFQjCNECFAuuIQMMRDpXvd59IBV2aeGQ_Q" itemprop=3D"url"=
+ style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;=
+line-height:20px"> <span itemprop=3D"name">Pakistan still wrong about main =
+cause of &#39;Fall of Dhaka&#39;. By Hem Raj Jain</span> </a> </span>  <div=
+> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" items=
+cope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#73737=
+3;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span i=
+temprop=3D"name">Pakistan Christian Post</span> </a> </div> <div itemprop=
+=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:1=
+2px;line-height:18px">(2)- Pakistan should understand that the <b>partition=
+</b> of <b>India</b> was a moral and legal fraud and inconsistent &amp; inc=
+oherent in perception because there was&nbsp;...</div> </div>   <table> <tr=
+> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.goog=
+le.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.pakistanchristi=
+anpost.com/opinion-details/3734&amp;ss=3Dfb&amp;rt=3DPakistan+still+wrong+a=
+bout+main+cause+of+%27Fall+of+Dhaka%27.+By+Hem+Raj+Jain&amp;cd=3DKhQxNDk3Nz=
+U3MTg0NjI0OTczMzI1OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmU=
+IlSjNZklNn88a-Dc4QcTIDG4B8w" style=3D"text-decoration:none"> <img alt=3D"Fa=
+cebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0=
+" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttp://www.pakistanchristianpost.com/opinion-details/3734&amp;s=
+s=3Dtw&amp;rt=3DPakistan+still+wrong+about+main+cause+of+%27Fall+of+Dhaka%2=
+7.+By+Hem+Raj+Jain&amp;cd=3DKhQxNDk3NzU3MTg0NjI0OTczMzI1OTIaNDQyOGYwZTliMGQ=
+1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmUIlSjNZklNn88a-Dc4QcTIDG4B8w" style=3D=
+"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com=
+/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td=
+> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"http=
+s://www.google.com/alerts/feedback?ffu=3Dhttp://www.pakistanchristianpost.c=
+om/opinion-details/3734&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMTQ5Nzc1NzE4NDYyNDk3MzMyNTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj=
+9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;f=
+ont-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div>=
+ </td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" i=
+temtype=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td=
+> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px =
+solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px=
+ 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp=
+;url=3Dhttps://www.newsintervention.com/book-review-ten-studies-in-kashmir-=
+history-and-politics/&amp;ct=3Dga&amp;cd=3DCAEYASoUMTQ5Nzc1NzE4NDYyNDk3MzMy=
+NTkyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;usg=3DAFQjCNFi53_hfhIjhc2lh1UU=
+Tou9iCSXwQ" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-dec=
+oration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Book=
+ Review: Ten Studies in Kashmir History and Politics</span> </a> </span>  <=
+div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" it=
+emscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#73=
+7373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <spa=
+n itemprop=3D"name">News Intervention</span> </a> </div> <div itemprop=3D"d=
+escription" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;l=
+ine-height:18px">The major strands in the history of Kashmir after <b>1947<=
+/b> that emerge from the essays are: a) the <b>Partition</b> of <b>India</b=
+>, the tribal invasion of Pakistan, and the&nbsp;...</div> </div>   <table>=
+ <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.=
+google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.newsinterv=
+ention.com/book-review-ten-studies-in-kashmir-history-and-politics/&amp;ss=
+=3Dfb&amp;rt=3DBook+Review:+Ten+Studies+in+Kashmir+History+and+Politics&amp=
+;cd=3DKhQxNDk3NzU3MTg0NjI0OTczMzI1OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&a=
+mp;ssp=3DAMJHsmX2-6vXJ8E_2nsXTqw8h8IRdfNuPA" style=3D"text-decoration:none"=
+> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.=
+png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.newsintervention.com/book-review-te=
+n-studies-in-kashmir-history-and-politics/&amp;ss=3Dtw&amp;rt=3DBook+Review=
+:+Ten+Studies+in+Kashmir+History+and+Politics&amp;cd=3DKhQxNDk3NzU3MTg0NjI0=
+OTczMzI1OTIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmX2-6vXJ8E_2=
+nsXTqw8h8IRdfNuPA" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=
+=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps:/=
+/www.newsintervention.com/book-review-ten-studies-in-kashmir-history-and-po=
+litics/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ5Nzc=
+1NzE4NDYyNDk3MzMyNTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=
+=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> =
+Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=
+=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"mid=
+dle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align:middle=
+;text-align:center;padding:10px 10px 10px 10px;line-height:20px;border:1px =
+solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/alerts?=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1608326767&amp;end=
+=3D1608332854&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DM=
+TQ5Nzc1NzE4NDYyNDk3MzMyNTk#history" style=3D"text-decoration:none;vertical-=
+align:middle;color:#427fed">  See more results  </a> <span style=3D"font-si=
+ze:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a href=
+=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DMTQ5Nzc1NzE4NDYyNDk3MzMyNTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ5Nzc1NzE4NDYyNDk3Mz=
+MyNTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decora=
+tion:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px=
+ 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?sourc=
+e=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ5Nzc1NzE4NDYyNDk3MzMy=
+NTk" style=3D"text-decoration:none;color:#427fed">  View all your alerts  <=
+/a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-fami=
+ly:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195=
+721/13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <im=
+g src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" bord=
+er=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span sty=
+le=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this =
+alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?sour=
+ce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQ5Nzc1NzE4NDYyNDk3MzM=
+yNTk&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"t=
+ext-decoration:none;color:#427fed"> <div style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </tabl=
+e> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--00000000000081bccf05b6c52c5b--

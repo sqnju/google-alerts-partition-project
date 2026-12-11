@@ -1,0 +1,247 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5e:a901:0:0:0:0:0 with SMTP id c1csp902587iod;
+        Wed, 6 Jan 2021 03:59:24 -0800 (PST)
+X-Received: by 2002:a25:8283:: with SMTP id r3mr5618283ybk.66.1609934364520;
+        Wed, 06 Jan 2021 03:59:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1609934364; cv=none;
+        d=google.com; s=arc-20160816;
+        b=KTk9QBnt5/dDlbBfNH7zFu7w7t99wX8rFrSfCKie9DAEyMmdZ1qpZUHqvJHq4nUi4z
+         7gi4KA4xAmDeyXpYRhvst0vshbrpK7pgd+e6kskX5Rtua4K4xirGoo6lGp9C1czx7G4j
+         te2zTwU0K5/hK3BAupgSryvVqJjh+8E9nkHcWijOWNs6DwsnkearwIVwBRtJBJ2E+WsY
+         Iw4DvWYp/QH2EWdWBljMp0o0Y1a69DkFBZ5IK9bYhT/Xqab/FYqLwN6ZKwK+PdHwo881
+         a9NLYD0MVBD0edmwFoIb5tO5Ixlo1eHdWlJ1Y46w8RlXJWNJecdMqwla7OGlQLh1+dFo
+         toPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=l5G5Z3c2ymcWxYfgo4ne303oOupgwdvaPo4i8tw0ooo=;
+        b=ReBhjDUa6mOghCrmpMEZLuEs8NpKdyMXGc90g2j4mWs+cH2lnLnRfQS6yC6LTHrRg6
+         rm2snf2A1RGpezIBgfLabPgCOQAhZyLxu5LnuN6sPCO44o+gCznchLGzddTsE3quMpD/
+         +azYMP5N3SUp9B53XMnj1r7SbMU5BwHPNqVgu14wZ2fKcB9KSuwXmr6QGseogwafDXU+
+         M0YMfXsbW6KO3keO1OJJloWkZmFISl2Rp9TLdfKb7u2WdaSlLaLvrNw163spgpxdTzLK
+         //BYxcxAcjfPjs0akCPCaqOCWyTtoKvGQ6WKtesoHLNvMByoKuoEFmioY1PkJKVeV4ty
+         IWvA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=kGL9BvHR;
+       spf=pass (google.com: domain of 3g6b1xxqkaeqmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3G6b1XxQKAEQmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3G6b1XxQKAEQmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id x31sor604893ybh.152.2021.01.06.03.59.23
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 06 Jan 2021 03:59:24 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3g6b1xxqkaeqmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=kGL9BvHR;
+       spf=pass (google.com: domain of 3g6b1xxqkaeqmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3G6b1XxQKAEQmuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=l5G5Z3c2ymcWxYfgo4ne303oOupgwdvaPo4i8tw0ooo=;
+        b=kGL9BvHR7GWmIRaCAzqqZeJrF1Yy6h0fxY1oncRubg7fG6dd6VMSq22TYQBMYD5auO
+         kmJDIC5G7/7zoyE5XfDbIR+4rk+K6AVgF23N6K9KU4bk1jJiS157i254gTux0MyqJmFZ
+         u6GduGy1RnGMG61QlCLqaIMTStL+mgYcy+4C8Nn0fqk8mMwog9ArPNgtQR3/PjDq9b3A
+         Trz63g+fYlVTfdEHL2oSslFXZWdtjOI9ywWGfO+zInm5Gjmn4LbJBvcAdM+Z21PbSohb
+         vHQMH6Jd8fKVg0NlpjCMU7abn4Yn49ilDIRsIMFv6zAYSFcU6flSyT/bQlCGFX5lbLHx
+         t48g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=l5G5Z3c2ymcWxYfgo4ne303oOupgwdvaPo4i8tw0ooo=;
+        b=rNAWIY6ZWPz568OL/oWNpdZ+/mV6UE+pGZja52pngAIuP+KTfzLnGvC7MNcKEBYF1q
+         H+Y3UpyLGlJJH98MFipkVE61IIQgLnMjdsFBCIWaS3katQn9nyDadcVh/4hidCaDdDmt
+         iCaYfkj4FCxSUeLd1KwXuoLLQrFSqDoLdnI8ukmChGANpIUFIdTUdokQDx9DOjl6BSLU
+         2kBpl1pUdLY7n6Ut7c92WIceTX5hQaNM4hxEhIe5oi5hSU2pjY1gZMd+Kz9/mkcJGB1N
+         sXjRZCeFIQS1czqnFwV0oZgUSoaJbmzwZDE3Xe9edrv7/bBXJT5O0n1YmOJEeGP28x3P
+         E0zA==
+X-Gm-Message-State: AOAM530LYwV0a6UWTOyDYalbbJvGtrtWFvn7bB7R6O4oNlOnrpXKWcKZ
+	4W0EWvVUVkc=
+X-Google-Smtp-Source: ABdhPJy0k++p2w84F7Ul+nLx4Pmp88t5l/4O65Gd3O5uVuidkMyNeORiBc3LkAD9Q5ysNX/3djc=
+MIME-Version: 1.0
+X-Received: by 2002:a5b:b0b:: with SMTP id z11mr5666657ybp.164.1609934363650;
+ Wed, 06 Jan 2021 03:59:23 -0800 (PST)
+Date: Wed, 06 Jan 2021 03:59:23 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000db6c4705b83a0d52@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000db6c2905b83a0d4f"
+
+--000000000000db6c2905b83a0d4f
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 1 new result for [1947 partition] ===
+
+World Insights: India and Pakistan Since 1947
+We begin with the partition of the South Asian subcontinent in 1947.
+Partition led to the creation of independent India and Pakistan, but it also
+resulted ...
+<https://www.google.com/url?rct=j&sa=t&url=https://datescloud.com/world-insights-india-and-pakistan-since-1947-5092819-304256671.html&ct=ga&cd=CAEYACoSNTg3OTM0NDg4NjY4MDE3OTYyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&usg=AFQjCNEUICVHiyOPexONTSSdIXvhwrErTg>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=NTg3OTM0NDg4NjY4MDE3OTYy&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NTg3OTM0NDg4NjY4MDE3OTYy>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=NTg3OTM0NDg4NjY4MDE3OTYy>
+
+--000000000000db6c2905b83a0d4f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: January 6, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "World Insights: India and Pakistan Since 1947"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1609904908\u0026end=3D1609934363\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNTg3OTM0NDg4NjY4MDE3OTYy#hi=
+story"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "World Insights: India and Pakistan Since 1947",
+      "description": "We begin with the partition of the South Asian subcon=
+tinent in 1947. Partition led to the creation of independent India and Paki=
+stan, but it also resulted ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://datescloud.com/world-insights-india-and-pakistan-since-1947-5092819-30=
+4256671.html\u0026ct=3Dga\u0026cd=3DCAEYACoSNTg3OTM0NDg4NjY4MDE3OTYyMho0NDI=
+4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw\u0026usg=3DAFQjCNEUICVHiyOPexONTSSdIXvhwrEr=
+Tg"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNTg3OTM0NDg4NjY4MDE3OTYy" style=3D"text-decor=
+ation:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.png?=
+cd=3DKhI1ODc5MzQ0ODg2NjgwMTc5NjI" alt=3D"Google" border=3D"0" height=3D"25"=
+> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;border=
+-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr> <=
+td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0px;=
+vertical-align:middle;line-height:20px;font-family:Arial"> <span style=3D"c=
+olor:#262626;font-size:22px">1947 partition</span> <div style=3D"vertical-a=
+lign:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> <span=
+>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&sdot;=
+</span> <a style=3D"color:#aaa;text-decoration:none">January 6, 2021</a> </=
+div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D"p=
+adding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-botto=
+m:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WEB </s=
+pan> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td style=3D=
+"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-a=
+lign:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px=
+"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps=
+://datescloud.com/world-insights-india-and-pakistan-since-1947-5092819-3042=
+56671.html&amp;ct=3Dga&amp;cd=3DCAEYACoSNTg3OTM0NDg4NjY4MDE3OTYyMho0NDI4ZjB=
+lOWIwZDU1NmMxOmNvbTplbjpVUw&amp;usg=3DAFQjCNEUICVHiyOPexONTSSdIXvhwrErTg" s=
+tyle=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;li=
+ne-height:20px"> <span>World Insights: India and Pakistan Since <b>1947</b>=
+</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div st=
+yle=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;colo=
+r:#737373"> <span>dates.cloud</span> </a> </div> <div style=3D"color:#25252=
+5;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">We begin with th=
+e partition of the South Asian subcontinent in <b>1947</b>. <b>Partition</b=
+> led to the creation of independent India and Pakistan, but it also result=
+ed&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttps://datescloud.com/world-insights-india-and-pakistan-since-=
+1947-5092819-304256671.html&amp;ss=3Dfb&amp;rt=3DWorld+Insights:+India+and+=
+Pakistan+Since+1947&amp;cd=3DKhI1ODc5MzQ0ODg2NjgwMTc5NjIyGjQ0MjhmMGU5YjBkNT=
+U2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmX8EhKyFdmNGkWNR2sJSockLkS9_A" style=3D"t=
+ext-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/=
+alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td>=
+ <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.googl=
+e.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://datescloud.com/worl=
+d-insights-india-and-pakistan-since-1947-5092819-304256671.html&amp;ss=3Dtw=
+&amp;rt=3DWorld+Insights:+India+and+Pakistan+Since+1947&amp;cd=3DKhI1ODc5Mz=
+Q0ODg2NjgwMTc5NjIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmX8Eh=
+KyFdmNGkWNR2sJSockLkS9_A" style=3D"text-decoration:none"> <img alt=3D"Twitt=
+er" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" he=
+ight=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;f=
+ont-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3D=
+https://datescloud.com/world-insights-india-and-pakistan-since-1947-5092819=
+-304256671.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DNTg3OTM0NDg4NjY4MDE3OTYy&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg=
+" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-size:=
+10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td> <t=
+d style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=
+=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-align=
+:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;bord=
+er:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.com/=
+alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1609904908&a=
+mp;end=3D1609934363&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DNTg3OTM0NDg4NjY4MDE3OTYy#history" style=3D"text-decoration:none;vertic=
+al-align:middle;color:#427fed">  See more results  </a> <span style=3D"font=
+-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a hre=
+f=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DNTg3OTM0NDg4NjY4MDE3OTYy&amp;s=3DAB2Xq4jbm6iKDxmg7lu6a=
+hntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D=
+"text-decoration:none;vertical-align:middle;color:#427fed">Edit this alert<=
+/a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12px;c=
+olor:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-family:A=
+rial">  You have received this email because you have subscribed to <b>Goog=
+le Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTg3OTM0NDg4NjY4MDE3OTYy&=
+amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:n=
+one;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;c=
+olor:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=3Dal=
+ertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTg3OTM0NDg4NjY4MDE3OTYy" styl=
+e=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> </div=
+> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"=
+> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/13269=
+326071362937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"=
+https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" =
+style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"dis=
+play:inline;line-height:16px;vertical-align:middle"> Receive this alert as =
+RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px=
+;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=3Daler=
+tsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNTg3OTM0NDg4NjY4MDE3OTYy&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decora=
+tion:none;color:#427fed"> <div style=3D"display:inline;line-height:16px;ver=
+tical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> =
+</div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000db6c2905b83a0d4f--

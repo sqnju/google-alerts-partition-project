@@ -1,0 +1,330 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a19:17a2:0:0:0:0:0 with SMTP id 34-v6csp4782315lfx;
+        Mon, 14 May 2018 15:40:31 -0700 (PDT)
+X-Received: by 2002:a25:aaa4:: with SMTP id t33-v6mr7851796ybi.59.1526337630983;
+        Mon, 14 May 2018 15:40:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1526337630; cv=none;
+        d=google.com; s=arc-20160816;
+        b=DGMSbfwfkz5yQiIMm2bnzxrfS+XjzgpHPOZX5iLAf0KsWsKXyr0LAqkqBmozIY3ho+
+         HsbsPDojj8sESWaQAMXPc3rJmXNC4ykhraFrFnD27DPH92j2IW6FzGuGQZsldwUitaSF
+         KSYydOisP9nsULSwKeppfKhxoy0d72Ml7UKOLTG1yKIMRxmS/td4VHpT5UJylHfLbjv8
+         TDs+ZX/0DRd06j3CbrKkbHw+uO3R+GKmOJEXouCeEGCcyCdqBR63jwfQ1WMSbpZyy4r5
+         bYHv8AY/uBdi2R5Dbzrb0pRigsus2hkM54AFLSNpaxk0MPvZxwmaA4yDU+W7P2VsdR1u
+         Dy9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=GPUn/jlmHINPE0IKOw6jNmYuG+3whslDzLeVuUX1SP4=;
+        b=cs7SeuFQYt+Z5ChaQz9/0w2u/FlgdHNozQow5SKR91QsA4f0XajpEvJ/5gacvgBNDI
+         4JfI26wqMxN/QTYooMtdO58Nn8EvPTpmR7LNyp31ysbRGGgXwFF6xcnuW0Jlrh+mbR+A
+         WdGRJvQGgNLwF77sPqWlk6t24dHVEQ0fcGyiOy/Jfo9OlZUil1gPk1fSZDCW5Jpf04Mv
+         WySxfmcu4B3hsdcAJl1Zgcp+WLt/xtvQ678jWCBQjxsFTQ7dj+V5KcRUlXCC82l6EQja
+         X+bonycpAevMhm0Hf+Y6oTqVmXY7Ayjtc049bI/lVYql8m0KpgRE7LoxzjVQCOV9BeFJ
+         05/w==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=JT66GPxB;
+       spf=pass (google.com: domain of 3xhd6whqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3XhD6WhQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3XhD6WhQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id u1-v6sor2489880ywi.299.2018.05.14.15.40.30
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Mon, 14 May 2018 15:40:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3xhd6whqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=JT66GPxB;
+       spf=pass (google.com: domain of 3xhd6whqkaeunvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3XhD6WhQKAEUnvvnslhsly0z-uvylws5nvvnsl.jvt@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=GPUn/jlmHINPE0IKOw6jNmYuG+3whslDzLeVuUX1SP4=;
+        b=JT66GPxBW4jr8eHj1pzAlpwHbGQ/4QpqcPK8H9kyandVisThj07o41JRkkowJQK7qZ
+         yCyoQ0yTPjUb5OdugctEBYGAAlmTmgU4h2x1u06LvzyRFTVqFKmLew63xv6WkXKYqOeR
+         6J51hmOPxQDL3SqABAuDPc46Y1ga32WGLd4ZOzDyzNcJHa4pGBLI2JXuW0aix/V0PzR2
+         TxM9yZ9vjroZ21uVSeA9yK8ALHMroXdorkONGxFsAwOR5iZ6xM6seX2GiPcJj7dY4kWQ
+         R+f8YIy3l4Sqr8bRPDQ+p38Fsnqz6msuYV0VVe12bO0r16Aer0jiqToc1LX9wXNkWT6t
+         k5LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=GPUn/jlmHINPE0IKOw6jNmYuG+3whslDzLeVuUX1SP4=;
+        b=HAg0jE/Yufn5ADbEJW+bkoH4m5/9jcOlRyT9bzAWEoKroKNbkuqO6sBXVj9Ua9jqHL
+         ThJl++5lLXOLeY6/iY+WFdE7cAg7diutVBU/8jDjcGItJRVhteWpa9HHv3hPEDQ/fsY9
+         7MJqD6Zfm03gZQ1CO4W42eQxpZl6V4R0NLb43sU8qYM0hXDZcLO/sd6TFRW2lZqqmY0+
+         kGg/KFWhUoA9mCabf49DRyMJlFLz1rp2vd892LPpP7BOoqP28KmfjNcaSe/SupYCzSEq
+         tQ9ryLHWGIJDC1G9Jspef2HGWrSOEg88oii6jL9Mlm1RfI59rf9WgIsspIEZrocWODtC
+         3Cog==
+X-Gm-Message-State: ALKqPwf76vdcZA4zbaKCGyK3n7CGIMEF3pAbYoqt9OuWgzisJsU12WrN
+	sf7hE4eFils=
+X-Google-Smtp-Source: AB8JxZoZUXzT7VTrIdLNO2ZP17M/HH8fAfWO4ewY5VwvQSI7RXOJDMo+LmUB1nGqmv0QCKaqtRk=
+MIME-Version: 1.0
+X-Received: by 2002:a0d:e907:: with SMTP id s7-v6mr3716152ywe.70.1526337630055;
+ Mon, 14 May 2018 15:40:30 -0700 (PDT)
+Date: Mon, 14 May 2018 15:40:30 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000003f2efe056c322c11@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="0000000000003f2edd056c322c0e"
+
+--0000000000003f2edd056c322c0e
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpXaGF0
+IHRoZSBLYXRodWEgcmFwZSBtZWFucw0KVGhlIEhpbmR1DQpSYXBlIGFzIGEgd2VhcG9uIG9mIHdh
+ciBpbiBCYW5nbGFkZXNoICh0aGVuIEVhc3QgUGFraXN0YW4pIGluIDE5NzEgYW5kDQpkdXJpbmcg
+UGFydGl0aW9uIGluIDE5NDcgYXJlIHZpb2xlbnQgcGFzc2FnZXMgd2UgcmVtZW1iZXIgd2VsbCBp
+biBJbmRpYSwgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9
+aHR0cDovL3d3dy50aGVoaW5kdS5jb20vb3Bpbmlvbi9vcC1lZC93aGF0LXRoZS1rYXRodWEtcmFw
+ZS1tZWFucy9hcnRpY2xlMjM4ODQ3MzEuZWNlJmN0PWdhJmNkPUNBRVlBQ29UTXpReE5Ua3hNamt5
+TWpBME1URTVPRFF4TXpJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1B
+RlFqQ05FMVJlbnV6SFpBSkxuU3Q4Z29ZTmpLWTFfUkhRPg0KDQpVUyBFbWJhc3N5IHNldGJhY2sg
+Zm9yIHBlYWNlIEpld2lzaCwgQXJhYiBwZWFjZSBncm91cHMgYXJndWUNClRoZSBBcmFiIERhaWx5
+IE5ld3MgKGJsb2cpDQpSZWNvZ25pemluZyB0aGUgc2Vuc2l0aXZpdHkgYW5kIHNpZ25pZmljYW5j
+ZSBvZiBKZXJ1c2FsZW0gdG8gc28gbWFueQ0KcmVsaWdpb3VzIGNvbW11bml0aWVzIGFyb3VuZCB0
+aGUgZ2xvYmUsIHRoZSAxOTQ3IFVOIHBhcnRpdGlvbiBwbGFuIHByb3RlY3RlZA0KdGhlIC4uLg0K
+PGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vdGhlYXJh
+YmRhaWx5bmV3cy5jb20vMjAxOC8wNS8xNC91cy1lbWJhc3N5LXNldGJhY2stZm9yLXBlYWNlLWpl
+d2lzaC1wZWFjZS1ncm91cHMtYXJndWUvJmN0PWdhJmNkPUNBRVlBU29UTXpReE5Ua3hNamt5TWpB
+ME1URTVPRFF4TXpJYU5EUXlPR1l3WlRsaU1HUTFOVFpqTVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFq
+Q05FWmxmazZzUmM4Y0ZLVFNNQzFPNGs1c291Tk53Pg0KDQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0NClVuc3Vic2Ny
+aWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVy
+dHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU16UXhOVGt4TWpr
+eU1qQTBNVEU1T0RReE13JnM9QUIyWHE0amJtNmlLRHhtZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxn
+Pg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNv
+bS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4mZ2w9VVMmbXNnaWQ9TXpReE5Ua3hNamt5
+TWpBME1URTVPRFF4TXc+DQoNClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBz
+Oi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1z
+Z2lkPU16UXhOVGt4TWpreU1qQTBNVEU1T0RReE13Pg0K
+--0000000000003f2edd056c322c0e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: May 14, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "What the Kathua rape means"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "US Embassy setback for peace Jewish, Arab peace groups ar=
+gue"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1526330430\u0026end=3D1526337630\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMzQxNTkxMjkyMjA0MTE5ODQxMw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "What the Kathua rape means",
+      "description": "Rape as a weapon of war in Bangladesh (then East Paki=
+stan) in 1971 and during Partition in 1947 are violent passages we remember=
+ well in India, ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.thehindu.com/opinion/op-ed/what-the-kathua-rape-means/article238847=
+31.ece\u0026ct=3Dga\u0026cd=3DCAEYACoTMzQxNTkxMjkyMjA0MTE5ODQxMzIaNDQyOGYwZ=
+TliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNE1RenuzHZAJLnSt8goYNjKY1_RHQ"
+    }, {
+      "type": "LINK",
+      "title": "US Embassy setback for peace Jewish, Arab peace groups argu=
+e",
+      "description": "Recognizing the sensitivity and significance of Jerus=
+alem to so many religious communities around the globe, the 1947 UN partiti=
+on plan protected the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://thearabdailynews.com/2018/05/14/us-embassy-setback-for-peace-jewish-pe=
+ace-groups-argue/\u0026ct=3Dga\u0026cd=3DCAEYASoTMzQxNTkxMjkyMjA0MTE5ODQxMz=
+IaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEZlfk6sRc8cFKTSMC1O4=
+k5souNNw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMzQxNTkxMjkyMjA0MTE5ODQxMw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMzNDE1OTEyOTIyMDQxMTk4NDEz" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px =
+0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">May 14, 2018</a> =
+</div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://www.th=
+ehindu.com/opinion/op-ed/what-the-kathua-rape-means/article23884731.ece&amp=
+;ct=3Dga&amp;cd=3DCAEYACoTMzQxNTkxMjkyMjA0MTE5ODQxMzIaNDQyOGYwZTliMGQ1NTZjM=
+Tpjb206ZW46VVM&amp;usg=3DAFQjCNE1RenuzHZAJLnSt8goYNjKY1_RHQ" itemprop=3D"ur=
+l" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16p=
+x;line-height:20px"> <span itemprop=3D"name">What the Kathua rape means</sp=
+an> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itempr=
+op=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization"=
+ style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;c=
+olor:#737373"> <span itemprop=3D"name">The Hindu</span> </a> </div> <div it=
+emprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-=
+size:12px;line-height:18px">Rape as a weapon of war in Bangladesh (then Eas=
+t Pakistan) in 1971 and during <b>Partition</b> in <b>1947</b> are violent =
+passages we remember well in India,&nbsp;...</div> </div>   <table> <tr> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.thehindu.com/opinio=
+n/op-ed/what-the-kathua-rape-means/article23884731.ece&amp;ss=3Dgp&amp;rt=
+=3DWhat+the+Kathua+rape+means&amp;cd=3DKhMzNDE1OTEyOTIyMDQxMTk4NDEzMho0NDI4=
+ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVKcZIvidkFMBzpcrCHzlYVcUxUpQ=
+" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=3D"https://w=
+ww.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D"16" width=3D=
+"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"ht=
+tps://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.t=
+hehindu.com/opinion/op-ed/what-the-kathua-rape-means/article23884731.ece&am=
+p;ss=3Dfb&amp;rt=3DWhat+the+Kathua+rape+means&amp;cd=3DKhMzNDE1OTEyOTIyMDQx=
+MTk4NDEzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVKcZIvidkFMB=
+zpcrCHzlYVcUxUpQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=
+=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttp://www.thehindu.com/opinion/op-ed/what-the-kathua-rape-means/article=
+23884731.ece&amp;ss=3Dtw&amp;rt=3DWhat+the+Kathua+rape+means&amp;cd=3DKhMzN=
+DE1OTEyOTIyMDQxMTk4NDEzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJ=
+HsmVKcZIvidkFMBzpcrCHzlYVcUxUpQ" style=3D"text-decoration:none"> <img alt=
+=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6=
+px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedba=
+ck?ffu=3Dhttp://www.thehindu.com/opinion/op-ed/what-the-kathua-rape-means/a=
+rticle23884731.ece&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgi=
+d=3DMzQxNTkxMjkyMjA0MTE5ODQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtyp=
+e=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td =
+style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid =
+#e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0=
+px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://thearabdailynews.com/2018/05/14/us-embassy-setback-for-peace-jew=
+ish-peace-groups-argue/&amp;ct=3Dga&amp;cd=3DCAEYASoTMzQxNTkxMjkyMjA0MTE5OD=
+QxMzIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNEZlfk6sRc8cFKTSMC=
+1O4k5souNNw" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-de=
+coration:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">US =
+Embassy setback for peace Jewish, Arab peace groups argue</span> </a> </spa=
+n>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publishe=
+r" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"colo=
+r:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373">=
+ <span itemprop=3D"name">The Arab Daily News (blog)</span> </a> </div> <div=
+ itemprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;fo=
+nt-size:12px;line-height:18px">Recognizing the sensitivity and significance=
+ of Jerusalem to so many religious communities around the globe, the <b>194=
+7</b> UN <b>partition</b> plan protected the&nbsp;...</div> </div>   <table=
+> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www=
+.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://thearabdailyn=
+ews.com/2018/05/14/us-embassy-setback-for-peace-jewish-peace-groups-argue/&=
+amp;ss=3Dgp&amp;rt=3DUS+Embassy+setback+for+peace+Jewish,+Arab+peace+groups=
++argue&amp;cd=3DKhMzNDE1OTEyOTIyMDQxMTk4NDEzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTp=
+lbjpVUw&amp;ssp=3DAMJHsmWk9Ckz1I5XhCDRkK2UCAES1Y2K1Q" style=3D"text-decorat=
+ion:none"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/i=
+mages/gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td wid=
+th=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/al=
+erts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://thearabdailynews.com/2018/0=
+5/14/us-embassy-setback-for-peace-jewish-peace-groups-argue/&amp;ss=3Dfb&am=
+p;rt=3DUS+Embassy+setback+for+peace+Jewish,+Arab+peace+groups+argue&amp;cd=
+=3DKhMzNDE1OTEyOTIyMDQxMTk4NDEzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmWk9Ckz1I5XhCDRkK2UCAES1Y2K1Q" style=3D"text-decoration:none"> <i=
+mg alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://thearabdailynews.com/2018/05/14/us-embas=
+sy-setback-for-peace-jewish-peace-groups-argue/&amp;ss=3Dtw&amp;rt=3DUS+Emb=
+assy+setback+for+peace+Jewish,+Arab+peace+groups+argue&amp;cd=3DKhMzNDE1OTE=
+yOTIyMDQxMTk4NDEzMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWk9=
+Ckz1I5XhCDRkK2UCAES1Y2K1Q" style=3D"text-decoration:none"> <img alt=3D"Twit=
+ter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" h=
+eight=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;=
+font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=
+=3Dhttps://thearabdailynews.com/2018/05/14/us-embassy-setback-for-peace-jew=
+ish-peace-groups-argue/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DMzQxNTkxMjkyMjA0MTE5ODQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9=
+JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;fo=
+nt-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> =
+</td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3=
+" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertic=
+al-align:middle;text-align:center;padding:10px 10px 10px 10px;line-height:2=
+0px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1526=
+330430&amp;end=3D1526337630&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS=
+&amp;msgid=3DMzQxNTkxMjkyMjA0MTE5ODQxMw#history" style=3D"text-decoration:n=
+one;vertical-align:middle;color:#427fed">  See more results  </a> <span sty=
+le=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</sp=
+an> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;h=
+l=3Den&amp;gl=3DUS&amp;msgid=3DMzQxNTkxMjkyMjA0MTE5ODQxMw&amp;s=3DAB2Xq4jbm=
+6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.o=
+rg" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit=
+ this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font=
+-size:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"f=
+ont-family:Arial">  You have received this email because you have subscribe=
+d to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/r=
+emove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzQxNTkxMjkyM=
+jA0MTE5ODQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"tex=
+t-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px=
+ 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/aler=
+ts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzQxNTkxMjkyMjA0=
+MTE5ODQxMw" style=3D"text-decoration:none;color:#427fed">  View all your al=
+erts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;fo=
+nt-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/1190440399=
+5941195721/13269326071362937275" style=3D"text-decoration:none;color:#427fe=
+d"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RS=
+S" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <s=
+pan style=3D"display:inline;line-height:16px;vertical-align:middle"> Receiv=
+e this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding=
+:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/aler=
+ts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMzQxNTkxMjkyMjA0=
+MTE5ODQxMw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" styl=
+e=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;line=
+-height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> =
+</table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--0000000000003f2edd056c322c0e--

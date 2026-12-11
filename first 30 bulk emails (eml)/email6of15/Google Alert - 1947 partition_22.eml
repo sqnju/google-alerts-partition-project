@@ -1,0 +1,253 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a5d:8583:0:0:0:0:0 with SMTP id f3csp1543147ioj;
+        Wed, 26 Jun 2019 19:05:29 -0700 (PDT)
+X-Received: by 2002:a81:9b8e:: with SMTP id s136mr814799ywg.114.1561601129409;
+        Wed, 26 Jun 2019 19:05:29 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1561601129; cv=none;
+        d=google.com; s=arc-20160816;
+        b=NxLB5R4rySuEdyqDjRfFJc3yYqwrVWFvdwnZu45hCzQxIythgRQtDAbOVd2LZbtdMA
+         21vHg3VlCqloRfbyubqYLZdHW2nwX9A9bF4VQRwGNZUx+j5DGIzME2x2ESya5Q9kRADV
+         Kxd+jag8g9iep0XyQOpIbUGmfnOgPK81E6hFn4pMUQ0iE0qjvCObySzqDIciPSrV1PCQ
+         i7jsAptmrl2KG2uAEV5Nrhil/cjaRyXEAlcRo1lZMNvYF+14DQDwqZnXuKVKXSOUbq6W
+         5yFFutldb3y9LQ1YcExctGZ02CARqDQMrGnpBJ6zv+oxsS8xGLptp9kIz+9YFy3JnS88
+         WUdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=3LW4va+QR6KG2EPbjFrlyVOsPceGOMEWT5JKp3Q8qGI=;
+        b=LDOy4Afq9FV5QEVKlDx+GALw8Edp+DVU04a4X5AHcdzIMnG2r6ga9anGG1EAcbDMwq
+         HCVckjUogaeji7Y/eLDkWXVY2uWzGw3ZkxjMW+sgSnYmgBVGP4lPMOUOTzvp0rb0IUOM
+         4gzjvCWIf+a1pO/atJa+nt8NL50sH8EyXTf+/vg/nwlCf/+lYynoMFOYztB5rUmxRW+S
+         Hc3XOgMdlAVc9gDNrCOIUEd73lFwerzTRBTkw+sS9hskd7ky6glAJHtbtOttCD0o3VYd
+         66oK9UVQEAm10XMCfO7rMQLSioFhHQnYkvClfLW/C8ceAOYnTrl7IIvdeuwuDzfQswCb
+         8kzg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=WX6syKc7;
+       spf=pass (google.com: domain of 3acquxrqkao8xffxcvrcvikj-efivgcpxffxcv.tfd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3aCQUXRQKAO8XffXcVRcVikj-efiVgcpXffXcV.Tfd@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3aCQUXRQKAO8XffXcVRcVikj-efiVgcpXffXcV.Tfd@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id j3sor261265ywa.208.2019.06.26.19.05.28
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 26 Jun 2019 19:05:29 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3acquxrqkao8xffxcvrcvikj-efivgcpxffxcv.tfd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=WX6syKc7;
+       spf=pass (google.com: domain of 3acquxrqkao8xffxcvrcvikj-efivgcpxffxcv.tfd@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3aCQUXRQKAO8XffXcVRcVikj-efiVgcpXffXcV.Tfd@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=3LW4va+QR6KG2EPbjFrlyVOsPceGOMEWT5JKp3Q8qGI=;
+        b=WX6syKc7SI09R75CLDarRaJ06FURTCkuFMHGTITFLacawJPKHG9Sqz+ysQ7euMvAaR
+         fsJcLymv3wS8RwW+uAr/ifDoYzKUdnioqmVOZI5hmKiNNLQNsoo0tc7SzhbhGsTXqeOZ
+         zS+dnrdhknk9uAwiu2c5i1P7tIOYq4nW/1tNHSvzeTLaBkFyH4GymHnTPGtkkWAiS+ZR
+         MeIF1IwicZHvnSI4AIUJ3JQIdG4rrdYXhJQQULzxGidTv2v/dIdR5BvCu0AaDRTOQswH
+         YYhrasKf2kaZbHUu5pzSBjnlPjRqZ0mQ+1z94xiuu0qo0C7TZvEJo9K+v+6uqGCGM1sC
+         Qoqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=3LW4va+QR6KG2EPbjFrlyVOsPceGOMEWT5JKp3Q8qGI=;
+        b=kCZWqIN7k1sTb/bcpp6GNZ4/D2YF/YeI/4aROM1av9GuZqkh4qRkukwAOEzraADdmQ
+         7TND496Ek+ucaoACgbp9xP1CvI7P9ZloCW8Sr9JRI2N0iEK+nVFlNUa/wCWyHUVjfYqe
+         Z4vBZoEl1Vu1UcS3O83s2Q2wVoo+NDq1e0ybFgSIwixyZ3Gr/a9ElwOv9aeHX6RQ+aIH
+         gjfcs9k5fz6aWg5h73de9kGUnz3Fphzjrxhpf1TR7TtE7xXSzZO1+81AatiDrb/EsgJe
+         gp3/YIgi+juQSAqky72aOyPtufDB8yL57XFViT+9Tx4/ipUotZ3ot182q5YJFpToq781
+         82Ag==
+X-Gm-Message-State: APjAAAUAbkzyzCA0/4nc6fPqO8e/9p3nL109FDocam/aS33cd/+P0zqI
+	NTRZsOSPLYA=
+X-Google-Smtp-Source: APXvYqydHoMqhLFRUtFK0gn13hgVkRUuZpom/6gzyuMNvFJmrjK8M7i5xx6i/o7om1v3IN6/M+U=
+MIME-Version: 1.0
+X-Received: by 2002:a0d:fd42:: with SMTP id n63mr774433ywf.329.1561601128865;
+ Wed, 26 Jun 2019 19:05:28 -0700 (PDT)
+Date: Wed, 26 Jun 2019 19:05:28 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <0000000000009120c2058c449869@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="00000000000091209f058c449866"
+
+--00000000000091209f058c449866
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClBha2lz
+dGFuLCBJbmRpYSBmaWdodCBmb3IgTml6YW0ncyDCozM1bSBpbiBVSyBjb3VydA0KVGhlIE5ld3Mg
+SW50ZXJuYXRpb25hbA0KTE9ORE9OOiBUaGUgVUsgSGlnaCBDb3VydCBpcyBzZXQgdG8gZGVjaWRl
+IHdoZXRoZXIgwqMzNSBtaWxsaW9uIOKAlCBiZWxvbmdpbmcNCnRvIE5pemFtIG9mIEh5ZGVyYWJh
+ZCBhdCB0aGUgdGltZSBvZiBQYXJ0aXRpb24gaW4gMTk0NyBhbmQgZ2l2ZW4gdG8gLi4uDQo8aHR0
+cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cudGhlbmV3
+cy5jb20ucGsvcHJpbnQvNDkwMzAzLXBha2lzdGFuLWluZGlhLWZpZ2h0LWZvci1uaXphbS1zLTM1
+bS1pbi11ay1jb3VydCZjdD1nYSZjZD1DQUVZQUNvVE9EVTVPRGswTlRVME9EZzROak16TWpZNE1q
+SWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNORWtJYkoxNTZN
+UF9YNXZXTmtSbW41N3Z3MHVBdz4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRo
+aXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9z
+b3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1PRFU1T0RrME5UVTBPRGc0TmpNek1q
+WTRNZyZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRl
+IGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3Nv
+dXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU9EVTVPRGswTlRVME9EZzROak16TWpZ
+NE1nPg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29n
+bGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1PRFU1T0Rr
+ME5UVTBPRGc0TmpNek1qWTRNZz4NCg==
+--00000000000091209f058c449866
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: June 27, 2019",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Pakistan, India fight for Nizam's =C2=A335m in UK court"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1561591342\u0026end=3D1561601128\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DODU5ODk0NTU0ODg4NjMzMjY4Mg#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Pakistan, India fight for Nizam's =C2=A335m in UK court",
+      "description": "LONDON: The UK High Court is set to decide whether =
+=C2=A335 million =E2=80=94 belonging to Nizam of Hyderabad at the time of P=
+artition in 1947 and given to ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thenews.com.pk/print/490303-pakistan-india-fight-for-nizam-s-35m-i=
+n-uk-court\u0026ct=3Dga\u0026cd=3DCAEYACoTODU5ODk0NTU0ODg4NjMzMjY4MjIaNDQyO=
+GYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNEkIbJ156MP_X5vWNkRmn57vw0uA=
+w"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODU5ODk0NTU0ODg4NjMzMjY4Mg" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM4NTk4OTQ1NTQ4ODg2MzMyNjgy" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">June 27, 2019</a>=
+ </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.t=
+henews.com.pk/print/490303-pakistan-india-fight-for-nizam-s-35m-in-uk-court=
+&amp;ct=3Dga&amp;cd=3DCAEYACoTODU5ODk0NTU0ODg4NjMzMjY4MjIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNEkIbJ156MP_X5vWNkRmn57vw0uAw" itemprop=
+=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-si=
+ze:16px;line-height:20px"> <span itemprop=3D"name">Pakistan, India fight fo=
+r Nizam&#39;s =C2=A335m in UK court</span> </a> </span>  <div> <div style=
+=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" it=
+emtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:=
+12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"n=
+ame">The News International</span> </a> </div> <div itemprop=3D"description=
+" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height=
+:18px">LONDON: The UK High Court is set to decide whether =C2=A335 million =
+=E2=80=94 belonging to Nizam of Hyderabad at the time of <b>Partition</b> i=
+n <b>1947</b> and given to&nbsp;...</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thenews.com.pk/print/4903=
+03-pakistan-india-fight-for-nizam-s-35m-in-uk-court&amp;ss=3Dfb&amp;rt=3DPa=
+kistan,+India+fight+for+Nizam%27s+%C2%A335m+in+UK+court&amp;cd=3DKhM4NTk4OT=
+Q1NTQ4ODg2MzMyNjgyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXj=
+_feeKqbe9CkdQkqidH5ZoWgAnQ" style=3D"text-decoration:none"> <img alt=3D"Fac=
+ebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0"=
+ height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-ri=
+ght:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DU=
+S&amp;ru=3Dhttps://www.thenews.com.pk/print/490303-pakistan-india-fight-for=
+-nizam-s-35m-in-uk-court&amp;ss=3Dtw&amp;rt=3DPakistan,+India+fight+for+Niz=
+am%27s+%C2%A335m+in+UK+court&amp;cd=3DKhM4NTk4OTQ1NTQ4ODg2MzMyNjgyMho0NDI4Z=
+jBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmXj_feeKqbe9CkdQkqidH5ZoWgAnQ"=
+ style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gs=
+tatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16">=
+</a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a hre=
+f=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.thenews.com.p=
+k/print/490303-pakistan-india-fight-for-nizam-s-35m-in-uk-court&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODU5ODk0NTU0ODg4NjMzMjY4M=
+g&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration=
+:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant =
+</a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:1=
+8px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"backg=
+round-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;=
+padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-=
+family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxm=
+g7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1561591342&amp;end=3D1561601128&amp;so=
+urce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODU5ODk0NTU0ODg4NjMzM=
+jY4Mg#history" style=3D"text-decoration:none;vertical-align:middle;color:#4=
+27fed">  See more results  </a> <span style=3D"font-size:12px;padding-left:=
+15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.=
+com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODU=
+5ODk0NTU0ODg4NjMzMjY4Mg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp=
+;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:none;=
+vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </ta=
+ble> <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-alig=
+n:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You have recei=
+ved this email because you have subscribed to <b>Google Alerts</b>. <div> <=
+a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODU5ODk0NTU0ODg4NjMzMjY4Mg&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed"=
+>Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</s=
+pan> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3D=
+en&amp;gl=3DUS&amp;msgid=3DODU5ODk0NTU0ODg4NjMzMjY4Mg" style=3D"text-decora=
+tion:none;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <t=
+r> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"htt=
+ps://www.google.com/alerts/feeds/11904403995941195721/13269326071362937275"=
+ style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gsta=
+tic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding=
+:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line=
+-height:16px;vertical-align:middle"> Receive this alert as RSS feed </span>=
+ </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Ari=
+al"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3D=
+en&amp;gl=3DUS&amp;msgid=3DODU5ODk0NTU0ODg4NjMzMjY4Mg&amp;s=3DAB2Xq4jbm6iKD=
+xmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:=
+#427fed"> <div style=3D"display:inline;line-height:16px;vertical-align:midd=
+le"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if m=
+so]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--00000000000091209f058c449866--

@@ -1,0 +1,262 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 10.25.225.24 with SMTP id y24csp2549793lfg;
+        Wed, 28 Feb 2018 04:39:36 -0800 (PST)
+X-Received: by 2002:a25:ad08:: with SMTP id y8-v6mr11797834ybi.35.1519821576039;
+        Wed, 28 Feb 2018 04:39:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1519821576; cv=none;
+        d=google.com; s=arc-20160816;
+        b=bhJfNGHTAhTezGzQE8cyzKUDS1t7ICQS8m67Sb2Hp1+4g5Us0BS5oLyzGfBw6SDyut
+         d/HJT6ITQG5gvkIrAL9xL43rCmEOn5FZDxdknXDQwSKP8+w8xrgluOaNaPTJSIzJhWfa
+         BxvqW3pTkPhw88iL6LDOh/kob2t5CO2+Ckdmq38ztC6JigeS1NNs46j1GIAXm6k3ahsc
+         eR3TpLT3SgccS+BvzpA86GwqMm7I2KgWM/rqPDVUU2InjsbkgehsxikrGrlAJjMcSjiw
+         af9+46XmqPjn11jl4GDmuWDk6aSPpJXBXYIPLrl8rmZywUdvCuPBunrpdwtTMA2hERp2
+         X9Yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=Hv4/ak/+5KngmYVUDxbAhQZD9nk7wTsmmt/BPcohpgY=;
+        b=SkMoj0fFX1cLKYOg4VHn2SPwAwqIEW82Z5izyVvt2IWCuyYBukkZ/jbSGbX9y4p+Tu
+         RIODub/e7bp3w7Ahb04e/B+bCNoMg8nBhdFFYszDqjg6Eq00+Ka63ruv3CQ2S6kLthty
+         qAarvFOwugtiAHPvOZ4vLA2kTz70AEQHel+XsIlJ0co/NQwKoTDuvhxoBGGHjUcgM9g2
+         64tEVeJHlip1KQJWqoohnHllESwss4To4EYqA0wgE84P6kta9sdMcLTBtFPnse84M3xC
+         FWwC+BlbcEgjMaH3c0YCaB6KL7t6sJ+In2LDmSuNWy3a8vFMgO9x9/+pjQ0TNS2w25qO
+         ZDGA==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=Jg/lnYhL;
+       spf=pass (google.com: domain of 3b6owwhqkaiimuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3B6OWWhQKAIImuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3B6OWWhQKAIImuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id v6sor470122ywc.267.2018.02.28.04.39.35
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 28 Feb 2018 04:39:36 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3b6owwhqkaiimuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=Jg/lnYhL;
+       spf=pass (google.com: domain of 3b6owwhqkaiimuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3B6OWWhQKAIImuumrkgrkxzy-tuxkvr4muumrk.ius@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=Hv4/ak/+5KngmYVUDxbAhQZD9nk7wTsmmt/BPcohpgY=;
+        b=Jg/lnYhLl4g/H19m4DVeXj9hiYNzJtNgmv5v2qeFVeISMgkt/YbkgPs0yra8Ay8bht
+         C79iCEV/49N5CDnUFBBSdvSNoZxkKq/6Dte4Xmz05GTww1yeDD3XNDauwH3spaF6PF1c
+         yzBlWm64fjL8kSwix2w6XidStY4UmNEoID/3Qfrt/FM2TmDRcPPNLvL7iovyKsaWluG/
+         ldC4YY7kpWTb3DdYuoVBk9kWk5Ooo2VoQPXWZE85B/vCP9Zh9yNO8yWcDAQl5ar9UHJE
+         03PWNrk7wywLD6I9UrJc7r9Y7e+Aa4jJPhC1UGo3DgNVmhN77biMWohGkpOTnTgGYKZn
+         tnNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=Hv4/ak/+5KngmYVUDxbAhQZD9nk7wTsmmt/BPcohpgY=;
+        b=WqyRfET7x5TjzvqyePt63j3DfUVDnzybNu2uljF/ShivguWTzRMiWDf4dyIfI5m729
+         eenztS3tew9w1o+Kxu/pG1y3Qao1GQ6OD1ygpvSs+kaoXlzyczxovKYeuJs5laf8PbmK
+         dIwc0XknpsTeTqv+buIH5DT+fRV3l3f/4FtaYnMk1v8fs8QNd4ArgNfr+d/DqEQbZtgc
+         bfVcbQrfcuXU548GxtZW36eGkc9pY7+0rlone6YVs5HL0xcRER+HHaToYUzV35YbOqZn
+         UIP9AP5BXeM1bxb10qO6tyB7IquG94EOAxqPqXMz8v+24Z6Y9IBe+QSOJacTqVOiTScF
+         9U0A==
+X-Gm-Message-State: APf1xPBDRaqwo5rXVt4pHM6ytrF9nrPGz0G2cUcYUn42ak+0qkkfIbXc
+	rfUHc+GxxGE=
+X-Google-Smtp-Source: AH8x227Q/5AF0Ua7MmNPZvZzMMDvc+umNA3OpWaSgZH085RzmqViE0p/pribPFL2zxWew6W/Hz4=
+MIME-Version: 1.0
+X-Received: by 10.129.216.11 with SMTP id d11mr8635452ywj.133.1519821575741;
+ Wed, 28 Feb 2018 04:39:35 -0800 (PST)
+Date: Wed, 28 Feb 2018 04:39:35 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <089e08222f7424e060056645099a@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="089e08222f7424e0380566450997"
+
+--089e08222f7424e0380566450997
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+
+=== Web - 1 new result for [1947 partition] ===
+
+partition of punjab 1947 vill. jallowal,near khanoor,via
+chabbewal,hoshiarpur
+PARTITION OF PUNJAB 1947 VILL. JALLOWAL,NEAR KHANOOR,VIA
+CHABBEWAL,HOSHIARPUR. Resize. Play. Mute. 00:00. Current Time 0:00. /.
+Duration Time 0:00. Remaining Time -0:00. Stream TypeLIVE. Loaded: 0%.
+Progress: 0%. 00:00. Fullscreen. Playback Rate. 1. Subtitles. subtitles off.
+<https://www.google.com/url?rct=j&sa=t&url=https://www.neztune.com/watch.php%3Fvid%3D6b027035a&ct=ga&cd=CAEYACoUMTQwMTExNjM0NDUwMDAxNzM2MTIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&usg=AFQjCNGGhX4G4PcfhR_HASMbfKNexnCjCA>
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Unsubscribe from this Google Alert:
+<https://www.google.com/alerts/remove?source=alertsmail&hl=en&gl=US&msgid=MTQwMTExNjM0NDUwMDAxNzM2MTI&s=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+
+Create another Google Alert:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTQwMTExNjM0NDUwMDAxNzM2MTI>
+
+Sign in to manage your alerts:
+<https://www.google.com/alerts?source=alertsmail&hl=en&gl=US&msgid=MTQwMTExNjM0NDUwMDAxNzM2MTI>
+
+--089e08222f7424e0380566450997
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: February 28, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "partition of punjab 1947 vill. jallowal,near khanoor,via =
+chabbewal,hoshiarpur"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1519813027\u0026end=3D1519821575\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMTQwMTExNjM0NDUwMDAxNzM2MTI=
+#history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "partition of punjab 1947 vill. jallowal,near khanoor,via ch=
+abbewal,hoshiarpur",
+      "description": "PARTITION OF PUNJAB 1947 VILL. JALLOWAL,NEAR KHANOOR,=
+VIA CHABBEWAL,HOSHIARPUR. Resize. Play. Mute. 00:00. Current Time 0:00. /. =
+Duration Time 0:00. Remaining Time -0:00. Stream TypeLIVE. Loaded: 0%. Prog=
+ress: 0%. 00:00. Fullscreen. Playback Rate. 1. Subtitles. subtitles off.",
+      "image_url": "http://img.youtube.com/vi/IKvsmng0y1A/default.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.neztune.com/watch.php%3Fvid%3D6b027035a\u0026ct=3Dga\u0026cd=3DCAE=
+YACoUMTQwMTExNjM0NDUwMDAxNzM2MTIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT\u0026=
+usg=3DAFQjCNGGhX4G4PcfhR_HASMbfKNexnCjCA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMTQwMTExNjM0NDUwMDAxNzM2MTI" style=3D"text-de=
+coration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.p=
+ng?cd=3DKhQxNDAxMTE2MzQ0NTAwMDE3MzYxMg" alt=3D"Google" border=3D"0" height=
+=3D"25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px=
+;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr> =
+ <tr>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px =
+0px 0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span st=
+yle=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"ve=
+rtical-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px=
+"> <span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px=
+">&sdot;</span> <a style=3D"color:#aaa;text-decoration:none">February 28, 2=
+018</a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <t=
+d style=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;=
+border-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#7373=
+73"> WEB </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> =
+<td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0p=
+x;vertical-align:top;font-family:Arial">  <div>  <span style=3D"padding:0px=
+ 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp=
+;url=3Dhttps://www.neztune.com/watch.php%3Fvid%3D6b027035a&amp;ct=3Dga&amp;=
+cd=3DCAEYACoUMTQwMTExNjM0NDUwMDAxNzM2MTIyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOl=
+VT&amp;usg=3DAFQjCNGGhX4G4PcfhR_HASMbfKNexnCjCA" style=3D"color:#427fed;dis=
+play:inline;text-decoration:none;font-size:16px;line-height:20px"> <span><b=
+>partition</b> of punjab <b>1947</b> vill. jallowal,near khanoor,via chabbe=
+wal,hoshiarpur</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px=
+ 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=3D"text-decora=
+tion:none;color:#737373"> <span>NezTune Videos For All</span> </a> </div> <=
+div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-heig=
+ht:18px"><b>PARTITION</b> OF PUNJAB <b>1947</b> VILL. JALLOWAL,NEAR KHANOOR=
+,VIA CHABBEWAL,HOSHIARPUR. Resize. Play. Mute. 00:00. Current Time 0:00. /.=
+ Duration Time 0:00. Remaining Time -0:00. Stream TypeLIVE. Loaded: 0%. Pro=
+gress: 0%. 00:00. Fullscreen. Playback Rate. 1. Subtitles. subtitles off.</=
+div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a=
+ href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dh=
+ttps://www.neztune.com/watch.php%3Fvid%3D6b027035a&amp;ss=3Dgp&amp;rt=3Dpar=
+tition+of+punjab+1947+vill.+jallowal,near+khanoor,via+chabbewal,hoshiarpur&=
+amp;cd=3DKhQxNDAxMTE2MzQ0NTAwMDE3MzYxMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VV=
+M&amp;ssp=3DAMJHsmXQ-h--gpU4Rk-himZJCVDyWjEvAA" style=3D"text-decoration:no=
+ne"> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/=
+gp-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"=
+16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/s=
+hare?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.neztune.com/watch.php%3Fvid%3=
+D6b027035a&amp;ss=3Dfb&amp;rt=3Dpartition+of+punjab+1947+vill.+jallowal,nea=
+r+khanoor,via+chabbewal,hoshiarpur&amp;cd=3DKhQxNDAxMTE2MzQ0NTAwMDE3MzYxMjI=
+aNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;ssp=3DAMJHsmXQ-h--gpU4Rk-himZJCVDy=
+WjEvAA" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https:=
+//www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=
+=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D=
+"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://w=
+ww.neztune.com/watch.php%3Fvid%3D6b027035a&amp;ss=3Dtw&amp;rt=3Dpartition+o=
+f+punjab+1947+vill.+jallowal,near+khanoor,via+chabbewal,hoshiarpur&amp;cd=
+=3DKhQxNDAxMTE2MzQ0NTAwMDE3MzYxMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+ssp=3DAMJHsmXQ-h--gpU4Rk-himZJCVDyWjEvAA" style=3D"text-decoration:none"> <=
+img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0p=
+x 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts=
+/feedback?ffu=3Dhttps://www.neztune.com/watch.php%3Fvid%3D6b027035a&amp;sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQwMTExNjM0NDUwMDAxNz=
+M2MTI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decora=
+tion:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelev=
+ant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-rig=
+ht:18px"></td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"b=
+ackground-color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:cen=
+ter;padding:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;f=
+ont-family:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6i=
+KDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D1519813027&amp;end=3D1519821575&am=
+p;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQwMTExNjM0NDUwM=
+DAxNzM2MTI#history" style=3D"text-decoration:none;vertical-align:middle;col=
+or:#427fed">  See more results  </a> <span style=3D"font-size:12px;padding-=
+left:15px;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.go=
+ogle.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=
+=3DMTQwMTExNjM0NDUwMDAxNzM2MTI&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg&amp;email=3Dguneeta%401947partitionarchive.org" style=3D"text-decoratio=
+n:none;vertical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr=
+>  </table> <table style=3D"padding-top:6px;font-size:12px;color:#252525;te=
+xt-align:center;width:100%"> <tr> <td style=3D"font-family:Arial">  You hav=
+e received this email because you have subscribed to <b>Google Alerts</b>. =
+<div> <a href=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&a=
+mp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQwMTExNjM0NDUwMDAxNzM2MTI&amp;s=3DAB2X=
+q4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#4=
+27fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525=
+">|</span> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp=
+;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQwMTExNjM0NDUwMDAxNzM2MTI" style=3D"text=
+-decoration:none;color:#427fed">  View all your alerts  </a> </div> </td> <=
+/tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=
+=3D"https://www.google.com/alerts/feeds/11904403995941195721/13269326071362=
+937275" style=3D"text-decoration:none;color:#427fed"> <img src=3D"https://w=
+ww.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"=
+padding:0px 8px 0px 0px;vertical-align:middle"> <span style=3D"display:inli=
+ne;line-height:16px;vertical-align:middle"> Receive this alert as RSS feed =
+</span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-fam=
+ily:Arial"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&am=
+p;hl=3Den&amp;gl=3DUS&amp;msgid=3DMTQwMTExNjM0NDUwMDAxNzM2MTI&amp;s=3DAB2Xq=
+4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:non=
+e;color:#427fed"> <div style=3D"display:inline;line-height:16px;vertical-al=
+ign:middle"> Send Feedback </div> </a> </td> </tr> </table> </div> </div> <=
+!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--089e08222f7424e0380566450997--

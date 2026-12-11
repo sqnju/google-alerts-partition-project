@@ -1,0 +1,687 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:c582:0:0:0:0:0 with SMTP id v124csp22973iof;
+        Tue, 1 Dec 2020 02:31:28 -0800 (PST)
+X-Received: by 2002:a25:d8c6:: with SMTP id p189mr2464492ybg.407.1606818688651;
+        Tue, 01 Dec 2020 02:31:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1606818688; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Y8vCU3Kv/A6OmsXJMCoiDRxAM9ZhTAvCIV0ZcKG6n4j92dSgazahu4zqQqNh07n1NZ
+         vuofOcwRmZl/IysUIYVCJLTjOed0nDCLse0iQrLCWDoGp9i6nFiUdMVRqLN1rEy99btC
+         azUnwBnP1F3tAq6twWgVV+COhQBuJg+WazUEdj9+kONX7gCqkj3T1dNk2oVVgkikJDpC
+         3ciAJyUreDj8rKh+vDmO1itxZ2QkeD4RAgdgoAhBPFRVpoAqoosmjgTcLRdx4XwwPbPY
+         gc671P+5ogL/C9VkbkMzq1eOtwSH7ZcAhYyDzKS8VHFfvt8qaIw5UUGNomxFyW4nIhmg
+         MeZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=hYkHn1XhYbyuhx1DbkA2uDD2APaeSGWoFYA1eYOAxds=;
+        b=Lm4TfIRMFrkXtgvLrobGCfDUGIk4tPreDV+cvDgwJUziC2sqZoVE2pL/zOxzslwE3A
+         /NtOtichfzj2B90XXiPV0070Crlscqctn1bm+XDpk3wvoPSyDGkjVMDvD+WDcrUQ9aMu
+         OKNrL95+ofeM4NJDKeYWYWCS977CHqJ5XTASvj50wpVIIYr2bAhuAGrzF/V3xFksT+dd
+         wz8IzIvpZl5u/qmVE6/qR2jYC0PKsa76rdFq+xTFQuOTHmXnliTrFFGCNQOTPheXhM9t
+         zIO0p5n0FeOxWcFeRop4mD+KGkYsu5Edbl4aWZcPp26AJ19cJbaXPROmBnH90f/lqBI8
+         hKxg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=AIlDMmC+;
+       spf=pass (google.com: domain of 3gbvgxxqkanm5dd5a3za3gih-cdg3ean5dd5a3.1db@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3gBvGXxQKANM5DD5A3zA3GIH-CDG3EAN5DD5A3.1DB@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3gBvGXxQKANM5DD5A3zA3GIH-CDG3EAN5DD5A3.1DB@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id y184sor301984ybe.30.2020.12.01.02.31.28
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Tue, 01 Dec 2020 02:31:28 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3gbvgxxqkanm5dd5a3za3gih-cdg3ean5dd5a3.1db@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=AIlDMmC+;
+       spf=pass (google.com: domain of 3gbvgxxqkanm5dd5a3za3gih-cdg3ean5dd5a3.1db@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3gBvGXxQKANM5DD5A3zA3GIH-CDG3EAN5DD5A3.1DB@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=hYkHn1XhYbyuhx1DbkA2uDD2APaeSGWoFYA1eYOAxds=;
+        b=AIlDMmC+vD0d8d4LT1n1GdooQQhHbzNq5N4ukRnfKkIjCf9HGnPPInc/SQzerKKm+5
+         rKwY1+I/KdpIb8hL9hGTlGK986MVByHuDOTMIxGNgyCtg00l5sjx4uz1UtDl+rI5XJnQ
+         T1hF7CsefcPQp1wnIzduKKR5O2ruGeOVJ7mpRL4AcG579oyxY/W+uf5VPA3tkuCsf2CF
+         UgjR2IBOKaes5gJnxBIKYRl75jkFKCPsUJ0T+2MdQ8pUzy3QQNBpwzgnwy9hoR0KScDq
+         0LfQr4wHhZIIDzwa6TiC1xUfOz5GlmlHCsKuNmC7YvvPk1BDMDVUcEnehanrqSt6gu0Z
+         3McA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=hYkHn1XhYbyuhx1DbkA2uDD2APaeSGWoFYA1eYOAxds=;
+        b=AVJL3ceGvKpRs1LvJfapwWLGZKzlBmC4miVYyJTfOU8tn3RZ/4lYDabTEcfv5k9q4a
+         f1vr4oOCMlfYBSDWwRkrphNl7C1FUhYF5MqenoLZ/p49rmElQI0gOKpN3wzunjQuGqjW
+         IoM/MHcKkKD/Y9o2PWxV9uBX2jAzwBxEFUUHdn0fEoYhLQTwnfeJmoyTU5VjqT8C8egV
+         RBGs73QQnQdyUxGFqz0Dh389O1sgNbNva9h91VzDeHgCnUWH0mYNWK9q22GGS3jkw41h
+         WEl4fVwyjl8v8e37b1L0/MNvVxdaIS4VCvEuZ0P1ufRpoRNFHfayy8vYP4yu3aMVzygt
+         nJGQ==
+X-Gm-Message-State: AOAM530AvLMVBAZs1Y603q43b3aLhfKJZ5klvJJwqGdQTaGvgqGULiqH
+	SRwx9Icne2U=
+X-Google-Smtp-Source: ABdhPJzGYZqMbjn2VAAQ4TmsUPRSKFOrk2Wrp5oSBKkSeJQH4T+I13xScoYHuqCMAEwUuSjbSmY=
+MIME-Version: 1.0
+X-Received: by 2002:a25:9208:: with SMTP id b8mr2631965ybo.515.1606818688171;
+ Tue, 01 Dec 2020 02:31:28 -0800 (PST)
+Date: Tue, 01 Dec 2020 02:31:28 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000207ef205b564a186@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000207edd05b564a183"
+
+--000000000000207edd05b564a183
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSA3IG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpOb3Zl
+bWJlciAzMDogT04gVEhJUyBEQVkgaW4gMTk0NywgVU4gdm90ZXMgUGFsZXN0aW5lIHBhcnRpdGlv
+bmluZywgMzMtMTMsDQphcyBBcmFicyB2b3cgaG9seSB3YXINCkJyb29rbHluIERhaWx5IEVhZ2xl
+DQpOb3ZlbWJlciAzMDogT04gVEhJUyBEQVkgaW4gMTk0NywgVS5OLiB2b3RlcyBQYWxlc3RpbmUg
+cGFydGl0aW9uaW5nLCAzMy0xMywNCmFzIEFyYWJzIHZvdyBob2x5IHdhci4gTm92ZW1iZXIgMzAs
+IDIwMjAgQnJvb2tseW4gRWFnbGUgSGlzdG9yeS4gT04gLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xl
+LmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly9icm9va2x5bmVhZ2xlLmNvbS9hcnRpY2xl
+cy8yMDIwLzExLzMwL25vdmVtYmVyLTMwLW9uLXRoaXMtZGF5LWluLTE5NDctdS1uLXZvdGVzLXBh
+bGVzdGluZS1wYXJ0aXRpb25pbmctMzMtMTMtYXMtYXJhYnMtdm93LWhvbHktd2FyLyZjdD1nYSZj
+ZD1DQUVZQUNvVE1qTTBNemszTkRrMk56VTFOemMwT1Rrek1qSWFORFF5T0dZd1pUbGlNR1ExTlRa
+ak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOSHFuUDExY3I3Q3Y4LVlPU2dwN0x0ZENUdjZRZz4N
+Cg0KSW5zaWdodDogV2F0Y2hpbmcgJ1RoZSBDcm93bicgYXMgYSBjaXRpemVuIG9mIGEgZm9ybWVy
+IEVuZ2xpc2ggY29sb255DQpUaGUgU3RhdGUgUHJlc3MNClRoZSBQYXJ0aXRpb24gb2YgSW5kaWEg
+aW4gMTk0NyByZW1haW5zIG9uZSBvZiB0aGUgYmxvb2RpZXN0IGNoYXB0ZXJzIG9mDQpJbmRpYW4g
+aGlzdG9yeSB0aGF0IGlzIHNldmVyZWx5IHVuZGVycmVwcmVzZW50ZWQgaW4gd29ybGQgaGlzdG9y
+eS4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRwczovL3d3
+dy5zdGF0ZXByZXNzLmNvbS9hcnRpY2xlLzIwMjAvMTIvc3BlY2hvLWluc2lnaHQtd2F0Y2hpbmct
+dGhlLWNyb3duLWFzLWEtY2l0aXplbi1vZi1hLWZvcm1lci1lbmdsaXNoLWNvbG9ueSZjdD1nYSZj
+ZD1DQUVZQVNvVE1qTTBNemszTkRrMk56VTFOemMwT1Rrek1qSWFORFF5T0dZd1pUbGlNR1ExTlRa
+ak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNORmstenZHc0tSUUI1TElmMHpBdC1zdGg5dFh4QT4N
+Cg0KUG9saXRpY2lhbnMgV29vIFJlZnVnZWUgU2VjdCBBaGVhZCBvZiAyMDIxIEVsZWN0aW9ucw0K
+dG50cmlidW5lLmNvbQ0KS29sa2F0YSDigJQgQXMgSW5kaWEncyBlYXN0ZXJuIHN0YXRlIG9mIFdl
+c3QgQmVuZ2FsIGdvZXMgdG8gdGhlIHBvbGxzIG5leHQNCi4uLiB0aGUgTWF0dWFzIGZsZWQgY29t
+bXVuYWwgdmlvbGVuY2UgZHVyaW5nIHRoZSBwYXJ0aXRpb24gb2YgQmVuZ2FsIGluIDE5NDcNCi4u
+Lg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8vdG50
+cmlidW5lLmNvbS9wb2xpdGljaWFucy13b28tcmVmdWdlZS1zZWN0LWFoZWFkLW9mLTIwMjEtZWxl
+Y3Rpb25zLyZjdD1nYSZjZD1DQUVZQWlvVE1qTTBNemszTkRrMk56VTFOemMwT1Rrek1qSWFORFF5
+T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOR0p1TV9qeDhVMUtRcS1K
+Q0R0aWRRZk9TQVRHdz4NCg0KRGlkIHRoZSBTYW4gUmVtbyBDb25mZXJlbmNlIEFkdmFuY2Ugb3Ig
+VW5kZXJtaW5lIHRoZSBQcm9zcGVjdHMgZm9yIGEgSmV3aXNoDQpTdGF0ZT8NCk1vc2FpYw0KLi4u
+IGFuZCA3MCB5ZWFycyBzaW5jZSB0aGUgVU4gR2VuZXJhbCBBc3NlbWJseSBwYXJ0aXRpb24gcmVz
+b2x1dGlvbiBjYWxsaW5nDQpmb3Igc2VwYXJhdGUgSmV3aXNoIGFuZCBBcmFiIHN0YXRlcyBpbiBQ
+YWxlc3RpbmUgKE5vdmVtYmVyIDI5LCAxOTQ3KS4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3Vy
+bD9yY3Q9aiZzYT10JnVybD1odHRwczovL21vc2FpY21hZ2F6aW5lLmNvbS9vYnNlcnZhdGlvbi9p
+c3JhZWwtemlvbmlzbS8yMDIwLzEyL2RpZC10aGUtc2FuLXJlbW8tY29uZmVyZW5jZS1hZHZhbmNl
+LW9yLXVuZGVybWluZS10aGUtcHJvc3BlY3RzLWZvci1hLWpld2lzaC1zdGF0ZS8mY3Q9Z2EmY2Q9
+Q0FFWUF5b1RNak0wTXprM05EazJOelUxTnpjME9Ua3pNaklhTkRReU9HWXdaVGxpTUdRMU5UWmpN
+VHBqYjIwNlpXNDZWVk0mdXNnPUFGUWpDTkV2aW42ZVJYT29tZDRhZkhvZGR6TmVRSFg1aEE+DQoN
+CkludGVybmF0aW9uYWwgRGF5IG9mIFNvbGlkYXJpdHkgd2l0aCB0aGUgUGFsZXN0aW5pYW4gUGVv
+cGxlIENlbGVicmF0ZXMgdGhlDQo3M3JkIEFubml2ZXJzYXJ5IG9mIC4uLg0KVGhlIEpld2lzaCBQ
+cmVzcyAtIEpld2lzaFByZXNzLmNvbQ0KVGhlIGRheSB3YXMgY2hvc2VuIGJlY2F1c2UgaXQgaXMg
+dGhlIGFubml2ZXJzYXJ5IG9mIHRoZSBVTiBQYXJ0aXRpb24gLi4uDQp0aGUgUGFsZXN0aW5lIFBv
+c3Qgb2YgRGVjZW1iZXIgMSwgMTk0NywgcmVwb3J0aW5nIG9uIHRoZSBkYXkgYWZ0ZXIgdGhlDQpw
+YXJ0aXRpb24gLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9
+aHR0cHM6Ly93d3cuamV3aXNocHJlc3MuY29tL2Jsb2dzL2VsZGVyLW9mLXppeW9uLzUwNjU2OC8y
+MDIwLzEyLzAxLyZjdD1nYSZjZD1DQUVZQkNvVE1qTTBNemszTkRrMk56VTFOemMwT1Rrek1qSWFO
+RFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNORjRuaEJyWVFZcUFU
+ZTFlZWt1LVozcFljQnZJdz4NCg0KSGFtYXMgYXNrcyB0aGUgaW50ZXJuYXRpb25hbCBjb21tdW5p
+dHkgdG8gdHVybiB3b3JkcyBpbnRvIGRlZWRzDQpBbC1SZXNhbGFoDQouLi4gR2VuZXJhbCBBc3Nl
+bWJseSBhbGxvY2F0ZWQgdGhhdCBkYXkgYmFjayBpbiAxOTc3LCB3aGljaCBpcyB0aGUgc2FtZSBk
+YXkNCndoZW4gdGhlIFVOR0EgcGFzc2VkIHRoZSBQYWxlc3RpbmUgcGFydGl0aW9uIHJlc29sdXRp
+b24gMTgxIGluIDE5NDcuDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1
+cmw9aHR0cDovL2VuZ2xpc2guYWxyZXNhbGFoLnBzL25ldy9wb3N0LnBocCUzRmlkJTNENzUwMCZj
+dD1nYSZjZD1DQUVZQlNvVE1qTTBNemszTkRrMk56VTFOemMwT1Rrek1qSWFORFF5T0dZd1pUbGlN
+R1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNOSE5YT05ETkk0Q3lYcDhfUEZNdi1UNnNj
+c2JqZz4NCg0KSiZLIEREQyBlbGVjdGlvbjogUmVmdWdlZXMgZnJvbSBQYWtpc3RhbiBjYXN0IHZv
+dGUgZm9yIGZpcnN0IHRpbWUsIHNheXMsDQonR290IEp1c3RpY2UgYWZ0ZXIgNzAgeWVhcnMnDQpO
+ZXdzIFRyYWNrIEVuZ2xpc2gNCi4uLiBoYWQgZGVjaWRlZCB0byBsZWF2ZSBQYWtpc3RhbiBhbmQg
+c2V0dGxlIGluIEluZGlhIGR1cmluZyB0aGUgUGFydGl0aW9uDQpvZiBJbmRpYS1QYWtpc3RhbiBp
+biAxOTQ3IGFuZCBzaW5jZSB0aGVuIHRoZXkgaGFkIG5vdCBnb3QgY2l0aXplbnNoaXAgaW4NCkph
+bW11Lg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vdXJsP3JjdD1qJnNhPXQmdXJsPWh0dHBzOi8v
+ZW5nbGlzaC5uZXdzdHJhY2tsaXZlLmNvbS9uZXdzL2prLWRkYy1lbGVjdGlvbi1yZWZ1Z2Vlcy1m
+cm9tLXBha2lzdGFuLWNhc3Qtdm90ZS1mb3ItdGhlLWZpcnN0LXRpbWUtc2FpZC1nb3QtanVzdGlj
+ZS1hZnRlci03MC15ZWFycy1tYzI1LW51NzY0LXRhMjk0LTExMzIyNzAtMS5odG1sJmN0PWdhJmNk
+PUNBRVlCaW9UTWpNME16azNORGsyTnpVMU56YzBPVGt6TWpJYU5EUXlPR1l3WlRsaU1HUTFOVFpq
+TVRwamIyMDZaVzQ2VlZNJnVzZz1BRlFqQ05IcUo5aUM2czBtTnRBY3FKb2xXV0F5SHlkUVh3Pg0K
+DQoNCi0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAt
+IC0gLSAtIC0gLSAtIC0NClVuc3Vic2NyaWJlIGZyb20gdGhpcyBHb29nbGUgQWxlcnQ6DQo8aHR0
+cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHMvcmVtb3ZlP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVu
+JmdsPVVTJm1zZ2lkPU1qTTBNemszTkRrMk56VTFOemMwT1Rrek1nJnM9QUIyWHE0amJtNmlLRHht
+ZzdsdTZhaG50c0xtaW1qOUpsQzVBYWxnPg0KDQpDcmVhdGUgYW5vdGhlciBHb29nbGUgQWxlcnQ6
+DQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9hbGVydHM/c291cmNlPWFsZXJ0c21haWwmaGw9ZW4m
+Z2w9VVMmbXNnaWQ9TWpNME16azNORGsyTnpVMU56YzBPVGt6TWc+DQoNClNpZ24gaW4gdG8gbWFu
+YWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJjZT1h
+bGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU1qTTBNemszTkRrMk56VTFOemMwT1Rrek1nPg0K
+--000000000000207edd05b564a183
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: December 1, 2020",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "November 30: ON THIS DAY in 1947, UN votes Palestine part=
+itioning, 33-13, as Arabs vow holy war"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Insight: Watching 'The Crown' as a citizen of a former En=
+glish colony"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Politicians Woo Refugee Sect Ahead of 2021 Elections"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1606724400\u0026end=3D1606818688\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "November 30: ON THIS DAY in 1947, UN votes Palestine partit=
+ioning, 33-13, as Arabs vow holy war",
+      "description": "November 30: ON THIS DAY in 1947, U.N. votes Palestin=
+e partitioning, 33-13, as Arabs vow holy war. November 30, 2020 Brooklyn Ea=
+gle History. ON ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://brooklyneagle.com/articles/2020/11/30/november-30-on-this-day-in-1947-=
+u-n-votes-palestine-partitioning-33-13-as-arabs-vow-holy-war/\u0026ct=3Dga\=
+u0026cd=3DCAEYACoTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206Z=
+W46VVM\u0026usg=3DAFQjCNHqnP11cr7Cv8-YOSgp7LtdCTv6Qg"
+    }, {
+      "type": "LINK",
+      "title": "Insight: Watching 'The Crown' as a citizen of a former Engl=
+ish colony",
+      "description": "The Partition of India in 1947 remains one of the blo=
+odiest chapters of Indian history that is severely underrepresented in worl=
+d history.",
+      "image_url": "https://i.ytimg.com/vi/OiXEpminPms/maxresdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.statepress.com/article/2020/12/specho-insight-watching-the-crown-a=
+s-a-citizen-of-a-former-english-colony\u0026ct=3Dga\u0026cd=3DCAEYASoTMjM0M=
+zk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026usg=3DAFQjC=
+NFk-zvGsKRQB5LIf0zAt-sth9tXxA"
+    }, {
+      "type": "LINK",
+      "title": "Politicians Woo Refugee Sect Ahead of 2021 Elections",
+      "description": "Kolkata =E2=80=94 As India's eastern state of West Be=
+ngal goes to the polls next ... the Matuas fled communal violence during th=
+e partition of Bengal in 1947 ...",
+      "image_url": "https://i.ytimg.com/vi/k2iISHzq-KI/maxresdefault.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://tntribune.com/politicians-woo-refugee-sect-ahead-of-2021-elections/\u0=
+026ct=3Dga\u0026cd=3DCAEYAioTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NT=
+ZjMTpjb206ZW46VVM\u0026usg=3DAFQjCNGJuM_jx8U1KQq-JCDtidQfOSATGw"
+    }, {
+      "type": "LINK",
+      "title": "Did the San Remo Conference Advance or Undermine the Prospe=
+cts for a Jewish State?",
+      "description": "... and 70 years since the UN General Assembly partit=
+ion resolution calling for separate Jewish and Arab states in Palestine (No=
+vember 29, 1947).",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://mosaicmagazine.com/observation/israel-zionism/2020/12/did-the-san-remo=
+-conference-advance-or-undermine-the-prospects-for-a-jewish-state/\u0026ct=
+=3Dga\u0026cd=3DCAEYAyoTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTp=
+jb206ZW46VVM\u0026usg=3DAFQjCNEvin6eRXOomd4afHoddzNeQHX5hA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5OTMy" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">December 1, 2020<=
+/a> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td styl=
+e=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border=
+-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> N=
+EWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsc=
+ope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:=
+18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-=
+family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a h=
+ref=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://broo=
+klyneagle.com/articles/2020/11/30/november-30-on-this-day-in-1947-u-n-votes=
+-palestine-partitioning-33-13-as-arabs-vow-holy-war/&amp;ct=3Dga&amp;cd=3DC=
+AEYACoTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNHqnP11cr7Cv8-YOSgp7LtdCTv6Qg" itemprop=3D"url" style=3D"color:#=
+427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"=
+> <span itemprop=3D"name">November 30: ON THIS DAY in <b>1947</b>, UN votes=
+ Palestine <b>partitioning</b>, 33-13, as Arabs vow holy war</span> </a> </=
+span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publi=
+sher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"c=
+olor:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#73737=
+3"> <span itemprop=3D"name">Brooklyn Daily Eagle</span> </a> </div> <div it=
+emprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-=
+size:12px;line-height:18px">November 30: ON THIS DAY in <b>1947</b>, U.N. v=
+otes Palestine <b>partitioning</b>, 33-13, as Arabs vow holy war. November =
+30, 2020 Brooklyn Eagle History. ON&nbsp;...</div> </div>   <table> <tr> <t=
+d width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.c=
+om/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brooklyneagle.com/arti=
+cles/2020/11/30/november-30-on-this-day-in-1947-u-n-votes-palestine-partiti=
+oning-33-13-as-arabs-vow-holy-war/&amp;ss=3Dfb&amp;rt=3DNovember+30:+ON+THI=
+S+DAY+in+1947,+UN+votes+Palestine+partitioning,+33-13,+as+Arabs+vow+holy+wa=
+r&amp;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpV=
+Uw&amp;ssp=3DAMJHsmVljSNg-qUucJ-IL0r887O_PuUSnw" style=3D"text-decoration:n=
+one"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb=
+-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16=
+" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/sha=
+re?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://brooklyneagle.com/articles/2020/11/=
+30/november-30-on-this-day-in-1947-u-n-votes-palestine-partitioning-33-13-a=
+s-arabs-vow-holy-war/&amp;ss=3Dtw&amp;rt=3DNovember+30:+ON+THIS+DAY+in+1947=
+,+UN+votes+Palestine+partitioning,+33-13,+as+Arabs+vow+holy+war&amp;cd=3DKh=
+MyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3D=
+AMJHsmVljSNg-qUucJ-IL0r887O_PuUSnw" style=3D"text-decoration:none"> <img al=
+t=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" borde=
+r=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px =
+6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedb=
+ack?ffu=3Dhttps://brooklyneagle.com/articles/2020/11/30/november-30-on-this=
+-day-in-1947-u-n-votes-palestine-partitioning-33-13-as-arabs-vow-holy-war/&=
+amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU=
+1Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-=
+decoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as i=
+rrelevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"paddi=
+ng-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.=
+org/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18=
+px 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family=
+:Arial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://www.statepress.com/article/2020/12/specho-insight-watching-the-c=
+rown-as-a-citizen-of-a-former-english-colony&amp;ct=3Dga&amp;cd=3DCAEYASoTM=
+jM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAF=
+QjCNFk-zvGsKRQB5LIf0zAt-sth9tXxA" style=3D"text-decoration:none"> <table al=
+ign=3D"right" style=3D"display:inline;border-collapse:collapse"> <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td height=3D"100" width=3D"100" valign=3D=
+"bottom" style=3D"padding:0px 0px 0px 0px;background-repeat:no-repeat;text-=
+align:center;background-image:url(https://encrypted-tbn3.gstatic.com/images=
+?q=3Dtbn:ANd9GcSrAjYiQNEMEK3uu-lgxnREhW1nsDBLJ_5MCM1I-0l3wmzU2c6S8lMSZ5Zd);=
+border:1px solid #e4e4e4"> <link href=3D"https://encrypted-tbn3.gstatic.com=
+/images?q=3Dtbn:ANd9GcQ8KAV907UJH7QTmvf-0m9HOy-VvmvrPqpISLHcWu4_WDpZ5M59QI8=
+xfr_V6gs" itemprop=3D"image"> <!--[if gte mso 9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn3.gstatic.com/images%3Fq%3Dtbn:ANd9GcSrAjYiQNEMEK3uu-lgxnREhW1=
+nsDBLJ_5MCM1I-0l3wmzU2c6S8lMSZ5Zd"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://www.statepress.com/article/2020/12/specho-insight-watchi=
+ng-the-crown-as-a-citizen-of-a-former-english-colony&amp;ct=3Dga&amp;cd=3DC=
+AEYASoTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;=
+usg=3DAFQjCNFk-zvGsKRQB5LIf0zAt-sth9tXxA" itemprop=3D"url" style=3D"color:#=
+427fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"=
+> <span itemprop=3D"name">Insight: Watching &#39;The Crown&#39; as a citize=
+n of a former English colony</span> </a> </span>  <div> <div style=3D"paddi=
+ng:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D=
+"http://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a=
+ style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">The =
+State Press</span> </a> </div> <div itemprop=3D"description" style=3D"color=
+:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">The <b>Pa=
+rtition</b> of <b>India</b> in <b>1947</b> remains one of the bloodiest cha=
+pters of Indian history that is severely underrepresented in world history.=
+</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://www.statepress.com/article/2020/12/specho-insight-watching-the-c=
+rown-as-a-citizen-of-a-former-english-colony&amp;ss=3Dfb&amp;rt=3DInsight:+=
+Watching+%27The+Crown%27+as+a+citizen+of+a+former+English+colony&amp;cd=3DK=
+hMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=
+=3DAMJHsmViGx5QGII0W0f7h8z_DE8rlirUgA" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://www.statepress.com/article/2020/12/specho-ins=
+ight-watching-the-crown-as-a-citizen-of-a-former-english-colony&amp;ss=3Dtw=
+&amp;rt=3DInsight:+Watching+%27The+Crown%27+as+a+citizen+of+a+former+Englis=
+h+colony&amp;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvb=
+TplbjpVUw&amp;ssp=3DAMJHsmViGx5QGII0W0f7h8z_DE8rlirUgA" style=3D"text-decor=
+ation:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/ima=
+ges/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=
+=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts/feedback?ffu=3Dhttps://www.statepress.com/article/2020/12/sp=
+echo-insight-watching-the-crown-as-a-citizen-of-a-former-english-colony&amp=
+;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nz=
+c0OTkzMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-dec=
+oration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as irre=
+levant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"padding-=
+right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.org=
+/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px =
+0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Ar=
+ial"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dht=
+tps://tntribune.com/politicians-woo-refugee-sect-ahead-of-2021-elections/&a=
+mp;ct=3Dga&amp;cd=3DCAEYAioTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZ=
+jMTpjb206ZW46VVM&amp;usg=3DAFQjCNGJuM_jx8U1KQq-JCDtidQfOSATGw" style=3D"tex=
+t-decoration:none"> <table align=3D"right" style=3D"display:inline;border-c=
+ollapse:collapse"> <tr> <td style=3D"padding-left:18px"></td> <td height=3D=
+"100" width=3D"100" valign=3D"bottom" style=3D"padding:0px 0px 0px 0px;back=
+ground-repeat:no-repeat;text-align:center;background-image:url(https://encr=
+ypted-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcRwwbs-tDn3og-6_nyZSZfByGPXjazT9=
+vaNk5qjqKco6VZajK0OOsfARLVo);border:1px solid #e4e4e4"> <link href=3D"https=
+://encrypted-tbn1.gstatic.com/images?q=3Dtbn:ANd9GcTbPOIB1s4IxZhfgGm4Vy3nut=
+_4GBfTB790bR_HAZObO09OGDYZkD_7VtDl6xE" itemprop=3D"image"> <!--[if gte mso =
+9]>
+       <v:image xmlns:v=3D"urn:schemas-microsoft-com:vml" id=3D"theImage"
+                style=3D'behavior: url(#default#VML);
+                       display:inline-block; position:absolute;
+                       height: 100px; width: 100px;
+                       top:0; left:0; border:0; z-index:1;' src=3D"https://=
+encrypted-tbn1.gstatic.com/images%3Fq%3Dtbn:ANd9GcRwwbs-tDn3og-6_nyZSZfByGP=
+XjazT9vaNk5qjqKco6VZajK0OOsfARLVo"/>
+       <v:rect xmlns:v=3D"urn:schemas-microsoft-com:vml"
+               style=3D'behavior: url(#default#VML);
+                      display:inline-block;
+                      position: absolute; top: 82px; left: 0px;
+                      width:100px; border:0; z-index:2;' strokecolor=3D"non=
+e">
+       <v:fill opacity=3D"50%" color=3D"#000000"/>
+       <v:textbox style=3D"mso-fit-shape-to-text:t;
+                         mso-column-margin: 0pt;
+                         letter-spacing: 0.8px;"
+                         inset=3D"0pt,0pt,0pt,0pt">
+         <font size=3D"-1" color=3D"#ffffff"></font>
+       </v:textbox>
+       </v:rect>
+       <div style=3D"display: none">
+       <![endif]--> <div style=3D"color:#fff;font-size:9px;letter-spacing:0=
+.8px"> <div style=3D"padding:3px 0px 4px 4px;background:rgb(255,255,255);ba=
+ckground-color:rgba(0,0,0,0.5);width:96px"></div> </div> <!--[if gte mso 9]=
+></div><![endif]--> </td> </tr> </table> </a> <div>  <span style=3D"padding=
+:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt=
+&amp;url=3Dhttps://tntribune.com/politicians-woo-refugee-sect-ahead-of-2021=
+-elections/&amp;ct=3Dga&amp;cd=3DCAEYAioTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOG=
+YwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNGJuM_jx8U1KQq-JCDtidQfOSATGw"=
+ itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration:non=
+e;font-size:16px;line-height:20px"> <span itemprop=3D"name">Politicians Woo=
+ Refugee Sect Ahead of 2021 Elections</span> </a> </span>  <div> <div style=
+=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" it=
+emtype=3D"http://schema.org/Organization" style=3D"color:#737373;font-size:=
+12px"> <a style=3D"text-decoration:none;color:#737373"> <span itemprop=3D"n=
+ame">tntribune.com</span> </a> </div> <div itemprop=3D"description" style=
+=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">=
+Kolkata =E2=80=94 As <b>India&#39;s</b> eastern state of West Bengal goes t=
+o the polls next ... the Matuas fled communal violence during the <b>partit=
+ion</b> of Bengal in <b>1947</b>&nbsp;...</div> </div>   <table> <tr> <td w=
+idth=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/=
+alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://tntribune.com/politicians=
+-woo-refugee-sect-ahead-of-2021-elections/&amp;ss=3Dfb&amp;rt=3DPoliticians=
++Woo+Refugee+Sect+Ahead+of+2021+Elections&amp;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5=
+OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmV6-1Nj8sZirNI0By=
+Mu9WnKH2zPIQ" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"=
+https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16"=
+ width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a h=
+ref=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhtt=
+ps://tntribune.com/politicians-woo-refugee-sect-ahead-of-2021-elections/&am=
+p;ss=3Dtw&amp;rt=3DPoliticians+Woo+Refugee+Sect+Ahead+of+2021+Elections&amp=
+;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&am=
+p;ssp=3DAMJHsmV6-1Nj8sZirNI0ByMu9WnKH2zPIQ" style=3D"text-decoration:none">=
+ <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.pn=
+g" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:=
+0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/aler=
+ts/feedback?ffu=3Dhttps://tntribune.com/politicians-woo-refugee-sect-ahead-=
+of-2021-elections/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgi=
+d=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" itemtyp=
+e=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <td =
+style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px solid =
+#e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0=
+px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=
+=3Dhttps://mosaicmagazine.com/observation/israel-zionism/2020/12/did-the-sa=
+n-remo-conference-advance-or-undermine-the-prospects-for-a-jewish-state/&am=
+p;ct=3Dga&amp;cd=3DCAEYAyoTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZj=
+MTpjb206ZW46VVM&amp;usg=3DAFQjCNEvin6eRXOomd4afHoddzNeQHX5hA" itemprop=3D"u=
+rl" style=3D"color:#427fed;display:inline;text-decoration:none;font-size:16=
+px;line-height:20px"> <span itemprop=3D"name">Did the San Remo Conference A=
+dvance or Undermine the Prospects for a Jewish State?</span> </a> </span>  =
+<div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publisher" i=
+temscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"color:#7=
+37373;font-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <sp=
+an itemprop=3D"name">Mosaic</span> </a> </div> <div itemprop=3D"description=
+" style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height=
+:18px">... and 70 years since the UN General Assembly <b>partition</b> reso=
+lution calling for separate Jewish and Arab states in Palestine (November 2=
+9, <b>1947</b>).</div> </div>   <table> <tr> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://mosaicmagazine.com/observation/israel-zionism/2020=
+/12/did-the-san-remo-conference-advance-or-undermine-the-prospects-for-a-je=
+wish-state/&amp;ss=3Dfb&amp;rt=3DDid+the+San+Remo+Conference+Advance+or+Und=
+ermine+the+Prospects+for+a+Jewish+State%3F&amp;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ=
+5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVZVS9UDIEO4b1Nl=
+V4gihwVy4CVTw" style=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D=
+"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16=
+" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a =
+href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dht=
+tps://mosaicmagazine.com/observation/israel-zionism/2020/12/did-the-san-rem=
+o-conference-advance-or-undermine-the-prospects-for-a-jewish-state/&amp;ss=
+=3Dtw&amp;rt=3DDid+the+San+Remo+Conference+Advance+or+Undermine+the+Prospec=
+ts+for+a+Jewish+State%3F&amp;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlO=
+WIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmVZVS9UDIEO4b1NlV4gihwVy4CVTw" sty=
+le=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstati=
+c.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feedback?ffu=3Dhttps://mosaicmagazine.com/ob=
+servation/israel-zionism/2020/12/did-the-san-remo-conference-advance-or-und=
+ermine-the-prospects-for-a-jewish-state/&amp;source=3Dalertsmail&amp;hl=3De=
+n&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6iKDx=
+mg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:mid=
+dle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table=
+>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr =
+itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding=
+-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top=
+;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span styl=
+e=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rct=3D=
+j&amp;sa=3Dt&amp;url=3Dhttps://www.jewishpress.com/blogs/elder-of-ziyon/506=
+568/2020/12/01/&amp;ct=3Dga&amp;cd=3DCAEYBCoTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaND=
+QyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNF4nhBrYQYqATe1eeku-Z3pYcB=
+vIw" itemprop=3D"url" style=3D"color:#427fed;display:inline;text-decoration=
+:none;font-size:16px;line-height:20px"> <span itemprop=3D"name">Internation=
+al Day of Solidarity with the Palestinian People Celebrates the 73rd Annive=
+rsary of ...</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0=
+px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.o=
+rg/Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-d=
+ecoration:none;color:#737373"> <span itemprop=3D"name">The Jewish Press - J=
+ewishPress.com</span> </a> </div> <div itemprop=3D"description" style=3D"co=
+lor:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">The da=
+y was chosen because it is the anniversary of the UN <b>Partition</b> ... t=
+he Palestine Post of December 1, <b>1947</b>, reporting on the day after th=
+e <b>partition</b>&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.jewishpress.com/blogs/elder-of-ziyo=
+n/506568/2020/12/01/&amp;ss=3Dfb&amp;rt=3DInternational+Day+of+Solidarity+w=
+ith+the+Palestinian+People+Celebrates+the+73rd+Anniversary+of+...&amp;cd=3D=
+KhMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=
+=3DAMJHsmXpfxc49GiYm9-ruDJmUy4q6nrKnQ" style=3D"text-decoration:none"> <img=
+ alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" b=
+order=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D=
+"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den=
+&amp;gl=3DUS&amp;ru=3Dhttps://www.jewishpress.com/blogs/elder-of-ziyon/5065=
+68/2020/12/01/&amp;ss=3Dtw&amp;rt=3DInternational+Day+of+Solidarity+with+th=
+e+Palestinian+People+Celebrates+the+73rd+Anniversary+of+...&amp;cd=3DKhMyMz=
+QzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJH=
+smXpfxc49GiYm9-ruDJmUy4q6nrKnQ" style=3D"text-decoration:none"> <img alt=3D=
+"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24.png" border=3D=
+"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px =
+15px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feedback?=
+ffu=3Dhttps://www.jewishpress.com/blogs/elder-of-ziyon/506568/2020/12/01/&a=
+mp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1=
+Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-d=
+ecoration:none;vertical-align:middle;color:#aaa;font-size:10px"> Flag as ir=
+relevant </a> </td> </tr> </table>  </div> </div> </td> <td style=3D"paddin=
+g-right:18px"></td> </tr>    <tr itemscope=3D"" itemtype=3D"http://schema.o=
+rg/Article"> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18p=
+x 0px 12px 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:=
+Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"=
+https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://english.alre=
+salah.ps/new/post.php%3Fid%3D7500&amp;ct=3Dga&amp;cd=3DCAEYBSoTMjM0Mzk3NDk2=
+NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNHNXONDN=
+I4CyXp8_PFMv-T6scsbjg" itemprop=3D"url" style=3D"color:#427fed;display:inli=
+ne;text-decoration:none;font-size:16px;line-height:20px"> <span itemprop=3D=
+"name">Hamas asks the international community to turn words into deeds</spa=
+n> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itempro=
+p=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" =
+style=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;co=
+lor:#737373"> <span itemprop=3D"name">Al-Resalah</span> </a> </div> <div it=
+emprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-=
+size:12px;line-height:18px">... General Assembly allocated that day back in=
+ 1977, which is the same day when the UNGA passed the Palestine <b>partitio=
+n</b> resolution 181 in <b>1947</b>.</div> </div>   <table> <tr> <td width=
+=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.com/aler=
+ts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://english.alresalah.ps/new/post.=
+php%3Fid%3D7500&amp;ss=3Dfb&amp;rt=3DHamas+asks+the+international+community=
++to+turn+words+into+deeds&amp;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBl=
+OWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU72-TdaySfokMpiPJAv7K3Gq-1-A" st=
+yle=3D"text-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gsta=
+tic.com/alerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></=
+a> </td> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://w=
+ww.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttp://english.alre=
+salah.ps/new/post.php%3Fid%3D7500&amp;ss=3Dtw&amp;rt=3DHamas+asks+the+inter=
+national+community+to+turn+words+into+deeds&amp;cd=3DKhMyMzQzOTc0OTY3NTU3Nz=
+Q5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmU72-TdaySfokMp=
+iPJAv7K3Gq-1-A" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D=
+"https://www.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16=
+" width=3D"16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttp://eng=
+lish.alresalah.ps/new/post.php%3Fid%3D7500&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align=
+:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </t=
+able>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    =
+<tr itemscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"pad=
+ding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align=
+:top;border-top:1px solid #e4e4e4;font-family:Arial"> <a></a> <div>  <span =
+style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/url?rc=
+t=3Dj&amp;sa=3Dt&amp;url=3Dhttps://english.newstracklive.com/news/jk-ddc-el=
+ection-refugees-from-pakistan-cast-vote-for-the-first-time-said-got-justice=
+-after-70-years-mc25-nu764-ta294-1132270-1.html&amp;ct=3Dga&amp;cd=3DCAEYBi=
+oTMjM0Mzk3NDk2NzU1Nzc0OTkzMjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=
+=3DAFQjCNHqJ9iC6s0mNtAcqJolWWAyHydQXw" itemprop=3D"url" style=3D"color:#427=
+fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> <=
+span itemprop=3D"name">J&amp;K DDC election: Refugees from Pakistan cast vo=
+te for first time, says, &#39;Got Justice after 70 years&#39;</span> </a> <=
+/span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"publ=
+isher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=3D"=
+color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#7373=
+73"> <span itemprop=3D"name">News Track English</span> </a> </div> <div ite=
+mprop=3D"description" style=3D"color:#252525;padding:2px 0px 0px 0px;font-s=
+ize:12px;line-height:18px">... had decided to leave Pakistan and settle in =
+<b>India</b> during the <b>Partition</b> of <b>India</b>-Pakistan in <b>194=
+7</b> and since then they had not got citizenship in Jammu.</div> </div>   =
+<table> <tr> <td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https=
+://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://english=
+.newstracklive.com/news/jk-ddc-election-refugees-from-pakistan-cast-vote-fo=
+r-the-first-time-said-got-justice-after-70-years-mc25-nu764-ta294-1132270-1=
+.html&amp;ss=3Dfb&amp;rt=3DJ%26K+DDC+election:+Refugees+from+Pakistan+cast+=
+vote+for+first+time,+says,+%27Got+Justice+after+70+years%27&amp;cd=3DKhMyMz=
+QzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJH=
+smWT51xEaw6Qoc73OHzISgOakLGYwg" style=3D"text-decoration:none"> <img alt=3D=
+"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=
+=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padd=
+ing-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;=
+gl=3DUS&amp;ru=3Dhttps://english.newstracklive.com/news/jk-ddc-election-ref=
+ugees-from-pakistan-cast-vote-for-the-first-time-said-got-justice-after-70-=
+years-mc25-nu764-ta294-1132270-1.html&amp;ss=3Dtw&amp;rt=3DJ%26K+DDC+electi=
+on:+Refugees+from+Pakistan+cast+vote+for+first+time,+says,+%27Got+Justice+a=
+fter+70+years%27&amp;cd=3DKhMyMzQzOTc0OTY3NTU3NzQ5OTMyMho0NDI4ZjBlOWIwZDU1N=
+mMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWT51xEaw6Qoc73OHzISgOakLGYwg" style=3D"te=
+xt-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/al=
+erts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:/=
+/www.google.com/alerts/feedback?ffu=3Dhttps://english.newstracklive.com/new=
+s/jk-ddc-election-refugees-from-pakistan-cast-vote-for-the-first-time-said-=
+got-justice-after-70-years-mc25-nu764-ta294-1132270-1.html&amp;source=3Dale=
+rtsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg&amp;=
+s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;=
+vertical-align:middle;color:#aaa;font-size:10px"> Flag as irrelevant </a> <=
+/td> </tr> </table>  </div> </div> </td> <td style=3D"padding-right:18px"><=
+/td> </tr>    <tr> <td colspan=3D"3" valign=3D"middle" style=3D"background-=
+color:#f8f8f8;font-size:14px;vertical-align:middle;text-align:center;paddin=
+g:10px 10px 10px 10px;line-height:20px;border:1px solid #e4e4e4;font-family=
+:Arial"> <a href=3D"https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6a=
+hntsLmimj9JlC5Aalg&amp;start=3D1606724400&amp;end=3D1606818688&amp;source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzM=
+g#history" style=3D"text-decoration:none;vertical-align:middle;color:#427fe=
+d">  See more results  </a> <span style=3D"font-size:12px;padding-left:15px=
+;padding-right:15px;color:#aaa">|</span> <a href=3D"https://www.google.com/=
+alerts/edit?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DMjM0Mzk=
+3NDk2NzU1Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ema=
+il=3Dguneeta%401947partitionarchive.org" style=3D"text-decoration:none;vert=
+ical-align:middle;color:#427fed">Edit this alert</a>  </td> </tr>  </table>=
+ <table style=3D"padding-top:6px;font-size:12px;color:#252525;text-align:ce=
+nter;width:100%"> <tr> <td style=3D"font-family:Arial">  You have received =
+this email because you have subscribed to <b>Google Alerts</b>. <div> <a hr=
+ef=3D"https://www.google.com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6iKDxmg=
+7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;color:#427fed">Unsub=
+scribe</a> <span style=3D"padding:0px 4px 0px 4px;color:#252525">|</span> <=
+a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg" style=3D"text-decoration:n=
+one;color:#427fed">  View all your alerts  </a> </div> </td> </tr> <tr> <td=
+ style=3D"padding:6px 10px 0px 0px;font-family:Arial"> <a href=3D"https://w=
+ww.google.com/alerts/feeds/11904403995941195721/13269326071362937275" style=
+=3D"text-decoration:none;color:#427fed"> <img src=3D"https://www.gstatic.co=
+m/alerts/images/rss-16.gif" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8=
+px 0px 0px;vertical-align:middle"> <span style=3D"display:inline;line-heigh=
+t:16px;vertical-align:middle"> Receive this alert as RSS feed </span> </a> =
+</td> </tr> <tr> <td style=3D"padding:6px 0px 0px 0px;font-family:Arial"> <=
+a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp=
+;gl=3DUS&amp;msgid=3DMjM0Mzk3NDk2NzU1Nzc0OTkzMg&amp;s=3DAB2Xq4jbm6iKDxmg7lu=
+6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-decoration:none;color:#427fe=
+d"> <div style=3D"display:inline;line-height:16px;vertical-align:middle"> S=
+end Feedback </div> </a> </td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000207edd05b564a183--

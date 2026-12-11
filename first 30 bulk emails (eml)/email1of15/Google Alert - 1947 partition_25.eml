@@ -1,0 +1,317 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a05:6838:9307:0:0:0:0 with SMTP id w7csp895625nkj;
+        Wed, 4 Aug 2021 18:45:47 -0700 (PDT)
+X-Received: by 2002:a25:b810:: with SMTP id v16mr2975410ybj.357.1628127947784;
+        Wed, 04 Aug 2021 18:45:47 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1628127947; cv=none;
+        d=google.com; s=arc-20160816;
+        b=rsTzs9FTvCTmwkjpgbGGcS1auTYNN+J47of4HOGKpb0RbD6nQgJysUShPc1HrrGt6P
+         SV1tmkhX0Bgj1kuk14OnTA+zg9YE/p35gb/CaOpe4hKgiPthCWKu1oOsMt0LSAxR4Wri
+         yV2WvfWuBvivpGqGQmC417RPsxAQ0UrfZaKnPrqfwAuPKPeBkYawlFvCs51SnTTHtttF
+         cax9M0GgkERzwcVOYqM9pchx0MMMhLex4rfE3kyBBdVEucudgIcaxQ5n5m5Z/6MlISbj
+         awucD0RtVCFJTVD8WtnBNJJJxikRjxHrKq0l3SyxrTabXB1LwHMdETMyHkq5mvOKPHd5
+         Addw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature;
+        bh=+9hTm1gVEczFbaCA1JabpNpUn2RFu0IaCq532RF+JZY=;
+        b=w4sjgqU/tQMIcXzbXSkljZPbKhf+53wPk+fkNwjJ5YS98UgWe9cT47hpIcLp8QkQMx
+         MaEW8fnsk+BaphnVIN1ighKiYiF5c0vMz6W5+rqu0LwaMZ1MFPgH9UIzF/6wMTx0OfTY
+         1uaZGqmr67cmrVWNh/ljsfJbII8WXPPR+XaCjZ9ge5LHfx7Jv+C5kY3Y3659HrmMED3f
+         l2ZcnbSfLjkxy1EIIq48Lgw87dXJjNlHNHyx/FpY2BWcw6RJmfS9rVRP8AuXiO8W/Kf2
+         D6FxLLfPcU4A9p2Xte9n5G56QmEJV2WgwCzHSWJVg5PbDyTRuljjHhNZEksfZ+x8Umvm
+         UtCg==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=mXpHYrZo;
+       spf=pass (google.com: domain of 3ykilyrqkaisv33v0tp0t687-236t40dv33v0t.r31@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ykILYRQKAIsv33v0tp0t687-236t40Dv33v0t.r31@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3ykILYRQKAIsv33v0tp0t687-236t40Dv33v0t.r31@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id n187sor1224689ybf.34.2021.08.04.18.45.47
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Wed, 04 Aug 2021 18:45:47 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3ykilyrqkaisv33v0tp0t687-236t40dv33v0t.r31@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=mXpHYrZo;
+       spf=pass (google.com: domain of 3ykilyrqkaisv33v0tp0t687-236t40dv33v0t.r31@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3ykILYRQKAIsv33v0tp0t687-236t40Dv33v0t.r31@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=+9hTm1gVEczFbaCA1JabpNpUn2RFu0IaCq532RF+JZY=;
+        b=mXpHYrZoveQZ4ReUlLWrLyQp3yxpJl1oa+wT3xES0gJ/UFMA4H82uGfj3J3OLBVjYj
+         WDhBUwjBeH/3JUnTcFMNOi7JeZklqC1WOSy53KzNtMrw9jnJpaIiBOuPzO9Q0kBrIIaT
+         DWbFNhzILrd/DTcIiHXt4jkNW7EucQ5LfhidXn7p913Z3DYGKTloz0d/fAY2m0mpwTrd
+         FRQy703YMa2vMsiVA958og++ozKOnCLIK1fPK4e8L+69/k6YzRU4WpST4ZxbLJ3hEtsD
+         TQTS3xQM1vIoOX3Z5xMeuKWkBxAti3+Grlq+mbHJW2EEmHCzUkg3BA0w6NlgqHhfKvMi
+         45sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=+9hTm1gVEczFbaCA1JabpNpUn2RFu0IaCq532RF+JZY=;
+        b=KefejG3XMnuQodFqhf4N4CsEL7/dqixWstj+RyCaA/5o5Y+FGECqYEpT+uLCym2dBI
+         HgnqTyjAMgFQaHXcJI8yKrTGbJ9p0OIO15NUQV5ZlYWawJUFWgMptPHSZlTMiiUWc5Su
+         5ozfnqjuafQ9+tkqEA3o3cqT78Zcwx8EZtVQhBsl/bAqaC4q/qkA/YL6MUtRGPmUDRfx
+         FiE6GaA6ojy3+WlGQ3eiHGgPOG7hDbznCrL8UyhwFdL/4hv9JBSEOdUTTVidZm4xNlmV
+         ts1iNjdAeBSVuDyXwSGySw7WNu7zxYkFB2sRd7qd52hVkSdIZLjOmaTWTyQ+O5vLyUNl
+         SVOQ==
+X-Gm-Message-State: AOAM533K6FjPAiKEEWs7voxDMxjA71n4+fo3Y4PCE2Ll4KgTut5D5IP7
+	BQmFu0SkajM=
+X-Google-Smtp-Source: ABdhPJzXQRuCkQNPwVJovNmmp6uWfH4DZtbN07ejn9aKwP7QFHglpLpoe+t68OMjZjxuGJkW93Q=
+MIME-Version: 1.0
+X-Received: by 2002:a25:2904:: with SMTP id p4mr2982604ybp.276.1628127946066;
+ Wed, 04 Aug 2021 18:45:46 -0700 (PDT)
+Date: Wed, 04 Aug 2021 18:45:46 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000dfcaa705c8c61388@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000dfca7c05c8c61385"
+
+--000000000000dfca7c05c8c61385
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAyIG5ldyByZXN1bHRzIGZvciBbMTk0NyBwYXJ0aXRpb25dID09PQ0KDQpQYWxl
+c3RpbmlhbnMgUHJpb3JpdGl6ZSBJc3JhZWwncyBEZXN0cnVjdGlvbiBvdmVyIGEgUGFsZXN0aW5p
+YW4gU3RhdGUNClRoZSBKZXdpc2ggUHJlc3MgLSBKZXdpc2hQcmVzcy5jb20NCkhlIGRyZXcgY29t
+cGFyaXNvbnMgb24gdGhlIG9uZSBoYW5kIHdpdGggWmlvbmlzdCBsZWFkZXJzIHN1Y2ggYXMgQmVu
+IEd1cmlvbg0Kd2hvIGFjY2VwdGVkIHRoZSAxOTQ3IHBhcnRpdGlvbiBwbGFuIGluIHRoZSBzaG9y
+dCB0ZXJtIOKAlCB3aXRoIHRoZSAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9
+aiZzYT10JnVybD1odHRwczovL3d3dy5qZXdpc2hwcmVzcy5jb20vaW5kZXB0aC9vcGluaW9ucy9w
+YWxlc3RpbmlhbnMtcHJpb3JpdGl6ZS1pc3JhZWxzLWRlc3RydWN0aW9uLW92ZXItYS1wYWxlc3Rp
+bmlhbi1zdGF0ZS8yMDIxLzA4LzA1LyZjdD1nYSZjZD1DQUVZQUNvVE56Y3pNekEzTkRFMU1UVTJO
+VGMzTVRVMk5qSWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNO
+Rnh2NGt6YjF4d1hWeXBKNmcyeDdldzRNVjVQQT4NCg0KQ2FiIFNlY3kgcmV2aWV3cyAnQXphZGkg
+S2EgQW1ydXQgTWFob3RzYXYnDQpUaGUgTm9ydGhsaW5lcw0KQmFkdSBkaWVkIGluIDE5NDcsIGF0
+IHRoZSB0aW1lIG9mIHRoZSBwYXJ0aXRpb24gb2YgSW5kaWEuIEFjYWRlbWljaWFuIGFuZA0KZm9y
+bWVyIEpOVSBwcm9mZXNzb3IgUHVzaHBlc2ggUGFudCwgd2hvc2UgYXNzb2NpYXRpb24gd2l0aCBQ
+YWRtYSAuLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10JnVybD1odHRw
+czovL3d3dy50aGVub3J0aGxpbmVzLmNvbS9jYWItc2VjeS1yZXZpZXdzLWF6YWRpLWthLWFtcnV0
+LW1haG90c2F2LyZjdD1nYSZjZD1DQUVZQVNvVE56Y3pNekEzTkRFMU1UVTJOVGMzTVRVMk5qSWFO
+RFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNORm9FS0Nia001dnlh
+aGV0QXdOMFZ2QXpGTmhMQT4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMg
+R29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3Vy
+Y2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1OemN6TXpBM05ERTFNVFUyTlRjM01UVTJO
+ZyZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4NCg0KQ3JlYXRlIGFu
+b3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzP3NvdXJj
+ZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU56Y3pNekEzTkRFMU1UVTJOVGMzTVRVMk5n
+Pg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczovL3d3dy5nb29nbGUu
+Y29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1OemN6TXpBM05E
+RTFNVFUyTlRjM01UVTJOZz4NCg==
+--000000000000dfca7c05c8c61385
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: August 5, 2021",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Palestinians Prioritize Israel's Destruction over a Pales=
+tinian State"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Cab Secy reviews 'Azadi Ka Amrut Mahotsav'"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1628116676\u0026end=3D1628127946\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzczMzA3NDE1MTU2NTc3MTU2Ng#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Palestinians Prioritize Israel's Destruction over a Palesti=
+nian State",
+      "description": "He drew comparisons on the one hand with Zionist lead=
+ers such as Ben Gurion who accepted the 1947 partition plan in the short te=
+rm =E2=80=94 with the ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.jewishpress.com/indepth/opinions/palestinians-prioritize-israels-d=
+estruction-over-a-palestinian-state/2021/08/05/\u0026ct=3Dga\u0026cd=3DCAEY=
+ACoTNzczMzA3NDE1MTU2NTc3MTU2NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM\u0026us=
+g=3DAFQjCNFxv4kzb1xwXVypJ6g2x7ew4MV5PA"
+    }, {
+      "type": "LINK",
+      "title": "Cab Secy reviews 'Azadi Ka Amrut Mahotsav'",
+      "description": "Badu died in 1947, at the time of the partition of In=
+dia. Academician and former JNU professor Pushpesh Pant, whose association =
+with Padma ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.thenorthlines.com/cab-secy-reviews-azadi-ka-amrut-mahotsav/\u0026c=
+t=3Dga\u0026cd=3DCAEYASoTNzczMzA3NDE1MTU2NTc3MTU2NjIaNDQyOGYwZTliMGQ1NTZjMT=
+pjb206ZW46VVM\u0026usg=3DAFQjCNFoEKCbkM5vyahetAwN0VvAzFNhLA"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzczMzA3NDE1MTU2NTc3MTU2Ng" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3NzMzMDc0MTUxNTY1NzcxNTY2" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+> <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0=
+px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">August 5, 2021</a=
+> </div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=
+=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-=
+bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> NE=
+WS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr itemsco=
+pe=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-left:1=
+8px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;font-f=
+amily:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <a hr=
+ef=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.j=
+ewishpress.com/indepth/opinions/palestinians-prioritize-israels-destruction=
+-over-a-palestinian-state/2021/08/05/&amp;ct=3Dga&amp;cd=3DCAEYACoTNzczMzA3=
+NDE1MTU2NTc3MTU2NjIaNDQyOGYwZTliMGQ1NTZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNFxv=
+4kzb1xwXVypJ6g2x7ew4MV5PA" itemprop=3D"url" style=3D"color:#427fed;display:=
+inline;text-decoration:none;font-size:16px;line-height:20px"> <span itempro=
+p=3D"name">Palestinians Prioritize Israel&#39;s Destruction over a Palestin=
+ian State</span> </a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"=
+> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"http://schema.org/=
+Organization" style=3D"color:#737373;font-size:12px"> <a style=3D"text-deco=
+ration:none;color:#737373"> <span itemprop=3D"name">The Jewish Press - Jewi=
+shPress.com</span> </a> </div> <div itemprop=3D"description" style=3D"color=
+:#252525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">He drew c=
+omparisons on the one hand with Zionist leaders such as Ben Gurion who acce=
+pted the <b>1947 partition</b> plan in the short term =E2=80=94 with the&nb=
+sp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:=
+6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&am=
+p;ru=3Dhttps://www.jewishpress.com/indepth/opinions/palestinians-prioritize=
+-israels-destruction-over-a-palestinian-state/2021/08/05/&amp;ss=3Dfb&amp;r=
+t=3DPalestinians+Prioritize+Israel%27s+Destruction+over+a+Palestinian+State=
+&amp;cd=3DKhM3NzMzMDc0MTUxNTY1NzcxNTY2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVU=
+w&amp;ssp=3DAMJHsmWCvaxNq8rQtSduWOskBf4W04ltUA" style=3D"text-decoration:no=
+ne"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-=
+24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.jewishpress.com/indepth/opinions=
+/palestinians-prioritize-israels-destruction-over-a-palestinian-state/2021/=
+08/05/&amp;ss=3Dtw&amp;rt=3DPalestinians+Prioritize+Israel%27s+Destruction+=
+over+a+Palestinian+State&amp;cd=3DKhM3NzMzMDc0MTUxNTY1NzcxNTY2Mho0NDI4ZjBlO=
+WIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWCvaxNq8rQtSduWOskBf4W04ltUA" sty=
+le=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstati=
+c.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a>=
+ </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D=
+"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.jewishpress.com/i=
+ndepth/opinions/palestinians-prioritize-israels-destruction-over-a-palestin=
+ian-state/2021/08/05/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;m=
+sgid=3DNzczMzA3NDE1MTU2NTc3MTU2Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9Jl=
+C5Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font=
+-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </=
+td> <td style=3D"padding-right:18px"></td> </tr>    <tr itemscope=3D"" item=
+type=3D"http://schema.org/Article"> <td style=3D"padding-left:18px"></td> <=
+td style=3D"padding:18px 0px 12px 0px;vertical-align:top;border-top:1px sol=
+id #e4e4e4;font-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6p=
+x 0px 0px"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;ur=
+l=3Dhttps://www.thenorthlines.com/cab-secy-reviews-azadi-ka-amrut-mahotsav/=
+&amp;ct=3Dga&amp;cd=3DCAEYASoTNzczMzA3NDE1MTU2NTc3MTU2NjIaNDQyOGYwZTliMGQ1N=
+TZjMTpjb206ZW46VVM&amp;usg=3DAFQjCNFoEKCbkM5vyahetAwN0VvAzFNhLA" itemprop=
+=3D"url" style=3D"color:#427fed;display:inline;text-decoration:none;font-si=
+ze:16px;line-height:20px"> <span itemprop=3D"name">Cab Secy reviews &#39;Az=
+adi Ka Amrut Mahotsav&#39;</span> </a> </span>  <div> <div style=3D"padding=
+:2px 0px 8px 0px"> <div itemprop=3D"publisher" itemscope=3D"" itemtype=3D"h=
+ttp://schema.org/Organization" style=3D"color:#737373;font-size:12px"> <a s=
+tyle=3D"text-decoration:none;color:#737373"> <span itemprop=3D"name">The No=
+rthlines</span> </a> </div> <div itemprop=3D"description" style=3D"color:#2=
+52525;padding:2px 0px 0px 0px;font-size:12px;line-height:18px">Badu died in=
+ <b>1947</b>, at the time of the <b>partition</b> of <b>India</b>. Academic=
+ian and former JNU professor Pushpesh Pant, whose association with Padma&nb=
+sp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-right:=
+6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&am=
+p;ru=3Dhttps://www.thenorthlines.com/cab-secy-reviews-azadi-ka-amrut-mahots=
+av/&amp;ss=3Dfb&amp;rt=3DCab+Secy+reviews+%27Azadi+Ka+Amrut+Mahotsav%27&amp=
+;cd=3DKhM3NzMzMDc0MTUxNTY1NzcxNTY2Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&am=
+p;ssp=3DAMJHsmWwvLXqU5zQ_Lsz1mQAf3H0nW_v7Q" style=3D"text-decoration:none">=
+ <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.p=
+ng" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" sty=
+le=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.thenorthlines.com/cab-secy-reviews-a=
+zadi-ka-amrut-mahotsav/&amp;ss=3Dtw&amp;rt=3DCab+Secy+reviews+%27Azadi+Ka+A=
+mrut+Mahotsav%27&amp;cd=3DKhM3NzMzMDc0MTUxNTY1NzcxNTY2Mho0NDI4ZjBlOWIwZDU1N=
+mMxOmNvbTplbjpVUw&amp;ssp=3DAMJHsmWwvLXqU5zQ_Lsz1mQAf3H0nW_v7Q" style=3D"te=
+xt-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/al=
+erts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <=
+td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https:/=
+/www.google.com/alerts/feedback?ffu=3Dhttps://www.thenorthlines.com/cab-sec=
+y-reviews-azadi-ka-amrut-mahotsav/&amp;source=3Dalertsmail&amp;hl=3Den&amp;=
+gl=3DUS&amp;msgid=3DNzczMzA3NDE1MTU2NTc3MTU2Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6=
+ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;co=
+lor:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </d=
+iv> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td c=
+olspan=3D"3" valign=3D"middle" style=3D"background-color:#f8f8f8;font-size:=
+14px;vertical-align:middle;text-align:center;padding:10px 10px 10px 10px;li=
+ne-height:20px;border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"http=
+s://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;s=
+tart=3D1628116676&amp;end=3D1628127946&amp;source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DNzczMzA3NDE1MTU2NTc3MTU2Ng#history" style=3D"text-d=
+ecoration:none;vertical-align:middle;color:#427fed">  See more results  </a=
+> <span style=3D"font-size:12px;padding-left:15px;padding-right:15px;color:=
+#aaa">|</span> <a href=3D"https://www.google.com/alerts/edit?source=3Dalert=
+smail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzczMzA3NDE1MTU2NTc3MTU2Ng&amp;s=
+=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partit=
+ionarchive.org" style=3D"text-decoration:none;vertical-align:middle;color:#=
+427fed">Edit this alert</a>  </td> </tr>  </table> <table style=3D"padding-=
+top:6px;font-size:12px;color:#252525;text-align:center;width:100%"> <tr> <t=
+d style=3D"font-family:Arial">  You have received this email because you ha=
+ve subscribed to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.=
+com/alerts/remove?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DN=
+zczMzA3NDE1MTU2NTc3MTU2Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" =
+style=3D"text-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D=
+"padding:0px 4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.goo=
+gle.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzcz=
+MzA3NDE1MTU2NTc3MTU2Ng" style=3D"text-decoration:none;color:#427fed">  View=
+ all your alerts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10p=
+x 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts/feed=
+s/11904403995941195721/13269326071362937275" style=3D"text-decoration:none;=
+color:#427fed"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gi=
+f" alt=3D"RSS" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align=
+:middle"> <span style=3D"display:inline;line-height:16px;vertical-align:mid=
+dle"> Receive this alert as RSS feed </span> </a> </td> </tr> <tr> <td styl=
+e=3D"padding:6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.goo=
+gle.com/alerts?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzcz=
+MzA3NDE1MTU2NTc3MTU2Ng&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;=
+ffu=3D" style=3D"text-decoration:none;color:#427fed"> <div style=3D"display=
+:inline;line-height:16px;vertical-align:middle"> Send Feedback </div> </a> =
+</td> </tr> </table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->  </div>  </body> </html>
+--000000000000dfca7c05c8c61385--

@@ -1,0 +1,263 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 10.25.225.24 with SMTP id y24csp1768884lfg;
+        Sat, 24 Feb 2018 05:22:46 -0800 (PST)
+X-Received: by 10.129.88.86 with SMTP id m83mr3114919ywb.276.1519478566212;
+        Sat, 24 Feb 2018 05:22:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1519478566; cv=none;
+        d=google.com; s=arc-20160816;
+        b=BGOUEZL6HzfxZh5hHywUFTVGiJWjRA9BYq/ncLzW0FWTLpo+x01rdW+Ifjm1a3CdI9
+         BbAE1BG7bh8w5uTRvuidrT8ynkyA03EdByRSZksBr+PSoLEsurDuDJ/clq+kVm3jxLqf
+         LrnkknjV7Fz7Eg6d2H7vKjEosdaUHmebfZje5izNMUJF29twIepqGPYjGkRnEzaJGNUW
+         1Ud+AkVtk2aKe2yYVTzJyfBhM1O0yYlZjwdM86vrmcsJXED5pLFutLC3a8GFnzFOCGTm
+         m2FTkL23Fh4M99/F4CRuwuq/twrvg2aJue5mwaY2PB21Qbnuc/AC1d4Cs3DMoseXxt4W
+         2WQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=cErNaGBJUfn12p9DCd7yhXaqvwNZjrNnylQl7dl2IkE=;
+        b=k4EO+yyaB6S9HJS9ShFPvx3v7IZO2DNJWp3YhlHtkxafYSJ5QsCc+Y91+kSvL3aIcc
+         7k6eABbnsmNrajmVUjU6FkVJyQq2lXIPHesmngP1hj39X+fYdjgy0Y1w9i4EHMsluhND
+         3t7qju72HcWl/RJacm0sAdhip40bQXXK80VPo2fDb3MzbcBoSbaqE77IYZrD/tVmpTtX
+         v3gy5+YPTUj6B+i7FeQiMrOkOkHClZJV7XTrZ+SEBjPTDEZc9+tBc7cjgv/UY//mhH6i
+         tpmo449DVLAJfGIlivq5Rv+bOu8oByZ3qmwDM1y39Hv0GDAKEU6WDlLlmzGMVzliv5Wo
+         esuw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=VyK8yKBz;
+       spf=pass (google.com: domain of 3jwerwhqkabq08805yu5ybdc-78by95i08805y.w86@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3JWeRWhQKABQ08805yu5yBDC-78By95I08805y.w86@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3JWeRWhQKABQ08805yu5yBDC-78By95I08805y.w86@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id g184sor1606865ywh.460.2018.02.24.05.22.45
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Sat, 24 Feb 2018 05:22:46 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3jwerwhqkabq08805yu5ybdc-78by95i08805y.w86@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=VyK8yKBz;
+       spf=pass (google.com: domain of 3jwerwhqkabq08805yu5ybdc-78by95i08805y.w86@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3JWeRWhQKABQ08805yu5yBDC-78By95I08805y.w86@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=cErNaGBJUfn12p9DCd7yhXaqvwNZjrNnylQl7dl2IkE=;
+        b=VyK8yKBza/8zXO6jMhjEWJToWNvxmLKW3iJZMN4o4pdGvSP6ym5tsUjMjmqNxhMv+p
+         0oZ30m46BANdVZUYQ7nljiJkjCBvTGPp1JdrfY9n1VoXdLpbpEsXTzxczdHn7nZpF3OQ
+         qGWnvWYUmcJTgVi2qCSuXzb0jS/9cfOVDMwIBRPngy2TMY5nZhNKsgOcZeoIXFdyO9NJ
+         lGdpGp2Z0+BMFbMk9wzj3j+GW2mDW4EoFLabScRN7qkcInT+ggqXOLKU8cQtCKLyFgP9
+         6lqxASDZHd7sKkindBBFW3lzeJC3IzEtrqOWpU3aJwQqBwfOVfqGCrkj7TVwjWFWmY8W
+         Tn4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=cErNaGBJUfn12p9DCd7yhXaqvwNZjrNnylQl7dl2IkE=;
+        b=n1ZWvM5D2vmtAhUCjXqLMueCFAcvj68+1kDj/fsJa4S33JbQM50QBWygqsDN9+EZj8
+         UGBtWlFdTRXYymWsFxF9DRpusiG0uurdUrvXD85DBUylmQ1wtcS5LIUVu8g3GxlRddGK
+         53coNca/8FIK5LTErTaM3Gd+AkQbNJYndH3EDCOxAly21xsoseStwNVrr4iwPf1pyAsD
+         14cYzL/q8zwsc0aNdAmhEnXxklS69FeErI3ogBHFYTJMo2txqXj0Ebsakfdc9MOG+nj5
+         XApuiIRYQPA+jN9gd7DbAVf20Wp5sNZY4tkKMktrVsEiEEXMm8Mt8LoLY/R3/5kcgEFo
+         LO7g==
+X-Gm-Message-State: APf1xPCL4d+E+iwNiHENOZ14qMDy8tERf6IVGbGu2ZDiSGtOhUkAZIL2
+	XSODV4n6lWQ=
+X-Google-Smtp-Source: AH8x226G8Yh9OVSMfFA5tKJt0RF+hFyFq6TyGO50DvDk4dJDIO9m/TVJDhW07tJd9KUD1pFgr/s=
+MIME-Version: 1.0
+X-Received: by 10.129.199.12 with SMTP id m12mr2594235ywi.0.1519478565385;
+ Sat, 24 Feb 2018 05:22:45 -0800 (PST)
+Date: Sat, 24 Feb 2018 05:22:45 -0800
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <089e0821f08c2236760565f52ca4@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="089e0821f08c2236530565f52ca1"
+
+--089e0821f08c2236530565f52ca1
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IE5ld3MgLSAxIG5ldyByZXN1bHQgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClN0YXRl
+cyBUaGF0IE1pZ2h0IEhhdmUgQmVlbg0KRWNvbm9taWMgYW5kIFBvbGl0aWNhbCBXZWVrbHkNCkl0
+IGZpdHMgbW9zdCBjbG9zZWx5IGFsb25nc2lkZSBhIHNob3J0IGJ1dCBzZW1pbmFsIHNldCBvZiBi
+b29rcyB3aXRoIHdoaWNoDQppdCBlbmdhZ2VzIGNvbnRpbnVvdXNseTogU3VtaXQgU2Fya2FyJ3Mg
+VGhlIFN3YWRlc2hpIE1vdmVtZW50IGluIEJlbmdhbCwNCjE5MDPigJMxOTA4LCBKb3lhIENoYXR0
+ZXJqaSdzIEJlbmdhbCBEaXZpZGVkOiBIaW5kdSBDb21tdW5hbGlzbSBhbmQgUGFydGl0aW9uLA0K
+MTkzMuKAkzE5NDcsIFBhcnRoYSBDaGF0dGVyamVlJ3MgVGhlIE5hdGlvbiBhbmQgSXRzIEZyYWdt
+ZW50czogQ29sb25pYWwgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9
+dCZ1cmw9aHR0cDovL3d3dy5lcHcuaW4vam91cm5hbC8yMDE4LzgvYm9vay1yZXZpZXdzL3N0YXRl
+cy1taWdodC1oYXZlLWJlZW4uaHRtbCZjdD1nYSZjZD1DQUVZQUNvVE56azRNRFU0TVRRek5UVTJP
+RE13T1RrMk56SWFORFF5T0dZd1pUbGlNR1ExTlRaak1UcGpiMjA2Wlc0NlZWTSZ1c2c9QUZRakNO
+RW90UE13cVJOdkg3VGRoLXN1U1lwOUhnRTlBdz4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmli
+ZSBmcm9tIHRoaXMgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRz
+L3JlbW92ZT9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1Oems0TURVNE1UUXpO
+VFUyT0RNd09UazJOdyZzPUFCMlhxNGpibTZpS0R4bWc3bHU2YWhudHNMbWltajlKbEM1QWFsZz4N
+Cg0KQ3JlYXRlIGFub3RoZXIgR29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20v
+YWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU56azRNRFU0TVRRek5U
+VTJPRE13T1RrMk53Pg0KDQpTaWduIGluIHRvIG1hbmFnZSB5b3VyIGFsZXJ0czoNCjxodHRwczov
+L3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dp
+ZD1Oems0TURVNE1UUXpOVFUyT0RNd09UazJOdz4NCg==
+--089e0821f08c2236530565f52ca1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head>  </head> <body> <div>  <script data-scope=3D"i=
+nboxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: February 24, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "States That Might Have Been"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1519441968\u0026end=3D1519478565\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DNzk4MDU4MTQzNTU2ODMwOTk2Nw#=
+history"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "States That Might Have Been",
+      "description": "It fits most closely alongside a short but seminal se=
+t of books with which it engages continuously: Sumit Sarkar's The Swadeshi =
+Movement in Bengal, 1903=E2=80=931908, Joya Chatterji's Bengal Divided: Hin=
+du Communalism and Partition, 1932=E2=80=931947, Partha Chatterjee's The Na=
+tion and Its Fragments: Colonial ...",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+p://www.epw.in/journal/2018/8/book-reviews/states-might-have-been.html\u002=
+6ct=3Dga\u0026cd=3DCAEYACoTNzk4MDU4MTQzNTU2ODMwOTk2NzIaNDQyOGYwZTliMGQ1NTZj=
+MTpjb206ZW46VVM\u0026usg=3DAFQjCNEotPMwqRNvH7Tdh-suSYp9HgE9Aw"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzk4MDU4MTQzNTU2ODMwOTk2Nw" style=3D"text-dec=
+oration:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.pn=
+g?cd=3DKhM3OTgwNTgxNDM1NTY4MzA5OTY3" alt=3D"Google" border=3D"0" height=3D"=
+25"> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;bor=
+der-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr=
+>  <td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px =
+0px;vertical-align:middle;line-height:20px;font-family:Arial"> <span style=
+=3D"color:#262626;font-size:22px">1947 partition</span> <div style=3D"verti=
+cal-align:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> =
+<span>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&=
+sdot;</span> <a style=3D"color:#aaa;text-decoration:none">February 24, 2018=
+</a> </div> </td> <td style=3D"padding-left:32px"></td>   </tr>  <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;bor=
+der-bottom:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"=
+> NEWS </span> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr ite=
+mscope=3D"" itemtype=3D"http://schema.org/Article"> <td style=3D"padding-le=
+ft:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-align:top;fo=
+nt-family:Arial"> <a></a> <div>  <span style=3D"padding:0px 6px 0px 0px"> <=
+a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttp://ww=
+w.epw.in/journal/2018/8/book-reviews/states-might-have-been.html&amp;ct=3Dg=
+a&amp;cd=3DCAEYACoTNzk4MDU4MTQzNTU2ODMwOTk2NzIaNDQyOGYwZTliMGQ1NTZjMTpjb206=
+ZW46VVM&amp;usg=3DAFQjCNEotPMwqRNvH7Tdh-suSYp9HgE9Aw" itemprop=3D"url" styl=
+e=3D"color:#427fed;display:inline;text-decoration:none;font-size:16px;line-=
+height:20px"> <span itemprop=3D"name">States That Might Have Been</span> </=
+a> </span>  <div> <div style=3D"padding:2px 0px 8px 0px"> <div itemprop=3D"=
+publisher" itemscope=3D"" itemtype=3D"http://schema.org/Organization" style=
+=3D"color:#737373;font-size:12px"> <a style=3D"text-decoration:none;color:#=
+737373"> <span itemprop=3D"name">Economic and Political Weekly</span> </a> =
+</div> <div itemprop=3D"description" style=3D"color:#252525;padding:2px 0px=
+ 0px 0px;font-size:12px;line-height:18px">It fits most closely alongside a =
+short but seminal set of books with which it engages continuously: Sumit Sa=
+rkar&#39;s The Swadeshi Movement in Bengal, 1903=E2=80=931908, Joya Chatter=
+ji&#39;s Bengal Divided: Hindu Communalism and <b>Partition</b>, 1932=E2=80=
+=93<b>1947</b>, Partha Chatterjee&#39;s The Nation and Its Fragments: Colon=
+ial&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-=
+right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=
+=3DUS&amp;ru=3Dhttp://www.epw.in/journal/2018/8/book-reviews/states-might-h=
+ave-been.html&amp;ss=3Dgp&amp;rt=3DStates+That+Might+Have+Been&amp;cd=3DKhM=
+3OTgwNTgxNDM1NTY4MzA5OTY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;ssp=3DA=
+MJHsmUUGYstge8WteTYkujXYwhUxdV1rA" style=3D"text-decoration:none"> <img alt=
+=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.png" bo=
+rder=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"=
+padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&=
+amp;gl=3DUS&amp;ru=3Dhttp://www.epw.in/journal/2018/8/book-reviews/states-m=
+ight-have-been.html&amp;ss=3Dfb&amp;rt=3DStates+That+Might+Have+Been&amp;cd=
+=3DKhM3OTgwNTgxNDM1NTY4MzA5OTY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;s=
+sp=3DAMJHsmUUGYstge8WteTYkujXYwhUxdV1rA" style=3D"text-decoration:none"> <i=
+mg alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.png"=
+ border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=
+=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?hl=
+=3Den&amp;gl=3DUS&amp;ru=3Dhttp://www.epw.in/journal/2018/8/book-reviews/st=
+ates-might-have-been.html&amp;ss=3Dtw&amp;rt=3DStates+That+Might+Have+Been&=
+amp;cd=3DKhM3OTgwNTgxNDM1NTY4MzA5OTY3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw=
+&amp;ssp=3DAMJHsmUUGYstge8WteTYkujXYwhUxdV1rA" style=3D"text-decoration:non=
+e"> <img alt=3D"Twitter" src=3D"https://www.gstatic.com/alerts/images/tw-24=
+.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td style=3D"paddi=
+ng:0px 0px 6px 15px;font-family:Arial"> <a href=3D"https://www.google.com/a=
+lerts/feedback?ffu=3Dhttp://www.epw.in/journal/2018/8/book-reviews/states-m=
+ight-have-been.html&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msg=
+id=3DNzk4MDU4MTQzNTU2ODMwOTk2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5=
+Aalg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-s=
+ize:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td=
+> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" va=
+lign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-a=
+lign:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;=
+border:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.=
+com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D15194419=
+68&amp;end=3D1519478565&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp=
+;msgid=3DNzk4MDU4MTQzNTU2ODMwOTk2Nw#history" style=3D"text-decoration:none;=
+vertical-align:middle;color:#427fed">  See more results  </a> <span style=
+=3D"font-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span=
+> <a href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DNzk4MDU4MTQzNTU2ODMwOTk2Nw&amp;s=3DAB2Xq4jbm6=
+iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.or=
+g" style=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit =
+this alert</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-=
+size:12px;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"fo=
+nt-family:Arial">  You have received this email because you have subscribed=
+ to <b>Google Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/re=
+move?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk4MDU4MTQzNT=
+U2ODMwOTk2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text=
+-decoration:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px =
+4px 0px 4px;color:#252525">|</span> <a href=3D"https://www.google.com/alert=
+s?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk4MDU4MTQzNTU2O=
+DMwOTk2Nw" style=3D"text-decoration:none;color:#427fed">  View all your ale=
+rts  </a> </div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;fon=
+t-family:Arial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995=
+941195721/13269326071362937275" style=3D"text-decoration:none;color:#427fed=
+"> <img src=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS=
+" border=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <sp=
+an style=3D"display:inline;line-height:16px;vertical-align:middle"> Receive=
+ this alert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:=
+6px 0px 0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alert=
+s?source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DNzk4MDU4MTQzNTU2O=
+DMwOTk2Nw&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=
+=3D"text-decoration:none;color:#427fed"> <div style=3D"display:inline;line-=
+height:16px;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> <=
+/table> </div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+   </div>  </body> </html>
+--089e0821f08c2236530565f52ca1--

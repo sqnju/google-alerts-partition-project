@@ -1,0 +1,395 @@
+Delivered-To: guneeta@1947partitionarchive.org
+Received: by 2002:a6b:7711:0:0:0:0:0 with SMTP id n17-v6csp1252431iom;
+        Thu, 23 Aug 2018 04:50:33 -0700 (PDT)
+X-Received: by 2002:a25:26c7:: with SMTP id m190-v6mr10313073ybm.510.1535025033149;
+        Thu, 23 Aug 2018 04:50:33 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1535025033; cv=none;
+        d=google.com; s=arc-20160816;
+        b=dBamM0n6xcnOgW93CXziYJRKpdyeVfHAp4thBjWlFVFkXwu+mun4wb37FnxT2FUh2A
+         wmLAAXv3QsZKEglFXuzmIKeFUoe7j2UUOYC0QxCl63mnss7rYsHy16wembQO6B1FOfWq
+         zlJVP1aM9KEY80bG1bi67NU5VO5/8OOU0VhwKxvAKUhb/xhsaCyamHCmTD3z2ncF+zkt
+         C+BIyuGTUdHYO5rM/bSqNTDJUfgKpEB338kpvHb7gJKL4+bkufRawir2p1DTANA4OBpc
+         Gk+iKv2IEbmdWDTAsqG4ldm1dBZkmyRfF43MOV0sBtKPuMN1f+ep0/GGDl2diAvdzczc
+         bSYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:from:subject:message-id:list-unsubscribe:list-id:date
+         :mime-version:dkim-signature:arc-authentication-results;
+        bh=iZN9gLwAIvY+rMVf7Anzh2zznOfVJCU2A1VU5bFj+Oc=;
+        b=fVzWfArjj+QdpX7GZgZh25HMhDpQ5LTcOomeKj3gfslNb6XAwD/r92/WY4tmSlQ5NR
+         k2NHraEhpj7c+g7NQ2CTy8GX4R/Hkju75Wxdz74drTdvK3yQ7SCXLrHpoUAqZR/oAqwr
+         UTWbVgn2rqCUB8jNa+xUL8l6iYjY0sdbYKyIaRhond4IKQQWPL2PhLJmVuHdUB9Pe+Xi
+         OdVj+RymdG5jk/PfzYDv+YMvzEJIVJyV/bku2OvF8P1AW8JqX7MAHggtyLDTmq2CGseM
+         pXixMFX20j909qBDRRT2MCIRcpAtfYKnts0aPo3hQG7wvEpeaTA/59ETtF6wJl8+FOO+
+         dfsQ==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=ZcnRTy4H;
+       spf=pass (google.com: domain of 3ij9-wxqkakmjrrjohdohuwv-qruhsobjrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3iJ9-WxQKAKMJRRJOHDOHUWV-QRUHSObJRRJOH.FRP@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+Return-Path: <3iJ9-WxQKAKMJRRJOHDOHUWV-QRUHSObJRRJOH.FRP@alerts.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id u200-v6sor1056798ywc.15.2018.08.23.04.50.32
+        for <guneeta@1947partitionarchive.org>
+        (Google Transport Security);
+        Thu, 23 Aug 2018 04:50:33 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3ij9-wxqkakmjrrjohdohuwv-qruhsobjrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20161025 header.b=ZcnRTy4H;
+       spf=pass (google.com: domain of 3ij9-wxqkakmjrrjohdohuwv-qruhsobjrrjoh.frp@alerts.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3iJ9-WxQKAKMJRRJOHDOHUWV-QRUHSObJRRJOH.FRP@alerts.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20161025;
+        h=mime-version:date:list-id:list-unsubscribe:message-id:subject:from
+         :to;
+        bh=iZN9gLwAIvY+rMVf7Anzh2zznOfVJCU2A1VU5bFj+Oc=;
+        b=ZcnRTy4Hs1aeHufAKceTVPIa7meZ28tnkaBfCOpHex8hvkV1lgU/FU+jqIPSa8KxMO
+         a76rEl+s7K429DrSDmdxPw/ctJREZsufect1gij+JYcTfYzzf8LV8LQZc0rq/dH9iAcJ
+         wRN2VXxS0hZflD94vTp2pfFBomZ+QgTm2scghDpDO11WLo8mD7wm4lGoarRbaBv4TL8z
+         XZhwFhCdBzOHXUO9Ui2F9UX/bTLwfzwuJgD6R9/h7jPoJlXACjGQRY08BdIEYBMvbKps
+         t53Kjn+oL4OYQ/W+GRasFDVzK3Y+Nq8/5yCrEc6vkFTSK+NkAfYLWg93xWFW82/hMA+A
+         D9Mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:date:list-id:list-unsubscribe
+         :message-id:subject:from:to;
+        bh=iZN9gLwAIvY+rMVf7Anzh2zznOfVJCU2A1VU5bFj+Oc=;
+        b=s2cybwelA/rG4U/BuiVQkMSnPIMUqqcGGR5iFvPnTatuamqXq299aWM7U9wWBoOie7
+         undUWAilxgFDr9TG+kuTBomFEWmEpUAFAXcpNfOTZ9T+JHGEhmbXkAWdlvUQUSFYm3uK
+         lEMJtUhkcfsZGooiORCcw8snoCVi9KNxVEK5AyQB0nIl+yuMoZOFzj/jeJNLy2El8dtF
+         RLPQF07QQHLy8e3ZDAf1xs0H2l69z1VaeWHi6mWJEKTnFZBsgQHx3gBcu/w3lgBKj6ju
+         /RAskVr2IQ7ULY5Jeo5JRI3Mxcu10GDMP9pTgQ7SFgw9AKeaMfvCitMs6zJujg75F9Mh
+         zVww==
+X-Gm-Message-State: AOUpUlEXWhAV7n9GYKMvtfKhN8Qjdiquy7TW0A7TRvFyp87RnaCdA9hu
+	nHEBA0Zn9zk=
+X-Google-Smtp-Source: AA+uWPy7G2ypMK8Ctti7ISjg4PuI+FTLk3iX0pXdYeDfv4+eu15mNFE/ylTKJQiEXdxkN2u78vA=
+MIME-Version: 1.0
+X-Received: by 2002:a81:e60a:: with SMTP id u10-v6mr18045701ywl.70.1535025032374;
+ Thu, 23 Aug 2018 04:50:32 -0700 (PDT)
+Date: Thu, 23 Aug 2018 04:50:32 -0700
+List-Id: <3668010185170080362.alerts.google.com>
+List-Unsubscribe: <mailto:ur@unsubscribe.alerts.google.com?subject=AB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg>
+Message-ID: <000000000000c6abf6057418dd3b@google.com>
+Subject: Google Alert - 1947 partition
+From: Google Alerts <googlealerts-noreply@google.com>
+To: guneeta@1947partitionarchive.org
+Content-Type: multipart/alternative; boundary="000000000000c6abc9057418dd38"
+
+--000000000000c6abc9057418dd38
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+PT09IFdlYiAtIDMgbmV3IHJlc3VsdHMgZm9yIFsxOTQ3IHBhcnRpdGlvbl0gPT09DQoNClBlZXJh
+biBQdW5qYWIgRGlhbiB8fCBTaGVycHVyIFNhZGhhLCBLYXB1cnRoYWxhDQpZb3VUdWJlIFBlZXJh
+biBQdW5qYWIgRGlhbiB8fCBTaGVycHVyIFNhZGhhLCBLYXB1cnRoYWxhIHx8IEEgMTk0NyBwYXJ0
+aXRpb24NClN0b3J5IGJ5IERlc2kgSW5mb3RhaW5lciAtIHZpZGVvIGFuYWx5dGljcywgdmlld3Mg
+Z3Jvd3RoLCBsaWtlcyBhbmQgLi4uDQo8aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWom
+c2E9dCZ1cmw9aHR0cHM6Ly9wYW5kYXJhbmsuY29tL3lvdXR1YmUvVUMzNk01YlRWeGNoUGhKT3Rj
+U092czRRL3ZpZGVvcy9YVld2bWM5Qjg1RSZjdD1nYSZjZD1DQUVZQUNvU09ETTVPVGd5TkRrME1q
+QTNOamM0T1RBM01obzBOREk0WmpCbE9XSXdaRFUxTm1NeE9tTnZiVHBsYmpwVlV3JnVzZz1BRlFq
+Q05GWnJKc09yNmlCM1UyeUMtM21nOHNNaTZ2amFBPg0KDQpQQVJUSVRJT04gT0YgUFVOSkFCIDE5
+NDcgRVAjMzYgTG9wb2tlIHRvIE5vd3NoZXJhIHZpcmthbg0KUEFSVElUSU9OIE9GIFBVTkpBQiAx
+OTQ3IEVQIzM2IExvcG9rZSB0byBOb3dzaGVyYSB2aXJrYW4gRkFDRUJPT0sgSUQgKEpNIERBDQpQ
+SU5EKSBMSUtFICYgU0hBUkUgWkFST1IgS0FSTkEgb3IgQ09NTUVOVCBLQVIgLi4uDQo8aHR0cHM6
+Ly93d3cuZ29vZ2xlLmNvbS91cmw/cmN0PWomc2E9dCZ1cmw9aHR0cHM6Ly93d3cuY2xpcHp1aS5j
+b20vdmlkZW8vZjQxM3E1bzNsNDU0bjRnNDI1YzVlMy5odG1sJmN0PWdhJmNkPUNBRVlBU29TT0RN
+NU9UZ3lORGswTWpBM05qYzRPVEEzTWhvME5ESTRaakJsT1dJd1pEVTFObU14T21OdmJUcGxianBW
+VXcmdXNnPUFGUWpDTkZjX1VISTVGSm1OZXdiMEE5UjRXWkIwYVFfUHc+DQoNCk9sZCBQdW5qYWIg
+R29sZCBQdW5qYWIgfHwgVmlsbGFnZSBCYWdnZSBXYWxhLCBGaXJvenB1ciB8fCBBIDE5NDcgUGFy
+dGl0aW9uDQpTdG9yeSBieSBEZXNpIEluZm90YWluZXINCjEwOCB5ZWFycyBvbGQgQ2hhdWRoYXJ5
+IFNhcmRhciBBbGkgaXMgZXgtcHJlc2lkZW50IG9mIHRoZSB2aWxsYWdlIEJhZ2dlDQpXYWxhIERp
+c3RyaWN0IEZpcm96cHVyLiBIZSB3YXMgbW9yZSB0aGFuIDM2IGF0IHRoZSB0aW1lIG9mIDE5NDcg
+cGFydGl0aW9uIG9mDQouLi4NCjxodHRwczovL3d3dy5nb29nbGUuY29tL3VybD9yY3Q9aiZzYT10
+JnVybD1odHRwczovL2FjdGlvbnBha2lzdGFuLmNvbS9vbGQtcHVuamFiLWdvbGQtcHVuamFiLXZp
+bGxhZ2UtYmFnZ2Utd2FsYS1maXJvenB1ci1hLTE5NDctcGFydGl0aW9uLXN0b3J5LWJ5LWRlc2kt
+aW5mb3RhaW5lci8mY3Q9Z2EmY2Q9Q0FFWUFpb1NPRE01T1RneU5EazBNakEzTmpjNE9UQTNNaG8w
+TkRJNFpqQmxPV0l3WkRVMU5tTXhPbU52YlRwbGJqcFZVdyZ1c2c9QUZRakNOSG5EaXNiNnl4bzlZ
+LTViLWliRXktb1AyNDRQUT4NCg0KDQotIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0g
+LSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtIC0gLSAtDQpVbnN1YnNjcmliZSBmcm9tIHRoaXMg
+R29vZ2xlIEFsZXJ0Og0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vYWxlcnRzL3JlbW92ZT9zb3Vy
+Y2U9YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1PRE01T1RneU5EazBNakEzTmpjNE9UQTMm
+cz1BQjJYcTRqYm02aUtEeG1nN2x1NmFobnRzTG1pbWo5SmxDNUFhbGc+DQoNCkNyZWF0ZSBhbm90
+aGVyIEdvb2dsZSBBbGVydDoNCjxodHRwczovL3d3dy5nb29nbGUuY29tL2FsZXJ0cz9zb3VyY2U9
+YWxlcnRzbWFpbCZobD1lbiZnbD1VUyZtc2dpZD1PRE01T1RneU5EazBNakEzTmpjNE9UQTM+DQoN
+ClNpZ24gaW4gdG8gbWFuYWdlIHlvdXIgYWxlcnRzOg0KPGh0dHBzOi8vd3d3Lmdvb2dsZS5jb20v
+YWxlcnRzP3NvdXJjZT1hbGVydHNtYWlsJmhsPWVuJmdsPVVTJm1zZ2lkPU9ETTVPVGd5TkRrME1q
+QTNOamM0T1RBMz4NCg==
+--000000000000c6abc9057418dd38
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en-US"> <head> </head> <body> <div>  <script data-scope=3D"in=
+boxmarkup" type=3D"application/json">{
+  "api_version": "1.0",
+  "publisher": {
+    "api_key": "668269e72cfedea31b22524041ff21d9",
+    "name": "Google Alerts"
+  },
+  "entity": {
+    "external_key": "Google Alert - 1947 partition",
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Latest: August 23, 2018",
+    "avatar_image_url": "https://www.gstatic.com/images/branding/product/1x=
+/gsa_512dp.png",
+    "main_image_url": "https://www.gstatic.com/bt/C3341AA7A1A076756462EE2E5=
+CD71C11/smartmail/mobile/il_newspaper_header_r1.png"
+  },
+  "updates": {
+    "snippets": [ {
+      "icon": "BOOKMARK",
+      "message": "Peeran Punjab Dian || Sherpur Sadha, Kapurthala"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "PARTITION OF PUNJAB 1947 EP#36 Lopoke to Nowshera virkan"
+    }, {
+      "icon": "BOOKMARK",
+      "message": "Old Punjab Gold Punjab || Village Bagge Wala, Firozpur ||=
+ A 1947 Partition Story by Desi Infotainer"
+    } ]
+  },
+  "cards": [ {
+    "title": "Google Alert - 1947 partition",
+    "subtitle": "Highlights from the latest email",
+    "actions": [ {
+      "name": "See more results",
+      "url": "https://www.google.com/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLm=
+imj9JlC5Aalg\u0026start=3D1535004379\u0026end=3D1535025032\u0026source=3Dal=
+ertsmail\u0026hl=3Den\u0026gl=3DUS\u0026msgid=3DODM5OTgyNDk0MjA3Njc4OTA3#hi=
+story"
+    } ],
+    "widgets": [ {
+      "type": "LINK",
+      "title": "Peeran Punjab Dian || Sherpur Sadha, Kapurthala",
+      "description": "YouTube Peeran Punjab Dian || Sherpur Sadha, Kapurtha=
+la || A 1947 partition Story by Desi Infotainer - video analytics, views gr=
+owth, likes and ...",
+      "image_url": "http://img.youtube.com/vi/XVWvmc9B85E/default.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://pandarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos/XVWvmc9B85E\u002=
+6ct=3Dga\u0026cd=3DCAEYACoSODM5OTgyNDk0MjA3Njc4OTA3Mho0NDI4ZjBlOWIwZDU1NmMx=
+OmNvbTplbjpVUw\u0026usg=3DAFQjCNFZrJsOr6iB3U2yC-3mg8sMi6vjaA"
+    }, {
+      "type": "LINK",
+      "title": "PARTITION OF PUNJAB 1947 EP#36 Lopoke to Nowshera virkan",
+      "description": "PARTITION OF PUNJAB 1947 EP#36 Lopoke to Nowshera vir=
+kan FACEBOOK ID (JM DA PIND) LIKE \u0026 SHARE ZAROR KARNA or COMMENT KAR .=
+..",
+      "image_url": "http://img.youtube.com/vi/m7hTp3ngP_A/default.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://www.clipzui.com/video/f413q5o3l454n4g425c5e3.html\u0026ct=3Dga\u0026cd=
+=3DCAEYASoSODM5OTgyNDk0MjA3Njc4OTA3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw\u=
+0026usg=3DAFQjCNFc_UHI5FJmNewb0A9R4WZB0aQ_Pw"
+    }, {
+      "type": "LINK",
+      "title": "Old Punjab Gold Punjab || Village Bagge Wala, Firozpur || A=
+ 1947 Partition Story by Desi Infotainer",
+      "description": "108 years old Chaudhary Sardar Ali is ex-president of=
+ the village Bagge Wala District Firozpur. He was more than 36 at the time =
+of 1947 partition of ...",
+      "image_url": "http://img.youtube.com/vi/wW9HgHKxxnw/default.jpg",
+      "url": "https://www.google.com/url?rct=3Dj\u0026sa=3Dt\u0026url=3Dhtt=
+ps://actionpakistan.com/old-punjab-gold-punjab-village-bagge-wala-firozpur-=
+a-1947-partition-story-by-desi-infotainer/\u0026ct=3Dga\u0026cd=3DCAEYAioSO=
+DM5OTgyNDk0MjA3Njc4OTA3Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw\u0026usg=3DAF=
+QjCNHnDisb6yxo9Y-5b-ibEy-oP244PQ"
+    } ]
+  } ]
+}
+</script> <!--[if mso]>
+ <table><tr><td width=3D650>
+<![endif]-->
+ <div style=3D"width:100%;max-width:650px"> <div style=3D"font-family:Arial=
+"> <table style=3D"border-collapse:collapse;border-left:1px solid #e4e4e4;b=
+order-right:1px solid #e4e4e4"> <tr> <td style=3D"background-color:#f8f8f8;=
+padding-left:18px;border-bottom:1px solid #e4e4e4;border-top:1px solid #e4e=
+4e4"></td> <td valign=3D"middle" style=3D"padding:13px 10px 8px 0px;backgro=
+und-color:#f8f8f8;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e=
+4e4"> <a href=3D"https://www.google.com/alerts?source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODM5OTgyNDk0MjA3Njc4OTA3" style=3D"text-decor=
+ation:none"> <img src=3D"https://www.google.com/intl/en_us/alerts/logo.png?=
+cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDc" alt=3D"Google" border=3D"0" height=3D"25"=
+> </a> </td> <td style=3D"background-color:#f8f8f8;padding-left:18px;border=
+-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4"></td> </tr>  <tr> <=
+td style=3D"padding-left:32px"></td> <td style=3D"padding:18px 0px 0px 0px;=
+vertical-align:middle;line-height:20px;font-family:Arial"> <span style=3D"c=
+olor:#262626;font-size:22px">1947 partition</span> <div style=3D"vertical-a=
+lign:top;padding-top:6px;color:#aaa;font-size:12px;line-height:16px"> <span=
+>As-it-happens update</span> <span style=3D"padding:0px 4px 0px 4px">&sdot;=
+</span> <a style=3D"color:#aaa;text-decoration:none">August 23, 2018</a> </=
+div> </td> <td style=3D"padding-left:32px"></td> </tr>  <tr> <td style=3D"p=
+adding-left:18px"></td> <td style=3D"padding:16px 0px 12px 0px;border-botto=
+m:1px solid #e4e4e4"> <span style=3D"font-size:12px;color:#737373"> WEB </s=
+pan> </td> <td style=3D"padding-right:18px"></td> </tr>   <tr> <td style=3D=
+"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;vertical-a=
+lign:top;font-family:Arial">  <div>  <span style=3D"padding:0px 6px 0px 0px=
+"> <a href=3D"https://www.google.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps=
+://pandarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos/XVWvmc9B85E&amp;ct=
+=3Dga&amp;cd=3DCAEYACoSODM5OTgyNDk0MjA3Njc4OTA3Mho0NDI4ZjBlOWIwZDU1NmMxOmNv=
+bTplbjpVUw&amp;usg=3DAFQjCNFZrJsOr6iB3U2yC-3mg8sMi6vjaA" style=3D"color:#42=
+7fed;display:inline;text-decoration:none;font-size:16px;line-height:20px"> =
+<span>Peeran Punjab Dian || Sherpur Sadha, Kapurthala</span> </a> </span>  =
+<div> <div style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;f=
+ont-size:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>Pand=
+a Rank</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0=
+px;font-size:12px;line-height:18px">YouTube Peeran Punjab Dian || Sherpur S=
+adha, Kapurthala || A <b>1947 partition</b> Story by Desi Infotainer - vide=
+o analytics, views growth, likes and&nbsp;...</div> </div>   <table> <tr> <=
+td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google.=
+com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://pandarank.com/youtube=
+/UC36M5bTVxchPhJOtcSOvs4Q/videos/XVWvmc9B85E&amp;ss=3Dgp&amp;rt=3DPeeran+Pu=
+njab+Dian+%7C%7C+Sherpur+Sadha,+Kapurthala&amp;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg=
+5MDcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmX-KxVe9FnbIvj7cCi=
+vXAa4jOZ1kg" style=3D"text-decoration:none"> <img alt=3D"Google Plus" src=
+=3D"https://www.gstatic.com/alerts/images/gp-24.png" border=3D"0" height=3D=
+"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6px"> =
+<a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=
+=3Dhttps://pandarank.com/youtube/UC36M5bTVxchPhJOtcSOvs4Q/videos/XVWvmc9B85=
+E&amp;ss=3Dfb&amp;rt=3DPeeran+Punjab+Dian+%7C%7C+Sherpur+Sadha,+Kapurthala&=
+amp;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&a=
+mp;ssp=3DAMJHsmX-KxVe9FnbIvj7cCivXAa4jOZ1kg" style=3D"text-decoration:none"=
+> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/alerts/images/fb-24.=
+png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://pandarank.com/youtube/UC36M5bTVxchPhJOt=
+cSOvs4Q/videos/XVWvmc9B85E&amp;ss=3Dtw&amp;rt=3DPeeran+Punjab+Dian+%7C%7C+S=
+herpur+Sadha,+Kapurthala&amp;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDcyGjQ0MjhmMGU5Y=
+jBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmX-KxVe9FnbIvj7cCivXAa4jOZ1kg" style=
+=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gstatic.=
+com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16"></a> <=
+/td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a href=3D"h=
+ttps://www.google.com/alerts/feedback?ffu=3Dhttps://pandarank.com/youtube/U=
+C36M5bTVxchPhJOtcSOvs4Q/videos/XVWvmc9B85E&amp;source=3Dalertsmail&amp;hl=
+=3Den&amp;gl=3DUS&amp;msgid=3DODM5OTgyNDk0MjA3Njc4OTA3&amp;s=3DAB2Xq4jbm6iK=
+Dxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:m=
+iddle;color:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </tab=
+le>  </div> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <t=
+r> <td style=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px=
+ 0px;vertical-align:top;border-top:1px solid #e4e4e4;font-family:Arial">  <=
+div>  <span style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.googl=
+e.com/url?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://www.clipzui.com/video/f413q5=
+o3l454n4g425c5e3.html&amp;ct=3Dga&amp;cd=3DCAEYASoSODM5OTgyNDk0MjA3Njc4OTA3=
+Mho0NDI4ZjBlOWIwZDU1NmMxOmNvbTplbjpVUw&amp;usg=3DAFQjCNFc_UHI5FJmNewb0A9R4W=
+ZB0aQ_Pw" style=3D"color:#427fed;display:inline;text-decoration:none;font-s=
+ize:16px;line-height:20px"> <span><b>PARTITION</b> OF PUNJAB <b>1947</b> EP=
+#36 Lopoke to Nowshera virkan</span> </a> </span>  <div> <div style=3D"padd=
+ing:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size:12px"> <a style=
+=3D"text-decoration:none;color:#737373"> <span>clipzui.com</span> </a> </di=
+v> <div style=3D"color:#252525;padding:2px 0px 0px 0px;font-size:12px;line-=
+height:18px"><b>PARTITION</b> OF PUNJAB <b>1947</b> EP#36 Lopoke to Nowsher=
+a virkan FACEBOOK ID (JM DA PIND) LIKE &amp; SHARE ZAROR KARNA or COMMENT K=
+AR&nbsp;...</div> </div>   <table> <tr> <td width=3D"16" style=3D"padding-r=
+ight:6px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3D=
+US&amp;ru=3Dhttps://www.clipzui.com/video/f413q5o3l454n4g425c5e3.html&amp;s=
+s=3Dgp&amp;rt=3DPARTITION+OF+PUNJAB+1947+EP%2336+Lopoke+to+Nowshera+virkan&=
+amp;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&a=
+mp;ssp=3DAMJHsmWlPnzboimtZ1Xx20y34n5l_DWd8A" style=3D"text-decoration:none"=
+> <img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-=
+24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16"=
+ style=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/shar=
+e?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.clipzui.com/video/f413q5o3l454n4=
+g425c5e3.html&amp;ss=3Dfb&amp;rt=3DPARTITION+OF+PUNJAB+1947+EP%2336+Lopoke+=
+to+Nowshera+virkan&amp;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDcyGjQ0MjhmMGU5YjBkNTU=
+2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmWlPnzboimtZ1Xx20y34n5l_DWd8A" style=3D"te=
+xt-decoration:none"> <img alt=3D"Facebook" src=3D"https://www.gstatic.com/a=
+lerts/images/fb-24.png" border=3D"0" height=3D"16" width=3D"16"></a> </td> =
+<td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google=
+.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://www.clipzui.com/vide=
+o/f413q5o3l454n4g425c5e3.html&amp;ss=3Dtw&amp;rt=3DPARTITION+OF+PUNJAB+1947=
++EP%2336+Lopoke+to+Nowshera+virkan&amp;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDcyGjQ=
+0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmWlPnzboimtZ1Xx20y34n5l_DW=
+d8A" style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://ww=
+w.gstatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"=
+16"></a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a=
+ href=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://www.clipzui.c=
+om/video/f413q5o3l454n4g425c5e3.html&amp;source=3Dalertsmail&amp;hl=3Den&am=
+p;gl=3DUS&amp;msgid=3DODM5OTgyNDk0MjA3Njc4OTA3&amp;s=3DAB2Xq4jbm6iKDxmg7lu6=
+ahntsLmimj9JlC5Aalg" style=3D"text-decoration:none;vertical-align:middle;co=
+lor:#aaa;font-size:10px"> Flag as irrelevant </a> </td> </tr> </table>  </d=
+iv> </div> </td> <td style=3D"padding-right:18px"></td> </tr>    <tr> <td s=
+tyle=3D"padding-left:18px"></td> <td style=3D"padding:18px 0px 12px 0px;ver=
+tical-align:top;border-top:1px solid #e4e4e4;font-family:Arial">  <div>  <s=
+pan style=3D"padding:0px 6px 0px 0px"> <a href=3D"https://www.google.com/ur=
+l?rct=3Dj&amp;sa=3Dt&amp;url=3Dhttps://actionpakistan.com/old-punjab-gold-p=
+unjab-village-bagge-wala-firozpur-a-1947-partition-story-by-desi-infotainer=
+/&amp;ct=3Dga&amp;cd=3DCAEYAioSODM5OTgyNDk0MjA3Njc4OTA3Mho0NDI4ZjBlOWIwZDU1=
+NmMxOmNvbTplbjpVUw&amp;usg=3DAFQjCNHnDisb6yxo9Y-5b-ibEy-oP244PQ" style=3D"c=
+olor:#427fed;display:inline;text-decoration:none;font-size:16px;line-height=
+:20px"> <span>Old Punjab Gold Punjab || Village Bagge Wala, Firozpur || A <=
+b>1947 Partition</b> Story by Desi Infotainer</span> </a> </span>  <div> <d=
+iv style=3D"padding:2px 0px 8px 0px"> <div style=3D"color:#737373;font-size=
+:12px"> <a style=3D"text-decoration:none;color:#737373"> <span>ActionPakist=
+an</span> </a> </div> <div style=3D"color:#252525;padding:2px 0px 0px 0px;f=
+ont-size:12px;line-height:18px">108 years old Chaudhary Sardar Ali is ex-pr=
+esident of the village Bagge Wala District Firozpur. He was more than 36 at=
+ the time of <b>1947 partition</b> of&nbsp;...</div> </div>   <table> <tr> =
+<td width=3D"16" style=3D"padding-right:6px"> <a href=3D"https://www.google=
+.com/alerts/share?hl=3Den&amp;gl=3DUS&amp;ru=3Dhttps://actionpakistan.com/o=
+ld-punjab-gold-punjab-village-bagge-wala-firozpur-a-1947-partition-story-by=
+-desi-infotainer/&amp;ss=3Dgp&amp;rt=3DOld+Punjab+Gold+Punjab+%7C%7C+Villag=
+e+Bagge+Wala,+Firozpur+%7C%7C+A+1947+Partition+Story+by+Desi+Infotainer&amp=
+;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;=
+ssp=3DAMJHsmV9wQBNQoE84KJgn-bFLqswO-SxyA" style=3D"text-decoration:none"> <=
+img alt=3D"Google Plus" src=3D"https://www.gstatic.com/alerts/images/gp-24.=
+png" border=3D"0" height=3D"16" width=3D"16"></a> </td> <td width=3D"16" st=
+yle=3D"padding-right:6px"> <a href=3D"https://www.google.com/alerts/share?h=
+l=3Den&amp;gl=3DUS&amp;ru=3Dhttps://actionpakistan.com/old-punjab-gold-punj=
+ab-village-bagge-wala-firozpur-a-1947-partition-story-by-desi-infotainer/&a=
+mp;ss=3Dfb&amp;rt=3DOld+Punjab+Gold+Punjab+%7C%7C+Village+Bagge+Wala,+Firoz=
+pur+%7C%7C+A+1947+Partition+Story+by+Desi+Infotainer&amp;cd=3DKhI4Mzk5ODI0O=
+TQyMDc2Nzg5MDcyGjQ0MjhmMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmV9wQBNQ=
+oE84KJgn-bFLqswO-SxyA" style=3D"text-decoration:none"> <img alt=3D"Facebook=
+" src=3D"https://www.gstatic.com/alerts/images/fb-24.png" border=3D"0" heig=
+ht=3D"16" width=3D"16"></a> </td> <td width=3D"16" style=3D"padding-right:6=
+px"> <a href=3D"https://www.google.com/alerts/share?hl=3Den&amp;gl=3DUS&amp=
+;ru=3Dhttps://actionpakistan.com/old-punjab-gold-punjab-village-bagge-wala-=
+firozpur-a-1947-partition-story-by-desi-infotainer/&amp;ss=3Dtw&amp;rt=3DOl=
+d+Punjab+Gold+Punjab+%7C%7C+Village+Bagge+Wala,+Firozpur+%7C%7C+A+1947+Part=
+ition+Story+by+Desi+Infotainer&amp;cd=3DKhI4Mzk5ODI0OTQyMDc2Nzg5MDcyGjQ0Mjh=
+mMGU5YjBkNTU2YzE6Y29tOmVuOlVT&amp;ssp=3DAMJHsmV9wQBNQoE84KJgn-bFLqswO-SxyA"=
+ style=3D"text-decoration:none"> <img alt=3D"Twitter" src=3D"https://www.gs=
+tatic.com/alerts/images/tw-24.png" border=3D"0" height=3D"16" width=3D"16">=
+</a> </td> <td style=3D"padding:0px 0px 6px 15px;font-family:Arial"> <a hre=
+f=3D"https://www.google.com/alerts/feedback?ffu=3Dhttps://actionpakistan.co=
+m/old-punjab-gold-punjab-village-bagge-wala-firozpur-a-1947-partition-story=
+-by-desi-infotainer/&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;ms=
+gid=3DODM5OTgyNDk0MjA3Njc4OTA3&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5A=
+alg" style=3D"text-decoration:none;vertical-align:middle;color:#aaa;font-si=
+ze:10px"> Flag as irrelevant </a> </td> </tr> </table>  </div> </div> </td>=
+ <td style=3D"padding-right:18px"></td> </tr>    <tr> <td colspan=3D"3" val=
+ign=3D"middle" style=3D"background-color:#f8f8f8;font-size:14px;vertical-al=
+ign:middle;text-align:center;padding:10px 10px 10px 10px;line-height:20px;b=
+order:1px solid #e4e4e4;font-family:Arial"> <a href=3D"https://www.google.c=
+om/alerts?s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;start=3D153500437=
+9&amp;end=3D1535025032&amp;source=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;=
+msgid=3DODM5OTgyNDk0MjA3Njc4OTA3#history" style=3D"text-decoration:none;ver=
+tical-align:middle;color:#427fed">  See more results  </a> <span style=3D"f=
+ont-size:12px;padding-left:15px;padding-right:15px;color:#aaa">|</span> <a =
+href=3D"https://www.google.com/alerts/edit?source=3Dalertsmail&amp;hl=3Den&=
+amp;gl=3DUS&amp;msgid=3DODM5OTgyNDk0MjA3Njc4OTA3&amp;s=3DAB2Xq4jbm6iKDxmg7l=
+u6ahntsLmimj9JlC5Aalg&amp;email=3Dguneeta%401947partitionarchive.org" style=
+=3D"text-decoration:none;vertical-align:middle;color:#427fed">Edit this ale=
+rt</a>  </td> </tr>  </table> <table style=3D"padding-top:6px;font-size:12p=
+x;color:#252525;text-align:center;width:100%"> <tr> <td style=3D"font-famil=
+y:Arial">  You have received this email because you have subscribed to <b>G=
+oogle Alerts</b>. <div> <a href=3D"https://www.google.com/alerts/remove?sou=
+rce=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODM5OTgyNDk0MjA3Njc4OT=
+A3&amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg" style=3D"text-decoratio=
+n:none;color:#427fed">Unsubscribe</a> <span style=3D"padding:0px 4px 0px 4p=
+x;color:#252525">|</span> <a href=3D"https://www.google.com/alerts?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODM5OTgyNDk0MjA3Njc4OTA3"=
+ style=3D"text-decoration:none;color:#427fed">  View all your alerts  </a> =
+</div> </td> </tr> <tr> <td style=3D"padding:6px 10px 0px 0px;font-family:A=
+rial"> <a href=3D"https://www.google.com/alerts/feeds/11904403995941195721/=
+13269326071362937275" style=3D"text-decoration:none;color:#427fed"> <img sr=
+c=3D"https://www.gstatic.com/alerts/images/rss-16.gif" alt=3D"RSS" border=
+=3D"0" style=3D"padding:0px 8px 0px 0px;vertical-align:middle"> <span style=
+=3D"display:inline;line-height:16px;vertical-align:middle"> Receive this al=
+ert as RSS feed </span> </a> </td> </tr> <tr> <td style=3D"padding:6px 0px =
+0px 0px;font-family:Arial"> <a href=3D"https://www.google.com/alerts?source=
+=3Dalertsmail&amp;hl=3Den&amp;gl=3DUS&amp;msgid=3DODM5OTgyNDk0MjA3Njc4OTA3&=
+amp;s=3DAB2Xq4jbm6iKDxmg7lu6ahntsLmimj9JlC5Aalg&amp;ffu=3D" style=3D"text-d=
+ecoration:none;color:#427fed"> <div style=3D"display:inline;line-height:16p=
+x;vertical-align:middle"> Send Feedback </div> </a> </td> </tr> </table> </=
+div> </div> <!--[if mso]>
+</td></tr></table>
+<![endif]-->
+  </div>  </body> </html>
+--000000000000c6abc9057418dd38--
